@@ -1,5 +1,20 @@
 # 07 版本紀錄
 
+## 2026-12-06 — v209 文字更清楚
+
+- **來源**:Bar 2026-12-06 貼來 Gemini 的兩階段重構建議問我的看法。我對照 repo 後回報:多數依據舊版(v155)與錯誤檔名,其中 CI 5 分鐘上限、改台北時區、CI 自動重試會讓 CI 壞掉或藏住錯誤;建議只留四項。Bar「1、2、3、4 都做,先截圖」,看過示意圖後第 4 項(下一站複製地址與預約編號,需新增試算表欄位)不做。
+- **1 CI**:`qa.yml` 的 browser-qa 失敗時用 `actions/upload-artifact@v4` 上傳 `test-results/`(截圖與 trace),保留 7 天。
+- **2 對比度**:新增瀏覽器測試 `theme-contrast-v209`,量六個主題 × 七個主要畫面(今天、行程、購物、團體帳、個人帳、記帳、設定)所有文字的對比;v208 有 23 種文字未達 WCAG AA,v209 為 0。修法:海洋／象牙／藤紫／杉林的 `--t-ink-faint` 調深(#626f74／#697281／#736b7d／#606f64);新增 `--t-accent-ink`／`--coral-ink`(海洋 #bf431f、象牙 #be4c0d、杉林 #b74b23,其他主題同原色),所有 `color:var(--coral)` 與白字的珊瑚色底改用它,大面積珊瑚色不變;日期鈕未選中改純白字、底色 rgba(0,0,0,.16);`.tag.food`／`.tag.stay` 字色調深。茶色、繪本原本就達標。
+- **3 等寬數字**:摘要卡金額與匯率、結算金額、全部紀錄小計、退稅與修正金額、金額輸入框等補上 `font-variant-numeric:tabular-nums`(放在樣式表最後,避免按鈕的 `font:inherit` 蓋掉)。
+- **整理**:刪除 `shell/v206`,留 v207–v209;發布說明保留 v205–v209。
+
+## 2026-11-22 — v208 已上線 main，tag `production-v208`
+
+- PR [#218](https://github.com/nick80912-dev/ai-native-projects/pull/218) 全綠後合併進 `dev`(`876b0c9`);PR [#219](https://github.com/nick80912-dev/ai-native-projects/pull/219) 五項檢查全綠,以 merge commit 合併進 `main`(`ce0db88`)。
+- **線上核對**:正式站 `sw.js` 為 `SW_VERSION='v208'`;全新 Chromium `APP_VERSION` v208、只剩 `okayama-trip-v208` 快取、發布說明「今天與行程頁看得出「現在」」、`clockStopState` 存在、`toggleTodayListDone` 已移除、主題 6 個、備份格式 11、無 pageerror;線上 `shell/v208/index.html` 與 `origin/main` 位元組相同;v206／v207 仍 200,v205 為 404。
+- **tag**:production-tags workflow 建立 `production-v208` → `ce0db88`。
+- 回滾:依 `16_OPS_PLAYBOOK.md` §A1 Publish `commit_ref` = `c8198a9`(`production-v207`)的部署,再往前 bump。
+
 ## 2026-11-22 — v208 今天與行程頁看得出「現在」
 
 - **來源**:Bar 2026-11-22 問今天頁與行程頁的建議。看了清單模式(預設)的實際畫面後,Bar 說旅途中其實沒在按「完成」;改成依時鐘顯示,Bar 選 1–5、R2、R3,L4(把 ≡ 收進「調整順序」)不做,另要求「下一站」標籤放站名右邊、行程頁地圖圖示再小一點並調整樣式。
