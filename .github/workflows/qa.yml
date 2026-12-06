@@ -69,3 +69,12 @@ jobs:
       - name: Playwright QA(三情境 + SW 更新快取正確性)
         # 疑似並行波動時，以 `npx playwright test --workers=1` 重跑定位；正式 gate 不啟用 retry。
         run: npm run test:browser
+      - name: 失敗時保存測試截圖與 trace（7 天）
+        # 2026-12-06(Bar 核准):失敗的截圖與 trace 原本只在 runner 上,job 結束就消失;存成 artifact 才能下載來看
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failures
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore
