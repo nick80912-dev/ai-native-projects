@@ -11564,6 +11564,10 @@ function renderSettingsHealthPage(){
   return header+renderSettingsDataHealth()+'<h3 class="settings-subheading">照片附件</h3>'+renderSettingsStorageBody();
 }
 var APP_RELEASE_NOTES=[
+  {version:'v209',date:'2026-12-06',title:'文字更清楚',items:[
+    '六個主題的小灰字與橘色字調深一點，全部達到無障礙對比標準（4.5:1）；日期鈕的字也更清楚。',
+    '金額改用等寬數字，上下列的位數對齊。'
+  ]},
   {version:'v208',date:'2026-11-22',title:'今天與行程頁看得出「現在」',items:[
     '清單模式改看時間：有一條「現在」線，下一站標上「下一站」，前面的站變淡；上方卡片顯示下一站。',
     '清單模式拿掉「完成」鈕（完成／跳過只留在卡片模式）；下一站多一行交通時間與地圖。',
@@ -11581,12 +11585,6 @@ var APP_RELEASE_NOTES=[
     '設定新增「邀請旅伴」：傳連結給旅伴，點開就打開「連接新旅程」並自動帶入。',
     '還在上一趟時有「前往清除並打包」按鈕；清除完成直接進入連接新旅程；選身分時自動帶入上一趟的名字。',
     '檢查試算表一次列出所有要修的地方與提醒（匯率、Apps Script 版本、收據辨識）；天氣地區、行前清單、航班分頁依名稱自動找到。'
-  ]},
-  {version:'v204',date:'2026-11-19',title:'配色與按鈕整理',items:[
-    '每個主題的主要按鈕統一一個顏色；「完成」按鈕跟著主題色。',
-    '「TODAY／NEXT STOP／Day」改成中文。',
-    '「儲存並再記一筆」改成框線按鈕；繪本主題卡片內的框線變細；開關關閉時一律是淺色。',
-    '海洋與霧藍合併成一個主題（原本選霧藍的會自動換成海洋）。'
   ]},
 ];
 function renderAppReleaseNote(note){
