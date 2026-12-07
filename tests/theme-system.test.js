@@ -348,7 +348,7 @@ function extractThemeIds(html){
      v187 的繪本主題說明已於 2026-11-15 隨 v192 加入而滾出,同前一個處理。
      v188 的航班卡說明已於 2026-11-16 隨 v193 加入而滾出,同前一個處理。
      v189 的資料健康說明已於 2026-11-16 隨 v194 加入而滾出,同前一個處理。 */
-  assert.deepStrictEqual(Array.from(notes.slice(1),function(note){return note.version;}),['v208','v207','v206','v205']);
+  assert.deepStrictEqual(Array.from(notes.slice(1),function(note){return note.version;}),['v209','v208','v207','v206']);
   /* v117 的選取表達說明已於 2026-09-12 隨 v122 加入而滾出五筆視窗，同前一個處理。
   /* v118 的顏色語意收斂說明已於 2026-09-13 隨 v123 加入而滾出五筆視窗,同前一個處理。
   /* v119 的攤疊區塊說明已於 2026-09-13 隨 v124 加入而滾出五筆視窗,同前一個處理。
@@ -423,6 +423,32 @@ assert.match(html,/\.topbar button:focus-visible[^{]*\{outline-color:#fff\}/,
    交通 chip 與它一致,不是新發明的規則。 */
 assert.match(html,/.drive-chip{[^}]*white-space:pre-line/,
   'the transit chip keeps the line breaks the CMS author wrote');
+
+/* v210(Bar 2026-12-07 核准 #1–#9):
+   #1 象牙靛改靛藍 #264270 與刪除紅 #8c1d2c 拉開距離;
+   #2 採買＋鈕對齊主色、預覽小卡區分主色與強調色;
+   #3 地圖圓鈕補 color-mix fallback＋繪本山吹黃細框;
+   #4 六主題名稱去日本地名化(方案 A);
+   #5 .totop 改 inline SVG;
+   #6 今天頁清單時間補 tabular-nums＋淡色垂直對齊線;
+   #7 現在線圓點＋進行中淡強調;
+   #8 底部目前分頁圖示淡填色;
+   #9 主題設定頁頂端即時迷你預覽卡。 */
+const ivoryBlock=themeBlock(html,'ivory');
+assert.strictEqual(cssValue(ivoryBlock,'--t-action'),'#264270','ivory primary action is indigo');
+assert(contrastRatio('#ffffff',cssValue(ivoryBlock,'--t-action'))>=4.5,'ivory indigo supports white text');
+assert(hueDistance(cssValue(ivoryBlock,'--t-action'),'#8c1d2c')>=120,'ivory primary action is distinct from destructive red');
+assert.match(html,/\.shopping-add-button\{background:var\(--sea\)\}/,'shopping add button follows theme primary action');
+assert.match(html,/\.tl-map,\.today-next-map\{[^}]*background:var\(--line-soft\);background:color-mix\(/,'map buttons keep a fallback background before color-mix');
+assert.match(html,/html\[data-theme="ehon"\] \.tl-map,html\[data-theme="ehon"\] \.today-next-map\{[^}]*border:1\.5px solid var\(--ehon-ink\);background:var\(--ehon-yellow\)/,'ehon map buttons use yellow fill with ink border');
+['海洋藍','象牙靛','藤紫','杉林綠','焙茶暖','繪本和紙'].forEach(label=>{
+  assert(html.includes("name:'"+label+"'"),'theme display name updated: '+label);
+});
+assert.match(html,/<button class="totop" id="totop"[^>]*><svg class="app-icon"/,'totop uses inline SVG icon');
+assert.match(html,/\.today-list-time\{[^}]*border-right:1\.5px solid var\(--line-soft\)[^}]*font-variant-numeric:tabular-nums/,'today list time uses tabular-nums and alignment divider');
+assert.match(html,/\.today-list-row\.clock-current\{[^}]*box-shadow:inset 4px 0 0 var\(--sea\)/,'ongoing today stop gets subtle left highlight');
+assert.match(html,/\.tabbar-btn\.active \.tab-fill\{[^}]*fill:/,'active tabbar icon receives soft tint fill');
+assert.match(html,/function renderSettingsThemeLivePreview\(/,'settings theme page renders live mini preview');
 
 console.log('theme system tests passed');
 })();
