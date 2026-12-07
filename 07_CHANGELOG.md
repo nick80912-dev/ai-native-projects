@@ -1,6 +1,27 @@
 # 07 版本紀錄
 
-## 2026-12-06 — v209 文字更清楚
+## 2026-12-07 — Tier 1 工程整理（CI 3-shard 並行、雜檔防線與活文件對齊）
+
+- **來源**:Bar 2026-12-07 核准先執行純 Tier 1 優化（`A1`、`A2`、`B1`；不動 App Shell 與 SW，免升版）。
+- **A1 雜檔清理與防線**:刪除 v207 誤提交的 0-byte `.err` 檔；`tools/check-doc-titles.js` 規則 7 新增攔截 `.err` 與 `*.tmp`／`*.bak`。
+- **A2 活文件與升版工具對齊**:`tools/bump-version.js` 的 `KEEP_FILES` 補入 `10_FOLDER_STRUCTURE.md`；對齊 `10_FOLDER_STRUCTURE.md`（保留範圍 `v208 起`）、`01_PROJECT.md`（六組主題）、`16_OPS_PLAYBOOK.md`（錨點 `production-v209`）與 `.ai-manifest.json`（個人備份 `v11`）。
+- **B1 CI 加速**:`.github/workflows/qa.yml` 的 `browser-qa` 改以 Playwright 原生 `--shard=1/3..3/3` 三路並行（維持單機 `workers:1`、零 retry、失敗截圖依 shard 分開保存）。
+
+## 2026-12-07 — v210 主題與旅途畫面更順眼
+
+- **來源**:Bar 2026-12-06 請團隊盤點現行樣式、圖示與主題後提出 9 項建議，並於 2026-12-07 看過互動式 Before／After 示意頁後核准 `#1–#9` 全數採用（`#4` 選方案 A、`#6` 額外加上時間對齊參考線）。
+- **#1 象牙靛主動作色**（ADR 0008 v210 增補）:`[data-theme="ivory"]` 的 `--t-action` 由 `#800000` 改為靛藍 `#264270`（`--t-select-bg` 改 `#dce5f2`），消除與固定刪除紅 `#8c1d2c` 撞色問題，白字與紙面對比皆達 WCAG AAA。
+- **#2 採買＋鈕與預覽卡一致**:`.shopping-add-button` 同步改用 `--sea`（繪本維持 `--ehon-coral`）；設定頁主題小卡區分主按鈕圓點（`--t-action`）與強調色條（`--t-accent`）。
+- **#3 地圖圓鈕防呆與繪本化**:`.tl-map`／`.today-next-map` 在 `color-mix()` 前補上 `var(--line-soft)` 舊裝置 fallback；繪本主題改為山吹黃底＋`1.5px` 墨框。
+- **#4 主題去地名化**:顯示名稱改為 `海洋藍`、`象牙靛`、`藤紫`、`杉林綠`、`焙茶暖`、`繪本和紙`（`THEME_IDS` 不變，相容既有本機設定與備份）。
+- **#5 回到頂部鈕改 inline SVG**:`#totop` 由文字 `↑` 換成 `.app-icon` 線條箭頭並補上 `aria-label="回到頂部"`。
+- **#6 今天頁清單時間對齊**:`.today-list-time` 補 `font-variant-numeric:tabular-nums` 與右側淡色垂直分隔線（繪本主題於時間膠囊與內容間補淡虛線）。
+- **#7 現在線與進行中強調**:`clock-now-line` 加圓點（今天頁在左側、行程頁落在時間軸線上）；正在進行的站加 `.clock-current` 淡底＋左側強調線與「進行中」標籤。
+- **#8 底部目前分頁圖示淡填色**:四個 Tabbar SVG 加入 `.tab-fill`，目前分頁補淡主色填底（繪本搭淡珊瑚粉）。
+- **#9 主題設定頂端即時預覽**:`renderSettingsThemePage()` 頂端新增即時迷你預覽卡，點選主題當下即可檢視頂欄、行程卡、交通標籤與按鈕效果。
+- **整理**:刪除 `shell/v207`，保留 `shell/v208–v210`；發布說明保留 `v206–v210`。
+
+## 2026-12-06 — v209 文字更清楚（已上線 main，tag `production-v209` → `7162bb3`）
 
 - **來源**:Bar 2026-12-06 貼來 Gemini 的兩階段重構建議問我的看法。我對照 repo 後回報:多數依據舊版(v155)與錯誤檔名,其中 CI 5 分鐘上限、改台北時區、CI 自動重試會讓 CI 壞掉或藏住錯誤;建議只留四項。Bar「1、2、3、4 都做,先截圖」,看過示意圖後第 4 項(下一站複製地址與預約編號,需新增試算表欄位)不做。
 - **1 CI**:`qa.yml` 的 browser-qa 失敗時用 `actions/upload-artifact@v4` 上傳 `test-results/`(截圖與 trace),保留 7 天。

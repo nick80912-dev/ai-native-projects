@@ -22,7 +22,7 @@ Bar 與同行友人(一般旅客,iPhone 為主)。旅途中單手、走路、訊
 - 離線可用(PWA 三層防線:版本綁定的內建資料 → 快取 → 背景同步)。
 - 團體帳經 Apps Script 跨裝置同步(ADR 0006/0007);個人帳、打卡、想逛與採買只存手機。
 - 旅程生命週期:個人旅程可封存到自己的 Google Drive 唯讀回顧(ADR 0020);可連接下一趟旅程的 Sheet(ADR 0021),每趟有自己的幣別、稅與天氣地區。
-- 七組淺色主題,含繪本／和紙(ADR 0008)。
+- 六組淺色主題,含繪本／和紙(ADR 0008,v204 霧藍併入海洋)。
 
 ## 已明確排除
 AI 聊天／推薦、帳號系統、雲端多人協作(以 Google Sheets 共編替代;團體帳的 Apps Script 同步是唯一例外)、推播通知、社群功能、GPS 距離、行程「必去」標籤(Bar 2026-11-12)、團體帳退稅追蹤(Bar 2026-11-12)。
@@ -49,6 +49,6 @@ AI 聊天／推薦、帳號系統、雲端多人協作(以 Google Sheets 共編�
 - 個人狀態只存 localStorage,不進 CMS;採買與收據照片 Blob 只存目前裝置 IndexedDB,不進備份或跨裝置同步。
 - 住宿關聯只用 `Places.HID → Hotels.HID` 精確對應(ADR 0017);名稱只供顯示。
 - 修改核心架構、schema、Google Sheet 欄位、既有 ADR、或 14 定義的高風險檔案前,必須先取得 Bar 確認。
-- `sw.js`、`shell/v209/app-version.js` 與 `netlify.toml` 的 cache header 屬同一 PWA 風險群組(見 14);升版時版本字串必須同步,否則 `tools/check-app-version.js` 會失敗。
+- `sw.js`、`shell/v210/app-version.js` 與 `netlify.toml` 的 cache header 屬同一 PWA 風險群組(見 14);升版時版本字串必須同步,否則 `tools/check-app-version.js` 會失敗。
 - 文件裡的 `shell/vNNN` 路徑由 `tools/check-doc-generation.js` 守住,活文件不得停在舊 generation;歷史文件(`adr/`、`07_CHANGELOG.md`、`docs/archive/`、`tasks/done.md` 等)豁免。
 - Git 推送與自動驗證**都不等於**正式站部署,也不等於 Bar 的實機驗收 —— 三者必須分別確認。
