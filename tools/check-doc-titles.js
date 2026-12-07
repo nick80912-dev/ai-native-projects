@@ -103,10 +103,11 @@ for (const f of fs.readdirSync('.')) {
   });
 })();
 
-/* 規則 7:不該存在的根目錄雜檔(上傳事故常見產物) */
+/* 規則 7:不該存在的根目錄雜檔(上傳事故或終端機重定向常見產物) */
 for (const f of fs.readdirSync('.')) {
   if (/^README \(\d+\)\.md$/.test(f)) errors.push('根目錄有多餘檔案:' + f);
   if ((f === 'current.md' || f === 'done.md' || f === 'backlog.md')) errors.push('根目錄有多餘檔案:' + f + '(應在 tasks/ 內)');
+  if (f === '.err' || /\.(tmp|bak)$/i.test(f)) errors.push('根目錄有殘留暫存檔:' + f + '(不應入版控)');
 }
 
 if (errors.length) {
