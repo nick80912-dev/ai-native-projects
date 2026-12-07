@@ -199,10 +199,10 @@ assert(!settlementSource.includes('owedJpy+='),'UI does not reimplement owed bal
 assert(!settlementSource.includes('paidJpy+='),'UI does not reimplement paid balances');
 
 /* schema self-documentation */
-assert(html.includes("'settlement_claim':'settlement_claim'"),'embedded schema documents settlement_claim');
-assert(html.includes("'settlement_confirm':'settlement_confirm'"),'embedded schema documents settlement_confirm');
-assert(html.includes("'settlement_reject':'settlement_reject'"),'embedded schema documents settlement_reject');
+assert(html.includes('<script src="schema.js"></script>'),'current shell loads authoritative schema.js directly');
 const schemaSource=fs.readFileSync('schema.js','utf8');
 assert(schemaSource.includes("'settlement_claim':'settlement_claim'"),'authoritative schema documents settlement_claim');
+assert(schemaSource.includes("'settlement_confirm':'settlement_confirm'"),'authoritative schema documents settlement_confirm');
+assert(schemaSource.includes("'settlement_reject':'settlement_reject'"),'authoritative schema documents settlement_reject');
 
 console.log('ledger settlement handshake tests passed');

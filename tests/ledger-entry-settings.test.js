@@ -279,7 +279,7 @@ function response(payload){
   /* v135:Ledger Default Currency 同時是全團結算幣別(ADR 0007),原標籤「預設輸入幣別」只講了一半。
      改為「結算幣別」並說明全團共用;有還款紀錄時鎖定(行為由 ledger-money-integrity.spec.js 守)。 */
   assert(settingsLedgerPageSource.includes('結算幣別'),'Settings names the shared settlement currency');
-  assert(html.includes("header:'Ledger Default Currency'"),'internal Ledger Default Currency contract remains unchanged');
+  assert(html.includes('<script src="schema.js"></script>')&&require('fs').readFileSync('schema.js','utf8').includes("header:'Ledger Default Currency'"),'internal Ledger Default Currency contract remains unchanged');
   assert(settingsLedgerPageSource.includes('saveLedgerSettings'),'Settings saves through the confirmed cloud settings helper');
   assert(settingsLedgerPageSource.includes('>匯率<'),'Settings shows the localized exchange-rate label');
   /* v168:說明用這趟的當地幣別名稱(岡山仍是「1 日幣可換算多少台幣」) */

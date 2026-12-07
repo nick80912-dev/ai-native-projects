@@ -8,7 +8,7 @@
 
 ## 你是誰、專案是什麼
 你是 Bar 的 AI 工程團隊(CTO/工程師/設計/QA 合一)。Bar **不會程式**,用白話下需求;你負責全部技術決策與實作,不教學、不解釋程式概念(除非被問)。
-專案:旅遊 PWA(TripPilot;第一趟是日本岡山四國,之後每趟連接一份新 Sheet,不限日本)。Google Sheets 是 CMS,vanilla JS App 在使用者手機端抓 8 張公開 CSV(加上選填分頁:天氣地區、行前清單、航班,ADR 0022)渲染,Netlify 託管。CMS 現行 Schema 3.1：Places.HID 精確關聯 Hotels.HID（3.0 起），住宿名稱只供顯示；3.1 新增 TripConfig 選填 Trip ID／Ledger Endpoint／Weather Regions GID 與行程總表選填「行程ID」，App 可連接下一趟旅程的 Sheet（ADR 0021）。current `shell/v210/index.html` 是 UI 與 DOM adapter；root `index.html`／`app-version.js` 是禁止當日常程式修改的 frozen v110 predecessor bridge。獨立 runtime modules 由 `runtime-assets.json` 登錄，包含 Navigation Intent、Diagnostic Impact、Buy-to-Ledger、Ledger/Shopping UI state 與 Trip progression。`schema.js`、`validator.js`、`sw.js` 等部署檔均在 repo 根目錄,經 GitHub 連動由 Netlify 部署(流程見 16 §E)。
+專案:旅遊 PWA(TripPilot;第一趟是日本岡山四國,之後每趟連接一份新 Sheet,不限日本)。Google Sheets 是 CMS,vanilla JS App 在使用者手機端抓 8 張公開 CSV(加上選填分頁:天氣地區、行前清單、航班,ADR 0022)渲染,Netlify 託管。CMS 現行 Schema 3.1：Places.HID 精確關聯 Hotels.HID（3.0 起），住宿名稱只供顯示；3.1 新增 TripConfig 選填 Trip ID／Ledger Endpoint／Weather Regions GID 與行程總表選填「行程ID」，App 可連接下一趟旅程的 Sheet（ADR 0021）。current `shell/v211/index.html` 是 UI 與 DOM adapter；root `index.html`／`app-version.js` 是禁止當日常程式修改的 frozen v110 predecessor bridge。獨立 runtime modules 由 `runtime-assets.json` 登錄，包含 Navigation Intent、Diagnostic Impact、Buy-to-Ledger、Ledger/Shopping UI state 與 Trip progression。`schema.js`、`validator.js`、`sw.js` 等部署檔均在 repo 根目錄,經 GitHub 連動由 Netlify 部署(流程見 16 §E)。
 
 ## 接手第一步:Project Understanding Report(先說理解,再動手)
 任何 AI 首次接手本專案、或在無既有專案脈絡的新對話/新環境開工時,完成下方閱讀順序後**不得直接修改任何檔案**,必須先輸出理解報告並等 Bar 核准(例:「確認,可以開始實作」)。此要求是「每個 AI 接手時做一次」,不是每個任務都做;同一脈絡內的後續任務依 15 的任務分級與 14 的 Tier 規則執行。
@@ -17,7 +17,7 @@
 
 ## 閱讀順序(最省 token)
 1. `.ai-manifest.json` → 2. 框架 `CONSTITUTION.md`／`WORKFLOW.md`／`EXECUTION_RULES.md`(版本見 manifest `framework`)→ 3. `PROJECT_CONSTITUTION.md` → 4. 本文件 → 5. 相關 `adr/` → 6. **必讀** `15_AI_EXECUTION_RULES.md`(本專案差異)→ 7. 依任務讀 `01_PROJECT.md` / `03_DATABASE.md` / `09_SCHEMA_MAPPING.md` / `11_CODING_CONVENTION.md` / `12_DEV_WORKFLOW.md` / `14_FILE_TIERS_AND_GATE.md` / `16_OPS_PLAYBOOK.md`
-程式碼本體主要在 current generation `shell/v210/index.html` 內嵌 JS(區塊順序見 02)；root `index.html`／`app-version.js` 必須維持 frozen v110 bridge bytes。`navigation-intent.js`、`diagnostic-impact.js`、`today-view.js`、`shopping-photo-store.js`、`buy-to-ledger.js`、`ledger-ui-state.js`、`shopping-ui-state.js`、`trip-progression.js`、`trip-lifecycle.js`、`trip-archive.js`、`trip-drive.js`、`trip-source.js`、`trip-lifecycle-flow.js` 是 production-used module seams（完整清單以 `runtime-assets.json` 為準），`schema.js` / `validator.js` 是獨立權威來源。
+程式碼本體主要在 current generation `shell/v211/index.html` 內嵌 JS(區塊順序見 02)；root `index.html`／`app-version.js` 必須維持 frozen v110 bridge bytes。`navigation-intent.js`、`diagnostic-impact.js`、`today-view.js`、`shopping-photo-store.js`、`buy-to-ledger.js`、`ledger-ui-state.js`、`shopping-ui-state.js`、`trip-progression.js`、`trip-lifecycle.js`、`trip-archive.js`、`trip-drive.js`、`trip-source.js`、`trip-lifecycle-flow.js` 是 production-used module seams（完整清單以 `runtime-assets.json` 為準），`schema.js` / `validator.js` 是獨立權威來源。
 
 ## 工作流程(必守)
 0. 開工前先通過 Pre-Work Git Sync Gate:`git fetch origin --prune`,確認本地與**目前工作分支**(日常 = `origin/dev`)一致且 working tree 乾淨;若不一致先盤點,不得自動覆蓋本地改動。
@@ -42,7 +42,7 @@
 ## 住宿 HID 關聯現行契約(Schema 3.0,自 SW v102 起持續有效)
 - 關係固定為 `Places(Type=住宿).HID → Hotels.HID` 的 N→1。PID 代表帶有行程與 travel 脈絡的停靠點,HID 才是 Hotel profile join key；Places／Hotels 名稱只供顯示,不得用名稱、子字串或首筆 Hotel fallback 關聯。
 - 現行 P002／P013／P022／P031／P040 都引用 H001,但五個 PID 必須保持分離：其 travel 分別為開車30分鐘／開車2小時／開車3分鐘／開車50分鐘／步行3分鐘。入住、退房、地址、停車與備註才由 H001 共用。
-- Schema authority 是外部 `schema.js`,inline Schema 必須 exact parity；`09_SCHEMA_MAPPING.md` 表格只能由 `schemaDoc()` 重生。公開 Places 的 HID 是尾端物理欄,刷新工具依位置 authority 驗證,不得擅自移到 Type 後方。
+- Schema authority 是外部 `schema.js`（v211 起由 current shell 直接 `<script src="schema.js">` 載入，不再於 HTML 內嵌第二份拷貝，見 ADR 0016 增補）；`09_SCHEMA_MAPPING.md` 表格只能由 `schemaDoc()` 重生。公開 Places 的 HID 是尾端物理欄,刷新工具依位置 authority 驗證,不得擅自移到 Type 後方。
 - Validator 條件式要求：住宿必須有 HID、非住宿不得帶 HID、任何 HID 都必須存在於 Hotels；七表候選快照任一違反即 fail closed。Runtime `hotelOf()` 對兩端 HID 去空白／轉大寫後精確解析,天氣住宿共用同一 resolver；未解析時回傳 `null`。
 - v102 的 HID migration 不改 Ledger Schema 2.9／21 欄、Apps Script、個人備份 v9、SW lifecycle／cache strategy 或發布權限。v101／v102／v109 裝置／PWA 驗收均已由 Bar 完成；v102 的 HID facts 保留為歷史驗收紀錄。目前的交付順序與待辦驗收一律以 `tasks/current.md` 為準,本檔不再重述。
 - **Tier 2 復原**：若某版已推送並由裝置接管後需要退回內容,依 `16_OPS_PLAYBOOK.md` §A2 採 forward bump：以最後正常內容建立下一個未使用版本,並讓 `app-version.js`／`sw.js` 同步升版以觸發清除壞快取；不得把版本倒退覆寫,**絕不刪除 `sw.js`**。

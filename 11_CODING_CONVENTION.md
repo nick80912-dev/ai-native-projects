@@ -5,13 +5,13 @@
 > 衝突時:`schema.js` > `09_SCHEMA_MAPPING.md` > 本檔。
 
 ## 技術基線
-- App 本體是 vanilla JS 單一 HTML(current generation `shell/v210/index.html`)加少數獨立 runtime module(清單以 `runtime-assets.json` 為準);**無框架、無打包、執行期零相依**。`package.json` 只放測試工具(Playwright),不進 App。
+- App 本體是 vanilla JS 單一 HTML(current generation `shell/v211/index.html`)加少數獨立 runtime module(清單以 `runtime-assets.json` 為準);**無框架、無打包、執行期零相依**。`package.json` 只放測試工具(Playwright),不進 App。
 - ES5 風格(function/var),相容老舊 WebView。
 - 保留 console polyfill 與 fetch 相容模式(`fetchWithTimeout`),勿「優化」掉。
 
 ## 鐵律
 1. **不硬編碼資料**:內容一律來自 Google Sheets;唯一例外是版本綁定的 BUILTIN 內建快照(Tier 3 產物,離線後備)。
-2. **Schema First**:發布 URL、gid、Sheet 定義、欄位 header、aliases、required、Type values 一律由 `schema.js` 的 `SCHEMA` 管理;HTML 內嵌的 Schema 必須與 `schema.js` 完全相同(CI 檢查)。
+2. **Schema First**:發布 URL、gid、Sheet 定義、欄位 header、aliases、required、Type values 一律由 `schema.js` 的 `SCHEMA` 管理;current shell 直接載入外部 `schema.js`／`validator.js`，不得於 HTML 重複內嵌(CI 規則 6 檢查)。
 3. **不重複邏輯**:渲染用共用元件函式(`kvRow/tipBox/linkRow/storeRow`);修 bug 修一處。
 4. **型別不用猜**:卡片型別只看 Places.Type 經 Schema 正規化後的值;文字推測僅限「不在資料庫的雜項列」備援。
 5. **解析容錯**:`parseTable`／`buildHeaderMap` 依 SCHEMA 的 header＋aliases 比對;新欄位或欄序變動不得使程式崩潰;壞資料 AppLog 警告,不 throw 到頂層。選填分頁(天氣地區、行前清單、航班)讀取失敗時沿用上次快取或隱藏(ADR 0022)。
