@@ -83,7 +83,7 @@ for (const f of fs.readdirSync('.')) {
   if (/TEST/.test(f) || /測試/.test(f)) errors.push('測試模擬檔不得進入 repo:' + f + '(請於 GitHub 刪除;此類檔案僅供驗收,不入版控)');
 }
 
-/* 規則 6:HTML 內嵌的 schema.js / validator.js 必須與獨立檔一致(防雙份人工維護漂移) */
+/* 規則 6:current generation HTML 必須以外部 <script src> 載入 schema.js / validator.js,且不得再重複內嵌拷貝(v211,ADR 0016 增補) */
 (function(){
   const sw=fs.existsSync('sw.js')?fs.readFileSync('sw.js','utf8'):'';
   const version=(/var SW_VERSION='([^']+)'/.exec(sw)||[])[1];
@@ -92,13 +92,16 @@ for (const f of fs.readdirSync('.')) {
     errors.push('current generation HTML 缺失:'+(app||'無法由 sw.js 推導'));
     return;
   }
-  const norm = t => t.replace(/\s+/g, '');
-  const page = norm(fs.readFileSync(app, 'utf8'));
-  [['schema.js','內嵌 schema'], ['validator.js','內嵌 validator']].forEach(function(pair){
-    if (!fs.existsSync(pair[0])) return;
-    const src = norm(fs.readFileSync(pair[0], 'utf8'));
-    if (page.indexOf(src) === -1) {
-      errors.push(pair[1] + ' 與獨立檔 ' + pair[0] + ' 不一致 — 兩份拷貝已漂移,請以其中正確的一份同步另一份(規則見 14 Tier 3)');
+  const page = fs.readFileSync(app, 'utf8');
+  [['schema.js', /var\s+SCHEMA\s*=\s*\{/], ['validator.js', /var\s+AppLog\s*=\s*\{/]].forEach(function(pair){
+    const file = pair[0], inlinePattern = pair[1];
+    if (!fs.existsSync(file)) return;
+    const tag = new RegExp('<script\\s+[^>]*src=["\']' + file.replace('.', '\\.') + '["\'][^>]*>\\s*</script>', 'i');
+    if (!tag.test(page)) {
+      errors.push(app + ' 未以外部 <script src="' + file + '"> 載入 ' + file);
+    }
+    if (inlinePattern.test(page)) {
+      errors.push(app + ' 不得重複內嵌 ' + file + '（應只載入根目錄獨立檔）');
     }
   });
 })();

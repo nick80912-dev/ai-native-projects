@@ -80,15 +80,14 @@ assert(cfgKeys.some(function(key){return key.field==='ledgerDefaultCurrency'&&ke
 const itineraryActColumn = schemaSandbox.SCHEMA.sheets.itin.columns.find(function(column){ return column.field==='act'; });
 assert.strictEqual(itineraryActColumn.header,'行程','production Schema uses the confirmed itinerary Header');
 assert.strictEqual((itineraryActColumn.aliases||[]).indexOf('詳細行程'),-1,'obsolete Header is not retained as an alias');
-assert.match(htmlSource,/version:\s*'3\.1 \(2026-10-08\)'/,'inline fallback Schema version identifies the connect-new-trip TripConfig keys');
+assert.match(htmlSource,/<script\s+src="schema\.js"><\/script>/,'current shell loads standalone schema.js');
+assert.doesNotMatch(htmlSource,/var\s+SCHEMA\s*=\s*\{/,'current shell no longer duplicates SCHEMA inline');
 assert(builtinSource.includes('Exchange Rate,0.2'),'BUILTIN TripConfig contains the initial exchange rate');
 assert(builtinSource.includes('Ledger Default Currency,JPY'),'BUILTIN TripConfig contains the initial ledger currency');
-assert.match(htmlSource,/field:'act',\s*header:'行程'/,'inline fallback Schema uses the confirmed itinerary Header');
 assert(builtinSource.includes('日期,時間,行程,地點,ID,交通,備註'),'BUILTIN itinerary CSV uses the confirmed Header');
-const validatorMarker = htmlSource.indexOf('/* ===== validator.js');
-const embeddedStart = htmlSource.indexOf('/* ============================================================',validatorMarker+20);
-const embeddedEnd = htmlSource.indexOf('\n\n</script>',embeddedStart);
-assert.strictEqual(htmlSource.slice(embeddedStart,embeddedEnd).trim(),standaloneSource,'embedded validator stays in exact parity');
+assert.match(htmlSource,/<script\s+src="validator\.js"><\/script>/,'current shell loads standalone validator.js');
+assert.doesNotMatch(htmlSource,/var\s+AppLog\s*=\s*\{/,'current shell no longer duplicates validator.js inline');
+assert(standaloneSource.length>0,'standalone validator.js is present');
 
 assert.deepStrictEqual(Array.from(sb.validateSnapshotData(validDb(),validRaw(),schema()).blockers), []);
 

@@ -83,23 +83,17 @@ assert.strictEqual(typeColumn.values['加油站'], 'fuel');
 assert.strictEqual(typeColumn.values.fuel, 'fuel');
 
 const html = appHtml();
-const embeddedSchemaStart = html.indexOf('var SCHEMA =');
-const embeddedSchemaSource = html.slice(embeddedSchemaStart, html.indexOf('</script>',embeddedSchemaStart));
-const embeddedSchema = loadSchema(embeddedSchemaSource);
-assert.deepStrictEqual(
-  JSON.parse(JSON.stringify(embeddedSchema)),
-  JSON.parse(JSON.stringify(schema)),
-  'embedded fallback Schema stays in exact object parity with schema.js'
-);
+assert.match(html, /<script\s+src="schema\.js"><\/script>/, 'current shell loads standalone schema.js directly');
+assert.doesNotMatch(html, /var\s+SCHEMA\s*=\s*\{/, 'current shell no longer duplicates SCHEMA inline');
 assert.strictEqual(
   schema.sheets.places.columns[schema.sheets.places.columns.length-1].field,
   'hotelId',
   'Places.HID remains the trailing physical Sheet column'
 );
-assert(html.includes("'機場':'attraction'"), 'embedded schema includes 機場');
-assert(html.includes("'纜車':'attraction'"), 'embedded schema includes 纜車');
-assert(html.includes("'加油站':'fuel'"), 'embedded schema includes 加油站');
-assert(html.includes("'fuel':'fuel'"), 'embedded schema includes normalized fuel');
+assert(schemaSource.includes("'機場':'attraction'"), 'schema.js includes 機場');
+assert(schemaSource.includes("'纜車':'attraction'"), 'schema.js includes 纜車');
+assert(schemaSource.includes("'加油站':'fuel'"), 'schema.js includes 加油站');
+assert(schemaSource.includes("'fuel':'fuel'"), 'schema.js includes normalized fuel');
 
 const mapping = fs.readFileSync('09_SCHEMA_MAPPING.md', 'utf8').replace(/\r/g, '');
 const mappingLines = mapping.split('\n');
