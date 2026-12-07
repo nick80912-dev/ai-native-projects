@@ -1,5 +1,12 @@
 # 07 版本紀錄
 
+## 2026-12-07 — Tier 1 工程整理（CI 3-shard 並行、雜檔防線與活文件對齊）
+
+- **來源**:Bar 2026-12-07 核准先執行純 Tier 1 優化（`A1`、`A2`、`B1`；不動 App Shell 與 SW，免升版）。
+- **A1 雜檔清理與防線**:刪除 v207 誤提交的 0-byte `.err` 檔；`tools/check-doc-titles.js` 規則 7 新增攔截 `.err` 與 `*.tmp`／`*.bak`。
+- **A2 活文件與升版工具對齊**:`tools/bump-version.js` 的 `KEEP_FILES` 補入 `10_FOLDER_STRUCTURE.md`；對齊 `10_FOLDER_STRUCTURE.md`（保留範圍 `v208 起`）、`01_PROJECT.md`（六組主題）、`16_OPS_PLAYBOOK.md`（錨點 `production-v209`）與 `.ai-manifest.json`（個人備份 `v11`）。
+- **B1 CI 加速**:`.github/workflows/qa.yml` 的 `browser-qa` 改以 Playwright 原生 `--shard=1/3..3/3` 三路並行（維持單機 `workers:1`、零 retry、失敗截圖依 shard 分開保存）。
+
 ## 2026-12-07 — v210 主題與旅途畫面更順眼
 
 - **來源**:Bar 2026-12-06 請團隊盤點現行樣式、圖示與主題後提出 9 項建議，並於 2026-12-07 看過互動式 Before／After 示意頁後核准 `#1–#9` 全數採用（`#4` 選方案 A、`#6` 額外加上時間對齊參考線）。

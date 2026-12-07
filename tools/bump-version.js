@@ -19,7 +19,7 @@ const root=path.resolve(__dirname,'..');
 const T=require('./refresh-builtin-snapshot.js');
 const PATH_FILES=['sw.js','netlify.toml','runtime-assets.json','.ai-manifest.json','01_PROJECT.md','02_ARCHITECTURE.md',
   '08_AI_HANDOVER.md','10_FOLDER_STRUCTURE.md','11_CODING_CONVENTION.md','14_FILE_TIERS_AND_GATE.md','16_OPS_PLAYBOOK.md','CONTEXT.md','README.md'];
-const KEEP_FILES=['16_OPS_PLAYBOOK.md','tasks/current.md'];
+const KEEP_FILES=['10_FOLDER_STRUCTURE.md','16_OPS_PLAYBOOK.md','tasks/current.md'];
 const ADR='adr/0019-version-bound-generated-builtin-asset.md';
 const WIRING='tests/trip-lifecycle-wiring.test.js',THEME='tests/theme-system.test.js';
 
