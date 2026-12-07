@@ -33,3 +33,9 @@ Inventory 仍需人工更新；它不排序 script、不產生 SW、不檢查 ru
 ## Future Impact
 
 新增外部 JS runtime asset 必須先加入 inventory並通過 validator。不得把 registry 轉成 browser loader、bundler、generated file或 `importScripts`；版本與 SW lifecycle 維持既有流程。
+
+### v211 增補（2026-12-07，Bar 核准）：`schema.js`／`validator.js` 改由外部 `<script src>` 直接載入
+
+- **變更**：current generation `shell/v211/index.html` 起移除重複內嵌的 `schema.js` 與 `validator.js`（共 548 行／27 KB），比照其餘 runtime modules 改以 `<script src="schema.js"></script>` 與 `<script src="validator.js"></script>` 載入；SW `SHELL` 本來就已快取兩檔，root `index.html`（v110 bridge）維持原樣不動。
+- **守門**：`tools/check-doc-titles.js` 規則 6、`tests/schema-types.test.js` 與 `tests/atomic-sheet-sync.test.js` 改為驗證 `<script src>` 存在且不得重複內嵌，徹底消除雙份維護漂移。
+

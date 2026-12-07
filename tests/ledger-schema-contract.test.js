@@ -26,12 +26,14 @@ assert.deepStrictEqual(
 );
 
 const html = appHtml();
-assert.match(html,/version:\s*'3\.1 \(2026-10-08\)'/,'inline fallback Schema version is 3.1');
+const schemaSource = fs.readFileSync('schema.js','utf8');
+assert.match(html,/<script\s+src="schema\.js"><\/script>/,'current shell loads standalone schema.js');
+assert.match(schemaSource,/version:\s*'3\.1 \(2026-10-08\)'/,'standalone Schema version is 3.1');
 ['expense_correction_item','expense_correction_commit','expense_void_commit'].forEach(function(type){
-  assert.match(html,new RegExp("'"+type+"':'"+type+"'"),'inline fallback contains '+type);
+  assert.match(schemaSource,new RegExp("'"+type+"':'"+type+"'"),'schema.js contains '+type);
 });
 ['inputCurrency','isTaxFree','priceMode','taxRate','couponAmount'].forEach(function(field){
-  assert.match(html,new RegExp("field:'"+field+"'"),'inline fallback contains '+field);
+  assert.match(schemaSource,new RegExp("field:'"+field+"'"),'schema.js contains '+field);
 });
 const parserStart = html.indexOf('function parseCSV(text)');
 const parserEnd = html.indexOf('function parseKeyValue(csvText, sheetKey)');

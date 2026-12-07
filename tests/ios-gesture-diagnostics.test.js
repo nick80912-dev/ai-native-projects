@@ -22,7 +22,9 @@ assert.doesNotMatch(suppressors[0], /preventDefault/, 'the compatibility suppres
 assert.match(html, /function setupDiagnostics\(/, 'the peach diagnostics entry remains');
 assert.match(html, /function openDiagnostics\(/, 'the diagnostics panel remains');
 assert.match(html, /healthCheck\(\)/, 'the public reporting health check remains available');
-assert.match(html, /function currentHealthFindings\(/, 'diagnostics can read health without adding AppLog entries');
+const validatorSource = require('fs').readFileSync('validator.js', 'utf8');
+assert.match(html, /<script\s+src="validator\.js"><\/script>/, 'current shell loads standalone validator.js');
+assert.match(validatorSource, /function currentHealthFindings\(/, 'diagnostics can read health without adding AppLog entries');
 assert.match(html, /id="diagAppLogSection"/, 'the diagnostics panel exposes the bounded AppLog session buffer');
 assert.match(html, /function setTimeSimulationDay\(/, 'travel-day shortcuts remain');
 assert.match(html, /function resetTripProgress\(/, 'trip progress reset remains');

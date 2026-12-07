@@ -1,5 +1,18 @@
 # 07 版本紀錄
 
+## 2026-12-07 — v211 捲動更順與移除內嵌重複程式（Tier 2：A3 + B2）
+
+- **來源**:Bar 2026-12-07 核准執行 Tier 2 優化（`A3`＋`B2`；純幕後效能與程式去重複，畫面與資料規格不變）。
+- **A3 捲動監聽 passive 化**:`closeShoppingItemActions`、`closeLedgerRecordActions` 改為 `{capture:true, passive:true}`，`.totop` 捲動監聽改為 `{passive:true}`，減少 iPhone Safari 滑動等待。
+- **B2 消除雙份內嵌 `schema.js`／`validator.js`**（⭐ ADR 0016 v211 增補）:`shell/v211/index.html` 移除重複內嵌的 548 行（27 KB）`schema.js` 與 `validator.js`，改直接以 `<script src="schema.js"></script>`／`<script src="validator.js"></script>` 載入 SW `SHELL` 原先即快取的獨立檔（root v110 bridge 不動）；同步更新 `tools/check-doc-titles.js` 規則 6、`tests/schema-types.test.js`、`tests/atomic-sheet-sync.test.js`。
+- **清理**:修正 `sw.js` 頂部過時註解 `shell/v143/` → `shell/<version>/`；刪除 `shell/v208`，保留 `shell/v209–v211`；發布說明保留 `v207–v211`。
+
+## 2026-12-07 — v210 已上線 main，tag `production-v210`
+
+- PR [#222](https://github.com/nick80912-dev/ai-native-projects/pull/222)（v210 `#1–#9`）與 PR [#223](https://github.com/nick80912-dev/ai-native-projects/pull/223)（Tier 1 整理與 3-shard CI）全綠合併進 `dev`（`a7e5725`）；Release PR [#224](https://github.com/nick80912-dev/ai-native-projects/pull/224) 全綠合併進 `main`（`61eb002`）。
+- **線上核對**:正式站 `sw.js` 為 `SW_VERSION='v210'`、`Cache-Control: no-cache,no-store,must-revalidate`；`shell/v210/index.html` 與 `origin/main` SHA-256 完全一致；`v208–v210` 為 200、`v207` 為 404；安全標頭正常。
+- **tag**:`production-tags` workflow 建立 `production-v210` → `61eb002`，並刪除舊分支 `claude/trusting-pascal-bld58l`。
+
 ## 2026-12-07 — Tier 1 工程整理（CI 3-shard 並行、雜檔防線與活文件對齊）
 
 - **來源**:Bar 2026-12-07 核准先執行純 Tier 1 優化（`A1`、`A2`、`B1`；不動 App Shell 與 SW，免升版）。
