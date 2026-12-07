@@ -136,6 +136,22 @@
         return uploaded.id;
       });
     }
+    function utf8Slice(value,maxBytes){
+      var s=String(value==null?'':value),out='',bytes=0;
+      for(var i=0;i<s.length;i++){
+        var code=s.charCodeAt(i),step=1,size=1;
+        if(code>=0xD800&&code<=0xDBFF&&i+1<s.length){
+          var next=s.charCodeAt(i+1);
+          if(next>=0xDC00&&next<=0xDFFF){step=2;size=4;}
+          else size=3;
+        }else if(code>=0x800)size=3;
+        else if(code>=0x80)size=2;
+        if(bytes+size>maxBytes)break;
+        out+=s.slice(i,i+step);bytes+=size;
+        if(step===2)i++;
+      }
+      return out;
+    }
     function upsertPrepared(archiveId,content){
       if(typeof archiveId!=='string'||!archiveId||typeof content!=='string'||!content) return Promise.reject(new Error('Archive upload input is incomplete'));
       var parsed;try{parsed=JSON.parse(content);}catch(error){return Promise.reject(new Error('Archive upload JSON is invalid'));}
@@ -144,8 +160,17 @@
         var existing=found[0];
         if(existing&&existing.appProperties&&existing.appProperties.trippilot_status==='complete')return existing.id;
         return ensureFolder().then(function(parent){
-          var metadata={name:'TripPilot-'+archiveId+'.json',mimeType:'application/json',
-            appProperties:{trippilot_kind:'archive',trippilot_archive_id:archiveId,trippilot_source_sheet_id:String(parsed.sourceSheetId),trippilot_status:'prepared',trippilot_format:'1'}};
+          var props={trippilot_kind:'archive',trippilot_archive_id:archiveId,trippilot_source_sheet_id:String(parsed.sourceSheetId),trippilot_status:'prepared',trippilot_format:'1'};
+          var trip=parsed.trip&&typeof parsed.trip==='object'?parsed.trip:null;
+          var tripName=trip&&trip.name?utf8Slice(String(trip.name).trim(),90):'';
+          var startDate=trip&&trip.startDate?utf8Slice(String(trip.startDate).trim(),20):'';
+          var endDate=trip&&trip.endDate?utf8Slice(String(trip.endDate).trim(),20):'';
+          var archivedAt=parsed.archivedAt?utf8Slice(String(parsed.archivedAt).trim(),32):'';
+          if(tripName)props.trippilot_trip_name=tripName;
+          if(startDate)props.trippilot_start_date=startDate;
+          if(endDate)props.trippilot_end_date=endDate;
+          if(archivedAt)props.trippilot_archived_at=archivedAt;
+          var metadata={name:'TripPilot-'+archiveId+'.json',mimeType:'application/json',appProperties:props};
           if(!existing)metadata.parents=[parent];
           return uploadJson(existing,metadata,content);
         });
