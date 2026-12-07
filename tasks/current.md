@@ -1,24 +1,24 @@
 # CURRENT(現在正在做的)
 
-> 現況更新於 2026-12-06。本檔只回答三件事：**現在線上是什麼、還掛著什麼、接下來做什麼**。
+> 現況更新於 2026-12-07。本檔只回答三件事：**現在線上是什麼、還掛著什麼、接下來做什麼**。
 > 逐版交付紀錄看 `07_CHANGELOG.md`（2026-11-14 以前的已封存到 `docs/archive/`），正式待辦看 `tasks/backlog.md`，回滾步驟看 `16_OPS_PLAYBOOK.md`。2026-10-16 以前累積在本檔的歷史段落已原文移到 `tasks/done.md` 檔尾「封存」一節。
 
 ## 📌 現況
 
-- **正式站是 v208**（2026-11-22 發布，PR #219，`main` `ce0db88`），最新正式 tag 是 `production-v208`（v157–v208 每一版都有 tag）。
-- **v209 文字更清楚**（Bar 2026-12-06 核准 1–3）待發布：六主題對比度達 AA、金額等寬數字、CI 失敗時保存截圖。
+- **正式站是 v209**（2026-12-06 發布，PR #221，`main` `7162bb3`），最新正式 tag 是 `production-v209`（v157–v209 每一版都有 tag）。
+- **v210 主題與旅途畫面更順眼**（Bar 2026-12-07 核准 `#1–#9`）開發中：象牙靛主色改靛藍、採買＋與預覽卡對齊主色、地圖圓鈕補 fallback＋繪本化、主題去地名化、`.totop` 改 SVG、今天頁時間等寬＋對齊線、現在線圓點＋進行中強調、Tabbar 淡填色、主題即時迷你預覽卡。
 - **下一趟「仙台行」**：試算表已建立並部署新版 Apps Script（版本 2026-11-19，收據辨識已設定）；TripConfig 的 Trip ID、名稱與日期待 Bar 填。填好後 Bar 先連接，再用「設定 → 邀請旅伴」分享連結（v205）。
 - **岡山**：旅程（10/18–10/23）已結束、全員已結清；Bar 的手機仍連著岡山。岡山專用的程式（內建行程、舊來源）要等所有手機都換到仙台後才能拿掉。
 - **工作方式**（Bar 選定）：每批一版、逐版送 main 給 Bar 手機審查；改畫面先截圖給 Bar 確認，確認後才跑完整測試；上線後用 production-tags workflow 建 tag。
 
 | 項目 | 值 |
 |---|---|
-| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v208** |
-| **`origin/main`** | `ce0db88`（PR [#219](https://github.com/nick80912-dev/ai-native-projects/pull/219)，merge commit） |
-| **`dev`** | 與 `main` 同為 v208（PR [#218](https://github.com/nick80912-dev/ai-native-projects/pull/218) 合併為 `876b0c9`） |
+| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v209** |
+| **`origin/main`** | `7162bb3`（PR [#221](https://github.com/nick80912-dev/ai-native-projects/pull/221)，merge commit） |
+| **`dev`** | v209（PR [#220](https://github.com/nick80912-dev/ai-native-projects/pull/220) 合併為 `e6840f3`）；v210 開發分支進行中 |
 | 個人備份格式 | **v11**（v178 起；`PERSONAL_STATE_VERSION=11`；相容策略見 `docs/personal-state-compatibility.md`） |
-| 最新正式 tag | **`production-v208`** → `ce0db88`（v157–v208 都有 tag；上一個 `production-v207` → `c8198a9`） |
-| shell 世代 | repo 只保留最近三代（目前 v207 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
+| 最新正式 tag | **`production-v209`** → `7162bb3`（v157–v209 都有 tag；上一個 `production-v208` → `ce0db88`） |
+| shell 世代 | repo 只保留最近三代（目前 v208 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
 | CI | `sanity`／`browser-qa` 跑 `ubuntu-latest`、Node 22、Playwright 1.65.1；觸發：PR 與 main push（2026-11-21 起不再跑 dev push）；browser-qa 時限 25 分鐘 |
 
 ## ⏳ 還掛著的事（只有 Bar 能做）
@@ -30,7 +30,7 @@
 
 ## 🔜 接下來
 
-1. v209 發布。
+1. v210 發布。
 2. 所有手機都換到仙台後：拿掉岡山專用程式（健檢第 3 項的後半）。
 3. 依 `tasks/backlog.md`：只剩 #3 驗收後微調（目前無回報問題）；#58 Logo 暫緩。
 

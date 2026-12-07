@@ -42,6 +42,8 @@ test('the list shows every stop of the day, never auto-skips, and follows the cl
   await expect(row(page,11).locator('.today-next-go')).toContainText('開車40分鐘');
   await expect(row(page,11).locator('.today-next-map')).toHaveAttribute('href',/google\.com\/maps\/search/);
   await expect(row(page,10)).not.toHaveClass(/clock-past/);
+  await expect(row(page,10)).toHaveClass(/clock-current/);
+  await expect(row(page,10).locator('.clock-current-tag')).toHaveText('進行中');
   await expect(row(page,9)).toHaveClass(/clock-past/);
   await expect(page.locator('#view-today .today-list-row.clock-past')).toHaveCount(10);
   /* 現在線就在下一站正上方 */
