@@ -5,20 +5,20 @@
 
 ## 📌 現況
 
-- **正式站是 v212**（2026-12-08 發布，PR #228，`main` `ab8616d`），最新正式 tag 是 `production-v212`（v157–v212 每一版都有 tag）。
-- **v213 日常操作手感與換旅程整理**（Bar 2026-12-08 核准 `S1/S3/T1/M1/M2/L1–L3`）開發中：`shell/v213` 與 `trip-source.js`（封存完成停在完成頁、連接預覽列分帳程式與收據辨識狀態、今天頁清單全列可點、採買搜尋／對象篩選／已買未記帳一次記帳、記帳表單防誤關、分帳搜尋清除鈕、首頁匯率膠囊直達設定）。
+- **正式站是 v213**（2026-12-08 發布，PR #230，`main` `edcd38c`），最新正式 tag 是 `production-v213`（v157–v213 每一版都有 tag）。
+- **v214 封存旅程儀表板與分頁全面升級**（Bar 2026-12-08 審閱互動 Mockup 後核准 `D1–D4 / A1–A6 / N1–N2` 全包）：`shell/v214`（Hero 四格口徑統一與可點擊鑽取、圓餅圖中心日均＋付款方式條、每日花費長條圖、行程無地點不顯示地圖鈕＋當天花費展開明細、團體帳高亮自己與淨額／我分攤／未參與分攤、個人帳代購小結＋篩選＋備註、採買頁已買總額＋台幣＋備註＋未記帳、筆記頁預設收合新增框與已修改日期、Sticky 分頁列、原始資料收斂至總覽最底）。
 - **下一趟「仙台行」**：試算表已建立並部署新版 Apps Script（版本 2026-11-19，收據辨識已設定）；TripConfig 的 Trip ID、名稱與日期待 Bar 填。填好後 Bar 先連接，再用「設定 → 邀請旅伴」分享連結（v205）。
 - **岡山**：旅程（10/18–10/23）已結束、全員已結清；已封存手機自動脫離岡山設定，repo 內的 `builtin-snapshot.js` 與舊來源等所有手機都換到仙台後再整包移除。
-- **工作方式**（Bar 選定）：每批一版、逐版送 main 給 Bar 手機審查；改畫面先截圖給 Bar 確認，確認後才跑完整測試；上線後用 production-tags workflow 建 tag。
+- **工作方式**（Bar 選定）：每批一版、逐版送 main 給 Bar 手機審查；改畫面先截圖或 Mockup 給 Bar 確認，確認後才跑完整測試；上線後用 production-tags workflow 建 tag。
 
 | 項目 | 值 |
 |---|---|
-| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v212** |
-| **`origin/main`** | `ab8616d`（PR [#228](https://github.com/nick80912-dev/ai-native-projects/pull/228)，merge commit） |
-| **`dev`** | v212（PR [#227](https://github.com/nick80912-dev/ai-native-projects/pull/227) 合併為 `1849f53`）；v213 開發分支進行中 |
+| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v213** |
+| **`origin/main`** | `edcd38c`（PR [#230](https://github.com/nick80912-dev/ai-native-projects/pull/230)，merge commit） |
+| **`dev`** | v213（PR [#229](https://github.com/nick80912-dev/ai-native-projects/pull/229) 合併為 `87275c6`）；v214 開發分支進行中 |
 | 個人備份格式 | **v11**（v178 起；`PERSONAL_STATE_VERSION=11`；相容策略見 `docs/personal-state-compatibility.md`） |
-| 最新正式 tag | **`production-v212`** → `ab8616d`（v157–v212 都有 tag；上一個 `production-v211` → `87016bd`） |
-| shell 世代 | repo 只保留最近三代（目前 v211 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
+| 最新正式 tag | **`production-v213`** → `edcd38c`（v157–v213 都有 tag；上一個 `production-v212` → `ab8616d`） |
+| shell 世代 | repo 只保留最近三代（目前 v212 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
 | CI | `sanity`／`browser-qa`（3-shard 並行）跑 `ubuntu-latest`、Node 22、Playwright 1.65.1；觸發：PR 與 main push（2026-11-21 起不再跑 dev push）；每 shard 時限 20 分鐘 |
 
 ## ⏳ 還掛著的事（只有 Bar 能做）
@@ -30,7 +30,7 @@
 
 ## 🔜 接下來
 
-1. v213 畫面截圖審查與發布。
+1. v214 發布與線上驗證。
 2. 所有手機都換到仙台後：整包移除岡山專用程式與 `builtin-snapshot.js`（S4）。
 3. 依 `tasks/backlog.md`：只剩 #3 驗收後微調；S2 過往旅程搜尋與離線快取暫緩；#58 Logo 暫緩。
 

@@ -141,7 +141,7 @@ test('a review note is edited in place: a new version with replaces is saved and
   await page.getByRole('button',{name:'儲存修改'}).click();
   await expect(page.locator('.past-trip-note').nth(1)).toContainText('八點前到最好');
   await expect(page.locator('.past-trip-note')).toHaveCount(2);
-  await expect(page.locator('.past-trip-notes')).not.toContainText('已修改');
+  await expect(page.locator('.past-trip-note').nth(1)).toContainText('已修改');
   await expect(page.locator('.past-trip-note').nth(1)).toContainText('2026/10/26');
   const uploads=await page.evaluate(()=>window.__qaUploads);
   expect(uploads).toHaveLength(1);
