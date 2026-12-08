@@ -12740,11 +12740,17 @@ function openLedgerCorrectionSheet(recordId){
 function ledgerDraftHasUnsavedInput(draft){
   if(!draft)return false;
   if(Array.isArray(draft.receiptPhotoIds)&&draft.receiptPhotoIds.length)return true;
-  if(String(draft.amount||'').trim()||String(draft.detail||'').trim()||String(draft.storeName||'').trim()||String(draft.note||'').trim())return true;
-  if(draft.multi&&Array.isArray(draft.items)){
-    return draft.items.some(function(it){return it&&(String(it.name||'').trim()||String(it.amount||'').trim());});
+  if(draft.sourceShoppingItemId){
+    return !!(String(draft.amount||'').trim()||String(draft.storeName||'').trim());
   }
-  return false;
+  if(draft.multi&&Array.isArray(draft.items)){
+    var fromShopping=draft.items.some(function(it){return it&&it.sourceShoppingItemId;});
+    if(fromShopping){
+      return !!(String(draft.storeName||'').trim()||String(draft.note||'').trim()||draft.items.some(function(it){return it&&String(it.amount||'').trim();}));
+    }
+    return !!(String(draft.storeName||'').trim()||String(draft.note||'').trim()||draft.items.some(function(it){return it&&(String(it.name||'').trim()||String(it.amount||'').trim());}));
+  }
+  return !!(String(draft.amount||'').trim()||String(draft.detail||'').trim()||String(draft.storeName||'').trim()||String(draft.note||'').trim());
 }
 function closeLedgerCloseConfirm(){
   var overlay=document.getElementById('ledgerCloseConfirmDialog');
