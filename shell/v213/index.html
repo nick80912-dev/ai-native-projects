@@ -771,10 +771,19 @@ html[data-theme="ehon"] .today-hero-compact .loc{background:#fff;border:2px soli
 .past-trip-row b{font-size:14px}
 .past-trip-row small{display:block;color:var(--ink-soft);font-size:12px;margin-top:2px}
 .past-trip-row .amt{font-weight:800;white-space:nowrap;font-size:14px}
-.past-trip-time{flex:0 0 46px;font-weight:800;font-size:13px;color:var(--sea-deep);padding-top:1px}
+.past-trip-time{flex:0 0 46px;font-weight:800;font-size:13px;color:var(--sea-deep);padding-top:1px;font-variant-numeric:tabular-nums}
+.past-trip-map{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--line-soft);background:color-mix(in srgb,var(--sea) 10%,transparent);color:var(--sea-deep);text-decoration:none}
+.past-trip-map .ln-ico{width:15px;height:15px}
+.past-trip-hotel-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.past-trip-hotel-head>div{min-width:0;flex:1}
+.past-trip-travel-note{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:var(--card)}
+.past-trip-travel-note p{margin:0;white-space:pre-wrap}
+.past-trip-travel-note small{display:block;color:var(--ink-soft);font-size:12px;margin-top:4px}
 .past-trip-tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px;margin-left:6px;background:var(--line-soft);color:var(--ink-soft);vertical-align:1px}
 .past-trip-leg{font-size:12px;color:var(--ink-soft);padding:2px 0 2px 56px}
-.past-trip-subtotal{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--ink-soft);margin:14px 0 2px}
+.past-trip-subtotal{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font-size:13px;font-weight:800;color:var(--ink-soft);margin:14px 0 2px}
+.past-trip-subtotal>span:first-child{white-space:nowrap}
+.past-trip-subtotal>span:last-child{text-align:right;margin-left:auto}
 .past-trip-dayfoot{display:grid;gap:8px;margin-top:12px}
 .past-trip-dayfoot>div{border-radius:14px;background:var(--line-soft);padding:10px 12px}
 .past-trip-dayfoot small{display:block;font-size:12px;color:var(--ink-soft)}
@@ -791,7 +800,8 @@ html[data-theme="ehon"] .past-trip-card-box{border:3px solid var(--ehon-ink);bor
 html[data-theme="ehon"] .past-trip-summary{background:var(--ehon-water);color:var(--ehon-ink);border:3px solid var(--ehon-ink);border-radius:22px}
 html[data-theme="ehon"] .past-trip-summary h2{color:var(--ehon-ink)}
 html[data-theme="ehon"] .past-trip-stat{background:#fff;border:2px solid var(--ehon-ink)}
-html[data-theme="ehon"] .past-trip-note{border:2px solid var(--ehon-ink)}
+html[data-theme="ehon"] .past-trip-note,html[data-theme="ehon"] .past-trip-travel-note{border:2px solid var(--ehon-ink)}
+html[data-theme="ehon"] .past-trip-map{border:1.5px solid var(--ehon-ink);background:var(--ehon-yellow);color:var(--ehon-ink)}
 .past-trip-card b{display:block;font-size:15px;font-weight:900;color:var(--sea-deep)}
 .past-trip-card .past-trip-range{display:block;margin-top:1px;font-size:12.5px;font-weight:700;color:var(--ink)}
 .past-trip-card small{display:block;margin-top:3px;font-size:12px;color:var(--ink-soft)}
@@ -1215,10 +1225,33 @@ html[data-theme="ehon"] .settings-theme-live-sync{background:#fff;color:var(--eh
 html[data-theme="ehon"] .settings-theme-live-card{border:2.5px solid var(--ehon-ink);border-radius:16px;box-shadow:none}
 html[data-theme="ehon"] .settings-theme-live-chip{border:1.5px solid var(--ehon-ink)}
 html[data-theme="ehon"] .settings-theme-live-btn{background:var(--ehon-coral);color:var(--ehon-ink);border:2px solid var(--ehon-ink);box-shadow:0 2px 0 var(--ehon-ink)}
+/* ===== v213 日常操作手感與換旅程整理 ===== */
+.today-list-row,.today-list-time{cursor:pointer}
+.today-list-row:not(.dragging):active{background:var(--line-soft);background:color-mix(in srgb,var(--sea) 7%,transparent)}
+.shopping-list-filter{display:grid;gap:8px;margin-bottom:10px}
+.shopping-list-search-wrap,.ledger-history-search-wrap{position:relative;min-width:0}
+.shopping-list-search-wrap input{width:100%;min-height:42px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:8px 38px 8px 12px;font:inherit;font-size:14px}
+.ledger-history-search-wrap input{width:100%;padding-right:38px}
+.shopping-search-clear,.ledger-search-clear{position:absolute;top:50%;right:2px;transform:translateY(-50%);width:36px;height:36px;border:0;background:transparent;color:var(--ink-soft);font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border-radius:999px}
+.shopping-search-clear[hidden],.ledger-search-clear[hidden]{display:none}
+.shopping-target-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.shopping-target-chips::-webkit-scrollbar{display:none}
+.shopping-target-chips button{flex:0 0 auto;min-height:32px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.shopping-target-chips button[aria-pressed="true"]{background:var(--sea-deep);border-color:var(--sea-deep);color:#fff}
+.shopping-unlinked-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin-bottom:10px;border-radius:14px;background:var(--mint);border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:700}
+.shopping-unlinked-bar .btn{min-height:36px;padding:0 12px;font-size:13px;flex:none;white-space:nowrap}
+.ledger-status-pill.ledger-summary-rate{cursor:pointer;border:0;padding:9px 6px;margin:-9px -6px}
+#ledgerCloseConfirmDialog{display:flex;align-items:center;justify-content:center;padding:20px}
+#ledgerCloseConfirmDialog>.settings-panel{height:auto;max-height:calc(100dvh - 48px);padding:18px;border-radius:20px}
+html[data-theme="ehon"] .shopping-list-search-wrap input{border:2px solid var(--ehon-ink);background:#fff}
+html[data-theme="ehon"] .shopping-target-chips button{border:2px solid var(--ehon-ink);background:#fff;color:var(--ehon-ink)}
+html[data-theme="ehon"] .shopping-target-chips button[aria-pressed="true"]{background:var(--ehon-yellow);color:var(--ehon-ink);border-color:var(--ehon-ink)}
+html[data-theme="ehon"] .shopping-unlinked-bar{background:var(--ehon-yellow);border:2px solid var(--ehon-ink);color:var(--ehon-ink)}
+html[data-theme="ehon"] .shopping-unlinked-bar .btn{background:#fff;color:var(--ehon-ink);border:2px solid var(--ehon-ink);box-shadow:none}
 </style>
-<script src="shell/v210/app-version.js"></script>
-<script id="builtinSnapshotMarker">var BUILTIN_HTML_VERSION='v210';var BUILTIN_HTML_TS=1790861998387;</script>
-<script src="shell/v210/builtin-snapshot.js"></script>
+<script src="shell/v213/app-version.js"></script>
+<script id="builtinSnapshotMarker">var BUILTIN_HTML_VERSION='v213';var BUILTIN_HTML_TS=1790861998387;</script>
+<script src="shell/v213/builtin-snapshot.js"></script>
 <script src="navigation-intent.js"></script>
 <script src="diagnostic-impact.js"></script>
 <script src="today-view.js"></script>
@@ -1361,554 +1394,8 @@ function selectTheme(themeId){
   </button>
 </div>
 
-<script>
-/* ===== schema.js(部署為獨立檔)===== */
-/* ============================================================
-   schema.js — 唯一資料規格(Single Source of Truth)
-   ============================================================
-   整個 App 的資料層都依賴這份 Schema:
-   - Google Sheet 欄位定義(header + aliases)
-   - Parser 動態解析(不再硬編碼欄位)
-   - Validator 同步時檢查缺漏/未知欄位
-   - schemaDoc() 自動產生對照文件
-
-   ▍新增欄位 SOP(不用改 Parser):
-   1. Google Sheet 加欄
-   2. 本檔對應 sheet 的 columns 加一筆 { field, header, aliases?, required?, desc }
-   3. UI 要顯示新欄位時才需要動渲染層
-   ============================================================ */
-
-var SCHEMA = {
-  version: '3.1 (2026-10-08)',
-
-  /* 發布來源(換試算表只改這裡) */
-  pubBase: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRenmV8UxEzWbzSjKJKi4rSpYt63geBqhEkKsl1GemWVPmFKTcvv3Uk71Hjla3TGBpGIjC7bQDDdI00/pub?single=true&output=csv&gid=',
-  fetchTimeoutMs: 10000,
-  fetchRetries: 1,
-
-  sheets: {
-
-    /* ── 行程總表:固定 7 欄位置式解析 ── */
-    itin: {
-      gid: '1169222358', label: '行程總表', kind: 'itinerary',
-      columns: [
-        { field:'date',  header:'日期',     desc:'僅換日標記列使用(第N天MM/DD)' },
-        { field:'time',  header:'時間',     desc:'HH:MM 或「16:00後」等自由文字' },
-        { field:'act',   header:'行程',     desc:'活動名稱' },
-        { field:'place', header:'地點',     desc:'地點顯示名稱(給人看)' },
-        { field:'ref',   header:'ID',       desc:'Pxxx=地點 / Rxxx=餐廳(給程式讀)' },
-        { field:'move',  header:'交通',     desc:'交通說明;空值時卡片退回資料庫交通時間' },
-        { field:'note',  header:'備註',     desc:'自由備註' },
-        /* v150(ADR 0021):新旅程範本的第 8 欄。依標題名稱尋找,不依位置;岡山試算表沒有這欄。 */
-        { field:'stopId', header:'行程ID', optional:true,
-          desc:'選填;英數字、- 或 _(最多 40 字),整份行程不可重複。有填就當作站點 ID,增刪列時打卡與下一站不會錯位;沒填沿用「日期_第幾列」' }
-      ]
-    },
-
-    /* ── Places 地點主表 ── */
-    places: {
-      gid: '1089684162', label: 'Places', kind: 'table', idField: 'placeId',
-      columns: [
-        { field:'placeId', header:'PID',           aliases:['placeid','地點id'], required:true, desc:'地點唯一ID(P001…),不得重複' },
-        { field:'name',    header:'地點',           aliases:['名稱'],            required:true, desc:'地點名稱(同時作為導航關鍵字)' },
-        { field:'type',    header:'Type',           aliases:['類型'],            required:true, desc:'決定卡片型別,禁止程式猜測。值:購物/美食區/住宿/景點/機場/纜車/渡船口/渡輪/租車點/加油站',
-          values:{ '購物':'shopping','美食區':'restarea','住宿':'hotel','景點':'attraction','機場':'attraction','纜車':'attraction','渡船口':'ferry','渡輪':'ferry','租車點':'parking','加油站':'fuel',
-                   'shopping':'shopping','restaurantarea':'restarea','hotel':'hotel','attraction':'attraction','ferryterminal':'ferry','parking':'parking','fuel':'fuel' } },
-        { field:'mapcode', header:'MAPCODE',        desc:'車用導航輸入碼(大字純顯示)' },
-        { field:'travel',  header:'交通/交通時間',  aliases:['交通時間'], desc:'開車X分鐘/步行X分鐘;行程交通欄空值時顯示' },
-        { field:'pnote',   header:'停車',           aliases:['停車備註','停車場'], desc:'停車資訊單欄;「停車同Pxxx」可繼承' },
-        { field:'hours',   header:'營業時間',       aliases:['開放時間'] },
-        { field:'ticket',  header:'門票',           desc:'門票或船票資訊' },
-        { field:'web',     header:'官網',           aliases:['網站','網址'] },
-        { field:'ttl',     header:'時刻表連結',     aliases:['時刻表'], desc:'渡輪等官方時刻表 URL' },
-        { field:'note',    header:'備註' },
-        { field:'hotelId', header:'HID', aliases:['hotelid','住宿id'],
-          desc:'住宿停靠點引用 Hotels.HID；只供 Type=住宿 使用' }
-      ]
-    },
-
-    /* ── Restaurants 餐廳表 ── */
-    rest: {
-      gid: '1421821084', label: 'Restaurants', kind: 'table', idField: 'restId',
-      columns: [
-        { field:'restId',  header:'RID',        aliases:['restid','餐廳id'], required:true, desc:'餐廳唯一ID(R001…)' },
-        { field:'placeId', header:'PID(可空白)', aliases:['pid','placeid'],  desc:'所屬地點;掛上後該地點卡自動列出' },
-        { field:'name',    header:'餐廳名稱',    aliases:['店名','名稱'],     required:true },
-        { field:'rating',  header:'Tabelog',    aliases:['評分'], desc:'數字自動顯示為「Tabelog X.XX」' },
-        { field:'cat',     header:'餐廳類型',    aliases:['分類'] },
-        { field:'hours',   header:'營業時間' },
-        { field:'pay',     header:'付款方式',    aliases:['付款'] },
-        { field:'travel',  header:'交通時間',    desc:'開車/步行時間' },
-        { field:'pnote',   header:'停車' },
-        { field:'note',    header:'備註' }
-      ]
-    },
-
-    /* ── Shopping 商店表 ── */
-    shop: {
-      gid: '1182059264', label: 'Shopping', kind: 'table', idField: 'shopId',
-      columns: [
-        { field:'shopId',  header:'SID',      aliases:['shopid','商店id'], required:true, desc:'商店唯一ID(S001…)' },
-        { field:'placeId', header:'PID',      aliases:['placeid'],         required:true, desc:'所屬商場(Places.PID)' },
-        { field:'name',    header:'品牌名稱', aliases:['店名','名稱'],      required:true },
-        { field:'floor',   header:'樓層',     required:true, desc:'購物頁樓層摺疊依據' },
-        { field:'cat',     header:'分類' },
-        { field:'must',    header:'必逛',     desc:'填「是」顯示必逛徽章' },
-        { field:'taxfree', header:'免稅',     desc:'填「是」顯示免稅徽章' },
-        { field:'note',    header:'備註',     desc:'「櫃位 XXX」會顯示於店名旁' }
-      ]
-    },
-
-    /* ── Hotels 住宿表 ── */
-    hotels: {
-      gid: '792115203', label: 'Hotels', kind: 'table', idField: 'hotelId',
-      columns: [
-        { field:'hotelId', header:'HID', aliases:['hotelid','住宿id'], required:true },
-        { field:'name',    header:'名稱', required:true, desc:'住宿資料顯示用名稱；不得作為比對或關聯 HID' },
-        { field:'checkin', header:'入住' },
-        { field:'checkout',header:'退房' },
-        { field:'addr',    header:'地址' },
-        { field:'pnote',   header:'停車' },
-        { field:'dates',   header:'適用日期' },
-        { field:'note',    header:'備註' }
-      ]
-    },
-
-    /* ── Expenses 支出表:自由格式(非欄位表) ── */
-    exp: {
-      gid: '1354339857', label: 'Expenses', kind: 'freeform-expense',
-      layout: {
-        membersRowMark: '同行成員',   // 此列第2欄起為成員名單
-        catCol: 0,                    // 類別(交通/住宿/門票…,僅此欄有值=類別列)
-        nameCol: 1,                   // 明細
-        twdCol: 4,                    // $台幣
-        jpyCol: 5,                    // ¥日幣
-        noteCol: 6,                   // 備註
-        totalMarks: ['小計','總計']   // 合計列
-      },
-      desc: '行前團費僅存於試算表；App 不渲染，也不從 Exp 推導同行成員。'
-    },
-
-    /* ── Ledger 分帳紀錄 ── */
-    ledger: {
-      gid: '896856089', label: '分帳紀錄', kind: 'table', idField: 'id',
-      columns: [
-        { field:'id',        header:'紀錄ID', required:true, desc:'時間戳-4位隨機;append-only 去重鍵' },
-        { field:'time',      header:'時間',                 desc:'ISO 8601 消費發生時間' },
-        { field:'member',    header:'成員',   required:true, desc:'寫入當下的成員身分' },
-        { field:'category',  header:'類別' },
-        { field:'detail',    header:'明細' },
-        { field:'amountJpy', header:'日幣',   aliases:['當地幣'], required:true, desc:'當地幣別金額(TripConfig Currency,沒填是日圓;v168 起新範本標題為「當地幣」);沖銷紀錄為負數' },
-        { field:'amountTwd', header:'台幣',                 desc:'台幣金額;沖銷紀錄為負數' },
-        { field:'note',      header:'備註' },
-        { field:'participants',   header:'分攤成員', desc:'JSON array 字串' },
-        { field:'payMethod',      header:'支付方式' },
-        { field:'recordType',     header:'紀錄類型', values:{ 'expense':'expense','identity_registration':'identity_registration','deletion':'deletion','settlement_claim':'settlement_claim','settlement_confirm':'settlement_confirm','settlement_reject':'settlement_reject','expense_correction_item':'expense_correction_item','expense_correction_commit':'expense_correction_commit','expense_void_commit':'expense_void_commit' } },
-        { field:'targetRecordId', header:'目標紀錄ID' },
-        { field:'deleteReason',   header:'刪除原因' },
-        { field:'batchId',        header:'批次ID' },
-        { field:'storeName',      header:'店名',       desc:'選填;消費店家名稱,供搜尋與顯示' },
-        { field:'replacesRecordId', header:'取代紀錄ID', desc:'選填;團體編輯新筆指向被取代紀錄或 batch 根紀錄' },
-        { field:'inputCurrency',    header:'輸入幣別',   desc:'選填;當地幣別代碼(JPY、KRW…)或 TWD,記錄原始輸入與優惠券單位' },
-        { field:'isTaxFree',        header:'免稅品',     desc:'選填;TRUE/FALSE,每筆品項獨立狀態' },
-        { field:'priceMode',        header:'價格方式',   desc:'選填;included=税込、excluded=税抜' },
-        { field:'taxRate',          header:'稅率',       desc:'選填;0–100,最多一位小數' },
-        { field:'couponAmount',     header:'優惠券金額', desc:'選填;依輸入幣別記錄;多品項逐筆分配後合計守恆' }
-      ]
-    },
-
-    /* ── TripConfig 設定表:Key/Value ── */
-    cfg: {
-      gid: '1070234314', label: 'TripConfig', kind: 'keyvalue',
-      keys: [
-        { field:'tripname',   header:'Trip Name',   desc:'顯示於頂欄標題' },
-        { field:'startdate',  header:'Start Date' },
-        { field:'enddate',    header:'End Date' },
-        { field:'travelmode', header:'Travel Mode', aliases:['transport','交通模式'],
-          values:{ 'driving':'drive','drive':'drive','自駕':'drive','開車':'drive',
-                   'transit':'transit','train':'transit','電車':'transit','大眾運輸':'transit' },
-          desc:'Driving→drive(🚗導航+停車卡);Transit/Train→transit(🚃路線)' },
-        { field:'currency',   header:'Currency', optional:true, desc:'當地幣別,ISO 4217 三碼(JPY、KRW、USD…);沒填是 JPY(v168)' },
-        { field:'exchangeRate', header:'Exchange Rate', optional:true, desc:'1 單位當地幣別對應的 TWD 金額;必須大於 0。可不填,在 App「設定 → 分帳設定」補填後全團共用(v168)' },
-        { field:'ledgerDefaultCurrency', header:'Ledger Default Currency',
-          values:{'JPY':'JPY','jpy':'JPY','TWD':'TWD','twd':'TWD'},
-          /* 同時是全團結算幣別(ADR 0007);v135 起有還款紀錄即鎖定,不得切換 */
-          optional:true,
-          desc:'全團結算幣別,也是新增記帳的預設幣別;當地幣別代碼或 TWD,沒填是當地幣別(v168)' },
-        { field:'taxRates', header:'Tax Rates', optional:true,
-          desc:'這趟的稅率(%),逗號分隔、最多一位小數,例如 10,8;第一個是新記帳的預設。填 0＝不顯示稅。沒填:JPY 是 10,8,其他幣別不顯示稅(v169)' },
-        { field:'taxPriceMode', header:'Price Mode', optional:true,
-          desc:'價格預設含稅或未稅:填「含稅」或「未稅」;沒填是含稅(v169)' },
-        { field:'taxFree', header:'Tax Free', optional:true,
-          desc:'填 yes 才顯示「免稅品」選項;沒填:JPY 是 yes,其他幣別是 no(v169)' },
-        { field:'homepage',   header:'Home Page',   desc:'預設分頁(⚠️ 目前**未啟用**,App 固定 Today;填寫無效果)' },
-        /* v150 連接新旅程(ADR 0021):舊的岡山試算表沒有這兩鍵,所以標為 optional;
-           新旅程由 trip-source.js 在連接時強制檢查。 */
-        { field:'tripId',     header:'Trip ID',     optional:true,
-          desc:'選填(新旅程必填);3–40 個英數字、- 或 _,每趟旅程不同,用來分開快取、待送帳與備份' },
-        { field:'ledgerEndpoint', header:'Ledger Endpoint', optional:true,
-          desc:'選填(新旅程必填);這份試算表部署的 Apps Script 網頁應用程式 /exec 網址' },
-        { field:'weatherRegionsGid', header:'Weather Regions GID', optional:true,
-          desc:'選填;「天氣地區」分頁的 gid(欄位:地區名稱、緯度、經度、關鍵字)。新旅程沒填就不顯示天氣;岡山沿用內建城市清單' },
-        /* v184(Bar 2026-11-10 選「試算表寫、各自勾」並可在 App 自己新增):行前待辦／注意事項清單 */
-        { field:'checklistGid', header:'Checklist GID', optional:true,
-          desc:'選填;「行前清單」分頁的 gid(欄位:類型、項目、說明、期限)。類型填「待辦」、「行李」或「注意」,沒填當待辦;勾選只存在各自手機' },
-        /* v188(Bar 2026-11-12 選「試算表新增航班分頁」):航班卡 */
-        { field:'flightsGid', header:'Flights GID', optional:true,
-          desc:'選填;「航班」分頁的 gid(欄位:日期、航空公司、班次、出發機場、出發時間、抵達機場、抵達時間、開櫃時間、航廈、托運、訂位代號、備註)。一列一班;沒填就不顯示航班卡' }
-      ]
-    }
-  }
-};
-
-/* ── 由 Schema 自動產生對照文件(Markdown) ── */
-function schemaDoc(){
-  var md = '# CMS ↔ App 欄位對照(由 schema.js 自動產生)\n\n版本:' + SCHEMA.version + '\n';
-  Object.keys(SCHEMA.sheets).forEach(function(k){
-    var s = SCHEMA.sheets[k];
-    md += '\n## ' + s.label + '(gid=' + s.gid + ',kind=' + s.kind + ')\n';
-    if(s.columns){
-      md += '| Google Sheet 欄位 | App Property | 必填 | 說明 |\n|---|---|---|---|\n';
-      s.columns.forEach(function(c){
-        var h = c.header + (c.aliases ? '(別名:' + c.aliases.join('/') + ')' : '');
-        md += '| ' + h + ' | ' + c.field + ' | ' + (c.required?'✅':'') + ' | ' + (c.desc||'') + ' |\n';
-      });
-    }
-    if(s.keys){
-      md += '| Key | App Property | 說明 |\n|---|---|---|\n';
-      s.keys.forEach(function(c){
-        var h = c.header + (c.aliases ? '(別名:' + c.aliases.join('/') + ')' : '');
-        md += '| ' + h + ' | ' + c.field + ' | ' + (c.desc||'') + ' |\n';
-      });
-    }
-    if(s.layout){
-      md += '自由格式:成員列標記「' + s.layout.membersRowMark + '」;欄位位置 → 類別[' + s.layout.catCol + '] 明細[' + s.layout.nameCol + '] 台幣[' + s.layout.twdCol + '] 日幣[' + s.layout.jpyCol + '] 備註[' + s.layout.noteCol + ']';
-      if(s.layout.totalMarks) md += ';合計列標記「' + s.layout.totalMarks.join('/') + '」';
-      md += '\n';
-    }
-    if(s.desc) md += '> ' + s.desc + '\n';
-  });
-  return md;
-}
-if(typeof window !== 'undefined') window.schemaDoc = schemaDoc;
-
-</script>
-<script>
-/* ===== validator.js(部署為獨立檔)===== */
-/* ============================================================
-   validator.js — 自體防錯防線(Guardrails)
-   ============================================================
-   職責:
-   1. AppLog:六類錯誤日誌,格式固定「[分類] 訊息」,
-      AI Debug 時看一眼 console 即可定位,不需貼整段程式碼
-   2. 表頭驗證(buildHeaderMap):缺必填欄/未知欄位 → 警告不崩潰
-   3. healthCheck():資料一致性健康報告(重複ID/懸空引用/型別覆蓋)
-   依賴:schema.js(SCHEMA 必須先載入)
-   ============================================================ */
-
-/* ---- 六類錯誤日誌 ---- */
-var APP_LOG_LIMIT=100;
-var APP_LOG_MESSAGE_LIMIT=1000;
-var AppLog=(function(){
-  var entries=[];
-  function safeText(value){
-    try{return String(value===undefined?'':value);}
-    catch(error){return '[無法讀取診斷訊息]';}
-  }
-  function timestamp(){
-    try{return typeof appNow==='function'?appNow().toISOString():'';}
-    catch(error){return '';}
-  }
-  function write(category,level,prefix,message){
-    var text=safeText(message);
-    console[level](prefix+text);
-    entries.push({at:timestamp(),category:category,level:level,message:text.slice(0,APP_LOG_MESSAGE_LIMIT)});
-    if(entries.length>APP_LOG_LIMIT)entries.splice(0,entries.length-APP_LOG_LIMIT);
-  }
-  function snapshot(){
-    return entries.map(function(entry){
-      return {at:entry.at,category:entry.category,level:entry.level,message:entry.message};
-    });
-  }
-  return {
-    schema:function(message){write('schema','warn','[Schema Error] ',message);},
-    parser:function(message){write('parser','warn','[Parser Error] ',message);},
-    data:function(message){write('data','warn','[Data Error] ',message);},
-    repo:function(message){write('repository','warn','[Repository Error] ',message);},
-    render:function(message){write('render','error','[Render Error] ',message);},
-    sync:function(message){write('sync','warn','[Sync Error] ',message);},
-    snapshot:snapshot,
-    clear:function(){entries.length=0;}
-  };
-})();
-
-/* ---- 表頭正規化 ---- */
-function normH(h){ return String(h||'').trim().toLowerCase().replace(/\s+/g,''); }
-function normHBase(h){ return normH(h).replace(/[（(].*?[)）]/g,''); }
-
-/* ---- 表頭驗證與對照(Schema 驅動) ---- */
-function buildHeaderMap(rows, def){
-  var result = { map:{}, headerIdx:-1, blockers:[], warnings:[] };
-  var best = { idx:-1, hits:0 };
-  for(var i=0;i<Math.min(rows.length,10);i++){
-    var hits = 0;
-    (rows[i]||[]).forEach(function(cell){
-      var h = normHBase(cell);
-      if(!h) return;
-      def.columns.forEach(function(c){
-        var cand = [c.header].concat(c.aliases||[]).map(normHBase);
-        if(cand.indexOf(h)>=0) hits++;
-      });
-    });
-    if(hits > best.hits){ best = { idx:i, hits:hits }; }
-  }
-  if(best.idx < 0 || best.hits === 0){
-    var missingHeaderMessage = def.label + ':找不到表頭列 — 請確認工作表第一列為欄位名稱';
-    AppLog.schema(missingHeaderMessage);
-    result.blockers.push(makeValidationFinding('blocker','HEADER_MISSING',def.label,missingHeaderMessage));
-    return result;
-  }
-  result.headerIdx = best.idx;
-  rows[best.idx].forEach(function(cell, idx){
-    var h = normHBase(cell);
-    if(!h) return;
-    var matched = null;
-    def.columns.forEach(function(c){
-      if(matched) return;
-      var cand = [c.header].concat(c.aliases||[]).map(normHBase);
-      if(cand.indexOf(h)>=0) matched = c.field;
-    });
-    if(matched){ if(!(matched in result.map)) result.map[matched] = idx; }
-    else{
-      var unknownMessage = def.label + ':未知欄位「' + cell + '」(第' + (idx+1) + '欄) — 已忽略;若為新欄位請更新 schema.js';
-      AppLog.schema(unknownMessage);
-      result.warnings.push(makeValidationFinding('warning','HEADER_UNKNOWN',def.label,unknownMessage));
-    }
-  });
-  def.columns.forEach(function(c){
-    if(c.required && !(c.field in result.map)){
-      var requiredMessage = def.label + ":Missing required field '" + c.header + "'(" + c.field + ") — 相關卡片可能無法顯示";
-      AppLog.schema(requiredMessage);
-      result.blockers.push(makeValidationFinding('blocker','HEADER_REQUIRED',def.label,requiredMessage));
-    }
-  });
-  return result;
-}
-
-function makeValidationFinding(level,code,sheet,message){
-  return { level:level, code:code, sheet:sheet||'', message:String(message||'') };
-}
-
-function sameDisplayName(a,b){
-  var left=String(a||'').toLowerCase().replace(/\s+/g,'');
-  var right=String(b||'').toLowerCase().replace(/\s+/g,'');
-  return !!(left&&right&&(left.indexOf(right)>=0||right.indexOf(left)>=0));
-}
-
-function validateSnapshotData(db,raw,schema){
-  var result={blockers:[],warnings:[]}, sheets=(schema&&schema.sheets)||{};
-  function block(code,sheet,message){ result.blockers.push(makeValidationFinding('blocker',code,sheet,message)); }
-  function warn(code,sheet,message){ result.warnings.push(makeValidationFinding('warning',code,sheet,message)); }
-  function ids(list,field,sheet){
-    var seen={};
-    (list||[]).forEach(function(row){
-      var id=String(row&&row[field]||'').toUpperCase().trim();
-      if(!id) return;
-      if(seen[id]) block('DUPLICATE_ID',sheet,'重複ID:' + sheet + ' ' + id);
-      seen[id]=true;
-    });
-    return seen;
-  }
-  Object.keys(sheets).forEach(function(key){
-    if(!raw||!raw[key]||String(raw[key]).trim().length<5){
-      block('SHEET_MISSING',key,'資料缺席:工作表 ' + sheets[key].label + ' 無任何資料來源(內建/快取/線上皆空)');
-    }
-  });
-  db=db&&typeof db==='object'&&!Array.isArray(db)?db:{};
-  function validObjects(list,sheet,label){
-    var valid=[];
-    list.forEach(function(row,index){
-      if(!row||typeof row!=='object'||Array.isArray(row)){
-        block('DB_STRUCTURE',sheet,label + ' 第 ' + (index+1) + ' 筆必須是物件');
-      }else{
-        valid.push(row);
-      }
-    });
-    return valid;
-  }
-  function validList(field,sheet){
-    if(!Array.isArray(db[field])){
-      block('DB_STRUCTURE',sheet,field + ' 必須是陣列');
-      return [];
-    }
-    return validObjects(db[field],sheet,field);
-  }
-  var placeList=validList('placeList','places');
-  var restList=validList('rest','rest');
-  var shopList=validList('shop','shop');
-  var hotelList=validList('hotels','hotels');
-  function boundedValue(value,maxLength){ return String(value||'').slice(0,maxLength); }
-  function requiredValues(list,key){
-    var def=sheets[key]||{}, columns=def.columns||[], idField=def.idField;
-    (list||[]).forEach(function(row,index){
-      var identity=String(idField&&row[idField]||'').trim()||('row ' + (index+1));
-      columns.forEach(function(column){
-        if(column.required&&!String(row[column.field]||'').trim()){
-          var message=boundedValue(def.label||key,30) + ' ' + boundedValue(identity,30) + ": missing required '" + boundedValue(column.header||column.field,30) + "' (" + boundedValue(column.field,24) + ')';
-          block('REQUIRED_VALUE',key,message);
-        }
-      });
-    });
-  }
-  requiredValues(placeList,'places');
-  requiredValues(restList,'rest');
-  requiredValues(shopList,'shop');
-  requiredValues(hotelList,'hotels');
-  var tripDays=[];
-  if(!db.trip||typeof db.trip!=='object'||Array.isArray(db.trip)){
-    block('DB_STRUCTURE','itin','trip 必須是物件');
-  }else if(!Array.isArray(db.trip.days)||!db.trip.days.length){
-    block('DB_STRUCTURE','itin','trip.days 必須是非空陣列');
-  }else{
-    tripDays=validObjects(db.trip.days,'itin','trip.days');
-  }
-  var cfg=null;
-  if(!db.cfg||typeof db.cfg!=='object'||Array.isArray(db.cfg)){
-    block('DB_STRUCTURE','cfg','cfg 必須是物件');
-  }else{
-    cfg=db.cfg;
-  }
-  var pids=ids(placeList,'placeId','places');
-  var rids=ids(restList,'restId','rest');
-  ids(shopList,'shopId','shop');
-  var hids=ids(hotelList,'hotelId','hotels');
-  var typeColumn=null;
-  ((sheets.places&&sheets.places.columns)||[]).forEach(function(column){ if(column.field==='type') typeColumn=column; });
-  var typeValues=typeColumn&&typeColumn.values||{};
-  placeList.forEach(function(place){
-    var rawType=String(place.type||'').trim();
-    if(rawType&&!typeValues[rawType]&&!typeValues[rawType.toLowerCase()]){
-      block('UNKNOWN_PLACE_TYPE','places','未註冊型別:' + place.placeId + ' 型別「' + rawType + '」無對應卡片渲染');
-    }
-    var hotelId=String(place.hotelId||'').toUpperCase().trim();
-    var normalizedType=typeValues[rawType]||typeValues[rawType.toLowerCase()]||String(place.tnorm||'').toLowerCase();
-    if(normalizedType==='hotel'&&!hotelId){
-      block('HOTEL_REF_REQUIRED','places','住宿停靠點 ' + place.placeId + ' 缺少 HID');
-    }else if(normalizedType!=='hotel'&&hotelId){
-      block('HOTEL_REF_SCOPE','places','非住宿地點 ' + place.placeId + ' 不得引用 Hotels ' + hotelId);
-    }
-    if(hotelId&&!hids[hotelId]){
-      block('BROKEN_REF','places','懸空引用:Places ' + place.placeId + ' → ' + hotelId + ' 不存在於 Hotels');
-    }
-  });
-  restList.forEach(function(rest){
-    var pid=String(rest.placeId||'').toUpperCase().trim();
-    if(pid&&!pids[pid]) block('BROKEN_REF','rest','懸空引用:Restaurants ' + rest.restId + ' → ' + pid + ' 不存在於 Places');
-  });
-  shopList.forEach(function(shop){
-    var pid=String(shop.placeId||'').toUpperCase().trim();
-    if(pid&&!pids[pid]) block('BROKEN_REF','shop','懸空引用:Shopping ' + shop.shopId + ' → ' + pid + ' 不存在於 Places');
-  });
-  var stopIds={};
-  tripDays.forEach(function(day,dayIndex){
-    if(!Array.isArray(day.items)){
-      block('DB_STRUCTURE','itin','trip.days 的每一天都必須包含 items 陣列');
-      return;
-    }
-    validObjects(day.items,'itin','trip.days[' + dayIndex + '].items').forEach(function(item){
-      var ref=String(item.ref||'').toUpperCase().trim(), linked=null;
-      var stopId=String(item.stopId||'');
-      if(stopId){
-        if(!/^[A-Za-z0-9_-]{1,40}$/.test(stopId)) block('STOP_ID_FORMAT','itin','行程ID 格式錯誤:' + day.date + '「' + item.act + '」的「' + stopId + '」只能用英數字、- 與 _(最多 40 字)');
-        else if(stopIds[stopId]) block('STOP_ID_DUPLICATE','itin','行程ID 重複:「' + stopId + '」同時出現在 ' + stopIds[stopId] + ' 與 ' + day.date + '「' + item.act + '」');
-        else stopIds[stopId]=day.date + '「' + item.act + '」';
-      }
-      if(/^P\d+/.test(ref)&&!pids[ref]) block('BROKEN_REF','itin','懸空引用:行程 ' + day.date + '「' + item.act + '」→ ' + ref + ' 不存在於 Places');
-      if(/^R\d+/.test(ref)){
-        if(!rids[ref]) block('BROKEN_REF','itin','懸空引用:行程 ' + day.date + '「' + item.act + '」→ ' + ref + ' 不存在於 Restaurants');
-        linked=restList.filter(function(rest){return String(rest.restId||'').toUpperCase()===ref;})[0]||null;
-        if(linked&&item.place&&linked.name&&!sameDisplayName(item.place,linked.name)){
-          block('REF_NAME_MISMATCH','itin','引用名稱不一致:行程 ' + day.date + '「' + item.place + '」→ ' + ref + '「' + linked.name + '」');
-        }
-      }
-    });
-  });
-  if(cfg){
-    ['tripname','startdate','enddate','travelmode'].forEach(function(field){
-      if(!String(cfg[field]||'').trim()) block('CFG_REQUIRED','cfg','TripConfig 缺少 ' + field);
-    });
-    function isoDateValue(value){
-      var match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value||'').trim());
-      if(!match) return null;
-      var year=Number(match[1]), month=Number(match[2]), day=Number(match[3]);
-      var leap=year%4===0&&(year%100!==0||year%400===0);
-      var monthDays=[31,leap?29:28,31,30,31,30,31,31,30,31,30,31];
-      if(year<1||month<1||month>12||day<1||day>monthDays[month-1]) return null;
-      return year*10000+month*100+day;
-    }
-    var startText=String(cfg.startdate||'').trim(), endText=String(cfg.enddate||'').trim();
-    var startValue=startText?isoDateValue(startText):null, endValue=endText?isoDateValue(endText):null;
-    if(startText&&startValue===null) block('CFG_DATE','cfg','TripConfig startdate 必須是有效的 YYYY-MM-DD 日期');
-    if(endText&&endValue===null) block('CFG_DATE','cfg','TripConfig enddate 必須是有效的 YYYY-MM-DD 日期');
-    if(startValue!==null&&endValue!==null&&endValue<startValue) block('CFG_DATE','cfg','TripConfig enddate 不得早於 startdate');
-    var mode=String(cfg.travelmode||'').trim().toLowerCase();
-    if(mode&&mode!=='drive'&&mode!=='transit') block('CFG_TRAVELMODE','cfg','TripConfig travelmode 必須是 drive 或 transit');
-    /* v168(backlog #62):不限日本。匯率可以不填(在 App 補填),填了就要大於 0;
-       當地幣別是 Currency(沒填是 JPY);結算幣別是台幣或當地幣別,沒填是當地幣別。 */
-    var exchangeRateText=String(cfg.exchangeRate==null?'':cfg.exchangeRate).trim(),exchangeRate=Number(exchangeRateText);
-    if(exchangeRateText&&(!isFinite(exchangeRate)||exchangeRate<=0)){
-      block('CFG_EXCHANGE_RATE','cfg','TripConfig exchangeRate 必須是大於 0 的數字(也可以不填,之後在 App 補填)');
-    }
-    var localCurrency=String(cfg.currency||'').trim().toUpperCase()||'JPY';
-    if(!/^[A-Z]{3}$/.test(localCurrency)){
-      block('CFG_CURRENCY','cfg','TripConfig Currency 必須是三個英文字母的幣別代碼(例如 JPY、KRW、USD)');
-    }
-    var ledgerCurrency=String(cfg.ledgerDefaultCurrency||'').trim().toUpperCase();
-    if(ledgerCurrency&&ledgerCurrency!=='TWD'&&ledgerCurrency!==localCurrency){
-      block('CFG_LEDGER_CURRENCY','cfg','TripConfig ledgerDefaultCurrency 必須是 TWD 或這趟的當地幣別('+localCurrency+')');
-    }
-    /* v169(稅每趟自己設定):三個稅的設定都是選填;格式不對只提出警告,App 會略過那一項。 */
-    var taxRatesText=String(cfg.taxRates==null?'':cfg.taxRates).trim();
-    if(taxRatesText){
-      var badRates=taxRatesText.split(/[,，、\s]+/).filter(function(part){
-        var text=part.replace(/[%％]$/,'').trim(),rate=Number(text);
-        return !(text==='0'||(/^\d+(?:\.\d)?$/.test(text)&&rate>0&&rate<=100));
-      });
-      if(badRates.length) warn('CFG_TAX_RATES','cfg','TripConfig Tax Rates 有看不懂的稅率('+badRates.join('、')+'):請填 0–100、最多一位小數,用逗號分開(例如 10,8)');
-    }
-    var priceModeText=String(cfg.taxPriceMode==null?'':cfg.taxPriceMode).trim().toLowerCase();
-    if(priceModeText&&['含稅','含税','税込','内税','included','inclusive','include','未稅','未税','税抜','税別','外税','excluded','exclusive','exclude'].indexOf(priceModeText)<0){
-      warn('CFG_PRICE_MODE','cfg','TripConfig Price Mode 請填「含稅」或「未稅」');
-    }
-    var taxFreeText=String(cfg.taxFree==null?'':cfg.taxFree).trim().toLowerCase();
-    if(taxFreeText&&['yes','y','true','1','是','有','要','no','n','false','0','否','無','没有','沒有','不要'].indexOf(taxFreeText)<0){
-      warn('CFG_TAX_FREE','cfg','TripConfig Tax Free 請填 yes 或 no');
-    }
-  }
-  return result;
-}
-
-/* ---- 專案健康檢查(資料一致性) ----
-   回傳 findings 陣列並輸出報告;AI 每次交付前必跑 */
-function currentHealthFindings(){
-  var validation = validateSnapshotData(DB,RAW,SCHEMA);
-  var findings = validation.blockers.concat(validation.warnings);
-  return findings.map(function(f){ return f.message; });
-}
-function healthCheck(){
-  var findings = currentHealthFindings();
-  /* 輸出報告 */
-  if(findings.length){
-    console.warn('━━ Project Health Check:發現 ' + findings.length + ' 項 ━━');
-    findings.forEach(function(message){ AppLog.data(message); });
-  }else{
-    console.log('━━ Project Health Check:PASS(資料一致性無異常)━━');
-  }
-  return findings;
-}
-if(typeof window !== 'undefined') window.healthCheck = healthCheck;
-
-</script>
+<script src="schema.js"></script>
+<script src="validator.js"></script>
 <script>
 /* ===== app ===== */
 /* ============================================================
@@ -5107,7 +4594,7 @@ function renderTodayList(day,ti){
     if(isNext)main='<div class="today-list-body">'+main+'<div class="today-next-go">'+(drive?'<span>'+escapeHtml(drive)+'</span>':'')+
       '<a class="today-next-map" href="'+escapeHtmlAttr(stopMapUrl(p.title))+'" target="_blank" rel="noopener" aria-label="'+escapeHtmlAttr('在地圖上看：'+p.title)+'">'+(lineIcon('📍')||'')+'地圖</a></div></div>';
     return (i===clock.lineAt?clockNowLineHtml(nowMinutes):'')+
-      '<div class="today-list-row'+(done?' done':'')+(i<clock.current?' clock-past':'')+(isCurrent?' clock-current':'')+(isNext?' clock-next':'')+'" data-stop-id="'+escapeHtmlAttr(it.id)+'">'+
+      '<div class="today-list-row'+(done?' done':'')+(i<clock.current?' clock-past':'')+(isCurrent?' clock-current':'')+(isNext?' clock-next':'')+'" data-stop-id="'+escapeHtmlAttr(it.id)+'" onclick="if(!event.target.closest(\'.today-list-handle,.today-next-map,button,a\'))openTripItem('+ti+',\''+idArg+'\')">'+
       '<span class="today-list-handle" role="button" aria-label="'+escapeHtmlAttr('按住拖拉調整順序：'+p.title)+'" onpointerdown="todayListDragStart(event,'+ti+')">≡</span>'+
       '<span class="today-list-time">'+escapeHtml(it.time||'·')+'</span>'+main+
       '<button type="button" class="today-list-go" aria-label="'+escapeHtmlAttr('在行程頁看：'+p.title)+'" onclick="openTripItem('+ti+',\''+idArg+'\')">›</button>'+
@@ -5454,6 +4941,7 @@ function updateShopListCount(){
 }
 function closeShoppingList(){
   var origin=shoppingListOrigin;
+  shoppingListFilterState={query:'',target:''};
   closeShoppingItemActions();closeShoppingReleaseConfirm();closeShoppingCompletedEditConfirm();closeShoppingPhotoViewer();closeShoppingItemDetail();
   shoppingUiWorkflow.dispatch({type:'clear-form',cleanup:true});
   var overlay=document.getElementById('shoppingListOverlay'),removed=!!overlay;
@@ -5468,7 +4956,7 @@ function closeShoppingList(){
      「從哪裡進去就回哪裡」是天然成立的,多做反而會改壞。 */
   if(removed&&curView==='shop')updateShopListCount();
 }
-function setShoppingTab(tab){shoppingUiWorkflow.dispatch({type:'set-tab',tab:tab==='done'?'done':'pending'});}
+function setShoppingTab(tab){shoppingListFilterState={query:'',target:''};shoppingUiWorkflow.dispatch({type:'set-tab',tab:tab==='done'?'done':'pending'});}
 function shoppingListScrollTop(){
   var panel=document.querySelector('#shoppingListOverlay .shopping-list-panel');
   return panel?Math.max(0,Number(panel.scrollTop)||0):0;
@@ -6051,7 +5539,7 @@ function openShoppingLinkedLedgerRecord(itemId,allocationId){
 }
 document.addEventListener('click',function(event){var popover=document.getElementById('shoppingItemActionPopover');if(popover&&!popover.contains(event.target))closeShoppingItemActions();});
 document.addEventListener('keydown',function(event){if(event.key==='Escape')closeShoppingItemActions();});
-window.addEventListener('scroll',closeShoppingItemActions,true);window.addEventListener('resize',closeShoppingItemActions);
+window.addEventListener('scroll',closeShoppingItemActions,{capture:true,passive:true});window.addEventListener('resize',closeShoppingItemActions);
 function renderShoppingGroups(items){
   if(!items.length)return shoppingUiState.tab==='done'?'<div class="shopping-empty">尚無已買項目</div>':'<div class="shopping-empty"><strong>尚無待買項目</strong><button type="button" class="btn cta" onclick="startShoppingAdd()">新增第一項採買</button></div>';
   /* 已買頁不在本批排序範圍:維持既有 store order 平鋪。目前 Shopping Item 沒有
@@ -6183,10 +5671,93 @@ function renderShoppingSplitForm(){
     '<div class="shopping-field"><label for="shoppingSplitStop">剩餘待買的站點</label><select class="shopping-select" id="shoppingSplitStop" onchange="updateShoppingSplitField(\'remainderStopRef\',this.value)">'+options+'</select></div>'+
     '<div class="shopping-form-actions"><button type="button" class="btn ghost" onclick="cancelShoppingSplit()">取消</button><button type="submit" class="btn">拆成兩筆</button></div></form>';
 }
+var shoppingListFilterState={query:'',target:''};
 function shoppingCurrentTabItems(){
   return shoppingListStore.all().filter(function(item){
     return shoppingUiState.tab==='done'?item.done:!item.done;
   });
+}
+function shoppingListTargetsFor(items){
+  var seen={},list=[];
+  (items||[]).forEach(function(item){
+    shoppingItemAllocations(item).forEach(function(a){
+      var t=String(a&&a.target||'').trim();
+      if(t&&!seen[t]){seen[t]=true;list.push(t);}
+    });
+  });
+  return list;
+}
+function shoppingFilteredTabItems(tabItems){
+  var q=String(shoppingListFilterState.query||'').trim().toLowerCase(),target=String(shoppingListFilterState.target||'').trim();
+  return (tabItems||[]).filter(function(item){
+    if(target){
+      var hasTarget=shoppingItemAllocations(item).some(function(a){return String(a&&a.target||'').trim()===target;});
+      if(!hasTarget)return false;
+    }
+    if(q){
+      var targets=shoppingItemAllocations(item).map(function(a){return String(a&&a.target||'');}).join(' ');
+      var hay=[item.name||'',item.note||'',item.storeName||'',targets].join(' ').toLowerCase();
+      if(hay.indexOf(q)<0)return false;
+    }
+    return true;
+  });
+}
+function shoppingUnlinkedDoneItems(tabItems){
+  if(shoppingUiState.tab!=='done')return [];
+  var context=shoppingLedgerContext();
+  return (tabItems||[]).filter(function(item){
+    if(!item||!item.done)return false;
+    var insp=buyToLedgerDomain.inspectItem(item,context);
+    return insp&&(insp.state==='unlinked'||insp.state==='partial');
+  });
+}
+function openShoppingUnlinkedLedgerEntry(){
+  var unlinked=shoppingUnlinkedDoneItems(shoppingCurrentTabItems());
+  if(!unlinked.length){toast('目前沒有尚未記帳的已買項目');return;}
+  return openShoppingMultiLedgerEntry(unlinked);
+}
+function renderShoppingUnlinkedBanner(tabItems){
+  if(shoppingUiState.tab!=='done'||shoppingUiState.selectionMode)return '';
+  var unlinked=shoppingUnlinkedDoneItems(tabItems);
+  if(!unlinked.length)return '';
+  return '<div class="shopping-unlinked-bar" id="shoppingUnlinkedBar"><span>還有 <b>'+unlinked.length+'</b> 項已買尚未記帳</span><button type="button" class="btn" onclick="openShoppingUnlinkedLedgerEntry()">一次記帳</button></div>';
+}
+function renderShoppingFilterBar(tabItems){
+  var q=String(shoppingListFilterState.query||''),target=String(shoppingListFilterState.target||'');
+  if(tabItems.length<6&&!q&&!target)return '';
+  var targets=shoppingListTargetsFor(tabItems);
+  var chips=targets.length>=2?'<div class="shopping-target-chips" role="group" aria-label="依對象篩選">'+
+    '<button type="button" aria-pressed="'+(!target?'true':'false')+'" onclick="setShoppingListTarget(\'\')">全部</button>'+
+    targets.map(function(t){return '<button type="button" aria-pressed="'+(target===t?'true':'false')+'" onclick="setShoppingListTarget(\''+jsHtmlAttrString(t)+'\')">'+escapeHtml(t)+'</button>';}).join('')+
+    '</div>':'';
+  return '<div class="shopping-list-filter"><div class="shopping-list-search-wrap"><input id="shoppingListSearch" type="search" placeholder="搜尋品項、對象或備註" value="'+escapeHtmlAttr(q)+'" oninput="setShoppingListSearch(this.value)"><button type="button" id="shoppingListSearchClear" class="shopping-search-clear" aria-label="清除搜尋"'+(q?'':' hidden')+' onclick="clearShoppingListSearch()">×</button></div>'+chips+'</div>';
+}
+function renderShoppingDynamicBody(tabItems){
+  var items=shoppingFilteredTabItems(tabItems);
+  var filtering=!!(String(shoppingListFilterState.query||'').trim()||String(shoppingListFilterState.target||'').trim());
+  var countLabel=(shoppingUiState.tab==='pending'?'待買商品':'已買商品')+' · '+(filtering?items.length+' / '+tabItems.length:items.length)+' 項';
+  var groupsHtml=items.length?renderShoppingGroups(items):(filtering?'<div class="empty-state"><strong>找不到符合條件的採買項目</strong><div>試試其他關鍵字或切回「全部」。</div></div>':renderShoppingGroups(items));
+  return '<div class="shopping-list-tools"><strong>'+countLabel+'</strong>'+renderShoppingListSelectionControls(items)+'</div>'+groupsHtml+renderShoppingSelectionToolbar();
+}
+function setShoppingListSearch(value){
+  shoppingListFilterState.query=String(value||'');
+  var clear=document.getElementById('shoppingListSearchClear');
+  if(clear)clear.hidden=!shoppingListFilterState.query;
+  var body=document.getElementById('shoppingListDynamicBody');
+  if(body)body.innerHTML=renderShoppingDynamicBody(shoppingCurrentTabItems());
+}
+function clearShoppingListSearch(){
+  shoppingListFilterState.query='';
+  var input=document.getElementById('shoppingListSearch');
+  if(input){input.value='';input.focus();}
+  var clear=document.getElementById('shoppingListSearchClear');
+  if(clear)clear.hidden=true;
+  var body=document.getElementById('shoppingListDynamicBody');
+  if(body)body.innerHTML=renderShoppingDynamicBody(shoppingCurrentTabItems());
+}
+function setShoppingListTarget(target){
+  shoppingListFilterState.target=String(target||'');
+  renderShoppingListOverlay();
 }
 function renderShoppingListSelectionControls(items){
   if(!items.length)return '';
@@ -6201,16 +5772,20 @@ function renderShoppingListSelectionControls(items){
 function renderShoppingListOverlay(){
   var panel=document.querySelector('#shoppingListOverlay .shopping-list-panel');if(!panel)return;
   closeShoppingItemActions();   // 重繪後原本的觸發按鈕已不存在,浮層必須跟著收掉
-  var items=shoppingCurrentTabItems();
+  var tabItems=shoppingCurrentTabItems();
+  if(shoppingListFilterState.target&&shoppingListTargetsFor(tabItems).indexOf(shoppingListFilterState.target)<0)shoppingListFilterState.target='';
   panel.innerHTML='<header class="shopping-list-head"><h2 id="shoppingListTitle">採買清單</h2><div class="shopping-list-head-actions"><button type="button" class="shopping-add-button" aria-label="新增採買項目" onclick="startShoppingAdd()">＋</button><button type="button" class="settings-close shopping-list-close" aria-label="關閉採買清單" onclick="closeShoppingList()">×</button></div></header>'+
     '<nav class="shopping-list-segment" aria-label="採買狀態"><div class="shopping-list-segment-track"><button type="button" class="'+(shoppingUiState.tab==='pending'?'on':'')+'" aria-pressed="'+(shoppingUiState.tab==='pending'?'true':'false')+'" onclick="setShoppingTab(\'pending\')">待買</button><button type="button" class="'+(shoppingUiState.tab==='done'?'on':'')+'" aria-pressed="'+(shoppingUiState.tab==='done'?'true':'false')+'" onclick="setShoppingTab(\'done\')">已買</button></div></nav>'+
     renderShoppingSplitForm()+
-    '<div class="shopping-list-tools"><strong>'+(shoppingUiState.tab==='pending'?'待買商品':'已買商品')+' · '+items.length+' 項</strong>'+renderShoppingListSelectionControls(items)+'</div>'+
-    renderShoppingGroups(items)+renderShoppingSelectionToolbar();
+    renderShoppingUnlinkedBanner(tabItems)+
+    renderShoppingFilterBar(tabItems)+
+    '<div id="shoppingListDynamicBody">'+renderShoppingDynamicBody(tabItems)+'</div>';
   renderShoppingFormSheet();
 }
 function toggleShoppingPageSelection(){
-  shoppingUiWorkflow.dispatch({type:'toggle-visible-selection',ids:shoppingCurrentTabItems().map(function(item){return item.id;})});
+  var items=shoppingCurrentTabItems();
+  if(typeof shoppingFilteredTabItems==='function')items=shoppingFilteredTabItems(items);
+  shoppingUiWorkflow.dispatch({type:'toggle-visible-selection',ids:items.map(function(item){return item.id;})});
 }
 function toggleShoppingSelectionMode(){shoppingUiWorkflow.dispatch({type:'toggle-selection-mode'});}
 function toggleShoppingSelection(id,selected){
@@ -11620,6 +11195,20 @@ function renderSettingsHealthPage(){
   return header+renderSettingsDataHealth()+'<h3 class="settings-subheading">照片附件</h3>'+renderSettingsStorageBody();
 }
 var APP_RELEASE_NOTES=[
+  {version:'v213',date:'2026-12-08',title:'日常操作手感與換旅程整理',items:[
+    '封存完成後停在完成頁（僅從旅伴邀請連結進來才自動彈出連接頁）；連接新旅程預覽直接列出分帳程式版本與收據辨識狀態。',
+    '今天頁清單點整列即可跳行程；採買清單項目多時提供搜尋與對象篩選，已買頁補上未記帳項目「一次記帳」捷徑。',
+    '記帳表單有輸入內容或收據照片時點 × 會防誤關確認；分帳完整紀錄補 × 清除搜尋鈕；首頁匯率膠囊可直接點去調整匯率。'
+  ]},
+  {version:'v212',date:'2026-12-07',title:'過往旅程更準更好用',items:[
+    '摘要卡與退稅金額全面對齊有效帳目：團體帳不再算入刪除或結算紀錄，總覽／當天花費／個人帳一致扣除實際退稅並標示退稅金額，圓餅圖不再重複出現「其他」。',
+    '採買頁同步顯示團體帳關聯金額；行程頁補上各站與飯店地圖捷徑並等寬對齊時間；筆記頁切換分頁不掉草稿，並顯示當時記下的旅途紀錄。',
+    '過往旅程清單依出發日由新到舊排列，新封存檔改為點開時再下載，切換分頁自動回到頁首。'
+  ]},
+  {version:'v211',date:'2026-12-07',title:'幕後效能與程式整理',items:[
+    '手機捲動事件全面改用不阻塞滑動的監聽方式，頁面上下滑動更流暢。',
+    '移除內嵌重複的資料規格與防錯程式，直接共用已快取的獨立檔案，畫面與功能不變。'
+  ]},
   {version:'v210',date:'2026-12-07',title:'主題與旅途畫面更順眼',items:[
     '「象牙靛」改用靛藍主按鈕不再和刪除紅撞色，主題名稱不再綁定日本地名，設定頁頂端可即時預覽。',
     '今天頁清單時間對齊並加上淡色分隔線；「現在」線加圓點、正在進行的站淡色強調，走路一瞄就懂。',
@@ -11628,19 +11217,6 @@ var APP_RELEASE_NOTES=[
   {version:'v209',date:'2026-12-06',title:'文字更清楚',items:[
     '六個主題的小灰字與橘色字調深一點，全部達到無障礙對比標準（4.5:1）；日期鈕的字也更清楚。',
     '金額改用等寬數字，上下列的位數對齊。'
-  ]},
-  {version:'v208',date:'2026-11-22',title:'今天與行程頁看得出「現在」',items:[
-    '清單模式改看時間：有一條「現在」線，下一站標上「下一站」，前面的站變淡；上方卡片顯示下一站。',
-    '清單模式拿掉「完成」鈕（完成／跳過只留在卡片模式）；下一站多一行交通時間與地圖。',
-    '行程頁打開就捲到現在；今天頁調整過順序，行程頁也照新順序。地圖改成圖示，點整張卡片就能展開。'
-  ]},
-  {version:'v207',date:'2026-11-21',title:'專案整理',items:[
-    '幕後整理：清掉重複的樣式與舊程式，畫面與操作都不變。',
-    '診斷面板不再顯示已過期的「岡山保護期」。'
-  ]},
-  {version:'v206',date:'2026-11-20',title:'分帳列表更精簡',items:[
-    '團體帳列表一行放得下：「哈囉祺付款・4 人分攤」縮成「哈囉祺付・4 人」。',
-    '「已鎖帳」「代記」不在列表標示，點開那筆消費就看得到。'
   ]},
 ];
 function renderAppReleaseNote(note){
@@ -11797,7 +11373,7 @@ function finishTripEnd(saveArchive){
   tripEndStatus(saveArchive?'正在授權、封存並再次驗證帳務…':'正在再次驗證帳務並清除…');
   tripEndInFlight=true;
   var operationId=++tripEndRequestId;
-  return tripFlow().end({saveArchive:saveArchive,isCancelled:function(){return operationId!==tripEndRequestId;}}).then(function(){closeSettings();tripEndInFlight=false;renderInactiveHome();openConnectTrip();},function(error){
+  return tripFlow().end({saveArchive:saveArchive,isCancelled:function(){return operationId!==tripEndRequestId;}}).then(function(){closeSettings();tripEndInFlight=false;renderInactiveHome();if(readPendingJoin())openConnectTrip();},function(error){
     tripEndInFlight=false;
     if(TripLifecycle.readState(localStorage).mode!=='active'){
       closeSettings();renderInactiveHome('本機清理未完成：'+String(error&&error.message||error));
@@ -11874,20 +11450,32 @@ function renderPastTripSummaryLine(archive){
   var md=function(v){var m=/^\d{4}-(\d{2})-(\d{2})/.exec(String(v||''));return m?Number(m[1])+'/'+Number(m[2]):'';};
   return '<div class="past-trip-summary-line"><h2>'+escapeHtml(t.name||'')+'</h2><span>'+escapeHtml(md(t.startDate)+'–'+md(t.endDate))+'</span></div>';
 }
+function pastTripRecordNet(record){
+  var jpy=ledgerAmountValue(record&&record.amountJpy),twd=ledgerAmountValue(record&&record.amountTwd);
+  var refundJpy=record&&record.refundAmount!=null?Math.max(0,Math.min(jpy,ledgerAmountValue(record.refundAmount))):0;
+  var refundTwd=refundJpy&&jpy?Math.round(refundJpy*twd/jpy):0;
+  return {jpy:jpy-refundJpy,twd:twd-refundTwd,refundJpy:refundJpy,refundTwd:refundTwd,rawJpy:jpy,rawTwd:twd};
+}
+function pastTripItemTrip(item){
+  return item&&(item.archive&&item.archive.trip||item.meta)||null;
+}
 function renderPastTripSummary(archive){
   var personal=archive.personal||{};
   var shopping=personal.shoppingItems||[],bought=shopping.filter(function(it){return it&&it.done;}).length;
-  var ledger=personal.personalLedger||[],twd=0;ledger.forEach(function(r){var n=Number(r&&r.amountTwd);if(isFinite(n))twd+=n;});
-  var shared=[];try{shared=parseLedgerSheetCsv(archive.sheets.ledger.csv);}catch(error){}
+  var model=null;try{model=pastTripModel(archive);}catch(error){model=null;}
+  var member=canonicalMemberName(model?model.member:personal.member);
+  var mine=(model?model.personalRecords:(personal.personalLedger||[])).filter(function(r){return r&&(!member||!r.member||canonicalMemberName(r.member)===member);});
+  var twd=0;mine.forEach(function(r){var net=pastTripRecordNet(r);twd+=ledgerRecordMetadata(r).isProxy?net.rawTwd:net.twd;});
+  var groupCount=model?model.groupRecords.filter(function(r){return r&&r.recordType==='expense';}).length:0;
   var stat=function(label,value){return '<div class="past-trip-stat"><small>'+label+'</small><b>'+value+'</b></div>';};
   return '<section class="past-trip-summary"><h2>'+escapeHtml(archive.trip.name)+'</h2>'+
     '<p class="past-trip-summary-range">'+escapeHtml(pastTripRangeText(archive.trip))+'</p>'+
     '<p class="past-trip-summary-meta">封存成員 '+escapeHtml(personal.member||'未選擇')+' · 封存於 '+escapeHtml(pastTripDateText(archive.archivedAt))+'</p>'+
     '<div class="past-trip-stats">'+
-      stat('我的花費',(function(){try{var m=pastTripModel(archive);return m.member?pastTripTwd(m.spend.total.amountTwd):'—';}catch(error){return '—';}})())+
+      stat('我的花費',model&&model.member?pastTripTwd(model.spend.total.amountTwd):'—')+
       stat('採買',shopping.length?bought+' / '+shopping.length+' 項':'0 項')+
-      stat('個人帳',ledger.length+' 筆'+(ledger.length?' · NT$'+Math.round(twd).toLocaleString('en-US'):''))+
-      stat('團體帳',shared.length+' 筆')+
+      stat('個人帳',mine.length+' 筆'+(mine.length?' · '+pastTripTwd(twd):''))+
+      stat('團體帳',groupCount+' 筆')+
     '</div></section>';
 }
 /* ================= v196 過往旅程分頁(Bar 2026-11-17,backlog #64) =================
@@ -11897,7 +11485,7 @@ var PAST_TRIP_TABS=[['overview','總覽'],['trip','行程'],['ledger','帳務'],
 var pastTripModelCache={id:'',model:null};
 function pastTripView(){
   var ui=pastTripsUi;
-  if(!ui.view)ui.view={tab:'overview',day:0,ledger:'group',shop:'bought',editing:'',editDraft:''};
+  if(!ui.view)ui.view={tab:'overview',day:0,ledger:'group',shop:'bought',editing:'',editDraft:'',newDraft:''};
   return ui.view;
 }
 function pastTripModel(archive){
@@ -11929,7 +11517,11 @@ function renderPastTripTabs(){
     return '<button type="button" role="tab" aria-selected="'+(on?'true':'false')+'" onclick="setPastTripTab(\''+tab[0]+'\')">'+tab[1]+'</button>';
   }).join('')+'</div>';
 }
-function setPastTripTab(tab){pastTripView().tab=tab;rerenderOpenSettingsPage();}
+function resetPastTripPanelScroll(){
+  var panel=document.querySelector('#settingsOverlay .settings-panel');
+  if(panel)panel.scrollTop=0;
+}
+function setPastTripTab(tab){pastTripView().tab=tab;rerenderOpenSettingsPage();resetPastTripPanelScroll();}
 function setPastTripDay(index){pastTripView().day=index;rerenderOpenSettingsPage();}
 function setPastTripLedger(track){pastTripView().ledger=track;rerenderOpenSettingsPage();}
 function setPastTripShop(filter){pastTripView().shop=filter;rerenderOpenSettingsPage();}
@@ -11956,7 +11548,11 @@ function pastTripPieSlices(categories){
   var rows=(categories||[]).filter(function(c){return c.totalTwd>0;}).sort(function(a,b){return b.totalTwd-a.totalTwd;});
   var top=rows.slice(0,5),rest=rows.slice(5),other=rest.reduce(function(sum,c){return sum+c.totalTwd;},0);
   var slices=top.map(function(c){return {label:c.category,value:c.totalTwd};});
-  if(other>0)slices.push({label:'其他',value:other});
+  if(other>0){
+    var existing=slices.filter(function(s){return s.label==='其他';})[0];
+    if(existing){existing.value+=other;slices.sort(function(a,b){return b.value-a.value;});}
+    else slices.push({label:'其他',value:other});
+  }
   return slices;
 }
 function renderPastTripDonut(slices,total){
@@ -11976,7 +11572,7 @@ function renderPastTripOverviewPanel(archive,model){
   }).join('');
   var spendBox=model.member?
     '<section class="past-trip-card-box"><h3>我的花費</h3>'+(total>0?
-      '<div class="past-trip-spend">'+renderPastTripDonut(slices,total)+'<div class="past-trip-spend-total"><span>個人 '+pastTripTwd(spend.personal.amountTwd)+'</span><span>團體分攤 '+pastTripTwd(spend.group.amountTwd)+'</span>'+(spend.proxy.count?'<span>不含代購 '+pastTripTwd(spend.proxy.amountTwd)+'</span>':'')+'</div></div><ul class="past-trip-legend">'+legend+'</ul>'
+      '<div class="past-trip-spend">'+renderPastTripDonut(slices,total)+'<div class="past-trip-spend-total"><span>個人 '+pastTripTwd(spend.personal.amountTwd)+'</span><span>團體分攤 '+pastTripTwd(spend.group.amountTwd)+'</span>'+(spend.refund&&spend.refund.count?'<span>已扣退稅 -'+pastTripTwd(spend.refund.amountTwd)+'</span>':'')+(spend.proxy.count?'<span>不含代購 '+pastTripTwd(spend.proxy.amountTwd)+'</span>':'')+'</div></div><ul class="past-trip-legend">'+legend+'</ul>'
       :'<p class="settings-help">這趟沒有記到花費。</p>')+
     '<div class="past-trip-export"><button type="button" class="btn ghost" onclick="exportPastTripLedger()">匯出帳本</button><div id="pastTripExportStatus" class="trip-lifecycle-status" role="status" aria-live="polite"></div></div></section>'
     :'<section class="past-trip-card-box"><h3>我的花費</h3><p class="settings-help">封存時沒有選擇身分，無法計算個人花費。</p></section>';
@@ -11997,7 +11593,8 @@ function pastTripDaySpend(model,key){
   model.personalRecords.forEach(function(record){
     if(!record||canonicalMemberName(record.member)!==member||ledgerRecordMetadata(record).isProxy)return;
     if(ledgerLocalDateKey(record.time)!==key)return;
-    twd+=ledgerAmountValue(record.amountTwd);jpy+=ledgerAmountValue(record.amountJpy);count++;
+    var net=pastTripRecordNet(record);
+    twd+=net.twd;jpy+=net.jpy;count++;
   });
   model.spend.groupItems.forEach(function(item){
     if(ledgerLocalDateKey(item.time)!==key)return;
@@ -12026,6 +11623,11 @@ function pastTripDayHotel(model,day){
   }
   return hotel;
 }
+function pastTripMapLink(query,label){
+  var q=String(query||'').trim();
+  if(!q)return '';
+  return '<a class="past-trip-map" href="'+escapeHtmlAttr(stopMapUrl(q))+'" target="_blank" rel="noopener" aria-label="'+escapeHtmlAttr('在地圖上看：'+(label||q))+'">'+(lineIcon('📍')||'📍')+'</a>';
+}
 function renderPastTripDayPanel(archive,model){
   var view=pastTripView(),days=model.days;
   if(!days.length)return '<p class="settings-help">沒有行程紀錄。</p>';
@@ -12037,12 +11639,16 @@ function renderPastTripDayPanel(archive,model){
   var rows=items.map(function(item){
     var place='';try{var ref=String(item.ref||'').toUpperCase().trim(),p=model.db.places&&model.db.places[ref];place=p&&p.name||'';}catch(error){}
     var leg=item.move?'<div class="past-trip-leg">'+escapeHtml(item.move)+'</div>':'';
-    return leg+'<div class="past-trip-row"><span class="past-trip-time">'+escapeHtml(item.time||'')+'</span><span><b>'+escapeHtml(item.act||place||'')+'</b>'+
-      (place&&place!==item.act?'<small>'+escapeHtml(place)+'</small>':'')+(item.note?'<small>'+escapeHtml(item.note)+'</small>':'')+'</span></div>';
+    var title=item.act||place||'';
+    var mapBtn=pastTripMapLink(place||title,title);
+    return leg+'<div class="past-trip-row"><span class="past-trip-time">'+escapeHtml(item.time||'')+'</span><span><b>'+escapeHtml(title)+'</b>'+
+      (place&&place!==item.act?'<small>'+escapeHtml(place)+'</small>':'')+(item.note?'<small>'+escapeHtml(item.note)+'</small>':'')+'</span>'+mapBtn+'</div>';
   }).join('');
   var spend=pastTripDaySpend(model,entry.key),hotel=pastTripDayHotel(model,day);
-  var foot='<div class="past-trip-dayfoot"><div><small>這天的花費（個人＋團體分攤）</small><b>'+(spend.count?pastTripTwd(spend.twd)+' · '+spend.count+' 筆':'沒有記帳')+'</b></div>'+
-    '<div><small>當晚住宿</small><b>'+(hotel?escapeHtml(hotel.name):'—')+'</b>'+(hotel&&hotel.addr?'<small>'+escapeHtml(hotel.addr)+'</small>':'')+'</div></div>';
+  var hotelCard=hotel?
+    '<div class="past-trip-hotel-head"><div><small>當晚住宿</small><b>'+escapeHtml(hotel.name)+'</b>'+(hotel.addr?'<small>'+escapeHtml(hotel.addr)+'</small>':'')+'</div>'+pastTripMapLink([hotel.name,hotel.addr].filter(Boolean).join(' '),hotel.name)+'</div>'
+    :'<div><small>當晚住宿</small><b>—</b></div>';
+  var foot='<div class="past-trip-dayfoot"><div><small>這天的花費（個人＋團體分攤）</small><b>'+(spend.count?pastTripTwd(spend.twd)+' · '+spend.count+' 筆':'沒有記帳')+'</b></div>'+hotelCard+'</div>';
   return chips+'<div class="past-trip-card-box"><h3>第 '+(view.day+1)+' 天 · '+escapeHtml(day.date||'')+' '+escapeHtml(day.dow||'')+'</h3>'+(rows||'<p class="settings-help">這天沒有行程。</p>')+'</div>'+foot;
 }
 /* ---- 帳務:團體帳(結算結果＋明細)／個人帳(依天分組、每天小計) ---- */
@@ -12064,14 +11670,20 @@ function renderPastTripLedgerPanel(model){
     var mine=model.personalRecords.filter(function(r){return r&&(!member||!r.member||canonicalMemberName(r.member)===member);});
     if(!mine.length)return seg+'<p class="settings-help">沒有個人帳。</p>';
     return seg+pastTripGroupByDate(mine).map(function(group){
-      var subtotal=0,proxy=0;group.records.forEach(function(r){if(ledgerRecordMetadata(r).isProxy)proxy+=ledgerAmountValue(r.amountTwd);else subtotal+=ledgerAmountValue(r.amountTwd);});
+      var subtotal=0,proxy=0,refund=0;
+      group.records.forEach(function(r){
+        var net=pastTripRecordNet(r);
+        if(ledgerRecordMetadata(r).isProxy)proxy+=net.rawTwd;
+        else{subtotal+=net.twd;refund+=net.refundTwd;}
+      });
       /* v197:只有代購的那天直接顯示代購金額,不顯示「小計 NT$0」 */
-      var sums=[];if(subtotal||!proxy)sums.push('小計 '+pastTripTwd(subtotal));if(proxy)sums.push('代購 '+pastTripTwd(proxy));
+      var sums=[];if(subtotal||!proxy)sums.push('小計 '+pastTripTwd(subtotal));if(refund)sums.push('退稅 -'+pastTripTwd(refund));if(proxy)sums.push('代購 '+pastTripTwd(proxy));
       return '<div class="past-trip-subtotal"><span>'+escapeHtml(pastTripDateLabel(group.key))+' · '+group.records.length+' 筆</span><span>'+sums.join(' · ')+'</span></div><div class="past-trip-card-box" style="margin-top:4px">'+group.records.map(function(r){
-        var proxy=ledgerRecordMetadata(r).isProxy;
-        return '<div class="past-trip-row"><span><b>'+escapeHtml(r.detail||r.storeName||r.category||'未命名')+'</b>'+(proxy?'<span class="past-trip-tag">代購'+(r.proxyTarget?' · '+escapeHtml(r.proxyTarget):'')+'</span>':'')+'<small>'+escapeHtml([r.category,r.storeName,r.payMethod].filter(Boolean).join(' · '))+'</small></span><span class="amt">'+pastTripJpy(r.amountJpy)+'<small>'+pastTripTwd(r.amountTwd)+'</small></span></div>';
+        var proxy=ledgerRecordMetadata(r).isProxy,net=pastTripRecordNet(r);
+        var jpyShown=proxy?net.rawJpy:net.jpy,twdShown=proxy?net.rawTwd:net.twd;
+        return '<div class="past-trip-row"><span><b>'+escapeHtml(r.detail||r.storeName||r.category||'未命名')+'</b>'+(proxy?'<span class="past-trip-tag">代購'+(r.proxyTarget?' · '+escapeHtml(r.proxyTarget):'')+'</span>':'')+(!proxy&&net.refundJpy?'<span class="past-trip-tag">退稅 -'+pastTripJpy(net.refundJpy)+'</span>':'')+'<small>'+escapeHtml([r.category,r.storeName,r.payMethod].filter(Boolean).join(' · '))+'</small></span><span class="amt">'+pastTripJpy(jpyShown)+'<small>'+pastTripTwd(twdShown)+'</small></span></div>';
       }).join('')+'</div>';
-    }).join('')+'<p class="settings-help">小計不含代購，代購另外列出。</p>';
+    }).join('')+'<p class="settings-help">小計不含代購，已收到的退稅已從該筆扣除。</p>';
   }
   var records=model.groupRecords.filter(function(r){return r&&r.recordType==='expense';});
   if(!records.length)return seg+'<p class="settings-help">沒有團體帳。</p>';
@@ -12091,7 +11703,7 @@ function renderPastTripLedgerPanel(model){
       return '<div class="past-trip-row"><span><b>'+escapeHtml(r.detail||r.storeName||r.category||'未命名')+'</b><small>'+escapeHtml((r.member||'未知')+' 付 · '+participants.length+' 人分'+(r.category?' · '+r.category:''))+'</small></span><span class="amt">'+pastTripJpy(r.amountJpy)+'<small>'+pastTripTwd(r.amountTwd)+'</small></span></div>';
     }).join('')+'</div>';
   }).join('');
-  return seg+settle+'<div class="past-trip-subtotal" style="margin-top:16px"><span>全團支出 · '+records.length+' 筆</span><span>'+pastTripTwd(total)+'</span></div>'+list+'<p class="settings-help">只列有效的支出；更正前的舊紀錄、刪除與結算紀錄在「總覽 → 進階」。</p>';
+  return seg+settle+'<div class="past-trip-subtotal" style="margin-top:16px"><span>全團支出 · '+records.length+' 筆</span><span>'+pastTripTwd(total)+'</span></div>'+list+'<p class="settings-help">只列有效的支出；更正前的舊紀錄、刪除與結算紀錄可點頁面最底「顯示原始資料」查看。</p>';
 }
 /* ---- 採買:已買／沒買,依店家或站點分組 ---- */
 function pastTripShopGroupLabel(model,item){
@@ -12111,13 +11723,29 @@ function renderPastTripShopPanel(model){
   var seg=pastTripSeg([['bought','已買 '+bought.length],['todo','沒買 '+todo.length]],view.shop,'setPastTripShop','採買狀態');
   var list=view.shop==='todo'?todo:bought;
   if(!list.length)return seg+'<p class="settings-help">'+(view.shop==='todo'?'全部都買到了。':'沒有已買的項目。')+'</p>';
-  var byId={};model.personalRecords.forEach(function(r){if(r&&r.id)byId[r.id]=r;});
+  var personalById={},personalRep={},sharedById={},sharedRep={};
+  model.personalRecords.forEach(function(r){if(!r)return;if(r.id)personalById[r.id]=r;if(r.replacesRecordId)personalRep[r.replacesRecordId]=r;});
+  model.groupRecords.forEach(function(r){if(!r)return;if(r.id)sharedById[r.id]=r;if(r.replacesRecordId)sharedRep[r.replacesRecordId]=r;});
+  function resolveShopLink(link){
+    if(!link||!link.recordId||link.releasedAt)return null;
+    if(link.track==='shared')return sharedById[link.recordId]||sharedRep[link.recordId]||null;
+    return personalById[link.recordId]||personalRep[link.recordId]||sharedById[link.recordId]||sharedRep[link.recordId]||null;
+  }
   var groups={},order=[];
   list.forEach(function(it){var label=pastTripShopGroupLabel(model,it);if(!groups[label]){groups[label]=[];order.push(label);}groups[label].push(it);});
   return seg+order.map(function(label){
     return '<div class="past-trip-card-box"><h3>'+escapeHtml(label)+'</h3>'+groups[label].map(function(it){
-      var allocations=Array.isArray(it.allocations)?it.allocations:[],qty=0,targets=[],amount=0;
-      allocations.forEach(function(a){qty+=Number(a.quantity)||0;if(a.target)targets.push(a.target+(a.quantity?' ×'+a.quantity:''));(a.ledgerLinks||[]).forEach(function(link){var r=byId[link.recordId];if(r)amount+=ledgerAmountValue(r.amountJpy);});});
+      var allocations=Array.isArray(it.allocations)?it.allocations:[],qty=0,targets=[],amount=0,seenRecord={};
+      allocations.forEach(function(a){
+        qty+=Number(a.quantity)||0;
+        if(a.target)targets.push(a.target+(a.quantity?' ×'+a.quantity:''));
+        var links=Array.isArray(a.ledgerLinks)?a.ledgerLinks:[],active=links.length?links[links.length-1]:null;
+        var r=resolveShopLink(active);
+        if(r){
+          var key=(active.track==='shared'?'shared:':'personal:')+String(r.id||active.recordId);
+          if(!seenRecord[key]){seenRecord[key]=true;amount+=ledgerAmountValue(r.amountJpy);}
+        }
+      });
       return '<div class="past-trip-row"><span><b>'+escapeHtml(it.name||'未命名')+'</b><small>'+escapeHtml([qty?qty+' '+(it.unit||''):'',targets.length?'給 '+targets.join('、'):''].filter(Boolean).join(' · '))+'</small></span>'+(amount?'<span class="amt">'+pastTripJpy(amount)+'</span>':'')+'</div>';
     }).join('')+'</div>';
   }).join('');
@@ -12145,9 +11773,17 @@ function renderPastTripNotesPanel(archive){
     if(view.editing===note.root)return '<article class="past-trip-note"><textarea id="pastTripNoteEditText" class="state-box" maxlength="2000" aria-label="修改回顧筆記"'+(busy?' disabled':'')+' oninput="pastTripView().editDraft=this.value">'+escapeHtml(view.editDraft)+'</textarea><div class="past-trip-note-actions"><button type="button" class="btn" onclick="savePastTripNoteEdit()"'+(busy?' disabled':'')+'>儲存修改</button><button type="button" class="btn ghost" onclick="cancelPastTripNoteEdit()"'+(busy?' disabled':'')+'>取消</button></div></article>';
     return '<article class="past-trip-note"><div class="past-trip-note-head"><p>'+escapeHtml(note.text)+'</p><button type="button" class="past-trip-note-edit" aria-label="修改這則回顧筆記" onclick="startPastTripNoteEdit(\''+jsHtmlAttrString(note.root)+'\')"'+(busy?' disabled':'')+'>'+PAST_TRIP_EDIT_ICON+'</button></div><small>'+escapeHtml(meta)+'</small></article>';
   }).join(''):'<p class="settings-help">還沒有回顧筆記。</p>';
+  var draftText=state.noteDraft&&state.noteDraft.archiveId===archive.archiveId&&!state.noteDraft.replaces?state.noteDraft.text:(view.newDraft||'');
+  var travelNotes=(archive.personal&&Array.isArray(archive.personal.travelNotes)?archive.personal.travelNotes:[]).filter(function(n){return n&&String(n.text||'').trim();});
+  var travelSection=travelNotes.length?'<section class="past-trip-block past-trip-travel-notes"><h3>旅途中的紀錄</h3>'+travelNotes.map(function(n){
+    var metaParts=[];
+    if(n.kind)metaParts.push(travelNoteKindLabel(n.kind));
+    if(n.updatedAt||n.createdAt)metaParts.push(pastTripDateText(n.updatedAt||n.createdAt));
+    return '<article class="past-trip-travel-note"><p>'+escapeHtml(n.text)+'</p>'+(metaParts.length?'<small>'+escapeHtml(metaParts.join(' · '))+'</small>':'')+'</article>';
+  }).join('')+'</section>':'';
   return '<section class="past-trip-block"><h3>回顧筆記</h3><div class="past-trip-notes">'+list+'</div>'+
-    '<textarea id="pastTripNoteText" class="state-box" maxlength="2000" placeholder="寫下這趟旅行的回顧…"'+(busy?' disabled':'')+'>'+escapeHtml(state.noteDraft&&state.noteDraft.archiveId===archive.archiveId&&!state.noteDraft.replaces?state.noteDraft.text:'')+'</textarea>'+
-    '<button type="button" class="btn" onclick="addPastTripNote()"'+(busy?' disabled':'')+'>新增回顧筆記</button><div id="pastTripNoteStatus" class="trip-lifecycle-status" role="status"></div></section>';
+    '<textarea id="pastTripNoteText" class="state-box" maxlength="2000" placeholder="寫下這趟旅行的回顧…"'+(busy?' disabled':'')+' oninput="pastTripView().newDraft=this.value">'+escapeHtml(draftText)+'</textarea>'+
+    '<button type="button" class="btn" onclick="addPastTripNote()"'+(busy?' disabled':'')+'>新增回顧筆記</button><div id="pastTripNoteStatus" class="trip-lifecycle-status" role="status"></div></section>'+travelSection;
 }
 function savePastTripNoteEdit(){
   var view=pastTripView(),input=document.getElementById('pastTripNoteEditText');
@@ -12188,8 +11824,8 @@ function exportPastTripLedger(){
 }
 function closePastTrip(){
   pastTripsSelectionId++;
-  pastTripsUi.selected=null;pastTripsUi.notes=[];pastTripsUi.noteDraft=null;pastTripsUi.noteSaving=false;pastTripsUi.notesLoading=false;pastTripsUi.view=null;
-  rerenderOpenSettingsPage();
+  pastTripsUi.selected=null;pastTripsUi.notes=[];pastTripsUi.noteDraft=null;pastTripsUi.noteSaving=false;pastTripsUi.notesLoading=false;pastTripsUi.archiveLoading=false;pastTripsUi.archiveError='';pastTripsUi.view=null;
+  rerenderOpenSettingsPage();resetPastTripPanelScroll();
 }
 function renderPastTripsPage(){
   var state=pastTripsUi,body='';
@@ -12198,19 +11834,32 @@ function renderPastTripsPage(){
   else if(state.status==='loading')body='<p class="settings-help">正在從 Google Drive 讀取過往旅程…</p>';
   else if(state.status==='error')body='<p class="trip-lifecycle-status error" role="alert">'+escapeHtml(state.error||'無法讀取過往旅程')+'</p><button type="button" class="btn" onclick="openPastTrips()">重新登入並重試</button>';
   else if(state.status==='ready'){
-    var sel=state.selected!==null&&state.archives[state.selected]&&state.archives[state.selected].archive?state.archives[state.selected].archive:null;
-    if(sel){
-      /* v196(Bar 2026-11-17 #64):點開一趟旅程 —— 摘要卡下面一排分頁:總覽／行程／帳務／採買／筆記 */
-      /* v202:只留左上一個返回(回到旅程清單);大綠卡只在總覽,其他分頁縮成一行 */
-      body=(pastTripView().tab==='overview'?renderPastTripSummary(sel):renderPastTripSummaryLine(sel))+renderPastTripTabs()+'<div id="pastTripPanel" role="tabpanel">'+renderPastTripPanel(sel)+'</div>'+renderPastTripRaw(sel);
-      return renderPastTripHeader()+'<div class="settings-section">'+body+'</div>';
+    var selectedItem=state.selected!==null?state.archives[state.selected]:null;
+    if(selectedItem){
+      if(state.archiveLoading){
+        var loadingTrip=pastTripItemTrip(selectedItem);
+        body=(loadingTrip&&loadingTrip.name?'<h3 style="margin:0 0 8px">'+escapeHtml(loadingTrip.name)+'</h3>':'')+'<p class="settings-help" role="status">正在從 Google Drive 讀取旅程內容…</p>';
+        return renderPastTripHeader()+'<div class="settings-section">'+body+'</div>';
+      }
+      if(state.archiveError){
+        body='<p class="trip-lifecycle-status error" role="alert">'+escapeHtml(state.archiveError)+'</p><button type="button" class="btn" onclick="selectPastTrip('+state.selected+',false,true)">重試讀取</button>';
+        return renderPastTripHeader()+'<div class="settings-section">'+body+'</div>';
+      }
+      var sel=selectedItem.archive||null;
+      if(sel){
+        /* v196(Bar 2026-11-17 #64):點開一趟旅程 —— 摘要卡下面一排分頁:總覽／行程／帳務／採買／筆記 */
+        /* v202:只留左上一個返回(回到旅程清單);大綠卡只在總覽,其他分頁縮成一行 */
+        body=(pastTripView().tab==='overview'?renderPastTripSummary(sel):renderPastTripSummaryLine(sel))+renderPastTripTabs()+'<div id="pastTripPanel" role="tabpanel">'+renderPastTripPanel(sel)+'</div>'+renderPastTripRaw(sel);
+        return renderPastTripHeader()+'<div class="settings-section">'+body+'</div>';
+      }
     }
     body='<p class="settings-help past-trip-intro">封存內容唯讀，回顧筆記可以新增和修改。</p>';
     if(!state.archives.length)body+='<p class="settings-help">尚無過往旅程。</p>';
     else body+='<div class="trip-lifecycle-actions">'+state.archives.map(function(item,index){
-      return item.error?'<div class="trip-lifecycle-status error">封存 '+escapeHtml(item.name||item.fileId)+' 無法讀取：'+escapeHtml(item.error)+'</div>':
-        '<button type="button" class="past-trip-card" onclick="selectPastTrip('+index+')" aria-label="'+escapeHtmlAttr(item.archive.trip.name+'，'+pastTripRangeText(item.archive.trip))+'">'+
-          '<span><b>'+escapeHtml(item.archive.trip.name)+'</b><span class="past-trip-range">'+escapeHtml(pastTripRangeText(item.archive.trip))+'</span></span><span class="past-trip-chevron" aria-hidden="true">›</span></button>';  /* v197:卡片縮成兩行,封存日期只在點開後的摘要卡 */
+      if(item.error)return '<div class="trip-lifecycle-status error">封存 '+escapeHtml(item.name||item.fileId)+' 無法讀取：'+escapeHtml(item.error)+'</div>';
+      var trip=pastTripItemTrip(item)||{name:item.name||item.fileId,startDate:'',endDate:''};
+      return '<button type="button" class="past-trip-card" onclick="selectPastTrip('+index+')" aria-label="'+escapeHtmlAttr(trip.name+'，'+pastTripRangeText(trip))+'">'+
+          '<span><b>'+escapeHtml(trip.name)+'</b><span class="past-trip-range">'+escapeHtml(pastTripRangeText(trip))+'</span></span><span class="past-trip-chevron" aria-hidden="true">›</span></button>';  /* v197:卡片縮成兩行,封存日期只在點開後的摘要卡 */
     }).join('')+'</div>';
   }else body='<p class="settings-help">按下方按鈕連接自己的 Google 帳號。</p><button type="button" class="btn" onclick="loadPastTrips()">連接 Google Drive</button>';
   return renderSettingsHeader('過往旅程',false)+'<div class="settings-section">'+body+'</div>';
@@ -12396,7 +12045,7 @@ function shareInviteLink(){
 function renderConnectTripWarnings(warnings){
   return warnings&&warnings.length?'<div class="connect-trip-warnings"><b>提醒（不影響連接）</b><ul>'+warnings.map(function(item){return '<li>'+escapeHtml(item)+'</li>';}).join('')+'</ul></div>':'';
 }
-/* v205(#4):預覽多列幣別與選填功能,確認前就看得出漏填什麼 */
+/* v205(#4)/v213(S3):預覽多列幣別、選填功能、分帳程式與收據辨識狀態,確認前就看得出漏填什麼 */
 function renderConnectTripDetails(preview){
   if(!preview||!preview.currency)return '';
   var info=ledgerCurrencyInfo?(function(){try{return ledgerCurrencyInfo(preview.currency);}catch(ignore){return null;}})():null;
@@ -12405,7 +12054,10 @@ function renderConnectTripDetails(preview){
   var settle=preview.settlementCurrency==='TWD'?'台幣':currencyName;
   var opt=preview.optional||{};
   var mark=function(on){return on?'有':'沒有';};
+  var scriptLabel=preview.scriptUpToDate?'最新版（'+preview.scriptVersion+'）':(preview.scriptVersion?'舊版（'+preview.scriptVersion+'）':'舊版');
+  var receiptLabel=preview.receiptRecognition===true?'已啟用':(preview.receiptRecognition===false?'未設定':'需更新分帳程式');
   return '<dl class="connect-trip-facts"><dt>當地幣別</dt><dd>'+escapeHtml(currencyName)+'</dd><dt>匯率</dt><dd>'+escapeHtml(rate)+'</dd><dt>結算幣別</dt><dd>'+escapeHtml(settle)+'</dd>'+
+    '<dt>分帳程式</dt><dd>'+escapeHtml(scriptLabel)+'</dd><dt>收據辨識</dt><dd>'+escapeHtml(receiptLabel)+'</dd>'+
     '<dt>天氣地區</dt><dd>'+mark(opt.weather)+'</dd><dt>行前清單</dt><dd>'+mark(opt.checklist)+'</dd><dt>航班</dt><dd>'+mark(opt.flights)+'</dd></dl>'+
     renderConnectTripWarnings(preview.warnings);
 }
@@ -12451,9 +12103,16 @@ function openPastTrips(){
     pastTripsUi.status='error';pastTripsUi.error=String(error&&error.message||error);rerenderOpenSettingsPage();
   });
 }
+function pastTripSortKey(item){
+  if(!item||item.error)return '';
+  var trip=pastTripItemTrip(item);
+  var start=trip&&trip.startDate?String(trip.startDate):'';
+  var archived=item.archive&&item.archive.archivedAt||item.meta&&item.meta.archivedAt||item.createdTime||'';
+  return start+'|'+archived;
+}
 function loadPastTrips(){
   var requestId=++pastTripsRequestId;
-  pastTripsUi={status:tripDrive().hasSession()?'loading':'authorizing',account:null,archives:[],selected:null,notes:[],noteDraft:null,noteSaving:false,error:''};
+  pastTripsUi={status:tripDrive().hasSession()?'loading':'authorizing',account:null,archives:[],selected:null,notes:[],noteDraft:null,noteSaving:false,archiveLoading:false,archiveError:'',error:''};
   rerenderOpenSettingsPage();
   if(!navigator.onLine){pastTripsUi.status='error';pastTripsUi.error='目前離線，無法讀取過往旅程；連線後請重試。';rerenderOpenSettingsPage();return Promise.resolve();}
   return tripDrive().resume().then(function(account){
@@ -12463,44 +12122,82 @@ function loadPastTrips(){
     return tripDrive().listComplete();
   }).then(function(files){
     if(requestId!==pastTripsRequestId)throw new Error('stale-past-trip-request');
-    return Promise.all(files.map(function(file){return tripDrive().readArchive(file.id).then(function(text){return TripArchive.parseVerified(text);}).then(function(archive){
-      if(archive.archiveId!==file.appProperties.trippilot_archive_id)throw new Error('封存身分與 Drive 標記不一致');
-      return {fileId:file.id,archive:archive};
-    },function(error){return {fileId:file.id,name:file.name,error:pastTripErrorLabel(error)};});}));
+    return Promise.all(files.map(function(file){
+      var props=file&&file.appProperties||{};
+      if(props.trippilot_trip_name&&props.trippilot_start_date){
+        return Promise.resolve({
+          fileId:file.id,name:file.name,archiveId:String(props.trippilot_archive_id||''),
+          createdTime:String(file.createdTime||''),
+          meta:{name:String(props.trippilot_trip_name),startDate:String(props.trippilot_start_date),endDate:String(props.trippilot_end_date||''),archivedAt:String(props.trippilot_archived_at||file.createdTime||'')},
+          archive:null
+        });
+      }
+      return tripDrive().readArchive(file.id).then(function(text){return TripArchive.parseVerified(text);}).then(function(archive){
+        if(archive.archiveId!==props.trippilot_archive_id)throw new Error('封存身分與 Drive 標記不一致');
+        return {fileId:file.id,name:file.name,archiveId:String(props.trippilot_archive_id||''),createdTime:String(file.createdTime||''),archive:archive};
+      },function(error){return {fileId:file.id,name:file.name,error:pastTripErrorLabel(error)};});
+    }));
   }).then(function(archives){
     if(requestId!==pastTripsRequestId)return;
+    archives.sort(function(a,b){
+      if(!!a.error!==!!b.error)return a.error?1:-1;
+      return pastTripSortKey(b).localeCompare(pastTripSortKey(a));
+    });
     pastTripsUi.archives=archives;pastTripsUi.status='ready';rerenderOpenSettingsPage();
   }).catch(function(error){
     if(requestId!==pastTripsRequestId)return;
-    pastTripsUi={status:'error',account:null,archives:[],selected:null,notes:[],noteDraft:null,noteSaving:false,error:pastTripErrorLabel(error)};
+    pastTripsUi={status:'error',account:null,archives:[],selected:null,notes:[],noteDraft:null,noteSaving:false,archiveLoading:false,archiveError:'',error:pastTripErrorLabel(error)};
     rerenderOpenSettingsPage();
   });
 }
 function cancelPastTripLogin(){
   pastTripsRequestId++;
   tripDrive().cancelConnect();
-  pastTripsUi={status:'error',account:null,archives:[],selected:null,notes:[],noteDraft:null,noteSaving:false,error:'Google 登入已取消，可以重新登入'};
+  pastTripsUi={status:'error',account:null,archives:[],selected:null,notes:[],noteDraft:null,noteSaving:false,archiveLoading:false,archiveError:'',error:'Google 登入已取消，可以重新登入'};
   rerenderOpenSettingsPage();
 }
-function selectPastTrip(index,rethrowError){
-  var item=pastTripsUi.archives[index];if(!item||!item.archive)return;
-  if(pastTripsUi.selected===index&&!rethrowError&&!pastTripsUi.notesError)return Promise.resolve();
-  var requestId=pastTripsRequestId;
-  if(pastTripsUi.selected!==index){pastTripsSelectionId++;pastTripsUi.noteDraft=null;pastTripsUi.noteSaving=false;pastTripsUi.view=null;}
+function selectPastTrip(index,rethrowError,forceRetry){
+  var item=pastTripsUi.archives[index];if(!item||item.error)return;
+  if(pastTripsUi.selected===index&&!rethrowError&&!forceRetry&&!pastTripsUi.notesError&&!pastTripsUi.archiveError&&item.archive)return Promise.resolve();
+  var requestId=pastTripsRequestId,isNewSelection=pastTripsUi.selected!==index;
+  if(isNewSelection){pastTripsSelectionId++;pastTripsUi.noteDraft=null;pastTripsUi.noteSaving=false;pastTripsUi.view=null;}
   var selectionId=pastTripsSelectionId;
-  pastTripsUi.selected=index;pastTripsUi.notes=[];pastTripsUi.notesLoading=true;pastTripsUi.notesError=false;rerenderOpenSettingsPage();
-  return tripDrive().listNotes(item.archive.archiveId).then(function(files){
-    if(requestId!==pastTripsRequestId||selectionId!==pastTripsSelectionId||pastTripsUi.selected!==index)return;
-    pastTripsUi.notes=files.map(function(file){var note=JSON.parse(file.content);return {id:String(note.id||''),text:String(note.text||''),createdAt:String(note.createdAt||file.createdTime||''),replaces:String(note.replaces||'')};})
-      .sort(function(a,b){return a.createdAt.localeCompare(b.createdAt);});
-    pastTripsUi.notesLoading=false;
+  pastTripsUi.selected=index;
+  function stillCurrent(){return requestId===pastTripsRequestId&&selectionId===pastTripsSelectionId&&pastTripsUi.selected===index;}
+  function loadNotes(archive){
+    pastTripsUi.notes=[];pastTripsUi.notesLoading=true;pastTripsUi.notesError=false;rerenderOpenSettingsPage();
+    if(isNewSelection)resetPastTripPanelScroll();
+    return tripDrive().listNotes(archive.archiveId).then(function(files){
+      if(!stillCurrent())return;
+      pastTripsUi.notes=files.map(function(file){var note=JSON.parse(file.content);return {id:String(note.id||''),text:String(note.text||''),createdAt:String(note.createdAt||file.createdTime||''),replaces:String(note.replaces||'')};})
+        .sort(function(a,b){return a.createdAt.localeCompare(b.createdAt);});
+      pastTripsUi.notesLoading=false;
+      rerenderOpenSettingsPage();
+    }).catch(function(error){
+      if(requestId!==pastTripsRequestId||selectionId!==pastTripsSelectionId)return;
+      pastTripsUi.notesLoading=false;pastTripsUi.notesError=true;rerenderOpenSettingsPage();
+      var target=document.getElementById('pastTripNoteStatus');if(target)target.textContent='回顧筆記讀取失敗：'+String(error&&error.message||error);
+      if(rethrowError)throw error;
+    });
+  }
+  if(!item.archive){
+    pastTripsUi.archiveLoading=true;pastTripsUi.archiveError='';pastTripsUi.notes=[];pastTripsUi.notesLoading=false;pastTripsUi.notesError=false;
     rerenderOpenSettingsPage();
-  }).catch(function(error){
-    if(requestId!==pastTripsRequestId||selectionId!==pastTripsSelectionId)return;
-    pastTripsUi.notesLoading=false;pastTripsUi.notesError=true;rerenderOpenSettingsPage();
-    var target=document.getElementById('pastTripNoteStatus');if(target)target.textContent='回顧筆記讀取失敗：'+String(error&&error.message||error);
-    if(rethrowError)throw error;
-  });
+    if(isNewSelection)resetPastTripPanelScroll();
+    return tripDrive().readArchive(item.fileId).then(function(text){return TripArchive.parseVerified(text);}).then(function(archive){
+      if(item.archiveId&&archive.archiveId!==item.archiveId)throw new Error('封存身分與 Drive 標記不一致');
+      if(!stillCurrent())return;
+      item.archive=archive;pastTripsUi.archiveLoading=false;
+      return loadNotes(archive);
+    }).catch(function(error){
+      if(requestId!==pastTripsRequestId||selectionId!==pastTripsSelectionId)return;
+      pastTripsUi.archiveLoading=false;pastTripsUi.archiveError=pastTripErrorLabel(error);
+      rerenderOpenSettingsPage();
+      if(rethrowError)throw error;
+    });
+  }
+  pastTripsUi.archiveLoading=false;pastTripsUi.archiveError='';
+  return loadNotes(item.archive);
 }
 function addPastTripNote(edit){
   if(pastTripsUi.noteSaving||pastTripsUi.notesLoading)return Promise.resolve();
@@ -12527,7 +12224,7 @@ function addPastTripNote(edit){
     return selectPastTrip(index,true).then(function(){
       if(!stillCurrent())return;
       if(!pastTripsUi.notes.some(function(saved){return saved.id===note.id&&saved.text===note.text&&saved.createdAt===note.createdAt&&String(saved.replaces||'')===String(note.replaces||'');}))throw new Error('筆記讀回內容不一致');
-      pastTripsUi.noteDraft=null;pastTripsUi.noteSaving=false;rerenderOpenSettingsPage();
+      pastTripsUi.noteDraft=null;pastTripsUi.noteSaving=false;if(!replaces)pastTripView().newDraft='';rerenderOpenSettingsPage();
     });
   }).catch(function(error){
     if(!stillCurrent())return;
@@ -13040,7 +12737,38 @@ function openLedgerCorrectionSheet(recordId){
     correction:{rootId:receipt.rootId,anchorId:receipt.anchorId,owner:receipt.owner,reason:'',preview:null,previewSignature:'',previewKind:''}
   });
 }
-function closeLedgerEntrySheet(restoreBackground){closeLedgerTaxDialog();
+function ledgerDraftHasUnsavedInput(draft){
+  if(!draft)return false;
+  if(Array.isArray(draft.receiptPhotoIds)&&draft.receiptPhotoIds.length)return true;
+  if(draft.sourceShoppingItemId){
+    return !!(String(draft.amount||'').trim()||String(draft.storeName||'').trim());
+  }
+  if(draft.multi&&Array.isArray(draft.items)){
+    var fromShopping=draft.items.some(function(it){return it&&it.sourceShoppingItemId;});
+    if(fromShopping){
+      return !!(String(draft.storeName||'').trim()||String(draft.note||'').trim()||draft.items.some(function(it){return it&&String(it.amount||'').trim();}));
+    }
+    return !!(String(draft.storeName||'').trim()||String(draft.note||'').trim()||draft.items.some(function(it){return it&&(String(it.name||'').trim()||String(it.amount||'').trim());}));
+  }
+  return !!(String(draft.amount||'').trim()||String(draft.detail||'').trim()||String(draft.storeName||'').trim()||String(draft.note||'').trim());
+}
+function closeLedgerCloseConfirm(){
+  var overlay=document.getElementById('ledgerCloseConfirmDialog');
+  if(overlay)overlay.remove();
+}
+function requestCloseLedgerEntrySheet(){
+  var draft=ledgerUiState.draft;
+  if(ledgerUiState.correction||!draft||ledgerUiState.editing||!ledgerDraftHasUnsavedInput(draft)){
+    return closeLedgerEntrySheet();
+  }
+  closeLedgerCloseConfirm();
+  var overlay=document.createElement('div');
+  overlay.id='ledgerCloseConfirmDialog';
+  overlay.className='settings-overlay state-dialog-overlay ledger-duplicate-overlay';
+  overlay.innerHTML='<section class="settings-panel state-dialog-panel ledger-duplicate-panel" role="dialog" aria-modal="true" aria-labelledby="ledgerCloseConfirmTitle"><div class="settings-head"><h2 id="ledgerCloseConfirmTitle">放棄尚未儲存的記帳？</h2></div><p class="settings-help">關閉後，目前輸入的內容與未儲存的收據照片不會保留。</p><div class="settings-actions"><button type="button" class="btn ghost" onclick="closeLedgerCloseConfirm()">繼續編輯</button><button type="button" class="btn danger" onclick="closeLedgerCloseConfirm();closeLedgerEntrySheet()">放棄並關閉</button></div></section>';
+  document.body.appendChild(overlay);
+}
+function closeLedgerEntrySheet(restoreBackground){closeLedgerTaxDialog();closeLedgerCloseConfirm();
   removeLedgerReceiptDialog();
   var autoCompleted=shoppingLedgerAutoCompleted.ids.length&&shoppingLedgerAutoCompleted.sessionId===String(ledgerUiState.entrySessionId||'');
   if(ledgerUiState.correction){
@@ -14180,7 +13908,7 @@ function renderLedgerEntrySheet(){
   var cancel='',multiTotal=draft.multi?'<output class="ledger-bill-preview ledger-multi-total" id="ledgerBillPreview" hidden></output>':'';
   var voidButton=correction&&!(correctionKind==='void'&&correction.preview)?'<button type="button" class="btn ghost ledger-correction-void" onclick="saveLedgerCorrection(true)">整張收據作廢</button>':'';
   var standaloneDisclosures=draft.multi?renderLedgerTaxDisclosure(draft)+renderLedgerDetailsDisclosure(draft):'';
-  overlay.innerHTML='<section class="ledger-sheet '+(draft.multi?'ledger-multi-entry ':'')+(correction?'ledger-correction-entry':'')+'" role="dialog" aria-modal="true" aria-labelledby="ledgerEntryTitle"><div class="ledger-sheet-head"><h2 id="ledgerEntryTitle">'+title+'</h2><button class="settings-close" aria-label="關閉" onclick="closeLedgerEntrySheet()">×</button></div><div class="ledger-entry-heading-row ledger-entry-divider">'+renderLedgerEntryMemberLine(draft,correction,editing)+(correction?'':'<label class="toggle-row ledger-sheet-toggle" for="ledgerMulti"><span>多品項</span><input id="ledgerMulti" type="checkbox" '+(draft.multi?'checked':'')+' onchange="setLedgerDraftMulti(this.checked)"></label>')+'</div>'+renderLedgerReceiptCard(draft)+renderLedgerEntrySegments(draft)+fields+standaloneDisclosures+(correction?ledgerCorrectionForm():'')+'<div class="ledger-sheet-actions">'+multiTotal+'<button id="ledgerSave" class="btn cta" onclick="'+saveAction+'">'+saveLabel+'</button>'+voidButton+saveAnother+cancel+'</div></section>';
+  overlay.innerHTML='<section class="ledger-sheet '+(draft.multi?'ledger-multi-entry ':'')+(correction?'ledger-correction-entry':'')+'" role="dialog" aria-modal="true" aria-labelledby="ledgerEntryTitle"><div class="ledger-sheet-head"><h2 id="ledgerEntryTitle">'+title+'</h2><button class="settings-close" aria-label="關閉" onclick="requestCloseLedgerEntrySheet()">×</button></div><div class="ledger-entry-heading-row ledger-entry-divider">'+renderLedgerEntryMemberLine(draft,correction,editing)+(correction?'':'<label class="toggle-row ledger-sheet-toggle" for="ledgerMulti"><span>多品項</span><input id="ledgerMulti" type="checkbox" '+(draft.multi?'checked':'')+' onchange="setLedgerDraftMulti(this.checked)"></label>')+'</div>'+renderLedgerReceiptCard(draft)+renderLedgerEntrySegments(draft)+fields+standaloneDisclosures+(correction?ledgerCorrectionForm():'')+'<div class="ledger-sheet-actions">'+multiTotal+'<button id="ledgerSave" class="btn cta" onclick="'+saveAction+'">'+saveLabel+'</button>'+voidButton+saveAnother+cancel+'</div></section>';
   if(draft.multi)updateLedgerMultiPreview();else updateLedgerConversionPreview();
   hydrateLedgerReceiptImages(overlay);
   syncLedgerReceiptDialog();
@@ -14643,7 +14371,7 @@ function openLedgerRecordActions(id,event,isBatch){
 }
 document.addEventListener('click',function(event){var popover=document.getElementById('ledgerRecordActionPopover');if(popover&&!popover.contains(event.target))closeLedgerRecordActions();});
 document.addEventListener('keydown',function(event){if(event.key==='Escape')closeLedgerRecordActions();});
-window.addEventListener('scroll',closeLedgerRecordActions,true);window.addEventListener('resize',closeLedgerRecordActions);
+window.addEventListener('scroll',closeLedgerRecordActions,{capture:true,passive:true});window.addEventListener('resize',closeLedgerRecordActions);
 function ledgerSettlementCurrency(){
   try{return currentLedgerSettings().defaultCurrency;}catch(ignore){return 'JPY';}
 }
@@ -15363,7 +15091,20 @@ function renderLedgerHistoryResults(){
   var clear=document.getElementById('ledgerHistoryClearFilters'),toolbar=document.getElementById('ledgerSelectionToolbarHost');
   if(badge){badge.textContent=String(count);badge.hidden=!count;}if(button)button.classList.toggle('on',count>0);if(clear)clear.hidden=!count;if(toolbar)toolbar.innerHTML=renderLedgerSelectionToolbar();
 }
-function setLedgerHistorySearch(value){ledgerUiWorkflow.dispatch({type:'set-history-search',value:value});}
+function setLedgerHistorySearch(value){
+  ledgerUiWorkflow.dispatch({type:'set-history-search',value:value});
+  var clear=document.getElementById('ledgerHistorySearchClear');
+  if(clear)clear.hidden=!String(value||'');
+}
+function clearLedgerHistorySearch(){
+  var input=document.getElementById('ledgerHistorySearch');
+  if(input){input.value='';input.focus();}
+  setLedgerHistorySearch('');
+}
+function openLedgerStatusPill(){
+  if(ledgerUiState.track==='shared'&&ledgerRepository.pendingCount()>0)return openLedgerSyncPanel();
+  openSettings('ledger');
+}
 function updateLedgerHistoryPillState(handler,selected){document.querySelectorAll('[data-history-filter="'+handler+'"]').forEach(function(button){var value=button.getAttribute('data-history-value'),on=Array.isArray(selected)?selected.indexOf(value)>=0:selected===value;button.classList.toggle('on',on);button.setAttribute('aria-pressed',on?'true':'false');});}
 function toggleLedgerHistorySelection(field,value,handler){var outcome=ledgerUiWorkflow.dispatch({type:'toggle-history-choice',field:field,value:value});if(outcome.changed)updateLedgerHistoryPillState(handler,outcome.state[field]);}
 function setLedgerHistoryCategory(value){toggleLedgerHistorySelection('historyCategories',value,'setLedgerHistoryCategory');}
@@ -15415,7 +15156,7 @@ function renderLedgerFullHistory(records,shared,currency){
   var visible=ledgerHistoryFilteredRecords(records),categories=ledgerCategoryStore.all(),payments=ledgerPayMethodStore.all();
   var proxyFilter=shared?'':'<div class="ledger-history-filter-group"><span class="ledger-sheet-label">代購</span><div class="ledger-segment">'+ledgerHistoryPills([['all','全部'],['proxy','代購'],['non-proxy','非代購']],ledgerUiState.historyProxy,'setLedgerHistoryProxy')+'</div></div>';
   var active=ledgerHistoryActiveFilterCount(),filterPanel='<div class="ledger-history-filter-panel" id="ledgerHistoryFilterPanel" '+(ledgerUiState.historyFiltersOpen?'':'hidden')+'><div class="ledger-history-filter-panel-head"><strong>篩選條件</strong><button type="button" class="ledger-history-clear" id="ledgerHistoryClearFilters" '+(active?'':'hidden')+' onclick="clearLedgerHistoryFilters()">清除篩選</button></div><div class="ledger-history-filter-group ledger-entry-divider"><span class="ledger-sheet-label">類別</span><div class="ledger-sheet-choice-grid ledger-history-compact-options">'+ledgerHistoryPills(categories,ledgerUiState.historyCategories,'setLedgerHistoryCategory')+'</div></div><div class="ledger-history-filter-group ledger-entry-divider"><span class="ledger-sheet-label">支付方式</span><div class="ledger-sheet-choice-grid ledger-history-compact-options">'+ledgerHistoryPills(payments,ledgerUiState.historyPayMethods,'setLedgerHistoryPayMethod')+'</div></div>'+proxyFilter+(tripTaxSettings().taxFree?'<div class="ledger-history-filter-group"><span class="ledger-sheet-label">可退稅</span><div class="ledger-segment">'+ledgerHistoryPills([['all','全部'],['tax-exempt','可退稅'],['non-tax-exempt','不可退稅']],ledgerUiState.historyTaxExempt,'setLedgerHistoryTaxExempt')+'</div></div>':'')+'</div>';
-  var controls='<div class="ledger-history-controls"><div class="ledger-history-search-row"><input class="ledger-sheet-input" id="ledgerHistorySearch" type="search" value="'+escapeHtml(ledgerUiState.historyQuery)+'" placeholder="搜尋品名、店名或備註" oninput="setLedgerHistorySearch(this.value)"><button type="button" class="ledger-history-filter-btn '+(active?'on':'')+'" id="ledgerHistoryFilterButton" aria-expanded="'+(ledgerUiState.historyFiltersOpen?'true':'false')+'" onclick="toggleLedgerHistoryFilters()">⌁ 篩選<span class="ledger-filter-badge" id="ledgerHistoryFilterBadge" '+(active?'':'hidden')+'>'+active+'</span></button></div>'+filterPanel+'<div class="ledger-segment"><button class="ledger-segment-btn '+(ledgerUiState.historyGrouping==='date'?'on':'')+'" data-history-group="date" onclick="setLedgerHistoryGrouping(\'date\')">按日期</button><button class="ledger-segment-btn '+(ledgerUiState.historyGrouping==='category'?'on':'')+'" data-history-group="category" onclick="setLedgerHistoryGrouping(\'category\')">按類別</button></div><div class="ledger-history-summary" id="ledgerHistorySummary">'+escapeHtml(ledgerHistorySummary(visible))+'</div></div>';
+  var controls='<div class="ledger-history-controls"><div class="ledger-history-search-row"><div class="ledger-history-search-wrap"><input class="ledger-sheet-input" id="ledgerHistorySearch" type="search" value="'+escapeHtml(ledgerUiState.historyQuery)+'" placeholder="搜尋品名、店名或備註" oninput="setLedgerHistorySearch(this.value)"><button type="button" id="ledgerHistorySearchClear" class="ledger-search-clear" aria-label="清除搜尋"'+(ledgerUiState.historyQuery?'':' hidden')+' onclick="clearLedgerHistorySearch()">×</button></div><button type="button" class="ledger-history-filter-btn '+(active?'on':'')+'" id="ledgerHistoryFilterButton" aria-expanded="'+(ledgerUiState.historyFiltersOpen?'true':'false')+'" onclick="toggleLedgerHistoryFilters()">⌁ 篩選<span class="ledger-filter-badge" id="ledgerHistoryFilterBadge" '+(active?'':'hidden')+'>'+active+'</span></button></div>'+filterPanel+'<div class="ledger-segment"><button class="ledger-segment-btn '+(ledgerUiState.historyGrouping==='date'?'on':'')+'" data-history-group="date" onclick="setLedgerHistoryGrouping(\'date\')">按日期</button><button class="ledger-segment-btn '+(ledgerUiState.historyGrouping==='category'?'on':'')+'" data-history-group="category" onclick="setLedgerHistoryGrouping(\'category\')">按類別</button></div><div class="ledger-history-summary" id="ledgerHistorySummary">'+escapeHtml(ledgerHistorySummary(visible))+'</div></div>';
   var selectionActions=ledgerUiState.selectionMode?'<button class="ledger-view-all" onclick="toggleLedgerSelectAll()">全選</button><button class="ledger-view-all" onclick="cancelLedgerSelectionMode()">取消</button>':'<button class="ledger-view-all" onclick="enterLedgerSelectionMode()">選取</button>';
   return '<div class="ledger-history"><div class="ledger-history-head"><button class="ledger-history-back" aria-label="返回分帳首頁" onclick="closeLedgerFullList()">←</button><h2>'+(shared?'團體':'個人')+'完整紀錄</h2><div class="ledger-history-head-actions">'+selectionActions+'</div></div>'+controls+'<div class="ledger-recent-list" id="ledgerHistoryResults">'+renderLedgerHistoryGrouped(visible,shared,currency)+'</div>'+(shared?renderLedgerCorrectionArchive():'')+'</div>';
 }
@@ -15484,7 +15225,7 @@ function renderSplit(){
     renderLedgerRefundSummaryRow(chevron);
   var selectionButton=hasRecords?'<button class="ledger-view-all" onclick="'+(ledgerUiState.selectionMode?'cancelLedgerSelectionMode()':'enterLedgerSelectionMode()')+'">'+(ledgerUiState.selectionMode?'取消':'選取')+'</button>':'';
   view.innerHTML=testWarning+'<div class="ledger-dashboard '+(shared?'ledger-shared-dashboard':'')+'">'+
-    '<section class="ledger-summary-card"><div class="ledger-track-grid" role="group" aria-label="記帳模式"><button class="ledger-track-btn '+(!shared?'on':'')+'" aria-pressed="'+(!shared?'true':'false')+'" onclick="setLedgerTrack(\'personal\')">個人</button><button class="ledger-track-btn '+(shared?'on':'')+'" aria-pressed="'+(shared?'true':'false')+'" onclick="setLedgerTrack(\'shared\')">團體</button></div><div class="ledger-summary-meta"><button id="ledgerPendingStatus" class="ledger-status-pill ledger-summary-rate '+(pending?'pending':'')+'" '+(pending?'':'disabled')+' onclick="openLedgerSyncPanel()">'+escapeHtml(status)+'</button><button type="button" class="ledger-summary-info" aria-label="記帳說明" onclick="openLedgerSummaryInfo()">ⓘ</button></div><div class="ledger-summary-count"><span>'+escapeHtml(presentation.todayLabel)+'</span>'+summaryNote+'</div><button class="ledger-summary-amount" onclick="toggleLedgerDisplayCurrency()" aria-label="切換今日與旅程累計顯示幣別"><strong>'+escapeHtml(presentation.todayPrimary)+'</strong><span>≈ '+escapeHtml(presentation.todaySecondary)+'</span></button>'+summaryFooter+'</section>'+
+    '<section class="ledger-summary-card"><div class="ledger-track-grid" role="group" aria-label="記帳模式"><button class="ledger-track-btn '+(!shared?'on':'')+'" aria-pressed="'+(!shared?'true':'false')+'" onclick="setLedgerTrack(\'personal\')">個人</button><button class="ledger-track-btn '+(shared?'on':'')+'" aria-pressed="'+(shared?'true':'false')+'" onclick="setLedgerTrack(\'shared\')">團體</button></div><div class="ledger-summary-meta"><button id="ledgerPendingStatus" class="ledger-status-pill ledger-summary-rate '+(pending?'pending':'')+'" aria-label="'+(pending?'查看待同步紀錄':'調整匯率設定')+'" onclick="openLedgerStatusPill()">'+escapeHtml(status)+'</button><button type="button" class="ledger-summary-info" aria-label="記帳說明" onclick="openLedgerSummaryInfo()">ⓘ</button></div><div class="ledger-summary-count"><span>'+escapeHtml(presentation.todayLabel)+'</span>'+summaryNote+'</div><button class="ledger-summary-amount" onclick="toggleLedgerDisplayCurrency()" aria-label="切換今日與旅程累計顯示幣別"><strong>'+escapeHtml(presentation.todayPrimary)+'</strong><span>≈ '+escapeHtml(presentation.todaySecondary)+'</span></button>'+summaryFooter+'</section>'+
     settlementCard+
     '<section class="ledger-recent-section">'+renderLedgerRecentHeading(selectionButton,hasRecords)+recentSummary+'<div class="ledger-recent-list">'+recentMarkup+'</div></section></div>'+renderLedgerSelectionToolbar()+'<button class="ledger-fab" aria-label="新增消費" onclick="openLedgerQuickEntryFromFab()">＋</button>';
 }
@@ -15705,7 +15446,7 @@ startSyncRelativeClock();
 }
 window.addEventListener('scroll',function(){
   document.getElementById('totop').classList.toggle('show',window.scrollY>400);
-});
+},{passive:true});
 /* Trip end has only a final-day midnight deadline, not polling or progress writes.
    Resume checks it before weather, without repainting an ongoing trip. */
 document.addEventListener('visibilitychange',revalidateHomeTripEnd);

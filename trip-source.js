@@ -292,8 +292,12 @@
             }
             prepared.snapshot.sourceKey='sheet:'+tripId;
             var preview=previewOf(prepared.db,cfg);
+            var scriptVer=info?text(info.scriptVersion):'';
             preview.currency=local;preview.exchangeRate=rateText;preview.settlementCurrency=currency||local;
             preview.optional=optional;preview.warnings=warnings;
+            preview.scriptVersion=scriptVer;
+            preview.scriptUpToDate=!!(scriptVer&&scriptVer>=SCRIPT_VERSION_REQUIRED);
+            preview.receiptRecognition=info&&typeof info.receiptRecognition==='boolean'?info.receiptRecognition:null;
             return {
               pubId:parsed.pubId,tripId:tripId,ledgerEndpoint:endpoint,tripName:text(cfg.tripname),startDate:start,endDate:end,
               snapshot:prepared.snapshot,preview:preview,tabs:tabs||null
