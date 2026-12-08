@@ -159,10 +159,16 @@ function expectCode(promise,code,label){
   const candidate=await h.flow.inspect('https://docs.google.com/spreadsheets/d/e/'+PUB+'/pubhtml');
   assert.deepStrictEqual(h.calls.download,[TripSource.pubBaseFor(PUB)]);
   assert.deepStrictEqual(h.calls.info,[ENDPOINT]);
-  /* v205:預覽多列幣別、匯率、結算幣別與選填分頁;舊版 Apps Script(沒回報版本)會出一條提醒 */
+  /* v205/v213:預覽多列幣別、匯率、結算幣別、選填分頁與分帳程式／收據辨識狀態;舊版 Apps Script(沒回報版本)會出一條提醒 */
   assert.deepStrictEqual(JSON.parse(JSON.stringify(candidate.preview)),{tripName:'九州五日',startDate:'2027-03-01',endDate:'2027-03-05',dayCount:2,stopCount:3,days:[{date:'03/01',count:2},{date:'03/02',count:1}],members:['Bar'],
     currency:'JPY',exchangeRate:'0.21',settlementCurrency:'JPY',optional:{weather:false,checklist:false,flights:false},
+    scriptVersion:'',scriptUpToDate:false,receiptRecognition:null,
     warnings:['Apps Script 是舊版：請貼上最新的 ledger-sync.gs，再到「部署 → 管理部署作業」更新成新版本']});
+  const readyCandidate=await harness({info:function(){return Promise.resolve({ok:true,tripId:'kyushu-2027',ledgerHeaderOk:true,scriptVersion:'2026-11-19',receiptRecognition:true});}}).flow.inspect(PUB);
+  assert.strictEqual(readyCandidate.preview.scriptVersion,'2026-11-19');
+  assert.strictEqual(readyCandidate.preview.scriptUpToDate,true);
+  assert.strictEqual(readyCandidate.preview.receiptRecognition,true);
+  assert.deepStrictEqual(readyCandidate.preview.warnings,[]);
   assert.strictEqual(h.storage.getItem(TripSource.SOURCE_KEY),null,'inspect never writes');
   assert.strictEqual(TripLifecycle.readState(h.storage).mode,'complete');
   const result=await h.flow.commit(candidate);

@@ -129,6 +129,9 @@ test('L3 the entry form stays open on a background tap or Escape and keeps the d
   await expect(page.locator('#ledgerEntrySheet .ledger-sheet')).toBeVisible();
   await expect(page.locator('#ledgerAmount')).toHaveValue('4800');
   await page.locator('#ledgerEntrySheet .settings-close').click();
+  /* v213(L1): 已輸入金額時點 × 先跳防誤關確認，按「放棄並關閉」才關閉 */
+  await expect(page.locator('#ledgerCloseConfirmDialog')).toBeVisible();
+  await page.getByRole('button',{name:'放棄並關閉'}).click();
   await expect(page.locator('#ledgerEntrySheet')).toHaveCount(0);
 });
 

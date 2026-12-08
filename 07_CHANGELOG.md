@@ -1,6 +1,19 @@
 # 07 版本紀錄
 
-## 2026-12-07 — v212 過往旅程優化（P1–P9）
+## 2026-12-08 — v213 日常操作手感與換旅程整理（S1/S3/T1/M1/M2/L1–L3）
+
+- **來源**:Bar 2026-12-08 檢視換旅程流程與各頁面操作邏輯後核准執行 `S1 + S3 + T1 + M1 + M2 + L1 + L2 + L3`（`S2` 暫緩、`S4` 維持已封存手機自動隔離、實體 `builtin-snapshot.js` 等全員換完仙台再移除）。
+- **S1 封存完成不強制蓋頁**:`finishTripEnd()` 改為僅在帶有旅伴邀請連結（`readPendingJoin()`）時自動開啟「連接新旅程」，否則停在封存完成首頁讓使用者明確看到封存成功與「過往旅程」入口。
+- **S3 連接預覽補分帳程式與收據辨識狀態**:`trip-source.js` 將既有 `info.scriptVersion`／`receiptRecognition` 透出至 `preview`，`renderConnectTripDetails()` 同步列出「分帳程式」與「收據辨識」狀態，不增加網路請求。
+- **T1 今天頁清單全列可點擊**:`.today-list-row` 點擊時間或空白處也能直接跳行程頁（左側 `≡` 拖拉把手與地圖連結獨立不受影響）。
+- **M1 採買清單搜尋與對象篩選**:項目 ≥ 6 項時顯示搜尋欄（原地更新不掉輸入焦點）與對象快速篩選 chip；關頁或切頁自動重設。
+- **M2 已買未記帳批次捷徑**:「已買」分頁若有未關聯帳務的項目，頂端顯示「還有 N 項已買尚未記帳 → 一次記帳」，複用 `openShoppingMultiLedgerEntry()` 開啟多品項記帳。
+- **L1 記帳表單防誤關**:新增記帳表單若已填金額／品項／店名／備註或附上收據照片，點 `×` 跳出確認對話框（空白表單照舊直接關閉）。
+- **L2 分帳完整紀錄清除搜尋鈕**:`#ledgerHistorySearch` 補上 `×` 一鍵清除鈕，對齊購物頁搜尋手感。
+- **L3 首頁匯率膠囊直達設定**:無待同步紀錄時點擊分帳首頁匯率膠囊直接開啟「設定 → 帳務」調整匯率（有待同步時維持開啟待同步面板）。
+- **整理**:刪除 `shell/v210`，保留 `shell/v211–v213`；發布說明保留 `v209–v213`；新增 `tests/browser/ux-v213.spec.js` 並補齊 `tests/trip-source.test.js`。
+
+## 2026-12-07 — v212 過往旅程優化（P1–P9，已上線 main，tag `production-v212`）
 
 - **來源**:Bar 2026-12-07 詢問旅程封存後點開過往旅程的可優化項目，確認採用全數 9 項（P1–P9）。
 - **P1 摘要卡統計對齊**:`renderPastTripSummary()` 改用 `pastTripModel(archive)` 計算，團體帳只算有效正式支出（排除刪除／結算／身分註冊／`[TEST]`），個人帳改依封存成員篩選並扣實際退稅。
@@ -13,6 +26,7 @@
 - **P8 行程頁地圖捷徑與等寬時間**:`.past-trip-time` 補 `tabular-nums`，各站與當晚住宿卡片補上 Google Maps 圖示捷徑（相容繪本主題）。
 - **P9 切頁自動捲回頂端**:切換過往旅程分頁／進入或退出旅程時自動將 `.settings-panel` 捲回頁首。
 - **整理**:刪除 `shell/v209`，保留 `shell/v210–v212`；發布說明保留 `v208–v212`；新增 `tests/browser/past-trips-v212.spec.js` 與 `tests/trip-drive.test.js` metadata 測試。
+- **線上核對與 tag**:PR [#227](https://github.com/nick80912-dev/ai-native-projects/pull/227)（`1849f53`）與 Release PR [#228](https://github.com/nick80912-dev/ai-native-projects/pull/228)（`main` `ab8616d`）全綠合併；正式站 `sw.js` 為 `v212`、`shell/v212/index.html`／`trip-drive.js` SHA-256 與 `origin/main` 一致，`v210–v212` 為 200、`v209` 為 404；`production-tags` workflow 建立 `production-v212` → `ab8616d`。
 
 ## 2026-12-07 — v211 捲動更順與移除內嵌重複程式（Tier 2：A3 + B2，已上線 main，tag `production-v211`）
 
