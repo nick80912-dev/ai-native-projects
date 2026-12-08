@@ -1,6 +1,13 @@
 # 07 版本紀錄
 
-## 2026-12-08 — v214 封存旅程儀表板與分頁全面升級（D1–D4 / A1–A6 / N1–N2）
+## 2026-12-08 — v215 過往旅程防自動退出與行程時間無感更新
+
+- **來源**:Bar 2026-12-08 回報在已封存狀態檢視過往旅程一段時間後會自動退出，並確認進行中旅程不因背景重繪干擾閱讀與操作。
+- **修正已封存狀態自動退出**:`tickClockNowLine()` 加入 `TripLifecycle.readState(localStorage).mode !== 'active'` 守衛，不再於已封存狀態每分鐘觸發 `renderToday()` → `renderInactiveHome()` 關閉設定頁與中斷 Google Drive；`pageshow` 監聽器在畫面已是 `trip-inactive` 時略過重複呼叫 `renderInactiveHome()`，切去開地圖再回 App 也不會退出過往旅程。
+- **進行中旅程無感更新「現在」線**:`clockNowLineHtml()` 記錄 `data-line-at`；同一站段內每分鐘跳字改為原地只更新 `span.textContent`（不重建整個 `#view-today`／`#view-trip` DOM、不中斷選字／長按／捲動），僅跨站時才重繪；並新增 `hasBlockingOverlay()`，開啟設定／採買／記帳／診斷等彈窗時略過背景重繪。
+- **整理**:刪除 `shell/v212`，保留 `shell/v213–v215`；發布說明保留 `v211–v215`；新增 `tests/browser/past-trips-stay-open-v215.spec.js`。
+
+## 2026-12-08 — v214 封存旅程儀表板與分頁全面升級（D1–D4 / A1–A6 / N1–N2，已上線 main，tag `production-v214`）
 
 - **來源**:Bar 2026-12-08 檢視封存旅程儀表板與各分頁 UI/UX，審閱互動 Mockup 後核准全數 12 項（`D1–D4`、`A1–A6`、`N1–N2`）。
 - **D1 Hero 摘要格口徑對齊**:`renderPastTripSummary()` 四格改為統一兩行結構並可點擊跳轉；「個人帳」排除代購與下方圓餅圖口徑一致（副標註明筆數與代購筆數），「團體帳」補上我的分攤金額與參與筆數。
@@ -13,6 +20,7 @@
 - **A6 筆記頁升級**:既有筆記顯示 `建立日期 · 已修改 YYYY/MM/DD`；已有筆記且無草稿時預設收合新增輸入框（改以「＋ 新增回顧筆記」展開）。
 - **N1–N2 導覽與框架**:5 分頁列（與非總覽頁簡稱列）改為 `.past-trip-sticky` 捲動置頂；「顯示原始資料」收斂至僅於總覽頁最底出現。
 - **整理**:刪除 `shell/v211`，保留 `shell/v212–v214`；發布說明保留 `v210–v214`；新增 `tests/browser/past-trips-v214.spec.js` 並對齊 `past-trips*.spec.js`。
+- **線上核對與 tag**:PR [#231](https://github.com/nick80912-dev/ai-native-projects/pull/231)（`c9e2a7f`）與 Release PR [#232](https://github.com/nick80912-dev/ai-native-projects/pull/232)（`main` `cfa4904`）全綠合併；正式站 `sw.js` 為 `v214`、`shell/v214/index.html` SHA-256 與 `origin/main` 一致，`v212–v214` 為 200、`v211` 為 404；`production-tags` workflow 建立 `production-v214` → `cfa4904`。
 
 ## 2026-12-08 — v213 日常操作手感與換旅程整理（S1/S3/T1/M1/M2/L1–L3，已上線 main，tag `production-v213`）
 
