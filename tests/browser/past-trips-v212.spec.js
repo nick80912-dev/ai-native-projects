@@ -138,9 +138,10 @@ test('v212 P1-P5 & P7-P9: summary accuracy, refund consistency, pie merge, shop 
   await page.locator('.past-trip-card').first().click();
   await expect(page.locator('.past-trip-summary')).toBeVisible();
 
-  /* P1: 團體帳只算有效 2 筆（不含刪除／結算／註冊／TEST）；個人帳只算 Bar 的 6 筆扣退稅後 NT$4,600 */
+  /* P1 + v214 D1: 團體帳只算有效 2 筆（不含刪除／結算／註冊／TEST）；個人帳只算 Bar 的 6 筆扣退稅後 NT$4,600 */
   const stats=page.locator('.past-trip-summary .past-trip-stat');
-  await expect(stats.nth(2)).toContainText('6 筆 · NT$4,600');
+  await expect(stats.nth(2)).toContainText('NT$4,600');
+  await expect(stats.nth(2)).toContainText('6 筆');
   await expect(stats.nth(3)).toContainText('2 筆');
 
   /* P2: 總覽顯示已扣退稅 -NT$200，個人 = 4,600，團體分攤 = 1,000+600 = 1,600，總計 = 6,200 */
@@ -183,19 +184,20 @@ test('v212 P1-P5 & P7-P9: summary accuracy, refund consistency, pie merge, shop 
   await expect(page.locator('#pastTripPanel')).toContainText('團體伴手禮盒');
   await expect(page.locator('#pastTripPanel')).toContainText('¥6,000');
 
-  /* P7: 筆記頁草稿跨分頁保留、送出後清空；旅途中的紀錄唯讀呈現 */
+  /* P7 + v214 A6: 筆記頁已有筆記時預設收合新增框，展開後草稿跨分頁保留、送出後收合清空；旅途中的紀錄唯讀呈現 */
   await page.getByRole('tab',{name:'筆記'}).click();
   await expect(page.locator('.past-trip-note')).toHaveCount(1);
   await expect(page.locator('.past-trip-travel-note')).toHaveCount(2);
   await expect(page.locator('.past-trip-travel-notes')).toContainText('倉敷美觀地區早上九點前拍照最好看');
   await expect(page.locator('.past-trip-travel-notes')).toContainText('優化建議');
   await expect(page.locator('.past-trip-travel-notes')).toContainText('異常');
+  await page.getByRole('button',{name:'＋ 新增回顧筆記'}).click();
   await page.locator('#pastTripNoteText').fill('還想再去一次直島');
   await page.getByRole('tab',{name:'總覽'}).click();
   await page.getByRole('tab',{name:'筆記'}).click();
   await expect(page.locator('#pastTripNoteText')).toHaveValue('還想再去一次直島');
-  await page.getByRole('button',{name:'新增回顧筆記'}).click();
+  await page.getByRole('button',{name:'新增回顧筆記',exact:true}).click();
   await expect(page.locator('.past-trip-note')).toHaveCount(2);
-  await expect(page.locator('#pastTripNoteText')).toHaveValue('');
+  await expect(page.getByRole('button',{name:'＋ 新增回顧筆記'})).toBeVisible();
   expect(errors).toEqual([]);
 });
