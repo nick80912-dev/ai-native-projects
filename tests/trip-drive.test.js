@@ -157,5 +157,31 @@ function fakeServer(){
   await invalidNoteClient.connect();
   await assert.rejects(invalidNoteClient.appendNote('archive-3',note),/readback|match|verify/i);
 
+  const metaServer=fakeServer();
+  const metaClient=TripDrive.createClient({fetch:metaServer.fetch,clientId:'test-client-id',requestAccessToken:function(){
+    return Promise.resolve({access_token:'token-one',expires_in:3600});
+  }});
+  await metaClient.connect();
+  const longName='岡山四國北海道東北九州沖繩超級長名稱測試之旅🌸'.repeat(3);
+  const metaArchive=JSON.stringify({
+    archiveId:'archive-meta-1',sourceSheetId:'sheet-meta',
+    archivedAt:'2026-10-24T00:00:00.000Z',
+    trip:{name:longName,startDate:'2026-10-18',endDate:'2026-10-23'}
+  });
+  const metaFileId=await metaClient.upsertPrepared('archive-meta-1',metaArchive);
+  await metaClient.markComplete(metaFileId);
+  const metaList=await metaClient.listComplete();
+  assert.strictEqual(metaList.length,1);
+  const props=metaList[0].appProperties;
+  assert.strictEqual(props.trippilot_start_date,'2026-10-18');
+  assert.strictEqual(props.trippilot_end_date,'2026-10-23');
+  assert.strictEqual(props.trippilot_archived_at,'2026-10-24T00:00:00.000Z');
+  assert.ok(props.trippilot_trip_name&&props.trippilot_trip_name.length>0,'trip name property is populated');
+  Object.keys(props).forEach(function(key){
+    const totalBytes=Buffer.byteLength(key,'utf8')+Buffer.byteLength(String(props[key]),'utf8');
+    assert.ok(totalBytes<=124,'Drive appProperty '+key+' exceeds 124 UTF-8 bytes: '+totalBytes);
+  });
+  assert.strictEqual(Buffer.from(props.trippilot_trip_name,'utf8').toString('utf8'),props.trippilot_trip_name,'UTF-8 truncation does not split surrogate pairs');
+
   console.log('trip Drive repository tests passed');
 })().catch(function(error){console.error(error);process.exitCode=1;});

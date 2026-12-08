@@ -1,11 +1,26 @@
 # 07 版本紀錄
 
-## 2026-12-07 — v211 捲動更順與移除內嵌重複程式（Tier 2：A3 + B2）
+## 2026-12-07 — v212 過往旅程優化（P1–P9）
+
+- **來源**:Bar 2026-12-07 詢問旅程封存後點開過往旅程的可優化項目，確認採用全數 9 項（P1–P9）。
+- **P1 摘要卡統計對齊**:`renderPastTripSummary()` 改用 `pastTripModel(archive)` 計算，團體帳只算有效正式支出（排除刪除／結算／身分註冊／`[TEST]`），個人帳改依封存成員篩選並扣實際退稅。
+- **P2 退稅扣除一致與標示**:共用 `pastTripRecordNet()` 換算退稅；總覽補顯示「已扣退稅 -NT$…」，行程當天花費（`pastTripDaySpend`）與帳務個人帳每日小計同步扣除實際退稅，單筆紀錄加註「退稅 -¥…」標籤。
+- **P3 過時提示文案修正**:團體帳頁尾改為「可點頁面最底『顯示原始資料』查看」。
+- **P4 圓餅圖不再重複「其他」**:`pastTripPieSlices()` 超過 5 類且前五名已含「其他」時自動合併其餘類別金額，不重複顯示兩筆「其他」。
+- **P5 採買分頁補齊團體帳金額**:`renderPastTripShopPanel()` 改依 `buy-to-ledger` 現行規則解析最後一筆未解除關聯，同時查個人帳與團體帳（含 `replacesRecordId` 取代紀錄）並防重複加總。
+- **P6 Drive 列表按需載入與排序**:`trip-drive.js` 的 `upsertPrepared()` 寫入 UTF-8 安全長度內的 `trippilot_trip_name`／`trippilot_start_date`／`trippilot_end_date`／`trippilot_archived_at`；過往旅程清單依出發日由新到舊排序，有新屬性的封存檔點開才下載並支援失敗重試，無新屬性的舊封存自動降級相容。
+- **P7 筆記草稿保留與顯示旅途紀錄**:新增回顧筆記草稿存於 `pastTripView().newDraft`，跨分頁不遺失、送出成功後清空；封存含 `travelNotes` 時於筆記頁下方唯讀顯示「旅途中的紀錄」。
+- **P8 行程頁地圖捷徑與等寬時間**:`.past-trip-time` 補 `tabular-nums`，各站與當晚住宿卡片補上 Google Maps 圖示捷徑（相容繪本主題）。
+- **P9 切頁自動捲回頂端**:切換過往旅程分頁／進入或退出旅程時自動將 `.settings-panel` 捲回頁首。
+- **整理**:刪除 `shell/v209`，保留 `shell/v210–v212`；發布說明保留 `v208–v212`；新增 `tests/browser/past-trips-v212.spec.js` 與 `tests/trip-drive.test.js` metadata 測試。
+
+## 2026-12-07 — v211 捲動更順與移除內嵌重複程式（Tier 2：A3 + B2，已上線 main，tag `production-v211`）
 
 - **來源**:Bar 2026-12-07 核准執行 Tier 2 優化（`A3`＋`B2`；純幕後效能與程式去重複，畫面與資料規格不變）。
 - **A3 捲動監聽 passive 化**:`closeShoppingItemActions`、`closeLedgerRecordActions` 改為 `{capture:true, passive:true}`，`.totop` 捲動監聽改為 `{passive:true}`，減少 iPhone Safari 滑動等待。
 - **B2 消除雙份內嵌 `schema.js`／`validator.js`**（⭐ ADR 0016 v211 增補）:`shell/v211/index.html` 移除重複內嵌的 548 行（27 KB）`schema.js` 與 `validator.js`，改直接以 `<script src="schema.js"></script>`／`<script src="validator.js"></script>` 載入 SW `SHELL` 原先即快取的獨立檔（root v110 bridge 不動）；同步更新 `tools/check-doc-titles.js` 規則 6、`tests/schema-types.test.js`、`tests/atomic-sheet-sync.test.js`。
 - **清理**:修正 `sw.js` 頂部過時註解 `shell/v143/` → `shell/<version>/`；刪除 `shell/v208`，保留 `shell/v209–v211`；發布說明保留 `v207–v211`。
+- **線上核對與 tag**:PR [#225](https://github.com/nick80912-dev/ai-native-projects/pull/225)（`fc5e6c5`）與 Release PR [#226](https://github.com/nick80912-dev/ai-native-projects/pull/226)（`main` `87016bd`）全綠合併；正式站 `sw.js` 為 `v211`、`shell/v211/index.html`／`schema.js`／`validator.js` SHA-256 與 `origin/main` 一致，`v209–v211` 為 200、`v208` 為 404；`production-tags` workflow 建立 `production-v211` → `87016bd`。
 
 ## 2026-12-07 — v210 已上線 main，tag `production-v210`
 

@@ -5,20 +5,20 @@
 
 ## 📌 現況
 
-- **正式站是 v210**（2026-12-07 發布，PR #224，`main` `61eb002`），最新正式 tag 是 `production-v210`（v157–v210 每一版都有 tag）。
-- **v211 捲動更順與移除內嵌重複程式**（Bar 2026-12-07 核准 Tier 2 `A3 + B2`）開發中：3 處 `scroll` 監聽器補 `{passive:true}`、移除 `shell/v211/index.html` 重複內嵌的 `schema.js`／`validator.js` 改用外部 `<script src>`、清理 `sw.js` 過時註解。
+- **正式站是 v211**（2026-12-07 發布，PR #226，`main` `87016bd`），最新正式 tag 是 `production-v211`（v157–v211 每一版都有 tag）。
+- **v212 過往旅程優化（P1–P9）**（Bar 2026-12-07 核准）開發中：修正摘要卡與退稅一致性、圓餅圖去重、採買團體帳金額、Drive 列表按需載入與排序、筆記草稿保留＋顯示旅途紀錄、行程頁等寬時間與地圖捷徑、切頁自動捲頂（`shell/v212` 與 `trip-drive.js`）。
 - **下一趟「仙台行」**：試算表已建立並部署新版 Apps Script（版本 2026-11-19，收據辨識已設定）；TripConfig 的 Trip ID、名稱與日期待 Bar 填。填好後 Bar 先連接，再用「設定 → 邀請旅伴」分享連結（v205）。
 - **岡山**：旅程（10/18–10/23）已結束、全員已結清；Bar 的手機仍連著岡山。岡山專用的程式（內建行程、舊來源）要等所有手機都換到仙台後才能拿掉。
 - **工作方式**（Bar 選定）：每批一版、逐版送 main 給 Bar 手機審查；改畫面先截圖給 Bar 確認，確認後才跑完整測試；上線後用 production-tags workflow 建 tag。
 
 | 項目 | 值 |
 |---|---|
-| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v210** |
-| **`origin/main`** | `61eb002`（PR [#224](https://github.com/nick80912-dev/ai-native-projects/pull/224)，merge commit） |
-| **`dev`** | v210（PR [#222](https://github.com/nick80912-dev/ai-native-projects/pull/222)＋[#223](https://github.com/nick80912-dev/ai-native-projects/pull/223) 合併為 `a7e5725`）；v211 開發分支進行中 |
+| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v211** |
+| **`origin/main`** | `87016bd`（PR [#226](https://github.com/nick80912-dev/ai-native-projects/pull/226)，merge commit） |
+| **`dev`** | v211（PR [#225](https://github.com/nick80912-dev/ai-native-projects/pull/225) 合併為 `fc5e6c5`）；v212 開發分支進行中 |
 | 個人備份格式 | **v11**（v178 起；`PERSONAL_STATE_VERSION=11`；相容策略見 `docs/personal-state-compatibility.md`） |
-| 最新正式 tag | **`production-v210`** → `61eb002`（v157–v210 都有 tag；上一個 `production-v209` → `7162bb3`） |
-| shell 世代 | repo 只保留最近三代（目前 v209 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
+| 最新正式 tag | **`production-v211`** → `87016bd`（v157–v211 都有 tag；上一個 `production-v210` → `61eb002`） |
+| shell 世代 | repo 只保留最近三代（目前 v210 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
 | CI | `sanity`／`browser-qa`（3-shard 並行）跑 `ubuntu-latest`、Node 22、Playwright 1.65.1；觸發：PR 與 main push（2026-11-21 起不再跑 dev push）；每 shard 時限 20 分鐘 |
 
 ## ⏳ 還掛著的事（只有 Bar 能做）
@@ -30,7 +30,7 @@
 
 ## 🔜 接下來
 
-1. v211 發布。
+1. v212 畫面截圖審查與發布。
 2. 所有手機都換到仙台後：拿掉岡山專用程式（健檢第 3 項的後半）。
 3. 依 `tasks/backlog.md`：只剩 #3 驗收後微調（目前無回報問題）；#58 Logo 暫緩。
 
