@@ -728,18 +728,26 @@ html[data-theme="ehon"] .today-hero-compact .loc{background:#fff;border:2px soli
 .past-trip-summary-range{margin:6px 0 0;font-size:14px;font-weight:800}
 .past-trip-summary-meta{margin:3px 0 0;font-size:12px;opacity:.85}
 .past-trip-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-.past-trip-stat{background:rgba(255,255,255,.14);border-radius:12px;padding:8px 10px;min-width:0}
-.past-trip-stat small{display:block;font-size:11px;opacity:.85}
-.past-trip-stat b{display:block;font-size:15px;margin-top:2px;overflow-wrap:anywhere}
+.past-trip-stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:9px 10px;min-width:0;width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:66px;transition:background .15s}
+.past-trip-stat:hover,.past-trip-stat:active{background:rgba(255,255,255,.22)}
+.past-trip-stat-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.past-trip-stat small{display:block;font-size:11px;opacity:.88}
+.past-trip-stat-go{font-size:14px;line-height:1;opacity:.75}
+.past-trip-stat b{display:block;font-size:16px;font-weight:900;margin-top:2px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.past-trip-stat-sub{display:block;font-size:11px;opacity:.84;margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.25}
 .past-trip-block{margin-top:18px}
 .past-trip-block h3{font-size:16px;margin:0 0 8px}
 .past-trip-note{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:var(--card)}
 .past-trip-note p{margin:0;white-space:pre-wrap}
 .past-trip-note small{color:var(--ink-soft);font-size:12px}
+.past-trip-note-add-toggle{width:100%;margin-top:4px}
 .past-trip-advanced{margin-top:22px;color:var(--ink-soft)}
 .past-trip-raw-toggle{display:block;margin:28px auto 4px;border:0;background:transparent;color:var(--ink-faint);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;padding:6px}
-/* v196 過往旅程分頁(Bar 2026-11-17) */
-.past-trip-tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0 4px;padding-bottom:2px;scrollbar-width:none}
+/* v196 過往旅程分頁(Bar 2026-11-17) + v214 N1 置頂分頁列 */
+.past-trip-sticky{position:sticky;top:0;z-index:12;background:var(--card);margin:10px -15px 4px;padding:8px 15px;border-bottom:1px solid var(--line-soft)}
+.past-trip-sticky.is-top{margin-top:-15px;margin-bottom:8px;border-top-left-radius:14px;border-top-right-radius:14px}
+.past-trip-sticky .past-trip-summary-line{padding:0 2px 8px}
+.past-trip-tabs{display:flex;gap:6px;overflow-x:auto;margin:0;padding-bottom:2px;scrollbar-width:none}
 .past-trip-tabs::-webkit-scrollbar{display:none}
 .past-trip-tabs button,.past-trip-seg button,.past-trip-days button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:800;border-radius:999px;padding:7px 14px;cursor:pointer;min-height:36px}
 .past-trip-tabs button[aria-selected="true"],.past-trip-seg button[aria-pressed="true"],.past-trip-days button[aria-pressed="true"]{background:var(--sea-deep);border-color:var(--sea-deep);color:#fff}
@@ -751,26 +759,58 @@ html[data-theme="ehon"] .today-hero-compact .loc{background:#fff;border:2px soli
 .past-trip-days button small{font-size:11px;font-weight:700;opacity:.8}
 .past-trip-card-box{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:12px 14px;margin-top:12px}
 .past-trip-card-box h3{font-size:15px;margin:0 0 8px}
+.past-trip-box-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.past-trip-box-head h3{margin:0}
+.past-trip-box-hint{font-size:12px;color:var(--ink-soft);font-weight:700}
 .past-trip-spend{display:flex;align-items:center;gap:14px}
-.past-trip-donut{flex:0 0 112px;width:112px;height:112px}
+.past-trip-donut-wrap{position:relative;flex:0 0 112px;width:112px;height:112px}
+.past-trip-donut{display:block;width:112px;height:112px}
+.past-trip-donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:12px}
+.past-trip-donut-center small{font-size:10.5px;color:var(--ink-soft);line-height:1.15}
+.past-trip-donut-center b{font-size:12.5px;font-weight:900;color:var(--sea-deep);line-height:1.2;font-variant-numeric:tabular-nums}
+.past-trip-donut-center span{font-size:10px;color:var(--ink-faint);line-height:1.15}
+.past-trip-spend-total{flex:1;min-width:0}
 .past-trip-spend-total small{display:block;font-size:12px;color:var(--ink-soft)}
 .past-trip-spend-total b{display:block;font-size:22px}
 .past-trip-spend-total span{font-size:12px;color:var(--ink-soft);margin-top:2px}
+.past-trip-paybar{margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft)}
+.past-trip-paybar-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font-size:12px;color:var(--ink-soft);margin-bottom:5px;font-variant-numeric:tabular-nums}
+.past-trip-paybar-track{height:8px;border-radius:999px;background:var(--line-soft);overflow:hidden;display:flex}
+.past-trip-paybar-track span{height:100%;display:block}
 .past-trip-legend{list-style:none;margin:10px 0 0;padding:0}
-.past-trip-legend li{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px dashed var(--line);font-size:14px}
+.past-trip-legend li{padding:0;border-top:1px dashed var(--line)}
 .past-trip-legend li:first-child{border-top:0}
+.past-trip-legend-btn{width:100%;display:flex;align-items:center;gap:8px;padding:7px 2px;border:0;background:transparent;color:inherit;font:inherit;font-size:14px;text-align:left;cursor:pointer;border-radius:6px}
+.past-trip-legend-btn:hover{background:var(--line-soft)}
 .past-trip-legend i{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
-.past-trip-legend span{flex:1;min-width:0}
+.past-trip-legend-btn>span:first-of-type{flex:1;min-width:0}
 .past-trip-legend em{font-style:normal;color:var(--ink-soft);font-size:12px;margin-left:4px}
+.past-trip-legend-go{flex:0 0 auto;color:var(--ink-faint);font-size:15px}
+.past-trip-daily-bars{display:flex;align-items:flex-end;gap:4px;min-height:118px;padding-top:14px;overflow-x:auto;scrollbar-width:none}
+.past-trip-daily-bars::-webkit-scrollbar{display:none}
+.past-trip-daily-col{flex:1 0 42px;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:transparent;padding:4px 2px;border-radius:10px;cursor:pointer;font:inherit;color:inherit;min-width:0}
+.past-trip-daily-col:hover{background:var(--line-soft)}
+.past-trip-daily-val{font-size:10.5px;font-weight:800;color:var(--ink-soft);font-variant-numeric:tabular-nums;line-height:1}
+.past-trip-daily-col.is-peak .past-trip-daily-val{color:var(--coral-ink)}
+.past-trip-daily-bar{width:22px;border-radius:6px 6px 3px 3px;background:var(--sea)}
+.past-trip-daily-col.is-peak .past-trip-daily-bar{background:var(--coral)}
+.past-trip-daily-col.is-zero .past-trip-daily-bar{background:var(--line-soft)}
+.past-trip-daily-day{font-size:11px;font-weight:800;line-height:1}
+.past-trip-daily-date{font-size:10px;color:var(--ink-faint);font-variant-numeric:tabular-nums;line-height:1}
+.past-trip-daily-foot{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
 .past-trip-export{margin-top:12px}
 .past-trip-export .btn{width:100%}
 .past-trip-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px dashed var(--line)}
 .past-trip-row:first-child{border-top:0}
-.past-trip-row>span:not(.amt):not(.past-trip-time){flex:1;min-width:0;text-align:left}
+.past-trip-row.is-muted{opacity:.58}
+.past-trip-row.past-trip-member-me{background:var(--t-select-bg);border-radius:10px;padding:8px 9px;margin:2px -9px;border-top:0}
+.past-trip-row>span:not(.amt):not(.past-trip-time):not(.past-trip-tag){flex:1;min-width:0;text-align:left}
+.past-trip-row>.past-trip-tag{flex:0 0 auto;margin-left:auto;align-self:center;white-space:nowrap;font-variant-numeric:tabular-nums}
 .past-trip-row .amt{text-align:right}
 .past-trip-row b{font-size:14px}
 .past-trip-row small{display:block;color:var(--ink-soft);font-size:12px;margin-top:2px}
 .past-trip-row .amt{font-weight:800;white-space:nowrap;font-size:14px}
+.past-trip-note-inline{display:block;margin-top:4px;padding:4px 8px;border-radius:8px;background:var(--line-soft);color:var(--ink-soft);font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
 .past-trip-time{flex:0 0 46px;font-weight:800;font-size:13px;color:var(--sea-deep);padding-top:1px;font-variant-numeric:tabular-nums}
 .past-trip-map{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--line-soft);background:color-mix(in srgb,var(--sea) 10%,transparent);color:var(--sea-deep);text-decoration:none}
 .past-trip-map .ln-ico{width:15px;height:15px}
@@ -780,6 +820,20 @@ html[data-theme="ehon"] .today-hero-compact .loc{background:#fff;border:2px soli
 .past-trip-travel-note p{margin:0;white-space:pre-wrap}
 .past-trip-travel-note small{display:block;color:var(--ink-soft);font-size:12px;margin-top:4px}
 .past-trip-tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px;margin-left:6px;background:var(--line-soft);color:var(--ink-soft);vertical-align:1px}
+.past-trip-tag.is-pos{background:rgba(54,112,85,.14);color:var(--green)}
+.past-trip-tag.is-neg{background:rgba(140,29,44,.12);color:var(--action-destructive-ink-on-surface)}
+.past-trip-tag.is-accent{background:var(--coral-bg);color:var(--coral-ink)}
+.past-trip-filters{display:flex;gap:6px;overflow-x:auto;margin:8px 0 6px;padding-bottom:2px;scrollbar-width:none}
+.past-trip-filters::-webkit-scrollbar{display:none}
+.past-trip-filters button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:12.5px;font-weight:800;border-radius:999px;padding:4px 11px;min-height:30px;cursor:pointer}
+.past-trip-filters button[aria-pressed="true"]{background:var(--sea-deep);border-color:var(--sea-deep);color:#fff}
+.past-trip-proxy-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.past-trip-proxy-chips button{border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:12px;font-weight:800;border-radius:999px;padding:5px 10px;cursor:pointer;font-variant-numeric:tabular-nums}
+.past-trip-proxy-chips button[aria-pressed="true"]{background:var(--sea-deep);border-color:var(--sea-deep);color:#fff}
+.past-trip-shop-sum{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.past-trip-shop-sum .amt{text-align:right;font-variant-numeric:tabular-nums}
+.past-trip-shop-sum .amt b{display:block;font-size:15px;color:var(--sea-deep)}
+.past-trip-shop-sum .amt small{display:block;font-size:12px;color:var(--ink-soft)}
 .past-trip-leg{font-size:12px;color:var(--ink-soft);padding:2px 0 2px 56px}
 .past-trip-subtotal{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font-size:13px;font-weight:800;color:var(--ink-soft);margin:14px 0 2px}
 .past-trip-subtotal>span:first-child{white-space:nowrap}
@@ -788,18 +842,29 @@ html[data-theme="ehon"] .today-hero-compact .loc{background:#fff;border:2px soli
 .past-trip-dayfoot>div{border-radius:14px;background:var(--line-soft);padding:10px 12px}
 .past-trip-dayfoot small{display:block;font-size:12px;color:var(--ink-soft)}
 .past-trip-dayfoot b{display:block;font-size:15px;margin-top:2px}
+.past-trip-dayspend-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;border:0;background:transparent;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.past-trip-dayspend-toggle{flex:0 0 auto;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--card);color:var(--sea-deep)}
+.past-trip-dayspend-list{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);display:grid;gap:6px}
+.past-trip-dayspend-item{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12.5px}
+.past-trip-dayspend-item>span{min-width:0;overflow-wrap:anywhere}
+.past-trip-dayspend-item b{display:inline;font-size:12.5px;margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.past-trip-dayspend-more{border:0;background:transparent;color:var(--sea);font:inherit;font-size:12px;font-weight:800;padding:4px 0 0;cursor:pointer;justify-self:end}
 .past-trip-transfer{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-weight:800}
 .past-trip-note-head{display:flex;align-items:flex-start;gap:8px}
 .past-trip-note-head p{flex:1}
 .past-trip-note-edit{flex:0 0 auto;border:0;background:transparent;color:var(--sea-deep);padding:4px;cursor:pointer;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px}
 .past-trip-note-edit svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .past-trip-note-actions{display:flex;gap:8px;margin-top:8px}
-html[data-theme="ehon"] .past-trip-tabs button,html[data-theme="ehon"] .past-trip-seg button,html[data-theme="ehon"] .past-trip-days button{border:2px solid var(--ehon-ink)}
-html[data-theme="ehon"] .past-trip-tabs button[aria-selected="true"],html[data-theme="ehon"] .past-trip-seg button[aria-pressed="true"],html[data-theme="ehon"] .past-trip-days button[aria-pressed="true"]{background:var(--ehon-yellow);color:var(--ehon-ink);border-color:var(--ehon-ink)}
+html[data-theme="ehon"] .past-trip-tabs button,html[data-theme="ehon"] .past-trip-seg button,html[data-theme="ehon"] .past-trip-days button,html[data-theme="ehon"] .past-trip-filters button,html[data-theme="ehon"] .past-trip-proxy-chips button{border:2px solid var(--ehon-ink)}
+html[data-theme="ehon"] .past-trip-tabs button[aria-selected="true"],html[data-theme="ehon"] .past-trip-seg button[aria-pressed="true"],html[data-theme="ehon"] .past-trip-days button[aria-pressed="true"],html[data-theme="ehon"] .past-trip-filters button[aria-pressed="true"],html[data-theme="ehon"] .past-trip-proxy-chips button[aria-pressed="true"]{background:var(--ehon-yellow);color:var(--ehon-ink);border-color:var(--ehon-ink)}
+html[data-theme="ehon"] .past-trip-sticky{border-bottom:2px solid var(--ehon-ink)}
 html[data-theme="ehon"] .past-trip-card-box{border:3px solid var(--ehon-ink);border-radius:20px}
 html[data-theme="ehon"] .past-trip-summary{background:var(--ehon-water);color:var(--ehon-ink);border:3px solid var(--ehon-ink);border-radius:22px}
 html[data-theme="ehon"] .past-trip-summary h2{color:var(--ehon-ink)}
-html[data-theme="ehon"] .past-trip-stat{background:#fff;border:2px solid var(--ehon-ink)}
+html[data-theme="ehon"] .past-trip-stat{background:#fff;border:2px solid var(--ehon-ink);color:var(--ehon-ink)}
+html[data-theme="ehon"] .past-trip-stat:hover,html[data-theme="ehon"] .past-trip-stat:active{background:var(--ehon-cream)}
+html[data-theme="ehon"] .past-trip-daily-bar{border:2px solid var(--ehon-ink);background:var(--ehon-sea)}
+html[data-theme="ehon"] .past-trip-daily-col.is-peak .past-trip-daily-bar{background:var(--ehon-coral)}
 html[data-theme="ehon"] .past-trip-note,html[data-theme="ehon"] .past-trip-travel-note{border:2px solid var(--ehon-ink)}
 html[data-theme="ehon"] .past-trip-map{border:1.5px solid var(--ehon-ink);background:var(--ehon-yellow);color:var(--ehon-ink)}
 .past-trip-card b{display:block;font-size:15px;font-weight:900;color:var(--sea-deep)}
@@ -972,6 +1037,14 @@ html[data-theme="ehon"] .today-list-reset{border:var(--ehon-line);color:var(--eh
 .diag-tool-btn{min-height:44px;padding:0 6px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}.diag-tool-btn.primary{border-color:var(--sea);background:var(--sea);color:#fff;padding:0 14px}.diag-tool-btn.danger{border-color:var(--coral);color:var(--coral-ink);padding:0 14px}
 .diag-reset-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}.diag-reset-row b{display:block;font-size:13px}.diag-reset-row span{display:block;font-size:12px;color:var(--ink-soft)}
 .diag-panel input{font-size:16px}
+.diag-findings{margin-top:8px;padding-top:6px;border-top:1px dashed var(--line)}.diag-findings summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--sea-deep);padding:2px 0}.diag-findings ul{margin:5px 0 0;padding-left:18px;font-size:12.5px;line-height:1.5;color:var(--ink)}
+.diag-quick-wrap{margin:10px 0 6px}.diag-quick-actions{display:flex;gap:8px;flex-wrap:wrap}.diag-quick-btn{flex:1 1 130px;min-height:40px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--sea-deep);font:inherit;font-size:13px;font-weight:800;cursor:pointer}.diag-quick-btn:disabled{opacity:.55;cursor:default}.diag-action-status{min-height:0;margin:6px 0 0;font-size:12px;font-weight:700;color:var(--ink-soft)}.diag-action-status:empty{display:none}
+html[data-theme="ehon"] .diag-panel{border:3px solid var(--ehon-ink);border-radius:22px;box-shadow:none}
+html[data-theme="ehon"] .diag-head{border-bottom:2px solid var(--ehon-ink)}
+html[data-theme="ehon"] .diag-foot{border-top:2px solid var(--ehon-ink)}
+html[data-theme="ehon"] .diag-summary,html[data-theme="ehon"] .diag-quick-btn,html[data-theme="ehon"] .diag-tool-btn,html[data-theme="ehon"] .diag-copy{border:2px solid var(--ehon-ink);border-radius:14px}
+html[data-theme="ehon"] .diag-quick-btn{background:var(--ehon-cream);color:var(--ehon-ink)}
+html[data-theme="ehon"] .diag-copy{background:var(--ehon-yellow);color:var(--ehon-ink)}
 .travel-note-row{display:flex;align-items:center;gap:8px;margin:7px 0}.travel-note-row>span{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--ink-soft)}.travel-note-kind,.travel-note-filters{display:flex;gap:6px;flex-wrap:wrap}.travel-note-kind button,.travel-note-filters button{min-height:44px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink-soft);padding:6px 13px;font:inherit;font-size:13px;font-weight:800}.travel-note-kind button.on,.travel-note-filters button.on{background:var(--sea);border-color:var(--sea);color:#fff}.travel-note-editor{width:100%;min-height:92px;margin-bottom:8px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px 10px;font:inherit;font-size:16px;resize:vertical}.travel-note-list{display:grid;gap:8px;margin:10px 0}.travel-note-card{border:1px solid var(--line);border-radius:9px;background:#fff;padding:10px}.travel-note-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.travel-note-card-head strong{font-size:13px;color:var(--sea-deep)}.travel-note-status{font-size:12px;font-weight:900;color:var(--ink-faint)}.travel-note-status.pending{color:var(--gold-ink)}.travel-note-card p{margin:6px 0;color:var(--ink);font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.travel-note-meta{color:var(--ink-faint);font-size:12px;line-height:1.45;overflow-wrap:anywhere}.travel-note-card .diag-actions{margin-top:7px}.travel-note-empty{padding:12px 0;color:var(--ink-faint);font-size:13px;}
 .sync-status-overlay{position:fixed;inset:0;z-index:120;background:rgba(6,32,38,.62);padding:12px;display:flex;align-items:center;justify-content:center}
 .sync-status-panel{width:100%;max-width:480px;max-height:86vh;overflow:auto;background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--shadow-lg)}
@@ -1249,9 +1322,9 @@ html[data-theme="ehon"] .shopping-target-chips button[aria-pressed="true"]{backg
 html[data-theme="ehon"] .shopping-unlinked-bar{background:var(--ehon-yellow);border:2px solid var(--ehon-ink);color:var(--ehon-ink)}
 html[data-theme="ehon"] .shopping-unlinked-bar .btn{background:#fff;color:var(--ehon-ink);border:2px solid var(--ehon-ink);box-shadow:none}
 </style>
-<script src="shell/v213/app-version.js"></script>
-<script id="builtinSnapshotMarker">var BUILTIN_HTML_VERSION='v213';var BUILTIN_HTML_TS=1790861998387;</script>
-<script src="shell/v213/builtin-snapshot.js"></script>
+<script src="shell/v216/app-version.js"></script>
+<script id="builtinSnapshotMarker">var BUILTIN_HTML_VERSION='v216';var BUILTIN_HTML_TS=1790861998387;</script>
+<script src="shell/v216/builtin-snapshot.js"></script>
 <script src="navigation-intent.js"></script>
 <script src="diagnostic-impact.js"></script>
 <script src="today-view.js"></script>
@@ -3144,7 +3217,7 @@ function tripStopDrive(it){
 function renderTripTimeline(items,checks,currentItemId,progress,clock){
   var h='',prevTitle='';
   items.forEach(function(it,index){
-    if(clock&&clock.lineBeforeId===it.id)h+=clockNowLineHtml(clock.nowMinutes,'tripNowLine');
+    if(clock&&clock.lineBeforeId===it.id)h+=clockNowLineHtml(clock.nowMinutes,'tripNowLine',clock.lineAt);
     var next=null;for(var j=index+1;j<items.length;j++){if(items[j]&&items[j].time){next=items[j];break;}}
     var title=tripItemPresentation(it,resolveRef(it)).title;
     var drive=tripStopDrive(it),mode=transportModeOf(drive);
@@ -3159,7 +3232,7 @@ function renderTripTimeline(items,checks,currentItemId,progress,clock){
     h+=renderItem(it,checks,currentItemId,progress,{nextTime:next&&(startMin===null||endMin===null||endMin>startMin)?next.time:'',clock:clock});
     prevTitle=title;
   });
-  if(clock&&!clock.lineBeforeId&&items.length)h+=clockNowLineHtml(clock.nowMinutes,'tripNowLine');
+  if(clock&&!clock.lineBeforeId&&items.length)h+=clockNowLineHtml(clock.nowMinutes,'tripNowLine',clock.lineAt);
   return h;
 }
 function toggleTripStop(itemId,btn){
@@ -3304,7 +3377,7 @@ function renderTrip(){
   pruneTripPanelState(visibleItems.map(function(it){ return it.id; }));
   var clock=null;
   if(clockDay){var clockStops=visibleItems.filter(isTripCheckableItem),nowMinutes=currentMinutes(),state=clockStopState(clockStops,nowMinutes);
-    clock={nowMinutes:nowMinutes,nextId:state.next>=0?clockStops[state.next].id:null,lineBeforeId:state.lineAt<clockStops.length?clockStops[state.lineAt].id:null,past:{}};
+    clock={nowMinutes:nowMinutes,lineAt:state.lineAt,nextId:state.next>=0?clockStops[state.next].id:null,lineBeforeId:state.lineAt<clockStops.length?clockStops[state.lineAt].id:null,past:{}};
     clockStops.forEach(function(it,i){if(i<state.current)clock.past[it.id]=true;});}
   /* v208 R2:上排日期鈕已寫「第 N 天 日期」,這裡只留站數 */
   view.innerHTML='<div class="day-head" id="tripday_'+curDay+'" aria-label="'+escapeHtmlAttr('第 '+(curDay+1)+' 天 '+day.date)+'">'+
@@ -4556,15 +4629,46 @@ function clockStopState(stops,nowMinutes){
   return {next:next,lineAt:lineAt,current:lineAt-1};
 }
 function clockLabel(nowMinutes){var h=Math.floor(nowMinutes/60),m=nowMinutes%60;return h+':'+(m<10?'0':'')+m;}
-function clockNowLineHtml(nowMinutes,id){return '<div class="clock-now-line"'+(id?' id="'+id+'"':'')+' role="note"><i class="clock-now-dot" aria-hidden="true"></i><span>現在 '+clockLabel(nowMinutes)+'</span></div>';}
-/* 「現在」線跟著時間走:每 30 秒看一次,分鐘變了才重畫(只在頁面看得見、清單模式、沒在拖拉時) */
+function clockNowLineHtml(nowMinutes,id,lineAt){return '<div class="clock-now-line"'+(id?' id="'+id+'"':'')+(lineAt!=null?' data-line-at="'+lineAt+'"':'')+' role="note"><i class="clock-now-dot" aria-hidden="true"></i><span class="clock-now-text">現在 '+clockLabel(nowMinutes)+'</span></div>';}
+function hasBlockingOverlay(){return !!document.querySelector('#settingsOverlay,#shoppingOverlay,#ledgerEntrySheet,#diagnosticOverlay,#memberOverlay');}
+/* 「現在」線跟著時間走:每 30 秒看一次,分鐘變了才更新(只在旅程進行中、頁面看得見、沒被彈窗蓋住、清單模式、沒在拖拉時;
+   v215:已封存不重繪以免關閉過往旅程;進行中同一站段內只原地改文字,跨站才整頁重繪,不打斷閱讀與操作) */
 var clockLastMinute=null;
+function tickClockNowLine(minute){
+  if(TripLifecycle.readState(localStorage).mode!=='active')return;
+  if(document.visibilityState!=='visible'||!todayListMode()||todayListDrag||hasBlockingOverlay())return;
+  var ti=findToday();
+  if(ti===null||!DB.trip||!DB.trip.days||!DB.trip.days[ti])return;
+  var day=DB.trip.days[ti];
+  if(curView==='today'){
+    var stops=orderedDayStops(day,ti).stops;
+    var nextLineAt=clockStopState(stops,minute).lineAt;
+    var line=document.querySelector('#view-today .clock-now-line');
+    if(line&&String(line.getAttribute('data-line-at'))===String(nextLineAt)){
+      var span=line.querySelector('.clock-now-text');if(span)span.textContent='現在 '+clockLabel(minute);
+      return;
+    }
+    renderCurrent();
+    return;
+  }
+  if(curView==='trip'&&ti===curDay){
+    var actual=dayItemsInActualOrder(day,curDay).items;
+    var clockStops=actual.filter(isTripCheckableItem);
+    var tripLineAt=clockStopState(clockStops,minute).lineAt;
+    var tripLine=document.querySelector('#view-trip .clock-now-line');
+    if(tripLine&&String(tripLine.getAttribute('data-line-at'))===String(tripLineAt)){
+      var tripSpan=tripLine.querySelector('.clock-now-text');if(tripSpan)tripSpan.textContent='現在 '+clockLabel(minute);
+      return;
+    }
+    renderCurrent();
+  }
+}
 setInterval(function(){
   var minute=currentMinutes();
   if(minute===clockLastMinute)return;
   var first=clockLastMinute===null;clockLastMinute=minute;
-  if(first||document.visibilityState!=='visible'||!todayListMode()||todayListDrag)return;
-  if(curView==='today'||(curView==='trip'&&findToday()===curDay))renderCurrent();
+  if(first)return;
+  tickClockNowLine(minute);
 },30000);
 function stopMapUrl(title){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(title);}
 function renderTodayList(day,ti){
@@ -4593,13 +4697,13 @@ function renderTodayList(day,ti){
     var main='<button type="button" class="today-list-main" onclick="openTripItem('+ti+',\''+idArg+'\')"><b>'+escapeHtml(p.title)+(isNext?'<span class="clock-next-tag">下一站</span>':(isCurrent?'<span class="clock-current-tag">進行中</span>':''))+'</b>'+(p.meta?'<small>'+escapeHtml(p.meta)+'</small>':'')+'</button>';
     if(isNext)main='<div class="today-list-body">'+main+'<div class="today-next-go">'+(drive?'<span>'+escapeHtml(drive)+'</span>':'')+
       '<a class="today-next-map" href="'+escapeHtmlAttr(stopMapUrl(p.title))+'" target="_blank" rel="noopener" aria-label="'+escapeHtmlAttr('在地圖上看：'+p.title)+'">'+(lineIcon('📍')||'')+'地圖</a></div></div>';
-    return (i===clock.lineAt?clockNowLineHtml(nowMinutes):'')+
+    return (i===clock.lineAt?clockNowLineHtml(nowMinutes,null,clock.lineAt):'')+
       '<div class="today-list-row'+(done?' done':'')+(i<clock.current?' clock-past':'')+(isCurrent?' clock-current':'')+(isNext?' clock-next':'')+'" data-stop-id="'+escapeHtmlAttr(it.id)+'" onclick="if(!event.target.closest(\'.today-list-handle,.today-next-map,button,a\'))openTripItem('+ti+',\''+idArg+'\')">'+
       '<span class="today-list-handle" role="button" aria-label="'+escapeHtmlAttr('按住拖拉調整順序：'+p.title)+'" onpointerdown="todayListDragStart(event,'+ti+')">≡</span>'+
       '<span class="today-list-time">'+escapeHtml(it.time||'·')+'</span>'+main+
       '<button type="button" class="today-list-go" aria-label="'+escapeHtmlAttr('在行程頁看：'+p.title)+'" onclick="openTripItem('+ti+',\''+idArg+'\')">›</button>'+
     '</div>';
-  }).join('')+(stops.length&&clock.lineAt===stops.length?clockNowLineHtml(nowMinutes):'');
+  }).join('')+(stops.length&&clock.lineAt===stops.length?clockNowLineHtml(nowMinutes,null,clock.lineAt):'');
   h+='<div class="today-list"><div class="today-list-bar"><b>今天的行程</b>'+(order.adjusted?'<button type="button" class="today-list-reset" onclick="resetTodayOrder('+ti+')">恢復原順序</button>':'<span>按住 ≡ 可調整順序</span>')+'</div>'+
     (order.adjusted?'<div class="today-list-note">已臨時調整順序（只存在這支手機，不改試算表）</div>':'')+
     '<div class="today-list-card" id="todayListCard">'+(rows||'<div class="today-list-empty">今天沒有排定的站點</div>')+'</div></div>';
@@ -11195,6 +11299,20 @@ function renderSettingsHealthPage(){
   return header+renderSettingsDataHealth()+'<h3 class="settings-subheading">照片附件</h3>'+renderSettingsStorageBody();
 }
 var APP_RELEASE_NOTES=[
+  {version:'v216',date:'2026-12-09',title:'診斷面板更實用好查',items:[
+    '診斷面板新增「檢查 App 更新」與「立即重新同步」按鈕，主動確認新版與離線快取就緒狀態。',
+    '目前旅程區塊補上「連線與離線」及「身分與空間」狀態列；資料檢查發現問題時可直接展開完整清單。',
+    '補齊點擊背景遮罩關閉、繪本主題粗邊框適配、頂欄雙擊開啟，並將清除提示改為白話「紀錄已清除」。'
+  ]},
+  {version:'v215',date:'2026-12-08',title:'過往旅程穩定停留與行程無感更新時間',items:[
+    '修正已封存旅程檢視過往旅程超過約 1 分鐘、或切去開地圖再切回來時，背景重繪誤關設定頁並中斷 Google Drive 連線的問題。',
+    '進行中旅程的「現在」時間線在同一站段內改為原地只更新時間文字、不整頁重建 DOM，且有彈窗開啟時不背景重繪，看行程與複製資訊不再被打斷。'
+  ]},
+  {version:'v214',date:'2026-12-08',title:'封存旅程儀表板與分頁全面升級',items:[
+    '過往旅程總覽對齊個人帳淨額與團體分攤口徑，圓餅圖中心補日均花費與付款方式比例，新增每日花費長條圖，並支援點摘要格／類別／長條圖直接跳轉篩選。',
+    '行程頁僅在有綁定地點時顯示地圖鈕，當天花費可原地展開明細；團體帳結算高亮自己並標示淨額與「我分攤」金額；個人帳補代購對象小結、快速篩選與備註。',
+    '採買頁補已買總額、台幣換算、備註與未記帳標記；筆記頁預設收合新增框並顯示已修改日期；5 分頁列捲動置頂，「顯示原始資料」收斂至總覽最底。'
+  ]},
   {version:'v213',date:'2026-12-08',title:'日常操作手感與換旅程整理',items:[
     '封存完成後停在完成頁（僅從旅伴邀請連結進來才自動彈出連接頁）；連接新旅程預覽直接列出分帳程式版本與收據辨識狀態。',
     '今天頁清單點整列即可跳行程；採買清單項目多時提供搜尋與對象篩選，已買頁補上未記帳項目「一次記帳」捷徑。',
@@ -11204,19 +11322,6 @@ var APP_RELEASE_NOTES=[
     '摘要卡與退稅金額全面對齊有效帳目：團體帳不再算入刪除或結算紀錄，總覽／當天花費／個人帳一致扣除實際退稅並標示退稅金額，圓餅圖不再重複出現「其他」。',
     '採買頁同步顯示團體帳關聯金額；行程頁補上各站與飯店地圖捷徑並等寬對齊時間；筆記頁切換分頁不掉草稿，並顯示當時記下的旅途紀錄。',
     '過往旅程清單依出發日由新到舊排列，新封存檔改為點開時再下載，切換分頁自動回到頁首。'
-  ]},
-  {version:'v211',date:'2026-12-07',title:'幕後效能與程式整理',items:[
-    '手機捲動事件全面改用不阻塞滑動的監聽方式，頁面上下滑動更流暢。',
-    '移除內嵌重複的資料規格與防錯程式，直接共用已快取的獨立檔案，畫面與功能不變。'
-  ]},
-  {version:'v210',date:'2026-12-07',title:'主題與旅途畫面更順眼',items:[
-    '「象牙靛」改用靛藍主按鈕不再和刪除紅撞色，主題名稱不再綁定日本地名，設定頁頂端可即時預覽。',
-    '今天頁清單時間對齊並加上淡色分隔線；「現在」線加圓點、正在進行的站淡色強調，走路一瞄就懂。',
-    '底部目前分頁圖示加淡填色、採買＋鈕與繪本地圖鈕對齊主題風格，回到頂部鈕改為線條圖示。'
-  ]},
-  {version:'v209',date:'2026-12-06',title:'文字更清楚',items:[
-    '六個主題的小灰字與橘色字調深一點，全部達到無障礙對比標準（4.5:1）；日期鈕的字也更清楚。',
-    '金額改用等寬數字，上下列的位數對齊。'
   ]},
 ];
 function renderAppReleaseNote(note){
@@ -11463,29 +11568,47 @@ function renderPastTripSummary(archive){
   var personal=archive.personal||{};
   var shopping=personal.shoppingItems||[],bought=shopping.filter(function(it){return it&&it.done;}).length;
   var model=null;try{model=pastTripModel(archive);}catch(error){model=null;}
+  var spend=model&&model.member?model.spend:null;
   var member=canonicalMemberName(model?model.member:personal.member);
   var mine=(model?model.personalRecords:(personal.personalLedger||[])).filter(function(r){return r&&(!member||!r.member||canonicalMemberName(r.member)===member);});
-  var twd=0;mine.forEach(function(r){var net=pastTripRecordNet(r);twd+=ledgerRecordMetadata(r).isProxy?net.rawTwd:net.twd;});
+  var netCount=0,netTwd=0,proxyCount=0,proxyTwd=0;
+  mine.forEach(function(r){
+    var net=pastTripRecordNet(r);
+    if(ledgerRecordMetadata(r).isProxy){proxyCount++;proxyTwd+=net.rawTwd;}
+    else{netCount++;netTwd+=net.twd;}
+  });
   var groupCount=model?model.groupRecords.filter(function(r){return r&&r.recordType==='expense';}).length:0;
-  var stat=function(label,value){return '<div class="past-trip-stat"><small>'+label+'</small><b>'+value+'</b></div>';};
+  var myGroupCount=spend?spend.group.count:0;
+  var stat=function(label,value,sub,onclickAttr){
+    return '<button type="button" class="past-trip-stat" onclick="'+onclickAttr+'"><span class="past-trip-stat-top"><small>'+label+'</small><span class="past-trip-stat-go" aria-hidden="true">›</span></span><b>'+value+'</b>'+(sub?'<span class="past-trip-stat-sub">'+sub+'</span>':'')+'</button>';
+  };
+  var totalVal=spend?pastTripTwd(spend.total.amountTwd):'—';
+  var totalSub=spend&&spend.total.amountJpy?'約 '+pastTripJpy(spend.total.amountJpy):(spend?'尚無花費':'未選身分');
+  var totalTrack=spend&&spend.personal.amountTwd<spend.group.amountTwd?'group':'personal';
+  var shopVal=shopping.length?bought+' / '+shopping.length+' 項':'0 項';
+  var shopSub=shopping.length?'已買 '+Math.round(bought/shopping.length*100)+'%':'尚無採買';
+  var personalVal=spend||mine.length?pastTripTwd(netTwd):'NT$0';
+  var personalSub=netCount?(netCount+' 筆'+(proxyCount?' · 另代購 '+proxyCount+' 筆':'')):(proxyCount?'代購 '+proxyCount+' 筆 · '+pastTripTwd(proxyTwd):'0 筆');
+  var groupVal=spend&&groupCount?pastTripTwd(spend.group.amountTwd):(groupCount+' 筆');
+  var groupSub=groupCount?(spend?'參與 '+myGroupCount+' / '+groupCount+' 筆':groupCount+' 筆'):'無團體支出';
   return '<section class="past-trip-summary"><h2>'+escapeHtml(archive.trip.name)+'</h2>'+
     '<p class="past-trip-summary-range">'+escapeHtml(pastTripRangeText(archive.trip))+'</p>'+
     '<p class="past-trip-summary-meta">封存成員 '+escapeHtml(personal.member||'未選擇')+' · 封存於 '+escapeHtml(pastTripDateText(archive.archivedAt))+'</p>'+
     '<div class="past-trip-stats">'+
-      stat('我的花費',model&&model.member?pastTripTwd(model.spend.total.amountTwd):'—')+
-      stat('採買',shopping.length?bought+' / '+shopping.length+' 項':'0 項')+
-      stat('個人帳',mine.length+' 筆'+(mine.length?' · '+pastTripTwd(twd):''))+
-      stat('團體帳',groupCount+' 筆')+
+      stat('我的花費',totalVal,totalSub,'jumpPastTripLedger(\''+totalTrack+'\',\'all\',\'\')')+
+      stat('採買',shopVal,shopSub,'setPastTripTab(\'shop\')')+
+      stat('個人帳',personalVal,personalSub,'jumpPastTripLedger(\'personal\',\'all\',\'\')')+
+      stat('團體帳',groupVal,groupSub,'jumpPastTripLedger(\'group\',\'all\',\'\')')+
     '</div></section>';
 }
 /* ================= v196 過往旅程分頁(Bar 2026-11-17,backlog #64) =================
-   總覽(摘要＋花費圓餅圖＋匯出到記序＋原始資料)／行程(按天切換,當天花費與住宿)／帳務(團體帳與個人帳)／
+   總覽(摘要＋花費圓餅圖＋每日長條圖＋匯出到記序＋原始資料)／行程(按天切換,當天花費與住宿)／帳務(團體帳與個人帳)／
    採買(已買／沒買)／筆記(回顧筆記可修改:新增一筆帶 replaces 的版本,只顯示最新版)。全部只讀封存檔,不改封存。 */
 var PAST_TRIP_TABS=[['overview','總覽'],['trip','行程'],['ledger','帳務'],['shop','採買'],['notes','筆記']];
 var pastTripModelCache={id:'',model:null};
 function pastTripView(){
   var ui=pastTripsUi;
-  if(!ui.view)ui.view={tab:'overview',day:0,ledger:'group',shop:'bought',editing:'',editDraft:'',newDraft:''};
+  if(!ui.view)ui.view={tab:'overview',day:0,daySpendOpen:false,ledger:'group',ledgerFilter:'all',ledgerCategories:null,proxyTarget:'',shop:'bought',editing:'',editDraft:'',newDraft:'',composerOpen:false};
   return ui.view;
 }
 function pastTripModel(archive){
@@ -11522,9 +11645,36 @@ function resetPastTripPanelScroll(){
   if(panel)panel.scrollTop=0;
 }
 function setPastTripTab(tab){pastTripView().tab=tab;rerenderOpenSettingsPage();resetPastTripPanelScroll();}
-function setPastTripDay(index){pastTripView().day=index;rerenderOpenSettingsPage();}
-function setPastTripLedger(track){pastTripView().ledger=track;rerenderOpenSettingsPage();}
+function setPastTripDay(index){var v=pastTripView();v.day=index;v.daySpendOpen=false;rerenderOpenSettingsPage();}
+function setPastTripLedger(track){var v=pastTripView();v.ledger=track;v.ledgerFilter='all';v.ledgerCategories=null;v.proxyTarget='';rerenderOpenSettingsPage();}
+function setPastTripLedgerFilter(filter){var v=pastTripView();v.ledgerFilter=filter||'all';v.ledgerCategories=null;v.proxyTarget='';rerenderOpenSettingsPage();}
+function setPastTripProxyTarget(target){var v=pastTripView();v.proxyTarget=(v.proxyTarget===target?'':target);v.ledgerFilter='all';v.ledgerCategories=null;rerenderOpenSettingsPage();}
 function setPastTripShop(filter){pastTripView().shop=filter;rerenderOpenSettingsPage();}
+function jumpPastTripLedger(track,filter,proxyTarget,categories){
+  var v=pastTripView();
+  v.tab='ledger';v.ledger=track||'group';v.ledgerFilter=filter||'all';v.ledgerCategories=Array.isArray(categories)&&categories.length?categories:null;v.proxyTarget=proxyTarget||'';
+  rerenderOpenSettingsPage();resetPastTripPanelScroll();
+}
+function jumpPastTripDay(index){
+  var v=pastTripView();
+  v.tab='trip';v.day=index;v.daySpendOpen=true;
+  rerenderOpenSettingsPage();resetPastTripPanelScroll();
+}
+function jumpPastTripCategory(label){
+  var archive=pastTripSelectedArchive();if(!archive)return;
+  var model=pastTripModel(archive),slices=pastTripPieSlices(model.spend.categories);
+  var slice=slices.filter(function(s){return s.label===label;})[0];
+  var cats=slice&&slice.categories&&slice.categories.length?slice.categories:[label];
+  var pTwd=0,gTwd=0;
+  (model.spend.categories||[]).forEach(function(c){
+    if(cats.indexOf(c.category)>=0){pTwd+=c.personalTwd||0;gTwd+=c.groupTwd||0;}
+  });
+  var track=pTwd>=gTwd?'personal':'group';
+  jumpPastTripLedger(track,label,'',cats.length>1?cats:null);
+}
+function togglePastTripDaySpend(){var v=pastTripView();v.daySpendOpen=!v.daySpendOpen;rerenderOpenSettingsPage();}
+function openPastTripNoteComposer(){var v=pastTripView();v.composerOpen=true;rerenderOpenSettingsPage();var el=document.getElementById('pastTripNoteText');if(el)el.focus();}
+function cancelPastTripNoteComposer(){var v=pastTripView();v.composerOpen=false;v.newDraft='';rerenderOpenSettingsPage();}
 function pastTripSeg(items,current,handler,label){
   return '<div class="past-trip-seg" role="group" aria-label="'+escapeHtmlAttr(label)+'">'+items.map(function(item){
     return '<button type="button" aria-pressed="'+(current===item[0]?'true':'false')+'" onclick="'+handler+'(\''+item[0]+'\')">'+escapeHtml(item[1])+'</button>';
@@ -11542,42 +11692,86 @@ function renderPastTripPanel(archive){
   if(view.tab==='notes')return renderPastTripNotesPanel(archive);
   return renderPastTripOverviewPanel(archive,model);
 }
-/* ---- 總覽:花費圓餅圖、匯出到記序、原始資料 ---- */
+/* ---- 總覽:花費圓餅圖、付款分佈、每日花費長條圖、匯出到記序、原始資料 ---- */
 var PAST_TRIP_PIE_COLORS=['#F2A497','#F6D27A','#7FC0DC','#B9DAA5','#C9B8E3','#B8B2A7'];
 function pastTripPieSlices(categories){
   var rows=(categories||[]).filter(function(c){return c.totalTwd>0;}).sort(function(a,b){return b.totalTwd-a.totalTwd;});
   var top=rows.slice(0,5),rest=rows.slice(5),other=rest.reduce(function(sum,c){return sum+c.totalTwd;},0);
-  var slices=top.map(function(c){return {label:c.category,value:c.totalTwd};});
+  var restNames=rest.map(function(c){return c.category;});
+  var slices=top.map(function(c){return {label:c.category,value:c.totalTwd,categories:[c.category]};});
   if(other>0){
     var existing=slices.filter(function(s){return s.label==='其他';})[0];
-    if(existing){existing.value+=other;slices.sort(function(a,b){return b.value-a.value;});}
-    else slices.push({label:'其他',value:other});
+    if(existing){existing.value+=other;existing.categories=existing.categories.concat(restNames);slices.sort(function(a,b){return b.value-a.value;});}
+    else slices.push({label:'其他',value:other,categories:restNames});
   }
   return slices;
 }
-function renderPastTripDonut(slices,total){
+function renderPastTripDonut(slices,total,dayCount){
   var r=40,c=2*Math.PI*r,offset=0;
   var arcs=slices.map(function(slice,i){
     var len=total?slice.value/total*c:0;
     var arc='<circle cx="56" cy="56" r="'+r+'" fill="none" stroke="'+PAST_TRIP_PIE_COLORS[i%PAST_TRIP_PIE_COLORS.length]+'" stroke-width="22" stroke-dasharray="'+len.toFixed(2)+' '+(c-len).toFixed(2)+'" stroke-dashoffset="'+(-offset).toFixed(2)+'" transform="rotate(-90 56 56)"/>';
     offset+=len;return arc;
   }).join('');
-  return '<svg class="past-trip-donut" viewBox="0 0 112 112" role="img" aria-label="花費類別比例"><circle cx="56" cy="56" r="40" fill="none" stroke="var(--line-soft)" stroke-width="22"/>'+arcs+'</svg>';
+  var avgHtml=total>0&&dayCount>0?'<div class="past-trip-donut-center"><small>日均</small><b>'+pastTripTwd(total/dayCount)+'</b><span>'+dayCount+' 天</span></div>':'';
+  return '<div class="past-trip-donut-wrap"><svg class="past-trip-donut" viewBox="0 0 112 112" role="img" aria-label="花費類別比例"><circle cx="56" cy="56" r="40" fill="none" stroke="var(--line-soft)" stroke-width="22"/>'+arcs+'</svg>'+avgHtml+'</div>';
+}
+function renderPastTripPayBar(model){
+  var member=canonicalMemberName(model.member);
+  if(!member)return '';
+  var map={},total=0;
+  (model.personalRecords||[]).forEach(function(r){
+    if(!r||canonicalMemberName(r.member)!==member||ledgerRecordMetadata(r).isProxy)return;
+    var net=pastTripRecordNet(r);if(net.twd<=0)return;
+    var key=String(r.payMethod||'').trim()||'未標記';
+    map[key]=(map[key]||0)+net.twd;total+=net.twd;
+  });
+  if(total<=0)return '';
+  var parts=Object.keys(map).map(function(k){return {label:k,twd:map[k]};}).sort(function(a,b){return b.twd-a.twd;});
+  if(!parts.length)return '';
+  var barColors=['var(--sea)','#F6D27A','#F2A497','#B9DAA5','#C9B8E3'];
+  var summary=parts.slice(0,3).map(function(p){return escapeHtml(p.label)+' '+Math.round(p.twd/total*100)+'%';}).join(' · ');
+  var segs=parts.map(function(p,i){return '<span style="width:'+(p.twd/total*100).toFixed(1)+'%;background:'+barColors[i%barColors.length]+'"></span>';}).join('');
+  return '<div class="past-trip-paybar"><div class="past-trip-paybar-head"><span>個人帳付款方式</span><span>'+summary+'</span></div><div class="past-trip-paybar-track" aria-hidden="true">'+segs+'</div></div>';
+}
+function renderPastTripDailyChart(model){
+  if(!model.member||!model.days.length)return '';
+  var daily=model.days.map(function(entry,i){
+    var sp=pastTripDaySpend(model,entry.key);
+    return {index:i,date:entry.day&&entry.day.date||'',twd:sp.twd,count:sp.count};
+  });
+  var maxTwd=0,peakIdx=-1;
+  daily.forEach(function(d){if(d.twd>maxTwd){maxTwd=d.twd;peakIdx=d.index;}});
+  if(maxTwd<=0)return '';
+  var fmtVal=function(v){return v>=1000?(Math.round(v/100)/10)+'k':(v>0?String(Math.round(v)):'0');};
+  var cols=daily.map(function(d){
+    var h=d.twd>0?Math.max(10,Math.round(d.twd/maxTwd*68)):4;
+    var cls='past-trip-daily-col'+(d.index===peakIdx?' is-peak':'')+(d.twd<=0?' is-zero':'');
+    return '<button type="button" class="'+cls+'" onclick="jumpPastTripDay('+d.index+')" aria-label="第 '+(d.index+1)+' 天 '+escapeHtmlAttr(d.date)+' 花費 '+escapeHtmlAttr(pastTripTwd(d.twd))+'">'+
+      '<span class="past-trip-daily-val">'+fmtVal(d.twd)+'</span>'+
+      '<span class="past-trip-daily-bar" style="height:'+h+'px"></span>'+
+      '<span class="past-trip-daily-day">D'+(d.index+1)+'</span>'+
+      '<span class="past-trip-daily-date">'+escapeHtml(d.date)+'</span></button>';
+  }).join('');
+  var peak=daily[peakIdx];
+  return '<section class="past-trip-card-box past-trip-daily-card"><div class="past-trip-box-head"><h3>每日花費趨勢</h3><span class="past-trip-box-hint">點任一天看行程</span></div>'+
+    '<div class="past-trip-daily-bars">'+cols+'</div>'+
+    '<div class="past-trip-daily-foot"><span>最高花費日：<b>D'+(peak.index+1)+(peak.date?'（'+escapeHtml(peak.date)+'）':'')+'</b></span><b>'+pastTripTwd(peak.twd)+'</b></div></section>';
 }
 function renderPastTripOverviewPanel(archive,model){
   var spend=model.spend,slices=pastTripPieSlices(spend.categories),total=spend.total.amountTwd;
+  var dayCount=model.days.length||(function(){var a=pastTripDateParts(archive.trip&&archive.trip.startDate),b=pastTripDateParts(archive.trip&&archive.trip.endDate);return a&&b&&b.stamp>=a.stamp?Math.round((b.stamp-a.stamp)/86400000)+1:0;})();
   var legend=slices.map(function(slice,i){
     var pct=total?Math.round(slice.value/total*100):0;
-    return '<li><i style="background:'+PAST_TRIP_PIE_COLORS[i%PAST_TRIP_PIE_COLORS.length]+'"></i><span>'+escapeHtml(slice.label)+'<em>'+pct+'%</em></span><b>'+pastTripTwd(slice.value)+'</b></li>';
+    return '<li><button type="button" class="past-trip-legend-btn" onclick="jumpPastTripCategory(\''+jsHtmlAttrString(slice.label)+'\')"><i style="background:'+PAST_TRIP_PIE_COLORS[i%PAST_TRIP_PIE_COLORS.length]+'"></i><span>'+escapeHtml(slice.label)+'<em>'+pct+'%</em></span><b>'+pastTripTwd(slice.value)+'</b><span class="past-trip-legend-go" aria-hidden="true">›</span></button></li>';
   }).join('');
   var spendBox=model.member?
-    '<section class="past-trip-card-box"><h3>我的花費</h3>'+(total>0?
-      '<div class="past-trip-spend">'+renderPastTripDonut(slices,total)+'<div class="past-trip-spend-total"><span>個人 '+pastTripTwd(spend.personal.amountTwd)+'</span><span>團體分攤 '+pastTripTwd(spend.group.amountTwd)+'</span>'+(spend.refund&&spend.refund.count?'<span>已扣退稅 -'+pastTripTwd(spend.refund.amountTwd)+'</span>':'')+(spend.proxy.count?'<span>不含代購 '+pastTripTwd(spend.proxy.amountTwd)+'</span>':'')+'</div></div><ul class="past-trip-legend">'+legend+'</ul>'
+    '<section class="past-trip-card-box"><div class="past-trip-box-head"><h3>我的花費</h3>'+(total>0?'<span class="past-trip-box-hint">點類別看明細</span>':'')+'</div>'+(total>0?
+      '<div class="past-trip-spend">'+renderPastTripDonut(slices,total,dayCount)+'<div class="past-trip-spend-total"><span>個人 '+pastTripTwd(spend.personal.amountTwd)+'</span><span>團體分攤 '+pastTripTwd(spend.group.amountTwd)+'</span>'+(spend.refund&&spend.refund.count?'<span>已扣退稅 -'+pastTripTwd(spend.refund.amountTwd)+'</span>':'')+(spend.proxy.count?'<span>不含代購 '+pastTripTwd(spend.proxy.amountTwd)+'</span>':'')+'</div></div>'+renderPastTripPayBar(model)+'<ul class="past-trip-legend">'+legend+'</ul>'
       :'<p class="settings-help">這趟沒有記到花費。</p>')+
     '<div class="past-trip-export"><button type="button" class="btn ghost" onclick="exportPastTripLedger()">匯出帳本</button><div id="pastTripExportStatus" class="trip-lifecycle-status" role="status" aria-live="polite"></div></div></section>'
     :'<section class="past-trip-card-box"><h3>我的花費</h3><p class="settings-help">封存時沒有選擇身分，無法計算個人花費。</p></section>';
-  return spendBox+
-''; /* 原始資料移到頁面最底的小按鈕(Bar 2026-11-17「平常根本不會用到」) */
+  return spendBox+renderPastTripDailyChart(model);
 }
 function renderPastTripRaw(archive){
   if(!pastTripView().raw)return '<button type="button" class="past-trip-raw-toggle" onclick="pastTripView().raw=true;rerenderOpenSettingsPage()">顯示原始資料</button>';
@@ -11588,19 +11782,22 @@ function renderPastTripRaw(archive){
 }
 /* ---- 行程:按天切換,當天花費與住宿 ---- */
 function pastTripDaySpend(model,key){
-  var twd=0,jpy=0,count=0,member=canonicalMemberName(model.member);
-  if(!key||!member)return {twd:0,jpy:0,count:0};
+  var twd=0,jpy=0,count=0,items=[],member=canonicalMemberName(model.member);
+  if(!key||!member)return {twd:0,jpy:0,count:0,items:items};
   model.personalRecords.forEach(function(record){
     if(!record||canonicalMemberName(record.member)!==member||ledgerRecordMetadata(record).isProxy)return;
     if(ledgerLocalDateKey(record.time)!==key)return;
     var net=pastTripRecordNet(record);
     twd+=net.twd;jpy+=net.jpy;count++;
+    items.push({title:record.detail||record.storeName||record.category||'未命名',track:'個人',twd:net.twd});
   });
   model.spend.groupItems.forEach(function(item){
     if(ledgerLocalDateKey(item.time)!==key)return;
-    twd+=item.shareTwd||0;jpy+=item.shareJpy||0;count++;
+    var sTwd=item.shareTwd||0;
+    twd+=sTwd;jpy+=item.shareJpy||0;count++;
+    items.push({title:item.detail||item.storeName||item.category||'未命名',track:'團體分攤',twd:sTwd});
   });
-  return {twd:twd,jpy:jpy,count:count};
+  return {twd:twd,jpy:jpy,count:count,items:items};
 }
 function pastTripDayHotel(model,day){
   var hotel=null,db=model.db;
@@ -11637,10 +11834,11 @@ function renderPastTripDayPanel(archive,model){
   }).join('')+'</div>';
   var entry=days[view.day],day=entry.day,items=(day.items||[]);
   var rows=items.map(function(item){
-    var place='';try{var ref=String(item.ref||'').toUpperCase().trim(),p=model.db.places&&model.db.places[ref];place=p&&p.name||'';}catch(error){}
+    var place='',mapQuery='';
+    try{var ref=String(item.ref||'').toUpperCase().trim(),p=model.db.places&&model.db.places[ref];place=p&&p.name||'';mapQuery=place||(p&&p.addr)||'';}catch(error){}
     var leg=item.move?'<div class="past-trip-leg">'+escapeHtml(item.move)+'</div>':'';
     var title=item.act||place||'';
-    var mapBtn=pastTripMapLink(place||title,title);
+    var mapBtn=mapQuery?pastTripMapLink(mapQuery,title):'';
     return leg+'<div class="past-trip-row"><span class="past-trip-time">'+escapeHtml(item.time||'')+'</span><span><b>'+escapeHtml(title)+'</b>'+
       (place&&place!==item.act?'<small>'+escapeHtml(place)+'</small>':'')+(item.note?'<small>'+escapeHtml(item.note)+'</small>':'')+'</span>'+mapBtn+'</div>';
   }).join('');
@@ -11648,7 +11846,14 @@ function renderPastTripDayPanel(archive,model){
   var hotelCard=hotel?
     '<div class="past-trip-hotel-head"><div><small>當晚住宿</small><b>'+escapeHtml(hotel.name)+'</b>'+(hotel.addr?'<small>'+escapeHtml(hotel.addr)+'</small>':'')+'</div>'+pastTripMapLink([hotel.name,hotel.addr].filter(Boolean).join(' '),hotel.name)+'</div>'
     :'<div><small>當晚住宿</small><b>—</b></div>';
-  var foot='<div class="past-trip-dayfoot"><div><small>這天的花費（個人＋團體分攤）</small><b>'+(spend.count?pastTripTwd(spend.twd)+' · '+spend.count+' 筆':'沒有記帳')+'</b></div>'+hotelCard+'</div>';
+  var spendDetail=spend.count&&view.daySpendOpen?
+    '<div class="past-trip-dayspend-list">'+spend.items.map(function(it){
+      return '<div class="past-trip-dayspend-item"><span>'+escapeHtml(it.title)+'<span class="past-trip-tag">'+escapeHtml(it.track)+'</span></span><b>'+pastTripTwd(it.twd)+'</b></div>';
+    }).join('')+'<button type="button" class="past-trip-dayspend-more" onclick="jumpPastTripLedger(\'personal\',\'all\',\'\')">前往完整帳務 ›</button></div>':'';
+  var spendCard=spend.count?
+    '<div><button type="button" class="past-trip-dayspend-btn" aria-expanded="'+(view.daySpendOpen?'true':'false')+'" onclick="togglePastTripDaySpend()"><span><small>這天的花費（個人＋團體分攤）</small><b>'+pastTripTwd(spend.twd)+' · '+spend.count+' 筆</b></span><span class="past-trip-dayspend-toggle">'+(view.daySpendOpen?'收合 ▴':'展開明細 ▾')+'</span></button>'+spendDetail+'</div>'
+    :'<div><small>這天的花費（個人＋團體分攤）</small><b>沒有記帳</b></div>';
+  var foot='<div class="past-trip-dayfoot">'+spendCard+hotelCard+'</div>';
   return chips+'<div class="past-trip-card-box"><h3>第 '+(view.day+1)+' 天 · '+escapeHtml(day.date||'')+' '+escapeHtml(day.dow||'')+'</h3>'+(rows||'<p class="settings-help">這天沒有行程。</p>')+'</div>'+foot;
 }
 /* ---- 帳務:團體帳(結算結果＋明細)／個人帳(依天分組、每天小計) ---- */
@@ -11662,6 +11867,11 @@ function pastTripGroupByDate(records){
   });
   return order.map(function(key){return {key:key,records:groups[key]};});
 }
+function pastTripMatchCategory(recordCategory,view){
+  var cat=String(recordCategory||'').trim()||'其他';
+  if(view.ledgerCategories&&view.ledgerCategories.length)return view.ledgerCategories.indexOf(cat)>=0;
+  return cat===view.ledgerFilter;
+}
 function renderPastTripLedgerPanel(model){
   var view=pastTripView();
   var seg=pastTripSeg([['group','團體帳'],['personal','個人帳']],view.ledger,'setPastTripLedger','帳本');
@@ -11669,7 +11879,41 @@ function renderPastTripLedgerPanel(model){
     var member=canonicalMemberName(model.member);
     var mine=model.personalRecords.filter(function(r){return r&&(!member||!r.member||canonicalMemberName(r.member)===member);});
     if(!mine.length)return seg+'<p class="settings-help">沒有個人帳。</p>';
-    return seg+pastTripGroupByDate(mine).map(function(group){
+    /* v214 A4: 代購對象小結 + 快速篩選膠囊 + 備註顯示 */
+    var proxyMap={},proxyOrder=[],catSet={},catOrder=[],hasProxy=false,hasRefund=false;
+    mine.forEach(function(r){
+      var meta=ledgerRecordMetadata(r),net=pastTripRecordNet(r);
+      var cat=String(r.category||'').trim()||'其他';
+      if(!catSet[cat]){catSet[cat]=true;catOrder.push(cat);}
+      if(meta.isProxy){
+        hasProxy=true;
+        var tgt=String(r.proxyTarget||'').trim()||'未指定對象';
+        if(!proxyMap[tgt]){proxyMap[tgt]={count:0,jpy:0,twd:0};proxyOrder.push(tgt);}
+        proxyMap[tgt].count++;proxyMap[tgt].jpy+=net.rawJpy;proxyMap[tgt].twd+=net.rawTwd;
+      }else if(net.refundJpy>0)hasRefund=true;
+    });
+    var proxyBox=proxyOrder.length?'<section class="past-trip-card-box past-trip-proxy-box" style="margin-top:4px"><div class="past-trip-box-head"><h3>代購對象小結</h3><span class="past-trip-box-hint">點對象篩選</span></div><div class="past-trip-proxy-chips" role="group" aria-label="代購對象">'+proxyOrder.map(function(tgt){
+      var info=proxyMap[tgt],on=view.proxyTarget===tgt;
+      return '<button type="button" aria-pressed="'+(on?'true':'false')+'" onclick="setPastTripProxyTarget(\''+jsHtmlAttrString(tgt)+'\')">'+escapeHtml(tgt)+' · '+info.count+' 筆 · '+pastTripTwd(info.twd)+'</button>';
+    }).join('')+'</div></section>':'';
+    var filterItems=[['all','全部']].concat(catOrder.map(function(c){return [c,c];}));
+    if(view.ledgerFilter&&view.ledgerFilter!=='all'&&view.ledgerFilter!=='__proxy'&&view.ledgerFilter!=='__refund'&&!catSet[view.ledgerFilter])filterItems.push([view.ledgerFilter,view.ledgerFilter]);
+    if(hasProxy)filterItems.push(['__proxy','僅代購']);
+    if(hasRefund)filterItems.push(['__refund','僅退稅']);
+    var filterBar=filterItems.length>2?'<div class="past-trip-filters" role="group" aria-label="個人帳篩選">'+filterItems.map(function(it){
+      var on=!view.proxyTarget&&view.ledgerFilter===it[0];
+      return '<button type="button" aria-pressed="'+(on?'true':'false')+'" onclick="setPastTripLedgerFilter(\''+jsHtmlAttrString(it[0])+'\')">'+escapeHtml(it[1])+'</button>';
+    }).join('')+'</div>':'';
+    var filtered=mine.filter(function(r){
+      var meta=ledgerRecordMetadata(r),net=pastTripRecordNet(r);
+      if(view.proxyTarget){return meta.isProxy&&(String(r.proxyTarget||'').trim()||'未指定對象')===view.proxyTarget;}
+      if(!view.ledgerFilter||view.ledgerFilter==='all')return true;
+      if(view.ledgerFilter==='__proxy')return meta.isProxy;
+      if(view.ledgerFilter==='__refund')return !meta.isProxy&&net.refundJpy>0;
+      return pastTripMatchCategory(r.category,view);
+    });
+    if(!filtered.length)return seg+proxyBox+filterBar+'<p class="settings-help">這個篩選條件下沒有個人帳紀錄。</p>';
+    return seg+proxyBox+filterBar+pastTripGroupByDate(filtered).map(function(group){
       var subtotal=0,proxy=0,refund=0;
       group.records.forEach(function(r){
         var net=pastTripRecordNet(r);
@@ -11681,29 +11925,56 @@ function renderPastTripLedgerPanel(model){
       return '<div class="past-trip-subtotal"><span>'+escapeHtml(pastTripDateLabel(group.key))+' · '+group.records.length+' 筆</span><span>'+sums.join(' · ')+'</span></div><div class="past-trip-card-box" style="margin-top:4px">'+group.records.map(function(r){
         var proxy=ledgerRecordMetadata(r).isProxy,net=pastTripRecordNet(r);
         var jpyShown=proxy?net.rawJpy:net.jpy,twdShown=proxy?net.rawTwd:net.twd;
-        return '<div class="past-trip-row"><span><b>'+escapeHtml(r.detail||r.storeName||r.category||'未命名')+'</b>'+(proxy?'<span class="past-trip-tag">代購'+(r.proxyTarget?' · '+escapeHtml(r.proxyTarget):'')+'</span>':'')+(!proxy&&net.refundJpy?'<span class="past-trip-tag">退稅 -'+pastTripJpy(net.refundJpy)+'</span>':'')+'<small>'+escapeHtml([r.category,r.storeName,r.payMethod].filter(Boolean).join(' · '))+'</small></span><span class="amt">'+pastTripJpy(jpyShown)+'<small>'+pastTripTwd(twdShown)+'</small></span></div>';
+        var noteText=ledgerVisibleNote(r);
+        return '<div class="past-trip-row"><span><b>'+escapeHtml(r.detail||r.storeName||r.category||'未命名')+'</b>'+(proxy?'<span class="past-trip-tag">代購'+(r.proxyTarget?' · '+escapeHtml(r.proxyTarget):'')+'</span>':'')+(!proxy&&net.refundJpy?'<span class="past-trip-tag is-pos">退稅 -'+pastTripJpy(net.refundJpy)+'</span>':'')+'<small>'+escapeHtml([r.category,r.storeName,r.payMethod].filter(Boolean).join(' · '))+'</small>'+(noteText?'<span class="past-trip-note-inline">註：'+escapeHtml(noteText)+'</span>':'')+'</span><span class="amt">'+pastTripJpy(jpyShown)+'<small>'+pastTripTwd(twdShown)+'</small></span></div>';
       }).join('')+'</div>';
     }).join('')+'<p class="settings-help">小計不含代購，已收到的退稅已從該筆扣除。</p>';
   }
   var records=model.groupRecords.filter(function(r){return r&&r.recordType==='expense';});
   if(!records.length)return seg+'<p class="settings-help">沒有團體帳。</p>';
+  var myKey=canonicalMemberName(model.member);
   var settlement=null;try{settlement=ledgerCurrentMemberSettlement(model.db.ledger||[],model.member,'formal');}catch(error){settlement=null;}
   var currency='JPY';try{currency=normalizeLedgerSettings(model.db.cfg||{}).defaultCurrency==='TWD'?'TWD':'JPY';}catch(error){}
   var fmt=currency==='TWD'?pastTripTwd:pastTripJpy;
   var transfers=settlement?(currency==='TWD'?settlement.twd:settlement.jpy):[];
-  var balanceRows=settlement?settlement.balances.members.map(function(m){
-    return '<div class="past-trip-row"><span><b>'+escapeHtml(m.member)+'</b><small>先付 '+fmt(currency==='TWD'?m.paidTwd:m.paidJpy)+' · 分攤 '+fmt(currency==='TWD'?m.owedTwd:m.owedJpy)+'</small></span></div>';
-  }).join(''):'';
+  /* v214 A3: 結算成員列把「我」置頂高亮，並顯示應收／應付／已結清淨額 */
+  var orderedMembers=settlement?settlement.balances.members.slice().sort(function(a,b){
+    var aMe=myKey&&canonicalMemberName(a.member)===myKey?0:1;
+    var bMe=myKey&&canonicalMemberName(b.member)===myKey?0:1;
+    return aMe-bMe;
+  }):[];
+  var balanceRows=orderedMembers.map(function(m){
+    var isMe=!!(myKey&&canonicalMemberName(m.member)===myKey);
+    var paid=currency==='TWD'?m.paidTwd:m.paidJpy,owed=currency==='TWD'?m.owedTwd:m.owedJpy;
+    var net=Math.round((Number(paid)||0)-(Number(owed)||0));
+    var badge=net>0?'<span class="past-trip-tag is-pos">應收 +'+fmt(net)+'</span>':(net<0?'<span class="past-trip-tag is-neg">應付 -'+fmt(-net)+'</span>':'<span class="past-trip-tag">已結清</span>');
+    return '<div class="past-trip-row'+(isMe?' past-trip-member-me':'')+'"><span><b>'+escapeHtml(m.member)+'</b>'+(isMe?'<span class="past-trip-tag">我</span>':'')+'<small>先付 '+fmt(paid)+' · 分攤 '+fmt(owed)+'</small></span>'+badge+'</div>';
+  }).join('');
   var settle='<section class="past-trip-card-box"><h3>結算結果</h3>'+(transfers.length?transfers.map(function(t){return '<div class="past-trip-transfer"><span>'+escapeHtml(t.from)+' → '+escapeHtml(t.to)+'</span><span>'+fmt(t.amount)+'</span></div>';}).join('')+'<p class="settings-help">封存時還沒結清的款項。</p>':'<p class="settings-help" style="margin:0">大家都結清了。</p>')+balanceRows+'</section>';
-  var total=records.reduce(function(sum,r){return sum+ledgerAmountValue(r.amountTwd);},0);
-  var list=pastTripGroupByDate(records).map(function(group){
+  var myShareById={};
+  (model.spend&&model.spend.groupItems||[]).forEach(function(it){if(it&&it.id)myShareById[String(it.id)]=it.shareTwd;});
+  var gCatSet={},gCatOrder=[];
+  records.forEach(function(r){var c=String(r.category||'').trim()||'其他';if(!gCatSet[c]){gCatSet[c]=true;gCatOrder.push(c);}});
+  var gFilterItems=[['all','全部']].concat(gCatOrder.map(function(c){return [c,c];}));
+  if(view.ledgerFilter&&view.ledgerFilter!=='all'&&!gCatSet[view.ledgerFilter])gFilterItems.push([view.ledgerFilter,view.ledgerFilter]);
+  var gFilterBar=gFilterItems.length>2?'<div class="past-trip-filters" role="group" aria-label="團體帳篩選">'+gFilterItems.map(function(it){
+    var on=view.ledgerFilter===it[0];
+    return '<button type="button" aria-pressed="'+(on?'true':'false')+'" onclick="setPastTripLedgerFilter(\''+jsHtmlAttrString(it[0])+'\')">'+escapeHtml(it[1])+'</button>';
+  }).join('')+'</div>':'';
+  var shownRecords=(!view.ledgerFilter||view.ledgerFilter==='all')?records:records.filter(function(r){return pastTripMatchCategory(r.category,view);});
+  var total=shownRecords.reduce(function(sum,r){return sum+ledgerAmountValue(r.amountTwd);},0);
+  var list=shownRecords.length?pastTripGroupByDate(shownRecords).map(function(group){
     var sub=group.records.reduce(function(sum,r){return sum+ledgerAmountValue(r.amountTwd);},0);
     return '<div class="past-trip-subtotal"><span>'+escapeHtml(pastTripDateLabel(group.key))+' · '+group.records.length+' 筆</span><span>'+pastTripTwd(sub)+'</span></div><div class="past-trip-card-box" style="margin-top:4px">'+group.records.map(function(r){
       var participants=parseParticipants(r,function(){})||[];
-      return '<div class="past-trip-row"><span><b>'+escapeHtml(r.detail||r.storeName||r.category||'未命名')+'</b><small>'+escapeHtml((r.member||'未知')+' 付 · '+participants.length+' 人分'+(r.category?' · '+r.category:''))+'</small></span><span class="amt">'+pastTripJpy(r.amountJpy)+'<small>'+pastTripTwd(r.amountTwd)+'</small></span></div>';
+      var hasMyShare=myKey&&r.id&&Object.prototype.hasOwnProperty.call(myShareById,String(r.id));
+      var shareBadge=myKey?(hasMyShare?'<span class="past-trip-tag is-accent">我分攤 '+pastTripTwd(myShareById[String(r.id)])+'</span>':'<span class="past-trip-tag">未參與分攤</span>'):'';
+      var noteText=ledgerVisibleNote(r);
+      var metaText=[(r.member||'未知')+' 付',participants.length+' 人分',r.storeName,r.category].filter(Boolean).join(' · ');
+      return '<div class="past-trip-row'+(myKey&&!hasMyShare?' is-muted':'')+'"><span><b>'+escapeHtml(r.detail||r.storeName||r.category||'未命名')+'</b>'+shareBadge+'<small>'+escapeHtml(metaText)+'</small>'+(noteText?'<span class="past-trip-note-inline">註：'+escapeHtml(noteText)+'</span>':'')+'</span><span class="amt">'+pastTripJpy(r.amountJpy)+'<small>'+pastTripTwd(r.amountTwd)+'</small></span></div>';
     }).join('')+'</div>';
-  }).join('');
-  return seg+settle+'<div class="past-trip-subtotal" style="margin-top:16px"><span>全團支出 · '+records.length+' 筆</span><span>'+pastTripTwd(total)+'</span></div>'+list+'<p class="settings-help">只列有效的支出；更正前的舊紀錄、刪除與結算紀錄可點頁面最底「顯示原始資料」查看。</p>';
+  }).join(''):'<p class="settings-help">這個篩選條件下沒有團體帳紀錄。</p>';
+  return seg+settle+gFilterBar+'<div class="past-trip-subtotal" style="margin-top:14px"><span>全團支出 · '+shownRecords.length+' 筆</span><span>'+pastTripTwd(total)+'</span></div>'+list+'<p class="settings-help">只列有效的支出；更正前的舊紀錄、刪除與結算紀錄可到「總覽」最底「顯示原始資料」查看。</p>';
 }
 /* ---- 採買:已買／沒買,依店家或站點分組 ---- */
 function pastTripShopGroupLabel(model,item){
@@ -11731,22 +12002,35 @@ function renderPastTripShopPanel(model){
     if(link.track==='shared')return sharedById[link.recordId]||sharedRep[link.recordId]||null;
     return personalById[link.recordId]||personalRep[link.recordId]||sharedById[link.recordId]||sharedRep[link.recordId]||null;
   }
+  /* v214 A5: 統計已買關聯帳務總額（日圓＋台幣）與未記帳項數，並顯示備註 */
+  var seenTotal={},totalJpy=0,totalTwd=0,linkedCount=0,unlinkedCount=0;
+  var resolvedMap=[];
+  list.forEach(function(it,idx){
+    var allocations=Array.isArray(it.allocations)?it.allocations:[],qty=0,targets=[],amountJpy=0,amountTwd=0,seenRecord={},hasLink=false;
+    allocations.forEach(function(a){
+      qty+=Number(a.quantity)||0;
+      if(a.target)targets.push(a.target+(a.quantity?' ×'+a.quantity:''));
+      var links=Array.isArray(a.ledgerLinks)?a.ledgerLinks:[],active=links.length?links[links.length-1]:null;
+      var r=resolveShopLink(active);
+      if(r){
+        hasLink=true;
+        var key=(active.track==='shared'?'shared:':'personal:')+String(r.id||active.recordId);
+        if(!seenRecord[key]){seenRecord[key]=true;amountJpy+=ledgerAmountValue(r.amountJpy);amountTwd+=ledgerAmountValue(r.amountTwd);}
+        if(view.shop==='bought'&&!seenTotal[key]){seenTotal[key]=true;totalJpy+=ledgerAmountValue(r.amountJpy);totalTwd+=ledgerAmountValue(r.amountTwd);}
+      }
+    });
+    if(view.shop==='bought'){if(hasLink)linkedCount++;else unlinkedCount++;}
+    resolvedMap[idx]={qty:qty,targets:targets,amountJpy:amountJpy,amountTwd:amountTwd,hasLink:hasLink};
+  });
+  var summaryBox=view.shop==='bought'?'<section class="past-trip-card-box past-trip-shop-sum" style="margin-top:4px"><div><b style="font-size:14px">已買已記帳合計</b><small style="display:block;color:var(--ink-soft);font-size:12px;margin-top:2px">'+linkedCount+' 項已關聯帳務'+(unlinkedCount?' · '+unlinkedCount+' 項未記帳':'')+'</small></div><div class="amt"><b>'+(totalJpy?pastTripJpy(totalJpy):'—')+'</b>'+(totalTwd?'<small>約 '+pastTripTwd(totalTwd)+'</small>':'')+'</div></section>':'';
   var groups={},order=[];
-  list.forEach(function(it){var label=pastTripShopGroupLabel(model,it);if(!groups[label]){groups[label]=[];order.push(label);}groups[label].push(it);});
-  return seg+order.map(function(label){
-    return '<div class="past-trip-card-box"><h3>'+escapeHtml(label)+'</h3>'+groups[label].map(function(it){
-      var allocations=Array.isArray(it.allocations)?it.allocations:[],qty=0,targets=[],amount=0,seenRecord={};
-      allocations.forEach(function(a){
-        qty+=Number(a.quantity)||0;
-        if(a.target)targets.push(a.target+(a.quantity?' ×'+a.quantity:''));
-        var links=Array.isArray(a.ledgerLinks)?a.ledgerLinks:[],active=links.length?links[links.length-1]:null;
-        var r=resolveShopLink(active);
-        if(r){
-          var key=(active.track==='shared'?'shared:':'personal:')+String(r.id||active.recordId);
-          if(!seenRecord[key]){seenRecord[key]=true;amount+=ledgerAmountValue(r.amountJpy);}
-        }
-      });
-      return '<div class="past-trip-row"><span><b>'+escapeHtml(it.name||'未命名')+'</b><small>'+escapeHtml([qty?qty+' '+(it.unit||''):'',targets.length?'給 '+targets.join('、'):''].filter(Boolean).join(' · '))+'</small></span>'+(amount?'<span class="amt">'+pastTripJpy(amount)+'</span>':'')+'</div>';
+  list.forEach(function(it,idx){var label=pastTripShopGroupLabel(model,it);if(!groups[label]){groups[label]=[];order.push(label);}groups[label].push({item:it,info:resolvedMap[idx]});});
+  return seg+summaryBox+order.map(function(label){
+    return '<div class="past-trip-card-box"><h3>'+escapeHtml(label)+'</h3>'+groups[label].map(function(entry){
+      var it=entry.item,info=entry.info,noteText=String(it.note||'').trim();
+      var unlinkedBadge=view.shop==='bought'&&!info.hasLink?'<span class="past-trip-tag is-accent">未記帳</span>':'';
+      var amtHtml=info.amountJpy||info.amountTwd?'<span class="amt">'+(info.amountJpy?pastTripJpy(info.amountJpy):pastTripTwd(info.amountTwd))+(info.amountJpy&&info.amountTwd?'<small>'+pastTripTwd(info.amountTwd)+'</small>':'')+'</span>':'';
+      return '<div class="past-trip-row"><span><b>'+escapeHtml(it.name||'未命名')+'</b>'+unlinkedBadge+'<small>'+escapeHtml([info.qty?info.qty+' '+(it.unit||''):'',info.targets.length?'給 '+info.targets.join('、'):''].filter(Boolean).join(' · '))+'</small>'+(noteText?'<span class="past-trip-note-inline">註：'+escapeHtml(noteText)+'</span>':'')+'</span>'+amtHtml+'</div>';
     }).join('')+'</div>';
   }).join('');
 }
@@ -11769,11 +12053,18 @@ function renderPastTripNotesPanel(archive){
   var state=pastTripsUi,view=pastTripView(),busy=state.noteSaving||state.notesLoading;
   var notes=pastTripLatestNotes(state.notes);
   var list=state.notesLoading?'<p class="settings-help" role="status">正在讀取回顧筆記…</p>':notes.length?notes.map(function(note){
-    var meta=pastTripDateText(note.createdAt);
+    var meta=pastTripDateText(note.createdAt)+(note.editedAt?' · 已修改 '+pastTripDateText(note.editedAt):'');
     if(view.editing===note.root)return '<article class="past-trip-note"><textarea id="pastTripNoteEditText" class="state-box" maxlength="2000" aria-label="修改回顧筆記"'+(busy?' disabled':'')+' oninput="pastTripView().editDraft=this.value">'+escapeHtml(view.editDraft)+'</textarea><div class="past-trip-note-actions"><button type="button" class="btn" onclick="savePastTripNoteEdit()"'+(busy?' disabled':'')+'>儲存修改</button><button type="button" class="btn ghost" onclick="cancelPastTripNoteEdit()"'+(busy?' disabled':'')+'>取消</button></div></article>';
     return '<article class="past-trip-note"><div class="past-trip-note-head"><p>'+escapeHtml(note.text)+'</p><button type="button" class="past-trip-note-edit" aria-label="修改這則回顧筆記" onclick="startPastTripNoteEdit(\''+jsHtmlAttrString(note.root)+'\')"'+(busy?' disabled':'')+'>'+PAST_TRIP_EDIT_ICON+'</button></div><small>'+escapeHtml(meta)+'</small></article>';
   }).join(''):'<p class="settings-help">還沒有回顧筆記。</p>';
-  var draftText=state.noteDraft&&state.noteDraft.archiveId===archive.archiveId&&!state.noteDraft.replaces?state.noteDraft.text:(view.newDraft||'');
+  var hasPendingDraft=!!(state.noteDraft&&state.noteDraft.archiveId===archive.archiveId&&!state.noteDraft.replaces);
+  var draftText=hasPendingDraft?state.noteDraft.text:(view.newDraft||'');
+  /* v214 A6: 已有筆記且沒有草稿時先收合輸入框，避免回看筆記時被大輸入框佔版面 */
+  var showComposer=!notes.length||view.composerOpen||!!draftText||state.noteSaving||hasPendingDraft;
+  var composerHtml=showComposer?
+    '<textarea id="pastTripNoteText" class="state-box" maxlength="2000" placeholder="寫下這趟旅行的回顧…"'+(busy?' disabled':'')+' oninput="pastTripView().newDraft=this.value">'+escapeHtml(draftText)+'</textarea>'+
+    '<div class="past-trip-note-actions"><button type="button" class="btn" onclick="addPastTripNote()"'+(busy?' disabled':'')+'>新增回顧筆記</button>'+(notes.length?'<button type="button" class="btn ghost" onclick="cancelPastTripNoteComposer()"'+(busy?' disabled':'')+'>取消</button>':'')+'</div>'
+    :'<button type="button" class="btn ghost past-trip-note-add-toggle" onclick="openPastTripNoteComposer()"'+(busy?' disabled':'')+'>＋ 新增回顧筆記</button>';
   var travelNotes=(archive.personal&&Array.isArray(archive.personal.travelNotes)?archive.personal.travelNotes:[]).filter(function(n){return n&&String(n.text||'').trim();});
   var travelSection=travelNotes.length?'<section class="past-trip-block past-trip-travel-notes"><h3>旅途中的紀錄</h3>'+travelNotes.map(function(n){
     var metaParts=[];
@@ -11781,9 +12072,7 @@ function renderPastTripNotesPanel(archive){
     if(n.updatedAt||n.createdAt)metaParts.push(pastTripDateText(n.updatedAt||n.createdAt));
     return '<article class="past-trip-travel-note"><p>'+escapeHtml(n.text)+'</p>'+(metaParts.length?'<small>'+escapeHtml(metaParts.join(' · '))+'</small>':'')+'</article>';
   }).join('')+'</section>':'';
-  return '<section class="past-trip-block"><h3>回顧筆記</h3><div class="past-trip-notes">'+list+'</div>'+
-    '<textarea id="pastTripNoteText" class="state-box" maxlength="2000" placeholder="寫下這趟旅行的回顧…"'+(busy?' disabled':'')+' oninput="pastTripView().newDraft=this.value">'+escapeHtml(draftText)+'</textarea>'+
-    '<button type="button" class="btn" onclick="addPastTripNote()"'+(busy?' disabled':'')+'>新增回顧筆記</button><div id="pastTripNoteStatus" class="trip-lifecycle-status" role="status"></div></section>'+travelSection;
+  return '<section class="past-trip-block"><h3>回顧筆記</h3><div class="past-trip-notes">'+list+'</div>'+composerHtml+'<div id="pastTripNoteStatus" class="trip-lifecycle-status" role="status"></div></section>'+travelSection;
 }
 function savePastTripNoteEdit(){
   var view=pastTripView(),input=document.getElementById('pastTripNoteEditText');
@@ -11849,7 +12138,12 @@ function renderPastTripsPage(){
       if(sel){
         /* v196(Bar 2026-11-17 #64):點開一趟旅程 —— 摘要卡下面一排分頁:總覽／行程／帳務／採買／筆記 */
         /* v202:只留左上一個返回(回到旅程清單);大綠卡只在總覽,其他分頁縮成一行 */
-        body=(pastTripView().tab==='overview'?renderPastTripSummary(sel):renderPastTripSummaryLine(sel))+renderPastTripTabs()+'<div id="pastTripPanel" role="tabpanel">'+renderPastTripPanel(sel)+'</div>'+renderPastTripRaw(sel);
+        /* v214 N1+N2:分頁列捲動置頂;「顯示原始資料」僅放總覽最底 */
+        var isOverview=pastTripView().tab==='overview';
+        var navBlock=isOverview
+          ?renderPastTripSummary(sel)+'<div class="past-trip-sticky">'+renderPastTripTabs()+'</div>'
+          :'<div class="past-trip-sticky is-top">'+renderPastTripSummaryLine(sel)+renderPastTripTabs()+'</div>';
+        body=navBlock+'<div id="pastTripPanel" role="tabpanel">'+renderPastTripPanel(sel)+'</div>'+(isOverview?renderPastTripRaw(sel):'');
         return renderPastTripHeader()+'<div class="settings-section">'+body+'</div>';
       }
     }
@@ -12224,7 +12518,7 @@ function addPastTripNote(edit){
     return selectPastTrip(index,true).then(function(){
       if(!stillCurrent())return;
       if(!pastTripsUi.notes.some(function(saved){return saved.id===note.id&&saved.text===note.text&&saved.createdAt===note.createdAt&&String(saved.replaces||'')===String(note.replaces||'');}))throw new Error('筆記讀回內容不一致');
-      pastTripsUi.noteDraft=null;pastTripsUi.noteSaving=false;if(!replaces)pastTripView().newDraft='';rerenderOpenSettingsPage();
+      pastTripsUi.noteDraft=null;pastTripsUi.noteSaving=false;if(!replaces){pastTripView().newDraft='';pastTripView().composerOpen=false;}rerenderOpenSettingsPage();
     });
   }).catch(function(error){
     if(!stillCurrent())return;
@@ -15463,7 +15757,7 @@ document.addEventListener('visibilitychange',function(){
   if(document.hidden){ledgerFastPullController.reschedule();return;}
   autoRetryLedgerQueue('foreground');ledgerFastPullController.resume('visibilitychange');
 });
-window.addEventListener('pageshow',function(){if(TripLifecycle.readState(localStorage).mode!=='active'){renderInactiveHome();return;}autoRetryLedgerQueue('pageshow');ledgerFastPullController.resume('pageshow');});
+window.addEventListener('pageshow',function(){if(TripLifecycle.readState(localStorage).mode!=='active'){if(!document.body.classList.contains('trip-inactive'))renderInactiveHome();return;}autoRetryLedgerQueue('pageshow');ledgerFastPullController.resume('pageshow');});
 window.addEventListener('storage',function(event){
   if(event.key!=='trip_lifecycle_state')return;
   if(TripLifecycle.readState(localStorage).mode!=='active')renderInactiveHome();
@@ -15538,7 +15832,7 @@ function diagnosticTripModel(now){
     var result;
     try{result=read();}catch(error){result={value:'無法讀取',chip:'無法讀取',tone:'bad'};}
     if(!result||typeof result!=='object')result={value:result};
-    rows.push({key:key,label:label,value:String(result.value==null?'':result.value),chip:result.chip||'',tone:result.tone||'',detail:result.detail||'',alert:result.alert||''});
+    rows.push({key:key,label:label,value:String(result.value==null?'':result.value),chip:result.chip||'',tone:result.tone||'',detail:result.detail||'',detailId:result.detailId||'',alert:result.alert||''});
   }
   var mode='';
   try{mode=TripLifecycle.readState(localStorage).mode;}catch(ignore){}
@@ -15573,13 +15867,109 @@ function diagnosticTripModel(now){
     if(pending)return {value:text+(waiting?'；'+waiting:''),chip:pending+' 筆待送',tone:'warn',detail:'連上網路後會自動補送'+(waiting?'；'+waiting:''),alert:'團體帳 '+pending+' 筆還沒送出，連上網路後會自動補送'};
     return {value:text+(waiting?'；'+waiting:''),chip:'沒有待送',tone:'ok',detail:waiting};
   });
+  /* v216 G2: 補上連線與離線狀態、目前身分與本機儲存 */
+  row('network','連線與離線',function(){
+    var online=typeof navigator==='undefined'||navigator.onLine!==false;
+    return {value:online?'已連線':'離線中',chip:online?'已連線':'離線中',tone:online?'ok':'muted',detailId:'diagSwStatus',detail:'離線快取檢查中…'};
+  });
+  row('member','身分與空間',function(){
+    var who=mode==='active'?(typeof getCurrentMember==='function'?getCurrentMember():''):'';
+    if(mode!=='active')return {value:'無進行中旅程',detailId:'diagStorageStatus',detail:''};
+    return {value:who||'尚未選擇',chip:who||'尚未選擇',tone:who?'ok':'warn',detailId:'diagStorageStatus',detail:''};
+  });
   return rows;
 }
 function renderDiagnosticTripSection(rows){
   return '<div class="diag-section" id="diagTripSection"><h3>目前旅程</h3><dl class="diag-kv">'+rows.map(function(item){
-    var value=item.chip?'<span class="diag-chip '+escapeHtml(item.tone||'muted')+'">'+escapeHtml(item.chip)+'</span>'+(item.detail?'<small>'+escapeHtml(item.detail)+'</small>':''):escapeHtml(item.value);
+    var detail=item.detailId?'<small id="'+escapeHtml(item.detailId)+'">'+escapeHtml(item.detail||'')+'</small>':(item.detail?'<small>'+escapeHtml(item.detail)+'</small>':'');
+    var value=item.chip?'<span class="diag-chip '+escapeHtml(item.tone||'muted')+'">'+escapeHtml(item.chip)+'</span>'+detail:escapeHtml(item.value)+detail;
     return '<dt>'+escapeHtml(item.label)+'</dt><dd class="diag-trip-row" data-key="'+escapeHtml(item.key)+'">'+value+'</dd>';
   }).join('')+'</dl></div>';
+}
+function fillDiagnosticRuntimeStatus(){
+  var swNode=document.getElementById('diagSwStatus');
+  if(swNode){
+    if(typeof navigator!=='undefined'&&navigator.serviceWorker&&typeof navigator.serviceWorker.getRegistration==='function'){
+      navigator.serviceWorker.getRegistration().then(function(reg){
+        var node=document.getElementById('diagSwStatus');if(!node)return;
+        if(!reg){node.textContent='離線功能尚未啟用';return;}
+        if(reg.waiting){node.textContent='有新版已下載，關閉重開 App 即可更新';return;}
+        if(reg.installing){node.textContent='正在背景下載新版…';return;}
+        node.textContent=reg.active?'離線功能已就緒':'離線功能準備中';
+      }).catch(function(){var node=document.getElementById('diagSwStatus');if(node)node.textContent='離線狀態無法讀取';});
+    }else swNode.textContent='此環境不支援離線快取';
+  }
+  var stNode=document.getElementById('diagStorageStatus');
+  if(stNode){
+    var photoCount=0;
+    try{
+      var items=typeof shoppingListStore!=='undefined'&&shoppingListStore&&typeof shoppingListStore.all==='function'?shoppingListStore.all():[];
+      items.forEach(function(it){if(it&&it.photoId)photoCount++;});
+    }catch(ignore){}
+    var setStorage=function(usedText){
+      var node=document.getElementById('diagStorageStatus');if(!node)return;
+      var parts=[];
+      if(photoCount)parts.push('採買照片 '+photoCount+' 張');
+      if(usedText)parts.push(usedText);
+      node.textContent=parts.join(' · ');
+    };
+    if(typeof navigator!=='undefined'&&navigator.storage&&typeof navigator.storage.estimate==='function'){
+      navigator.storage.estimate().then(function(est){
+        var used=est&&typeof est.usage==='number'?est.usage:0;
+        var mb=used>=1048576?(used/1048576).toFixed(1)+' MB':(used>=1024?Math.round(used/1024)+' KB':'');
+        setStorage(mb?'本機快取約 '+mb:'');
+      }).catch(function(){setStorage('');});
+    }else setStorage('');
+  }
+}
+function renderDiagnosticQuickActions(mode){
+  return '<div class="diag-quick-wrap" id="diagQuickActions"><div class="diag-quick-actions">'+
+    '<button type="button" class="diag-quick-btn" onclick="checkDiagnosticAppUpdate(this)">檢查 App 更新</button>'+
+    (mode==='active'?'<button type="button" class="diag-quick-btn" onclick="syncFromDiagnostics(this)">立即重新同步</button>':'')+
+    '</div><p class="diag-action-status" id="diagActionStatus" role="status" aria-live="polite"></p></div>';
+}
+function setDiagnosticActionStatus(text){
+  var el=document.getElementById('diagActionStatus');if(el)el.textContent=text||'';
+}
+function checkDiagnosticAppUpdate(btn){
+  if(typeof navigator!=='undefined'&&navigator.onLine===false){setDiagnosticActionStatus('目前離線，連網後才能檢查更新');return;}
+  if(typeof navigator==='undefined'||!navigator.serviceWorker||typeof navigator.serviceWorker.getRegistration!=='function'){
+    setDiagnosticActionStatus('此瀏覽器環境無法檢查離線更新');return;
+  }
+  if(btn)btn.disabled=true;
+  setDiagnosticActionStatus('正在檢查更新…');
+  navigator.serviceWorker.getRegistration().then(function(reg){
+    if(!reg){setDiagnosticActionStatus('離線服務尚未啟用，請重新開啟 App');return;}
+    return Promise.resolve(reg.update()).then(function(){
+      if(reg.waiting||reg.installing){
+        setDiagnosticActionStatus('發現新版，關閉重開 App 即可啟用');
+      }else{
+        setDiagnosticActionStatus('目前已是最新版本');
+      }
+      fillDiagnosticRuntimeStatus();
+      fillDiagnosticShellVersion();
+    });
+  }).catch(function(){
+    setDiagnosticActionStatus('檢查更新失敗，請稍後再試');
+  }).then(function(){if(btn)btn.disabled=false;});
+}
+function syncFromDiagnostics(btn){
+  if(typeof navigator!=='undefined'&&navigator.onLine===false){setDiagnosticActionStatus('目前離線，連網後可同步');return;}
+  if(typeof syncAll!=='function'){setDiagnosticActionStatus('目前無法執行同步');return;}
+  if(btn)btn.disabled=true;
+  setDiagnosticActionStatus('正在同步行程與帳務…');
+  Promise.resolve(syncAll(false)).then(function(){
+    if(!document.getElementById('diagnosticOverlay'))return;
+    var findings=currentHealthFindings(),logEntries=AppLog.snapshot(),tripRows=diagnosticTripModel();
+    var sumEl=document.getElementById('diagSummary');if(sumEl)sumEl.outerHTML=renderDiagnosticSummary(diagnosticSummaryModel(tripRows,findings,logEntries),findings);
+    var tripEl=document.getElementById('diagTripSection');if(tripEl)tripEl.outerHTML=renderDiagnosticTripSection(tripRows);
+    refreshDiagnosticAppLog();
+    fillDiagnosticShellVersion();
+    fillDiagnosticRuntimeStatus();
+    setDiagnosticActionStatus('同步完成');
+  },function(){
+    setDiagnosticActionStatus('同步未完成，請檢視下方狀態');
+  }).then(function(){if(btn)btn.disabled=false;});
 }
 function diagnosticReportContext(){
   return {version:appVersionLabel(),trip:diagnosticTripModel()};
@@ -15624,7 +16014,8 @@ function diagnosticSummaryModel(rows,findings,entries){
   return {level:level,title:items.length?'⚠️ '+items.length+' 項需注意':'✅ 一切正常',items:items};
 }
 function renderDiagnosticSummary(summary,findings){
-  return '<div class="diag-summary '+summary.level+'" id="diagSummary"><div class="diag-summary-title">'+escapeHtml(summary.title)+'</div>'+(summary.items.length?'<ul>'+summary.items.map(function(item){return '<li>'+escapeHtml(item)+'</li>';}).join('')+'</ul>':'')+'<div class="diag-summary-meta">App 版本 <span id="diagShellVersion">讀取中…</span> · '+(findings.length?'資料檢查 '+findings.length+' 項提醒':'資料檢查正常')+'</div></div>';
+  var findingsList=findings&&findings.length?'<details class="diag-findings"><summary>查看全部問題（'+findings.length+' 項）</summary><ul>'+findings.map(function(item){return '<li>'+escapeHtml(item)+'</li>';}).join('')+'</ul></details>':'';
+  return '<div class="diag-summary '+summary.level+'" id="diagSummary"><div class="diag-summary-title">'+escapeHtml(summary.title)+'</div>'+(summary.items.length?'<ul>'+summary.items.map(function(item){return '<li>'+escapeHtml(item)+'</li>';}).join('')+'</ul>':'')+'<div class="diag-summary-meta">App 版本 <span id="diagShellVersion">讀取中…</span> · '+(findings.length?'資料檢查 '+findings.length+' 項提醒':'資料檢查正常')+'</div>'+findingsList+'</div>';
 }
 /* v202:沒有白話翻譯的工程訊息,標題改成白話,原文只放在「技術細節」;同樣的訊息合併並標次數 */
 function diagnosticLogFriendlyTitle(entry,projected){
@@ -15672,7 +16063,7 @@ function copyDiagnosticsReport(){
 function clearDiagnosticAppLog(){
   AppLog.clear();
   refreshDiagnosticAppLog();
-  toast('AppLog 已清除');
+  toast('紀錄已清除');
 }
 /* ---- DIAGNOSTIC APPLOG END ---- */
 /* v153 測試工具：預設收合；展開或收合只重畫這一區，不重開整個面板。 */
@@ -15716,10 +16107,14 @@ function openDiagnostics(){
   el.className='diag-overlay';
   el.innerHTML='<section class="diag-panel" role="dialog" aria-modal="true" aria-labelledby="diagTitle" tabindex="-1"><div class="diag-head"><h2 id="diagTitle">診斷面板</h2><button class="diag-close" aria-label="關閉診斷面板" onclick="closeDiagnostics()">×</button></div><div class="diag-body">'+
     renderDiagnosticSummary(diagnosticSummaryModel(tripRows,findings,logEntries),findings)+
+    renderDiagnosticQuickActions(mode)+
     renderDiagnosticTripSection(tripRows)+
     renderDiagnosticAppLogSection(logEntries)+
     (mode==='active'?renderDiagnosticToolsSection():'')+
     '</div><div class="diag-foot"><button class="diag-copy" onclick="copyDiagnosticsReport()">複製除錯報告</button></div></section>';
+  el.addEventListener('click',function(event){
+    if(event.target===el)closeDiagnostics();
+  });
   el.addEventListener('keydown',function(event){
     if(event.key!=='Escape'&&event.key!=='Esc')return;
     event.preventDefault();
@@ -15730,11 +16125,12 @@ function openDiagnostics(){
   /* v203(Bar 2026-11-19):面板開著時後面的頁面不跟著捲 */
   document.documentElement.classList.add('diag-open');document.body.classList.add('diag-open');
   fillDiagnosticShellVersion();
+  fillDiagnosticRuntimeStatus();
   /* 焦點放在對話框本身：讀屏會先唸「診斷面板」，Esc 也有作用，關閉鈕不會一打開就出現焦點框。 */
   var panel=el.querySelector('.diag-panel');
   if(panel)panel.focus();
 }
-function setupDiagnostics(){ var badge=document.getElementById('diagnosticBadge'),last=0; if(!badge) return; badge.addEventListener('touchend',function(e){ var now=Date.now(); if(now-last<300){ e.preventDefault(); openDiagnostics(); } last=now; },{passive:false}); updateSimulationMarker(); }
+function setupDiagnostics(){ var badge=document.getElementById('diagnosticBadge'),last=0; if(!badge) return; badge.addEventListener('touchend',function(e){ var now=Date.now(); if(now-last<300){ e.preventDefault(); openDiagnostics(); } last=now; },{passive:false}); badge.addEventListener('dblclick',function(e){ e.preventDefault(); openDiagnostics(); }); updateSimulationMarker(); }
 /* iOS 雙擊放大抑制（相容性定案，勿刪）:
    目標 iPhone 三次開關對照顯示，document 上的手勢觀測 listener
    集合會改變 WebKit 雙擊縮放仲裁；診斷關閉後現象再現。

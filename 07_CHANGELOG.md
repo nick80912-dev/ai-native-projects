@@ -1,11 +1,21 @@
 # 07 版本紀錄
 
-## 2026-12-08 — v215 過往旅程防自動退出與行程時間無感更新
+## 2026-12-09 — v216 診斷面板優化（G1–G4）
+
+- **來源**:Bar 2026-12-09 審閱診斷面板實機截圖與 App 主 Icon 三風格候選後，裁定 App 主 Icon 維持現狀，核准執行診斷面板全數 4 項優化（`G1–G4`）。
+- **G1 快速操作鈕**:新增「檢查 App 更新」（主動呼叫 `reg.update()` 並回報新版／最新狀態）與「立即重新同步」（僅進行中旅程顯示，完成後原地刷新診斷狀態）。
+- **G2 關鍵執行狀態列**:`diagnosticTripModel()` 補上「連線與離線」（線上／離線 ＋ SW 離線就緒或有新版待重開）與「身分與空間」（成員名 ＋ 採買照片數／本機快取估算）。
+- **G3 資料檢查完整展開**:`renderDiagnosticSummary()` 在資料檢查發現問題時提供可展開的 `<details class="diag-findings">` 完整清單，不再需先複製除錯報告才能看第二項以後。
+- **G4 互動與視覺收尾**:點擊背景遮罩可關閉診斷面板；補上繪本（Ehon）主題 3px 墨灰粗邊框與山吹黃按鈕適配；頂欄 Logo 補桌機 `dblclick` 開啟；清除紀錄提示改為白話「紀錄已清除」。
+- **整理**:刪除 `shell/v213`，保留 `shell/v214–v216`；發布說明保留 `v212–v216`；新增 `tests/browser/diagnostics-v216.spec.js` 並對齊 `tests/diagnostics-app-log.test.js`。
+
+## 2026-12-08 — v215 過往旅程防自動退出與行程時間無感更新（已上線 main，tag `production-v215`）
 
 - **來源**:Bar 2026-12-08 回報在已封存狀態檢視過往旅程一段時間後會自動退出，並確認進行中旅程不因背景重繪干擾閱讀與操作。
 - **修正已封存狀態自動退出**:`tickClockNowLine()` 加入 `TripLifecycle.readState(localStorage).mode !== 'active'` 守衛，不再於已封存狀態每分鐘觸發 `renderToday()` → `renderInactiveHome()` 關閉設定頁與中斷 Google Drive；`pageshow` 監聽器在畫面已是 `trip-inactive` 時略過重複呼叫 `renderInactiveHome()`，切去開地圖再回 App 也不會退出過往旅程。
 - **進行中旅程無感更新「現在」線**:`clockNowLineHtml()` 記錄 `data-line-at`；同一站段內每分鐘跳字改為原地只更新 `span.textContent`（不重建整個 `#view-today`／`#view-trip` DOM、不中斷選字／長按／捲動），僅跨站時才重繪；並新增 `hasBlockingOverlay()`，開啟設定／採買／記帳／診斷等彈窗時略過背景重繪。
 - **整理**:刪除 `shell/v212`，保留 `shell/v213–v215`；發布說明保留 `v211–v215`；新增 `tests/browser/past-trips-stay-open-v215.spec.js`。
+- **線上核對與 tag**:PR [#233](https://github.com/nick80912-dev/ai-native-projects/pull/233)（`1374749`）與 Release PR [#234](https://github.com/nick80912-dev/ai-native-projects/pull/234)（`main` `12d6e8a`）全綠合併；正式站 `sw.js` 為 `v215`、`shell/v215/index.html` SHA-256 與 `origin/main` 一致，`v213–v215` 為 200、`v212` 為 404；`production-tags` workflow 建立 `production-v215` → `12d6e8a`。
 
 ## 2026-12-08 — v214 封存旅程儀表板與分頁全面升級（D1–D4 / A1–A6 / N1–N2，已上線 main，tag `production-v214`）
 
