@@ -106,6 +106,7 @@ const summaryHtml=sandbox.renderDiagnosticSummary({level:'warn',title:'⚠️ 1 
 assert(summaryHtml.includes('class="diag-summary warn"'),'the summary carries its level');
 assert(summaryHtml.includes('<li>&lt;i&gt;x&lt;/i&gt;</li>'),'summary items are escaped');
 assert(summaryHtml.includes('App 版本 <span id="diagShellVersion">讀取中…</span> · 資料檢查 1 項提醒'),'the meta line keeps the version slot and the health count');
+assert(summaryHtml.includes('<details class="diag-findings"><summary>查看全部問題（1 項）</summary><ul><li>懸空引用</li></ul></details>'),'health findings render inside an expandable list (v216 G3)');
 assert(sandbox.renderDiagnosticSummary(okSummary,[]).includes('· 資料檢查正常</div>'),'a clean health check reads 資料檢查正常');
 
 /* v153：標題就是原文時，給一句可以照做的話，而不是「請查看原始紀錄」 */
@@ -135,7 +136,7 @@ assert.strictEqual(clearCalls,1,'clear delegates to the real AppLog owner');
 assert(section.outerHTML.includes('本次開啟後 0 則'),'clear refreshes the visible section');
 assert(section.outerHTML.includes('>尚無紀錄<'),'clear exposes an explicit empty state');
 assert(!section.outerHTML.includes('清除紀錄'),'an empty log has nothing to clear');
-assert.deepStrictEqual(toasts,['AppLog 已清除']);
+assert.deepStrictEqual(toasts,['紀錄已清除']);
 
 const openStart=html.indexOf('function openDiagnostics(');
 const openEnd=html.indexOf('function setupDiagnostics(',openStart);
