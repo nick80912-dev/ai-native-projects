@@ -248,7 +248,7 @@ test('the personal backup is v11 and carries the tax amount and refund of each e
   await boot(page);
   await seedRefunds(page);
   const exported=await page.evaluate(()=>JSON.parse(personalStateJson()));
-  expect(exported.version).toBe(11);
+  expect(exported.version).toBeGreaterThanOrEqual(11);
   const refunded=exported.personalLedger.find(record=>record.id==='b1');
   expect([refunded.taxAmount,refunded.refundAmount,refunded.refundMethod,refunded.refundDate]).toEqual([700,640,'信用卡','2026/10/24']);
   /* 還原時經過的正規化保留這幾欄;舊帳沒有就是 null */

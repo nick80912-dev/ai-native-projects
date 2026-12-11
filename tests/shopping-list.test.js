@@ -70,6 +70,7 @@ const added=plain(store.add({
 assert.deepStrictEqual(added,{
   id:'shopping-1',
   name:'岡山白桃',
+  note:'',
   category:'伴手禮',
   unit:'盒',
   legacyQtyText:'',
@@ -674,11 +675,11 @@ assert(
   '已買頁維持原 store order，不套用必買置頂'
 );
 const reset=plain(mod.shoppingSaveAnotherForm({
-  name:'白桃',category:'伴手禮',quantity:'4',unit:'盒',
+  name:'白桃',note:'要禮盒裝',category:'伴手禮',quantity:'4',unit:'盒',
   targets:['阿寶','媽媽'],stopRef:'d2_shop'
 }));
 assert.deepStrictEqual(reset,{
-  id:'',name:'',category:'伴手禮',quantity:1,unit:'個',
+  id:'',name:'',note:'',category:'伴手禮',quantity:1,unit:'個',
   legacyQtyText:'',targets:[],allocations:[],
   stopRef:'d2_shop',done:false,createdAt:'',photoId:''
 });
@@ -1033,12 +1034,12 @@ assert(shoppingSource.includes('sortShoppingStopGroups('),'A4 待買頁接上共
 assert(shoppingSource.includes('buildShoppingStopOrder('),'A4 待買頁接上共用站點排名');
 const reminderSource=ui.slice(ui.indexOf('function buildShoppingTodayReminder('),ui.indexOf('function ledgerBooleanValue('));
 assert(reminderSource.includes('sortShoppingStopGroups(')&&reminderSource.includes('buildShoppingStopOrder('),'A4 Today 提醒使用同一組 helper');
-/* A6:已買頁不套用行程排序,維持既有 store order */
-assert(/shoppingUiState\.tab==='done'\)[\s\S]{0,240}renderShoppingItem\(item,\{page:'done'\}\)/.test(shoppingSource),
-  '已買頁以明確 done context 平鋪並保留地點');
+/* v217 P6:已買頁預設依 completedAt 由新到舊排序,並支援依對象分組與僅未記帳切換,皆帶明確 done context 保留地點 */
+assert(/shoppingUiState\.tab==='done'\)[\s\S]{0,2200}renderShoppingItem\(item,\{page:'done'\}\)/.test(shoppingSource),
+  '已買頁以明確 done context 渲染並保留地點');
+assert(shoppingSource.includes('sortShoppingDoneItemsLatest('),'v217 P6 已買頁依購買時間由新到舊排序');
 assert((shoppingSource.match(/renderShoppingItem\(item,\{page:'pending'\}\)/g)||[]).length===4,
   '一般站點、待確認、已失效與隨時可買四種待買群組都使用 pending context');
-assert(/已買頁不在本批排序範圍/.test(shoppingSource),'已買頁排除範圍在程式註解中寫明');
 /* F7:不得因冷啟動、離線或暫時資料空白就批次清空 stopRef */
 assert(!/shoppingListStore\.update\([^)]*\{\s*stopRef\s*:/.test(shoppingSource),'F7 沒有任何自動清除 stopRef 的寫入');
 /* F5/F6:編輯表單必須保留原綁定,且不得畫面顯示「不綁定」但 state 仍藏舊 ID */
