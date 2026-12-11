@@ -1,21 +1,21 @@
-# 個人狀態備份 v1–v11 相容策略
+# 個人狀態備份 v1–v12 相容策略
 
 > 由 Bar 於 2026-07-30 核可(批次一 P3)。本檔是**契約定義**,不是說明文;與程式衝突時以 `index.html` 為準,但衝突本身即為缺陷,必須修到一致。
 > 對應的可執行契約在 `tests/personal-state-restore-matrix.test.js` —— 該檔注入 `index.html` 的**真實** store 實作,斷言還原後 `localStorage` 的實際內容,不是只驗版本號被接受。改本檔而不改測試(或反之)一律視為交付缺陷。
 
 ## 為什麼需要這份文件
 
-備份格式從 v1 演進到 v8 共八個版本,但相容規則一直只存在於 `validatePersonalStatePayload()` 與 `restorePersonalState()` 的少數幾行 `if` 裡。旅伴之間裝置版本不一致、換手機還原舊備份,都會踩到這些規則,而規則本身沒有任何文字定義 —— 出事時無從判斷「這是預期行為還是 bug」。
+備份格式從 v1 演進到 v12 共十二個版本,但相容規則一直只存在於 `validatePersonalStatePayload()` 與 `restorePersonalState()` 的少數幾行 `if` 裡。旅伴之間裝置版本不一致、換手機還原舊備份,都會踩到這些規則,而規則本身沒有任何文字定義 —— 出事時無從判斷「這是預期行為還是 bug」。
 
 ## 現行版本
 
 | 項目 | 值 |
 |---|---|
-| 目前匯出版本 | `PERSONAL_STATE_VERSION = 11` |
-| 可還原版本 | `PERSONAL_STATE_SUPPORTED_VERSIONS = [1,2,3,4,5,6,7,8,9,10,11]`(v10 起另需旅程相符,見「旅程身分(v10)」) |
+| 目前匯出版本 | `PERSONAL_STATE_VERSION = 12` |
+| 可還原版本 | `PERSONAL_STATE_SUPPORTED_VERSIONS = [1,2,3,4,5,6,7,8,9,10,11,12]`(v10 起另需旅程相符,見「旅程身分(v10)」) |
 | 格式標記 | `format: 'trip-personal-state'`(不符即拒絕) |
 
-## 一、向後相容:v1–v11 還原到 v11 的行為
+## 一、向後相容:v1–v12 還原到 v12 的行為
 
 **原則:缺欄位補該版本當時的語意預設值;`version` 欄位是唯一權威,payload 夾帶的欄位若不屬於該版本一律忽略。**
 
@@ -30,8 +30,9 @@
 | v7 | `allocations[]` 逐人分配 | 無 `allocations` 時由 `buyFor`／`targets` 遷移成單筆;缺 `allocationId` 自動補發 |
 | v8 | `themeId`／`shoppingUnits`／`travelNotes` | **v<8 一律保留裝置現值,不重設為預設值** |
 | v9 | `wants` 的 key 由索引型改為 placeId 型 | v<9 一律對 `payload.wants` 執行 key 轉換,見下方「想逛 key 的識別語意變更」 |
-| v11 | 個人帳每筆可帶 `taxAmount`、`refundAmount`、`refundMethod`、`refundDate`(v178 退稅追蹤) | v<11 的個人帳沒有這幾欄,還原後 `taxAmount`／`refundAmount` 為 `null`、`refundMethod`／`refundDate` 為空字串:**沒有稅額、還沒退**;預計退稅改照稅率從金額算 |
 | v10 | `trip:{sourceKey,tripId,tripName}` 旅程身分 | v<10 沒有旅程身分,**只能還原到岡山舊旅程**(`sourceKey === 'legacy'`)的裝置,見下方「旅程身分(v10)」 |
+| v11 | 個人帳每筆可帶 `taxAmount`、`refundAmount`、`refundMethod`、`refundDate`(v178 退稅追蹤) | v<11 的個人帳沒有這幾欄,還原後 `taxAmount`／`refundAmount` 為 `null`、`refundMethod`／`refundDate` 為空字串:**沒有稅額、還沒退**;預計退稅改照稅率從金額算 |
+| v12 | 採買項目每筆可帶 `note`（備註／規格，最多 120 字，v217 P7） | v<12 的採買項目沒有 `note`，還原後一律補空字串 `''` |
 
 ### 三項 v8 新狀態的保留規則(最容易誤解的一條)
 
@@ -107,7 +108,9 @@ trip: { sourceKey: 'legacy' | 'sheet:<Trip ID>', tripId: '<Trip ID 或空字串>
 
 **裁定:拒絕,不忽略未知欄位。**
 
-`isSupportedPersonalStateVersion()` 只接受 `[1..11]`。v12 或更高的 payload 會在 `restorePersonalState()` 的第一道驗證就被擋下,吐「個人狀態格式驗證失敗」,**裝置原狀態一字不動**。
+`isSupportedPersonalStateVersion()` 只接受 `[1..12]`。v13 或更高的 payload 會在 `restorePersonalState()` 的第一道驗證就被擋下,吐「個人狀態格式驗證失敗」,**裝置原狀態一字不動**。
+
+**v12 對舊版 App 的實際影響**:v216 以前的 App 其 `SUPPORTED` 仍是 `[1..11]`,會直接拒絕 v12 備份。這是刻意的:舊 App 的 `normalizeShoppingItem()` 只留白名單欄位,若照單全收,採買項目的備註／規格與預算上限會在還原後靜默消失。
 
 **v11 對舊版 App 的實際影響**:v177 以前的 App 其 `SUPPORTED` 仍是 `[1..10]`,會直接拒絕 v11 備份。這是刻意的:舊 App 的 `normalizePersonalLedgerRecord()` 只留白名單欄位,若照單全收,實際收到的退稅會靜默消失、那張收據又變回待退,`我的總花費` 也跟著變多。
 
@@ -170,6 +173,12 @@ trip: { sourceKey: 'legacy' | 'sheet:<Trip ID>', tripId: '<Trip ID 或空字串>
 - **升版原因是個人帳的新欄位**:Bar 於 2026-10-31～11-01 核准退稅追蹤(backlog #63)。稅額與實際退稅存在每筆個人帳上(個人帳只在手機,不進試算表),舊版 App 會在正規化時丟掉。
 - **舊備份的處理**:v1–v10 沒有這幾欄,還原後視為「沒有稅額、還沒退」;不編造退稅。
 - **測試**:`tests/personal-state-restore-matrix.test.js` 加入 v11 共同契約與退稅欄位原樣還原;`tests/browser/refund-tracking-v178.spec.js` 以真實的 `personalStateJson()` 與 `normalizePersonalLedgerRecord()` 驗證欄位保留、舊帳補 `null`。
+
+## 九、複驗紀錄(2026-12-11,v12)
+
+- **升版原因是採買清單新增備註／規格欄位**:Bar 於 2026-12-11 核准採買優化 `P7`,每筆採買項目新增選填 `note`（最多 120 字,記顏色、容量或預算上限）。舊版 App 的 `normalizeShoppingItem()` 會丟棄該欄位,因此升版讓舊 App 明確拒絕。
+- **舊備份的處理**:v1–v11 沒有 `note`,還原時由 `normalizeShoppingItem()` 一律補空字串 `''`。
+- **測試**:`tests/personal-state-restore-matrix.test.js` 加入 v12 共同契約與 `note` 原樣還原（v13 明確拒絕）;`tests/shopping-ledger-links.test.js` 驗證空白摺疊、型別與 120 字上限。
 
 ## 未來新增備份欄位時
 

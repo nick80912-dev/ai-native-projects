@@ -352,7 +352,7 @@ test('六主題下附件管理文字、修復文字與警示迴紋針對比皆�
   }
 });
 
-test('採買單張照片只存本機,卡片只顯示迴紋針並可在詳情全畫面查看',async({page})=>{
+test('採買單張照片只存本機,卡片顯示縮圖預覽並可全畫面查看',async({page})=>{
   const pageErrors=collectPageErrors(page),consoleErrors=[];
   page.on('console',message=>{if(message.type()==='error')consoleErrors.push(message.text());});
   await installPersistentOfflineMode(page);
@@ -370,7 +370,7 @@ test('採買單張照片只存本機,卡片只顯示迴紋針並可在詳情全�
 
   const card=page.locator('[data-shopping-item-id="photo-item"]');
   await expect(card.locator('.shopping-photo-indicator[aria-label="有照片附件"]')).toHaveCount(1);
-  await expect(card.locator('img')).toHaveCount(0);
+  await expect(card.locator('.shopping-photo-thumb img')).toHaveCount(1);
   expect(await card.textContent()).not.toContain('照片附件');
   expect(await indexedDbPhotoIds(page)).toEqual([storedId]);
 

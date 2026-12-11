@@ -487,9 +487,9 @@ assert.strictEqual(domain.inspectItem(item([link({recordId:'r-a'})]),ctx({person
 assert.strictEqual(domain.inspectItem(Object.assign(item([]),{done:true}),ctx()).canSplit,false,'已完成需先退回待買才可拆分');
 assert.strictEqual(domain.inspectItem(item([]),ctx()).canSplit,true,'未完成且未記帳可拆分');
 
-/* ================= 備份 v11 ================= */
-assert.strictEqual(mod.PERSONAL_STATE_VERSION,11,'個人狀態備份升為 v11(v178 個人帳加退稅欄位;v10 旅程身分;v9 想逛 key 識別語意變更)');
-assert.strictEqual(mod.PERSONAL_STATE_SUPPORTED_VERSIONS.join(','),'1,2,3,4,5,6,7,8,9,10,11','v1～v11 皆可還原(旅程身分另行比對)');
+/* ================= 備份 v12 ================= */
+assert.strictEqual(mod.PERSONAL_STATE_VERSION,12,'個人狀態備份升為 v12(v217 採買備註／規格;v11 個人帳退稅欄位;v10 旅程身分;v9 想逛 key 識別語意變更)');
+assert.strictEqual(mod.PERSONAL_STATE_SUPPORTED_VERSIONS.join(','),'1,2,3,4,5,6,7,8,9,10,11,12','v1～v12 皆可還原(旅程身分另行比對)');
 assert.strictEqual(mod.isSupportedPersonalStateVersion(4),true);
 assert.strictEqual(mod.isSupportedPersonalStateVersion(5),true);
 assert.strictEqual(mod.isSupportedPersonalStateVersion(6),true);
@@ -497,13 +497,20 @@ assert.strictEqual(mod.isSupportedPersonalStateVersion(7),true);
 assert.strictEqual(mod.isSupportedPersonalStateVersion(8),true);
 assert.strictEqual(mod.isSupportedPersonalStateVersion(9),true);
 assert.strictEqual(mod.isSupportedPersonalStateVersion(10),true);
-assert.strictEqual(mod.isSupportedPersonalStateVersion(12),false,'未知未來版本明確拒絕');
+assert.strictEqual(mod.isSupportedPersonalStateVersion(11),true);
+assert.strictEqual(mod.isSupportedPersonalStateVersion(12),true);
+assert.strictEqual(mod.isSupportedPersonalStateVersion(13),false,'未知未來版本明確拒絕');
 assert.strictEqual(mod.isSupportedPersonalStateVersion('9'),false,'版本必須是數字');
 
 const v4Item=mod.normalizeShoppingItem({id:'v4',name:'舊備份項目',createdAt:NOW,done:true});
 assert.strictEqual(v4Item.completedAt,'','v4 舊備份缺 completedAt 時補空字串');
+assert.strictEqual(v4Item.note,'','v4 舊備份缺 note 時補空字串');
 assert.strictEqual(v4Item.allocations[0].quantity,null,'v4 舊備份缺數量時為 legacy null');
 assert.deepStrictEqual(plain(v4Item.allocations[0].ledgerLinks),[],'v4 舊備份缺 ledgerLinks 時補到 allocation');
+const v12Note=mod.normalizeShoppingItem({id:'v12n',name:'化妝水',note:'  藍色 170ml\n預算 ¥1,200 內  ',createdAt:NOW,quantity:1,unit:'瓶'});
+assert.strictEqual(v12Note.note,'藍色 170ml 預算 ¥1,200 內','v12 採買備註摺疊空白並保留');
+assert.throws(()=>mod.normalizeShoppingItem({id:'v12bad',name:'化妝水',note:123,createdAt:NOW}),/備註/,'非字串備註必須拒絕');
+assert.throws(()=>mod.normalizeShoppingItem({id:'v12long',name:'化妝水',note:'a'.repeat(121),createdAt:NOW}),/120/,'超過 120 字備註必須拒絕');
 const v5Item=mod.normalizeShoppingItem(plain(withLink));
 assert.strictEqual(v5Item.releasedAt,undefined,'releasedAt 只存在於 link 內,不外洩到 item');
 assert.strictEqual(v5Item.allocations[0].ledgerLinks[1].releasedAt,NOW,'v5 round-trip 不丟失 releasedAt');

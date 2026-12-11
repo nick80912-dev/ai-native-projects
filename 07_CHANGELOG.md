@@ -1,6 +1,18 @@
 # 07 版本紀錄
 
-## 2026-12-09 — v216 診斷面板優化（G1–G4）
+## 2026-12-11 — v217 採買頁面與清單全面升級（P2–P8）
+
+- **來源**:Bar 2026-12-11 審閱採買頁面與清單互動 Mockup（`P2–P8`，略過 `P1`）後核准實作與合併。
+- **P2 商場快篩與擴大搜尋**:`renderShopResults()` 補上「⭐ 只看必逛」「🏷 只看免稅」快篩與重設鈕；`shopStoreMatches()` 擴充比對樓層、櫃位備註與必逛／免稅標籤。
+- **P3 想逛店家一鍵加入採買**:在「想逛」分頁與展開的想逛框每列旁補「＋清單」（`storeWantRowWithAdd()`，保持 `.store-row` 原有無障礙 `role="checkbox"` 結構不動），點一下直接開採買新增表單並自動帶入該商場的行程站點（`shoppingStopRefForMall()`）與「店名 購買」備註提示。
+- **P4 頁籤即時筆數與放寬對象篩選**:`renderShoppingListOverlay()` 待買／已買頁籤補即時筆數；`shoppingListTargetsFor()` 補入「自己」並置首；只要有 2 種以上對象即顯示對象快篩，搜尋框改為 ≥4 筆即顯示。
+- **P5 照片縮圖預覽與一鍵放大**:新增本機 ObjectURL 縮圖快取（`hydrateShoppingPhotoThumbs()`）；卡片右側、新增／編輯表單與詳情頁直接顯示照片縮圖，點縮圖一次開大圖比對包裝；遺失附件維持原修復按鈕契約。
+- **P6 已買頁最新排序與檢視切換**:`renderShoppingGroups()` 已買頁預設依 `completedAt` 由新到舊排序（`sortShoppingDoneItemsLatest()`），並新增「全部（最新）／依對象分組／僅未記帳」三段切換；依對象分組時每人分別列出所分配數量，方便回國分裝伴手禮與補記帳。
+- **P7 採買備註／規格欄位（備份格式 v11 → v12）**:表單新增單行選填「備註／規格（最多 120 字）」，卡片顯示一行摘要、詳情顯示全文並納入搜尋；`PERSONAL_STATE_VERSION` 升為 `12`（`SUPPORTED=[1..12]`），v1–v11 舊備份自動補空字串，同步更新 `docs/personal-state-compatibility.md` 與還原矩陣測試。
+- **P8 詳情背景遮罩關閉**:`openShoppingItemDetail()` 補點擊背景遮罩即關閉，對齊診斷面板手感。
+- **整理**:刪除 `shell/v214`，保留 `shell/v215–v217`；發布說明保留 `v213–v217`；新增 `tests/browser/shopping-ux-v217.spec.js` 並更新個人備份 v12 單元測試。
+
+## 2026-12-09 — v216 診斷面板優化（G1–G4，已上線 main，tag `production-v216`）
 
 - **來源**:Bar 2026-12-09 審閱診斷面板實機截圖與 App 主 Icon 三風格候選後，裁定 App 主 Icon 維持現狀，核准執行診斷面板全數 4 項優化（`G1–G4`）。
 - **G1 快速操作鈕**:新增「檢查 App 更新」（主動呼叫 `reg.update()` 並回報新版／最新狀態）與「立即重新同步」（僅進行中旅程顯示，完成後原地刷新診斷狀態）。
@@ -8,6 +20,7 @@
 - **G3 資料檢查完整展開**:`renderDiagnosticSummary()` 在資料檢查發現問題時提供可展開的 `<details class="diag-findings">` 完整清單，不再需先複製除錯報告才能看第二項以後。
 - **G4 互動與視覺收尾**:點擊背景遮罩可關閉診斷面板；補上繪本（Ehon）主題 3px 墨灰粗邊框與山吹黃按鈕適配；頂欄 Logo 補桌機 `dblclick` 開啟；清除紀錄提示改為白話「紀錄已清除」。
 - **整理**:刪除 `shell/v213`，保留 `shell/v214–v216`；發布說明保留 `v212–v216`；新增 `tests/browser/diagnostics-v216.spec.js` 並對齊 `tests/diagnostics-app-log.test.js`。
+- **線上核對與 tag**:PR [#235](https://github.com/nick80912-dev/ai-native-projects/pull/235)（`612b482`）與 Release PR [#236](https://github.com/nick80912-dev/ai-native-projects/pull/236)（`main` `92b7cbb`）全綠合併；正式站 `sw.js` 為 `v216`、`shell/v216/index.html` SHA-256 與 `origin/main` 一致，`v214–v216` 為 200、`v213` 為 404；`production-tags` workflow 建立 `production-v216` → `92b7cbb`。
 
 ## 2026-12-08 — v215 過往旅程防自動退出與行程時間無感更新（已上線 main，tag `production-v215`）
 

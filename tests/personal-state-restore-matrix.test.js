@@ -123,9 +123,9 @@ function createSandbox() {
     validateLedgerRecord() { return true; },
     currentThemeId() { return storage.getItem(KEYS.theme) || 'ocean'; },
     /* ---- 常數:與 index.html 一致 ---- */
-    PERSONAL_STATE_VERSION: 11,
-    PERSONAL_STATE_SUPPORTED_VERSIONS: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
-    isSupportedPersonalStateVersion(version) { return typeof version === 'number' && [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].indexOf(version) >= 0; },
+    PERSONAL_STATE_VERSION: 12,
+    PERSONAL_STATE_SUPPORTED_VERSIONS: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    isSupportedPersonalStateVersion(version) { return typeof version === 'number' && [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].indexOf(version) >= 0; },
     /* v9 的想逛 key 轉換需要目前的購物地點。固定成 fixture,讓「唯一候選／模糊候選」可控。
        「無印良品 1F」刻意同時存在於 P001 與 P039 —— 這正是不得猜測的模糊案例。 */
     shopMalls() {
@@ -252,11 +252,14 @@ payloads[10] = Object.assign({}, payloads[9], { version: 10, trip: { sourceKey: 
 /* v11 = v10 + 個人帳的稅額與實際退稅(每筆選填) */
 const REFUNDED_RECORD = Object.assign({}, PERSONAL_RECORD, { id: 'personal-refund', isTaxFree: true, taxAmount: 400, refundAmount: 371, refundMethod: 'App', refundDate: '2026/10/25' });
 payloads[11] = Object.assign({}, payloads[10], { version: 11, personalLedger: [PERSONAL_RECORD, REFUNDED_RECORD] });
+/* v12 = v11 + 採買項目備註／規格(每筆選填,最多 120 字) */
+const NOTED_SHOPPING_ITEM = Object.assign({}, payloads[11].shoppingItems[0], { id: 'shopping-v12', note: '藍色 170ml・預算 ¥1,200 內' });
+payloads[12] = Object.assign({}, payloads[11], { version: 12, shoppingItems: [NOTED_SHOPPING_ITEM] });
 
 /* ============================================================
-   共同契約:v1–v10 全部都必須還原成功(岡山舊旅程的裝置)
+   共同契約:v1–v12 全部都必須還原成功(岡山舊旅程的裝置)
    ============================================================ */
-for (const version of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
+for (const version of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
   const { read, toasts } = restore(payloads[version]);
   assert.deepStrictEqual(toasts, ['個人狀態已還原'], 'v' + version + ' 必須還原成功且只吐一則成功訊息');
   assert.deepStrictEqual(read(KEYS.checks), { P001: true }, 'v' + version + ' 還原打卡狀態');
@@ -443,7 +446,7 @@ const STABLE = { muji: 'w2:pP001:1F:%E7%84%A1%E5%8D%B0%E8%89%AF%E5%93%81', beams
   const sandbox = createSandbox();
   sandbox.__storage.setItem(KEYS.wants, JSON.stringify({ 'w_1_路面店_BEAMS': true, S000: true }));
   const exported = JSON.parse(sandbox.personalStateJson());
-  assert.strictEqual(exported.version, 11, '匯出版本為 11');
+  assert.strictEqual(exported.version, 12, '匯出版本為 12');
   assert.deepStrictEqual(plain(exported.trip), { sourceKey: 'legacy', tripId: '', tripName: '' }, '匯出帶有旅程身分');
   assert.deepStrictEqual(exported.wants, { [STABLE.beams]: true, S000: true },
     '匯出前先轉換,v9 備份不得帶出索引型 key');
@@ -463,8 +466,8 @@ const STABLE = { muji: 'w2:pP001:1F:%E7%84%A1%E5%8D%B0%E8%89%AF%E5%93%81', beams
    向前相容:未來版本的 payload 一律拒絕(不是忽略未知欄位)
    ============================================================ */
 {
-  const { read, toasts } = restore(Object.assign({}, payloads[11], { version: 12 }));
-  assert.deepStrictEqual(toasts, ['個人狀態格式驗證失敗'], 'v12 payload 必須被明確拒絕');
+  const { read, toasts } = restore(Object.assign({}, payloads[12], { version: 13 }));
+  assert.deepStrictEqual(toasts, ['個人狀態格式驗證失敗'], 'v13 payload 必須被明確拒絕');
   assert.deepStrictEqual(read(KEYS.checks), { P000: true }, '拒絕時裝置原狀態一字不動');
   assert.strictEqual(read(KEYS.theme), DEVICE_THEME, '拒絕時不得套用任何主題');
 }
@@ -548,6 +551,14 @@ const QUEUED = { id: 'queued-1', time: '2026-07-18T08:00:00.000Z', member: '黃�
   assert.deepStrictEqual(toasts, ['個人狀態已還原'], 'v11 還原成功');
   const restored = read(KEYS.personal).find((record) => record.id === 'personal-refund');
   assert.deepStrictEqual([restored.taxAmount, restored.refundAmount, restored.refundMethod, restored.refundDate], [400, 371, 'App', '2026/10/25'], 'v11 的退稅欄位原樣還原');
+  assert.strictEqual(read(KEYS.shopping)[0].note, '', 'v11 舊採買項目缺 note 時還原補空字串');
 }
 
-console.log('personal state restore matrix (v1–v11) tests passed');
+/* v12:採買項目備註／規格原樣還原 */
+{
+  const { read, toasts } = restore(payloads[12]);
+  assert.deepStrictEqual(toasts, ['個人狀態已還原'], 'v12 還原成功');
+  assert.strictEqual(read(KEYS.shopping)[0].note, '藍色 170ml・預算 ¥1,200 內', 'v12 採買項目 note 原樣還原');
+}
+
+console.log('personal state restore matrix (v1–v12) tests passed');
