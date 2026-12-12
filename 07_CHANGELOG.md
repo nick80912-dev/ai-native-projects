@@ -1,11 +1,20 @@
 # 07 版本紀錄
 
-## 2026-12-12 — v219 全站彈窗手感與繪本主題統一拋光（U1–U3, U5）
+## 2026-12-12 — v220 購物地點列固定與畫面細節打磨（V3, V6–V9）
+- **購物地點列固定不重置**:`renderShopResults()` 重繪前保存 `#shopFilterBar.scrollLeft` 並於重繪後立即還原，`setShopPlaceFilter()` 移除 `centerShopFilterChip()` 自動置中，點選上方任意地點膠囊後保持當前橫向位置不跳回第一個。
+- **V3 分帳空狀態收合**:`#view-split .ledger-recent-list .empty-state` 內距收斂為 `14px 16px`，避免無消費紀錄時整頁仍出現多餘捲動。
+- **V6 分帳 FAB 上移避讓**:`.ledger-fab` 底部距導覽列由 `+ 14px` 調高為 `+ 22px`，與「分帳」分頁頂部高亮線拉開距離。
+- **V7 橫向捲動條右緣淡出**:`.daybar` 與 `.shop-filter` 加上右側 22px `mask-image` 漸層淡出提示。
+- **V8／V9 文案與圖示微調**:成員確認文案改用全形括號 `紀錄（可切回原身分處理）。`；行程中機場／航班移動類別改顯示 `🛫 移動`。
+- **整理**:刪除 `shell/v217`，保留 `shell/v218–v220`；發布說明保留 `v216–v220`；新增 `tests/browser/ui-polish-v220.spec.js`。
+
+## 2026-12-12 — v219 全站彈窗手感與繪本主題統一拋光（U1–U3, U5，已上線 main，tag `production-v219`）
 - **背景遮罩點擊關閉補齊（U1）**：為 `shoppingCompletedEditDialog`、`shoppingReleaseDialog`、`personalStateDialog`（複製備份 fallback 與匯入還原）、`ledgerDuplicateDialog`、`ledgerDeleteDialog`、`ledgerSettlementRejectDialog`、`ledgerReceiverSettleDialog` 等 7 個確認／備份彈窗補上遮罩點擊關閉（`event.target === overlay`），與全站其餘 modal 一致。
 - **備份彈窗底色語意化（U2）**：將 `.state-dialog-overlay` 硬編碼背景 `rgba(247,245,238,.98)` 改為 `var(--paper)`，確保 7 套主題切換時底色一致。
 - **繪本主題（Ehon）邊框補完（U3）**：為 `.shopping-choice-panel`、`.ledger-refund-edit`、`.state-dialog-overlay>.settings-panel` 補上 `html[data-theme="ehon"]` 專屬 `3px solid var(--ehon-ink)`、`border-radius:22px`、`box-shadow:none`，並為 `.state-dialog-copy` 補上 `2px` 描邊。
 - **次要膠囊／切換鈕觸控目標升級（U5）**：在不更動既有單測鎖定元件的前提下，將 `.shopping-target-chips button`、`.shop-tag-btn`、`.shop-tag-reset`、`.store-add-list-btn`、`.shopping-done-views button`、`.ledger-recent-window button`、`.ledger-history-active-pill`、`.ledger-store-chip` 的 `min-height` 提升至 `30–36px`。
 - **主題對比盤點（U4）**：盤點 7 套主題 token 與對比度，維持現狀。
+- **線上核對與 tag**：PR [#241](https://github.com/nick80912-dev/ai-native-projects/pull/241)（`372a30d`）與 Release PR [#242](https://github.com/nick80912-dev/ai-native-projects/pull/242)（`main` `3e78ff1`）全綠合併；正式站 `sw.js` 為 `v219`、`shell/v219/index.html` SHA-256 與 `origin/main` 一致，`v217–v219` 為 200、`v216` 為 404；`production-tags` workflow 建立 `production-v219` → `3e78ff1`。
 
 ## 2026-12-12 — v218 分帳頁面與記帳體驗全面升級（F1–F7）
 
