@@ -1388,10 +1388,9 @@ html[data-theme="ehon"] .shopping-photo-form-preview{border:2px solid var(--ehon
 .ledger-spend-ratio-bar{height:7px;border-radius:999px;background:rgba(255,255,255,.24);overflow:hidden;display:flex;margin-top:8px}
 .ledger-spend-ratio-personal{background:#f6d27a;height:100%}
 .ledger-spend-ratio-group{background:#b9daa5;height:100%}
-.ledger-spend-cat-btn{width:100%;text-align:left;cursor:pointer;display:grid;gap:6px;border:1px solid var(--line-soft);border-radius:12px;background:var(--paper);padding:10px 11px;font:inherit;color:inherit}
+.ledger-spend-cat-btn{width:100%;text-align:left;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px;border:1px solid var(--line-soft);border-radius:12px;background:var(--paper);padding:10px 11px;font:inherit;color:inherit}
 .ledger-spend-cat-btn+.ledger-spend-cat-btn{margin-top:7px}
-.ledger-spend-cat-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
-.ledger-spend-cat-bar{height:6px;border-radius:999px;background:var(--line-soft);overflow:hidden}
+.ledger-spend-cat-bar{grid-column:1/-1;height:6px;border-radius:999px;background:var(--line-soft);overflow:hidden}
 .ledger-spend-cat-fill{height:100%;border-radius:999px;background:var(--sea)}
 .ledger-formula-card{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:11px 12px;margin-bottom:12px}
 .ledger-formula-title{font-size:12px;font-weight:900;color:var(--ink-soft);margin-bottom:8px}
@@ -14967,7 +14966,7 @@ function renderLedgerRecentRecord(record,shared,currency){
   /* v206(Bar 2026-11-20):分類名稱要看得到 —— 分類放前面,空間不夠時省略的是店名 */
   var storeCategory=[record.category?ledgerCategoryEmoji(record.category)+' '+record.category:'',record.storeName].filter(Boolean).join(' · ');
   var locationMarkup='<span class="ledger-recent-location">'+escapeHtml(storeCategory)+'</span>';
-  var visibleNote=typeof ledgerVisibleNote==='function'?ledgerVisibleNote(record).replace(LEDGER_PROXY_RECORDER_PATTERN,'').trim():'';
+  var visibleNote=(record&&record.note&&typeof ledgerVisibleNote==='function')?ledgerVisibleNote(record).replace(LEDGER_PROXY_RECORDER_PATTERN,'').trim():'';
   var noteMarkup=visibleNote?'<span class="ledger-recent-note">'+escapeHtml(visibleNote)+'</span>':'';
   var modeClass=ledgerUiState.selectionMode?'ledger-selection-card ':'',menu=ledgerUiState.selectionMode?'':'<button class="ledger-record-menu-button" aria-label="消費操作" onclick="openLedgerRecordActions(\''+jsHtmlAttrString(record.id)+'\',event)">⋯</button>';
   return '<article class="ledger-recent-row '+modeClass+(selected?'selected':'')+'">'+renderLedgerSelectionControl([record])+'<button class="ledger-recent-body" onclick="handleLedgerRecordCardClick(\''+jsHtmlAttrString(record.id)+'\',event)"><span class="ledger-recent-main"><span class="ledger-recent-line ledger-recent-primary-line"><span class="ledger-recent-detail"><strong>'+escapeHtml(record.detail||'未命名')+'</strong></span>'+proxyTargetMarkup+'</span><span class="ledger-recent-line ledger-recent-secondary-line">'+locationMarkup+sharedParticipantMarkup+'<span class="ledger-recent-statuses">'+statuses.join('')+'</span></span>'+noteMarkup+'</span>'+formatLedgerDualAmounts(record)+'</button>'+menu+'</article>';
@@ -15596,9 +15595,9 @@ function renderMyTripSpendPanel(spend,currency){
     if(item[catPersonal])parts.push('個人 '+myTripSpendAmount(primary,item[catPersonal]));
     var catVal=Math.max(0,Number(item[catTotal]||0));
     var pct=spendTotalNum>0?Math.round((catVal/spendTotalNum)*100):0;
-    return '<button type="button" class="ledger-spend-cat-btn" onclick="openMyTripSpendCategory(\''+jsHtmlAttrString(item.category)+'\')">'+
-      '<div class="ledger-spend-cat-top"><span><b>'+escapeHtml(item.category)+'</b> <small style="color:var(--ink-faint)">('+pct+'% · '+escapeHtml(parts.join(' · '))+')</small></span><b>'+escapeHtml(myTripSpendAmount(primary,item[catTotal]))+' ›</b></div>'+
-      '<div class="ledger-spend-cat-bar"><div class="ledger-spend-cat-fill" style="width:'+pct+'%"></div></div>'+
+    return '<button type="button" class="ledger-spend-row ledger-spend-cat-btn" onclick="openMyTripSpendCategory(\''+jsHtmlAttrString(item.category)+'\')">'+
+      '<span><b>'+escapeHtml(item.category)+'</b><small>'+escapeHtml(parts.concat([pct+'%']).join(' · '))+'</small></span><b>'+escapeHtml(myTripSpendAmount(primary,item[catTotal]))+' ›</b>'+
+      '<span class="ledger-spend-cat-bar" aria-hidden="true"><span class="ledger-spend-cat-fill" style="width:'+pct+'%"></span></span>'+
     '</button>';
   }).join('');
   var items=spend.groupItems.map(function(item){
