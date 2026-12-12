@@ -1,5 +1,12 @@
 # 07 版本紀錄
 
+## 2026-12-12 — v219 全站彈窗手感與繪本主題統一拋光（U1–U3, U5）
+- **背景遮罩點擊關閉補齊（U1）**：為 `shoppingCompletedEditDialog`、`shoppingReleaseDialog`、`personalStateDialog`（複製備份 fallback 與匯入還原）、`ledgerDuplicateDialog`、`ledgerDeleteDialog`、`ledgerSettlementRejectDialog`、`ledgerReceiverSettleDialog` 等 7 個確認／備份彈窗補上遮罩點擊關閉（`event.target === overlay`），與全站其餘 modal 一致。
+- **備份彈窗底色語意化（U2）**：將 `.state-dialog-overlay` 硬編碼背景 `rgba(247,245,238,.98)` 改為 `var(--paper)`，確保 7 套主題切換時底色一致。
+- **繪本主題（Ehon）邊框補完（U3）**：為 `.shopping-choice-panel`、`.ledger-refund-edit`、`.state-dialog-overlay>.settings-panel` 補上 `html[data-theme="ehon"]` 專屬 `3px solid var(--ehon-ink)`、`border-radius:22px`、`box-shadow:none`，並為 `.state-dialog-copy` 補上 `2px` 描邊。
+- **次要膠囊／切換鈕觸控目標升級（U5）**：在不更動既有單測鎖定元件的前提下，將 `.shopping-target-chips button`、`.shop-tag-btn`、`.shop-tag-reset`、`.store-add-list-btn`、`.shopping-done-views button`、`.ledger-recent-window button`、`.ledger-history-active-pill`、`.ledger-store-chip` 的 `min-height` 提升至 `30–36px`。
+- **主題對比盤點（U4）**：盤點 7 套主題 token 與對比度，維持現狀。
+
 ## 2026-12-12 — v218 分帳頁面與記帳體驗全面升級（F1–F7）
 
 - **來源**:Bar 2026-12-11 審閱分帳頁面互動 Mockup 後核准實作 `F1–F7`（其中 `F5` 僅保留公式拆解、不加複製轉帳鈕；`F7` 改為最常記的 3 間店名膠囊）。
@@ -11,6 +18,7 @@
 - **F6 列表單行備註＋首頁近 3 天切換**:`renderLedgerRecentRecord()` 顯示單行 `.ledger-recent-note` 備註；`renderSplit()` 在多日紀錄時提供 `最新一天` / `近 3 天` 切換（`selectRecentLedgerDateExpenses()`）。
 - **F7 表單最常記 3 間店名快選**:`renderLedgerStoreField()` 透過 `ledgerTopFrequentStores(3)` 自動統計本趟最常記的 3 間店名膠囊，點一下直接填入。
 - **整理**:刪除 `shell/v215`，保留 `shell/v216–v218`；發布說明保留 `v214–v218`；新增 `tests/browser/ledger-ux-v218.spec.js`。
+- **線上核對與 tag**:PR [#239](https://github.com/nick80912-dev/ai-native-projects/pull/239)（`f60244c`）與 Release PR [#240](https://github.com/nick80912-dev/ai-native-projects/pull/240)（`main` `9cffd23`）全綠合併；正式站 `sw.js` 為 `v218`、`shell/v218/index.html` SHA-256 與 `origin/main` 一致，`v216–v218` 為 200、`v215` 為 404；`production-tags` workflow 建立 `production-v218` → `9cffd23`。
 
 ## 2026-12-11 — v217 採買頁面與清單全面升級（P2–P8，已上線 main，tag `production-v217`）
 
