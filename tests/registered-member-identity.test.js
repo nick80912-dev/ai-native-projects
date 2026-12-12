@@ -114,7 +114,7 @@ function loadIdentityModule(){
   mod.chooseMember('王　小明');
   mod.renderMemberSelector(mod.__appended());
   assert(
-    mod.__appended().innerHTML.includes('切換後將無法編輯舊身分建立的消費紀錄(可切回原身分處理)。'),
+    mod.__appended().innerHTML.includes('切換後將無法編輯舊身分建立的消費紀錄（可切回原身分處理）。'),
     'the common identity confirmation explains the ledger ownership consequence'
   );
 
