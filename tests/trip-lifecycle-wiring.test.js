@@ -14,12 +14,12 @@ const hash = (file) => crypto.createHash('sha256').update(read(file).replace(/\r
 const immutable = {
   'index.html': '7e22172860865d343df8061317aa0d231f0323eb296564b10cf871d273e1682f',
   'app-version.js': '085e37a275b03dbc20630a5a500f5e5192db7c5a75f13e4725f788e0d49714cb',
-  'shell/v215/index.html': '703b277d7d312ae191ff415ce5a180fda7a4b61937c3f4bfc5e24d4ec53e4308',
-  'shell/v215/app-version.js': '0ab3790d0ead8ecebc8b02b0bfc8f56b37b60b465cedb9064da57b84616b6918',
-  'shell/v215/builtin-snapshot.js': '64faab113253435e8890ddfca8e7c02410fe9a74254e88804ca082cf7630e5a0',
   'shell/v216/index.html': '05bf4463e555c27863b62bccdc69b62e951449ea225ee2f00cf3f67586c2a9e5',
   'shell/v216/app-version.js': '9099d908aaa6dad15f0f17fe7a7d4ea3ba081d561ebb8dcc6c0732b18e0f4240',
   'shell/v216/builtin-snapshot.js': 'df95c08d670ac594f968b32326e2afdb638558ac070409c8125e9d3ab4ab7c49',
+  'shell/v217/index.html': '9f1f5288a089c8f6992ee9c294123b3713a86feec2f0e517c65be4dc4d7deb8b',
+  'shell/v217/app-version.js': '97454324adfa36556b706242c3817571d562fd2801c57b79c8c4182b91a9c9b9',
+  'shell/v217/builtin-snapshot.js': 'a36939b7ef3910ce987c41ecee27595d2d8b2d8cabaeaae4aa0dda6cc121e161',
 };
 Object.keys(immutable).forEach((file) => assert.strictEqual(hash(file), immutable[file], file + ' remains immutable'));
 
