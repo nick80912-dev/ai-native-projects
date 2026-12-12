@@ -1037,6 +1037,14 @@ html[data-theme="ehon"] .today-list-reset{border:var(--ehon-line);color:var(--eh
 .diag-tool-btn{min-height:44px;padding:0 6px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}.diag-tool-btn.primary{border-color:var(--sea);background:var(--sea);color:#fff;padding:0 14px}.diag-tool-btn.danger{border-color:var(--coral);color:var(--coral-ink);padding:0 14px}
 .diag-reset-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}.diag-reset-row b{display:block;font-size:13px}.diag-reset-row span{display:block;font-size:12px;color:var(--ink-soft)}
 .diag-panel input{font-size:16px}
+.diag-findings{margin-top:8px;padding-top:6px;border-top:1px dashed var(--line)}.diag-findings summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--sea-deep);padding:2px 0}.diag-findings ul{margin:5px 0 0;padding-left:18px;font-size:12.5px;line-height:1.5;color:var(--ink)}
+.diag-quick-wrap{margin:10px 0 6px}.diag-quick-actions{display:flex;gap:8px;flex-wrap:wrap}.diag-quick-btn{flex:1 1 130px;min-height:40px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--sea-deep);font:inherit;font-size:13px;font-weight:800;cursor:pointer}.diag-quick-btn:disabled{opacity:.55;cursor:default}.diag-action-status{min-height:0;margin:6px 0 0;font-size:12px;font-weight:700;color:var(--ink-soft)}.diag-action-status:empty{display:none}
+html[data-theme="ehon"] .diag-panel{border:3px solid var(--ehon-ink);border-radius:22px;box-shadow:none}
+html[data-theme="ehon"] .diag-head{border-bottom:2px solid var(--ehon-ink)}
+html[data-theme="ehon"] .diag-foot{border-top:2px solid var(--ehon-ink)}
+html[data-theme="ehon"] .diag-summary,html[data-theme="ehon"] .diag-quick-btn,html[data-theme="ehon"] .diag-tool-btn,html[data-theme="ehon"] .diag-copy{border:2px solid var(--ehon-ink);border-radius:14px}
+html[data-theme="ehon"] .diag-quick-btn{background:var(--ehon-cream);color:var(--ehon-ink)}
+html[data-theme="ehon"] .diag-copy{background:var(--ehon-yellow);color:var(--ehon-ink)}
 .travel-note-row{display:flex;align-items:center;gap:8px;margin:7px 0}.travel-note-row>span{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--ink-soft)}.travel-note-kind,.travel-note-filters{display:flex;gap:6px;flex-wrap:wrap}.travel-note-kind button,.travel-note-filters button{min-height:44px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink-soft);padding:6px 13px;font:inherit;font-size:13px;font-weight:800}.travel-note-kind button.on,.travel-note-filters button.on{background:var(--sea);border-color:var(--sea);color:#fff}.travel-note-editor{width:100%;min-height:92px;margin-bottom:8px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px 10px;font:inherit;font-size:16px;resize:vertical}.travel-note-list{display:grid;gap:8px;margin:10px 0}.travel-note-card{border:1px solid var(--line);border-radius:9px;background:#fff;padding:10px}.travel-note-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.travel-note-card-head strong{font-size:13px;color:var(--sea-deep)}.travel-note-status{font-size:12px;font-weight:900;color:var(--ink-faint)}.travel-note-status.pending{color:var(--gold-ink)}.travel-note-card p{margin:6px 0;color:var(--ink);font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.travel-note-meta{color:var(--ink-faint);font-size:12px;line-height:1.45;overflow-wrap:anywhere}.travel-note-card .diag-actions{margin-top:7px}.travel-note-empty{padding:12px 0;color:var(--ink-faint);font-size:13px;}
 .sync-status-overlay{position:fixed;inset:0;z-index:120;background:rgba(6,32,38,.62);padding:12px;display:flex;align-items:center;justify-content:center}
 .sync-status-panel{width:100%;max-width:480px;max-height:86vh;overflow:auto;background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--shadow-lg)}
@@ -1313,10 +1321,99 @@ html[data-theme="ehon"] .shopping-target-chips button{border:2px solid var(--eho
 html[data-theme="ehon"] .shopping-target-chips button[aria-pressed="true"]{background:var(--ehon-yellow);color:var(--ehon-ink);border-color:var(--ehon-ink)}
 html[data-theme="ehon"] .shopping-unlinked-bar{background:var(--ehon-yellow);border:2px solid var(--ehon-ink);color:var(--ehon-ink)}
 html[data-theme="ehon"] .shopping-unlinked-bar .btn{background:#fff;color:var(--ehon-ink);border:2px solid var(--ehon-ink);box-shadow:none}
+/* v217: 採買頁與清單優化（P2–P8） */
+.shop-tag-filter{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-2px 0 10px}
+.shop-tag-btn{min-height:32px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.shop-tag-btn[aria-pressed="true"]{background:var(--coral-bg);border-color:var(--coral);color:var(--coral-ink)}
+.shop-tag-reset{min-height:32px;padding:4px 8px;border:0;background:transparent;color:var(--sea);font:inherit;font-size:12px;font-weight:800;text-decoration:underline;cursor:pointer}
+.shop-tag-summary{font-size:12px;font-weight:800;color:var(--sea-deep);margin:0 0 8px 2px}
+.store-row-with-add{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line-soft)}
+.store-row-with-add:first-child{border-top:0}
+.store-row-with-add>.store-row{flex:1;min-width:0;border-top:0}
+.store-add-list-btn{flex:none;min-height:30px;padding:0 9px;margin-right:4px;border-radius:999px;border:1px solid var(--sea);background:var(--card);color:var(--sea-deep);font:inherit;font-size:11.5px;font-weight:900;white-space:nowrap;cursor:pointer}
+.shopping-tab-count{font-size:11.5px;opacity:.78;font-weight:800}
+.shopping-done-views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.shopping-done-views button{min-height:34px;padding:4px 6px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shopping-done-views button[aria-pressed="true"]{background:var(--t-select-bg);border-color:var(--sea);color:var(--sea-deep)}
+.shopping-item-note{margin-top:3px;color:var(--ink-soft);font-size:11.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shopping-photo-thumb{position:relative;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin-right:4px;border-radius:9px;border:1px solid var(--line);background:var(--line-soft);overflow:hidden;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.shopping-photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.shopping-photo-thumb img[hidden]{display:none}
+.shopping-photo-thumb-fallback{display:inline-flex;align-items:center;justify-content:center;color:var(--sea)}
+.shopping-photo-thumb.has-image .shopping-photo-thumb-fallback{display:none}
+.shopping-photo-thumb-zoom{position:absolute;right:2px;bottom:2px;width:15px;height:15px;border-radius:999px;background:rgba(10,25,30,.64);color:#fff;font-size:9px;line-height:1;display:none;align-items:center;justify-content:center}
+.shopping-photo-thumb.has-image .shopping-photo-thumb-zoom{display:inline-flex}
+.shopping-photo-form-preview{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.shopping-photo-form-preview .shopping-photo-thumb{width:64px;height:64px;min-width:64px;min-height:64px;margin-right:0}
+.shopping-photo-form-preview-actions{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.shopping-photo-form-preview-actions .btn{min-height:38px;padding:0 12px;font-size:12.5px}
+.shopping-detail-photo-row{display:flex;align-items:center;gap:10px}
+.shopping-detail-photo-row .shopping-photo-thumb{width:56px;height:56px;min-width:56px;min-height:56px;margin-right:0}
+html[data-theme="ehon"] .shop-tag-btn{border:2px solid var(--ehon-ink);background:#fff;color:var(--ehon-ink)}
+html[data-theme="ehon"] .shop-tag-btn[aria-pressed="true"]{background:var(--ehon-coral);border-color:var(--ehon-ink);color:var(--ehon-ink)}
+html[data-theme="ehon"] .store-add-list-btn{border:2px solid var(--ehon-ink);background:#fff;color:var(--ehon-ink)}
+html[data-theme="ehon"] .shopping-done-views button{border:2px solid var(--ehon-ink);background:#fff;color:var(--ehon-ink)}
+html[data-theme="ehon"] .shopping-done-views button[aria-pressed="true"]{background:var(--ehon-green);border-color:var(--ehon-ink);color:var(--ehon-ink)}
+html[data-theme="ehon"] .shopping-photo-thumb{border:2px solid var(--ehon-ink)}
+html[data-theme="ehon"] .shopping-photo-form-preview{border:2px solid var(--ehon-ink);background:var(--paper)}
+/* v218: 分帳頁面與記帳體驗升級（F1–F7） */
+.ledger-recent-note{font-size:11.5px;color:var(--ink-soft);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ledger-recent-window{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:999px;background:var(--line-soft);border:1px solid var(--line)}
+.ledger-recent-window button{min-height:26px;padding:2px 9px;border:0;border-radius:999px;background:transparent;color:var(--ink-soft);font:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.ledger-recent-window button[aria-pressed="true"]{background:var(--card);color:var(--sea-deep);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.ledger-detail-actions-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.ledger-detail-actions-row.single{grid-template-columns:1fr}
+.ledger-detail-actions-row .btn{min-height:42px}
+.ledger-proxy-card{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.ledger-proxy-card+.ledger-proxy-card{margin-top:8px}
+.ledger-proxy-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:var(--paper)}
+.ledger-proxy-toggle{flex:1;min-width:0;text-align:left;border:0;background:transparent;padding:0;font:inherit;color:var(--ink);cursor:pointer}
+.ledger-proxy-toggle strong{display:block;font-size:14px;color:var(--sea-deep)}
+.ledger-proxy-toggle span{display:block;font-size:12px;font-weight:700;color:var(--ink-soft);margin-top:2px}
+.ledger-proxy-copy{flex:none;min-height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--sea);background:var(--card);color:var(--sea-deep);font:inherit;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap}
+.ledger-proxy-items{border-top:1px solid var(--line-soft);padding:6px 12px}
+.ledger-proxy-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;font-size:12.5px}
+.ledger-proxy-item+.ledger-proxy-item{border-top:1px solid var(--line-soft)}
+.ledger-proxy-item-main{min-width:0;flex:1}
+.ledger-proxy-item-main b{display:block;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ledger-proxy-item-main small{display:block;font-size:11px;color:var(--ink-faint);margin-top:1px}
+.ledger-proxy-item-amt{text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.ledger-proxy-item-amt b{display:block;color:var(--sea-deep)}
+.ledger-proxy-item-amt small{display:block;font-size:10.5px;color:var(--ink-faint)}
+.ledger-history-active-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ledger-history-active-pill{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:3px 10px;border-radius:999px;border:1px solid var(--sea);background:var(--t-select-bg);color:var(--sea-deep);font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+.ledger-history-related-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--line-soft);font-size:12.5px;font-weight:800;color:var(--ink)}
+.ledger-history-related-row input{width:18px;height:18px;margin:0}
+.ledger-spend-avg{font-size:12px;font-weight:800;opacity:.9;margin-top:2px}
+.ledger-spend-ratio-bar{height:7px;border-radius:999px;background:rgba(255,255,255,.24);overflow:hidden;display:flex;margin-top:8px}
+.ledger-spend-ratio-personal{background:#f6d27a;height:100%}
+.ledger-spend-ratio-group{background:#b9daa5;height:100%}
+.ledger-spend-cat-btn{width:100%;text-align:left;cursor:pointer;display:grid;gap:6px;border:1px solid var(--line-soft);border-radius:12px;background:var(--paper);padding:10px 11px;font:inherit;color:inherit}
+.ledger-spend-cat-btn+.ledger-spend-cat-btn{margin-top:7px}
+.ledger-spend-cat-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.ledger-spend-cat-bar{height:6px;border-radius:999px;background:var(--line-soft);overflow:hidden}
+.ledger-spend-cat-fill{height:100%;border-radius:999px;background:var(--sea)}
+.ledger-formula-card{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:11px 12px;margin-bottom:12px}
+.ledger-formula-title{font-size:12px;font-weight:900;color:var(--ink-soft);margin-bottom:8px}
+.ledger-formula-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
+.ledger-formula-cell{border:1px solid var(--line-soft);border-radius:10px;background:var(--card);padding:7px 5px}
+.ledger-formula-cell small{display:block;font-size:10.5px;color:var(--ink-faint);font-weight:700}
+.ledger-formula-cell strong{display:block;font-size:13px;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums}
+.ledger-formula-cell.net{background:var(--mint);border-color:var(--sea)}
+.ledger-formula-cell.net strong{color:var(--sea-deep)}
+.ledger-formula-eq{margin:8px 0 0;font-size:11.5px;color:var(--ink-faint);line-height:1.4}
+.ledger-store-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.ledger-store-chip{min-height:30px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+.ledger-store-chip.on{background:var(--t-select-bg);border-color:var(--sea);color:var(--sea-deep)}
+html[data-theme="ehon"] .ledger-recent-window{border:2px solid var(--ehon-ink);background:var(--line-soft)}
+html[data-theme="ehon"] .ledger-recent-window button[aria-pressed="true"]{background:var(--ehon-yellow);color:var(--ehon-ink);box-shadow:none}
+html[data-theme="ehon"] .ledger-proxy-card,html[data-theme="ehon"] .ledger-formula-card,html[data-theme="ehon"] .ledger-spend-cat-btn{border:2px solid var(--ehon-ink)}
+html[data-theme="ehon"] .ledger-proxy-copy,html[data-theme="ehon"] .ledger-store-chip,html[data-theme="ehon"] .ledger-history-active-pill{border:2px solid var(--ehon-ink);background:#fff;color:var(--ehon-ink)}
+html[data-theme="ehon"] .ledger-store-chip.on,html[data-theme="ehon"] .ledger-history-active-pill{background:var(--ehon-yellow)}
 </style>
-<script src="shell/v215/app-version.js"></script>
-<script id="builtinSnapshotMarker">var BUILTIN_HTML_VERSION='v215';var BUILTIN_HTML_TS=1790861998387;</script>
-<script src="shell/v215/builtin-snapshot.js"></script>
+<script src="shell/v218/app-version.js"></script>
+<script id="builtinSnapshotMarker">var BUILTIN_HTML_VERSION='v218';var BUILTIN_HTML_TS=1790861998387;</script>
+<script src="shell/v218/builtin-snapshot.js"></script>
 <script src="navigation-intent.js"></script>
 <script src="diagnostic-impact.js"></script>
 <script src="today-view.js"></script>
@@ -5037,7 +5134,7 @@ function updateShopListCount(){
 }
 function closeShoppingList(){
   var origin=shoppingListOrigin;
-  shoppingListFilterState={query:'',target:''};
+  shoppingListFilterState={query:'',target:'',doneView:'latest'};
   closeShoppingItemActions();closeShoppingReleaseConfirm();closeShoppingCompletedEditConfirm();closeShoppingPhotoViewer();closeShoppingItemDetail();
   shoppingUiWorkflow.dispatch({type:'clear-form',cleanup:true});
   var overlay=document.getElementById('shoppingListOverlay'),removed=!!overlay;
@@ -5052,7 +5149,7 @@ function closeShoppingList(){
      「從哪裡進去就回哪裡」是天然成立的,多做反而會改壞。 */
   if(removed&&curView==='shop')updateShopListCount();
 }
-function setShoppingTab(tab){shoppingListFilterState={query:'',target:''};shoppingUiWorkflow.dispatch({type:'set-tab',tab:tab==='done'?'done':'pending'});}
+function setShoppingTab(tab){shoppingListFilterState={query:'',target:'',doneView:'latest'};shoppingUiWorkflow.dispatch({type:'set-tab',tab:tab==='done'?'done':'pending'});}
 function shoppingListScrollTop(){
   var panel=document.querySelector('#shoppingListOverlay .shopping-list-panel');
   return panel?Math.max(0,Number(panel.scrollTop)||0):0;
@@ -5100,16 +5197,35 @@ function renderShoppingFormSheet(){
     document.body.appendChild(overlay);
   }
   overlay.innerHTML='<section class="ledger-sheet shopping-form-sheet" role="dialog" aria-modal="true" aria-labelledby="shoppingFormTitle">'+renderShoppingForm()+'</section>';
+  if(typeof hydrateShoppingPhotoThumbs==='function')hydrateShoppingPhotoThumbs(overlay);
   var list=document.getElementById('shoppingListOverlay');
   if(list){list.setAttribute('inert','');list.setAttribute('aria-hidden','true');}
 }
-function openShoppingForm(mode,id,returnContext){
+function openShoppingForm(mode,id,returnContext,seed){
   var item=mode==='edit'?shoppingListStore.all().filter(function(value){return value.id===String(id);})[0]:null;
   if(mode==='edit'&&!item){toast('找不到採買項目');return;}
-  var form=mode==='edit'?newShoppingForm(item):newShoppingForm();
+  var form=mode==='edit'?newShoppingForm(item):newShoppingForm(seed);
   if(item)form.allocationEditPolicy=buyToLedgerDomain.inspectItem(item,shoppingLedgerContext()).editPolicy;
   var session=createShoppingFormSession(mode,item,returnContext,shoppingListScrollTop(),createShoppingFormSessionId());
   return shoppingUiWorkflow.dispatch({type:'open-form',form:form,session:session});
+}
+function shoppingStopRefForMall(placeId){
+  var pid=String(placeId||'').trim().toUpperCase();
+  if(!pid||!(DB.trip&&Array.isArray(DB.trip.days)))return '';
+  var matched='';
+  DB.trip.days.some(function(d){
+    return (d.items||[]).some(function(it){
+      if(it&&it.id&&String(it.ref||'').trim().toUpperCase()===pid){matched=String(it.id);return true;}
+      return false;
+    });
+  });
+  return matched;
+}
+function openShoppingAddFromStore(placeId,storeName){
+  var stopRef=shoppingStopRefForMall(placeId);
+  var noteText=String(storeName||'').trim();
+  if(!document.getElementById('shoppingListOverlay'))openShoppingList();
+  openShoppingForm('add','','list',{stopRef:stopRef,note:noteText?(noteText+' 購買'):''});
 }
 function startShoppingAdd(){openShoppingForm('add','','list');}
 function startShoppingEdit(id,returnContext){openShoppingForm('edit',id,returnContext||'list');}
@@ -5283,6 +5399,7 @@ function renderShoppingForm(){
   }
   return '<form class="shopping-form" aria-busy="'+(pending?'true':'false')+'" onsubmit="event.preventDefault();saveShoppingForm()"><div class="shopping-form-head"><h3 id="shoppingFormTitle">'+(form.id?'編輯採買項目':'新增採買項目')+'</h3><button type="button" class="settings-close shopping-form-close" aria-label="關閉表單" onclick="cancelShoppingForm()"'+disabled+'>×</button></div>'+
     '<div class="shopping-field"><label for="shoppingName">品名（必填）</label><input class="shopping-input" id="shoppingName" maxlength="80" value="'+escapeHtml(form.name)+'" oninput="updateShoppingFormField(\'name\',this.value,false)"></div>'+
+    '<div class="shopping-field"><label for="shoppingNote">備註／規格（選填）</label><input class="shopping-input" id="shoppingNote" maxlength="120" placeholder="例：藍色 50ml、限定版、預算 ¥2,000 內" value="'+escapeHtml(form.note||'')+'" oninput="updateShoppingFormField(\'note\',this.value,false)"></div>'+
     '<div class="shopping-field"><span class="shopping-field-label">分類（選填）</span><div class="shopping-chip-grid">'+categories+'</div></div>'+
     renderShoppingQuantityFields(form)+
     '<div class="shopping-field"><span class="shopping-field-label">幫誰買（可多選）</span>'+(targets?'<div class="shopping-chip-grid">'+targets+'</div>':'')+(selectedTargets.length?'<span class="shopping-target-summary">已選 '+selectedTargets.length+' 位'+(quantityPreview?' · '+escapeHtml(quantityPreview):'')+'</span>':'')+'<div class="shopping-target-add"><input class="shopping-input" id="shoppingBuyForNew" maxlength="12" placeholder="新增對象"><button type="button" onclick="addShoppingBuyFor()">新增</button></div></div>'+
@@ -5291,12 +5408,22 @@ function renderShoppingForm(){
     '<div class="shopping-form-actions"><button type="button" class="btn ghost" onclick="cancelShoppingForm()"'+disabled+'>取消</button><button type="submit" class="btn cta"'+disabled+'>儲存</button>'+(!form.id?'<button type="button" class="btn shopping-save-another" onclick="saveShoppingForm(true)"'+disabled+'>儲存並新增</button>':'')+'</div></form>';
 }
 function renderShoppingPhotoField(form,pending){
-  var hasPhoto=!!String(form&&form.photoId||'').trim(),unavailable=shoppingPhotoAuditState.ready&&shoppingPhotoAuditState.unavailable,disabled=pending||unavailable?' disabled':'';
+  var photoId=String(form&&form.photoId||'').trim(),hasPhoto=!!photoId,unavailable=shoppingPhotoAuditState.ready&&shoppingPhotoAuditState.unavailable,disabled=pending||unavailable?' disabled':'';
   var error=String(shoppingUiState.photoError||''),message=error||
     (unavailable?'此裝置目前無法使用照片附件；請至設定的「資料與照片狀態」查看。':pending?'正在處理照片…':hasPhoto?'已夾帶一張照片；只保存在本裝置，不包含於備份。':'照片只保存在本裝置，不包含於備份。');
+  var cachedUrl=hasPhoto&&typeof shoppingPhotoThumbCachedUrl==='function'?shoppingPhotoThumbCachedUrl(photoId):'';
+  var previewMarkup=hasPhoto
+    ?'<div class="shopping-photo-form-preview">'+
+      '<button type="button" class="shopping-photo-thumb'+(cachedUrl?' has-image':'')+'" aria-label="預覽照片" data-shopping-thumb-id="'+escapeHtmlAttr(photoId)+'" onclick="openShoppingPhotoPreviewById(\''+jsHtmlAttrString(photoId)+'\',\''+jsHtmlAttrString(form&&form.name||'照片預覽')+'\')">'+
+        '<img alt=""'+(cachedUrl?' src="'+escapeHtmlAttr(cachedUrl)+'"':' hidden')+'>'+
+        '<span class="shopping-photo-thumb-fallback" aria-hidden="true"><svg class="app-icon" viewBox="0 0 24 24" focusable="false"><path d="m9.5 12.5 5.7-5.7a3 3 0 0 1 4.2 4.2l-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5"></path></svg></span>'+
+        '<span class="shopping-photo-thumb-zoom" aria-hidden="true">🔍</span>'+
+      '</button>'+
+      '<div class="shopping-photo-form-preview-actions"><button type="button" class="btn ghost" onclick="document.getElementById(\'shoppingPhotoInput\').click()"'+disabled+'>更換照片</button><button type="button" class="btn ghost" onclick="removeShoppingFormPhoto()"'+disabled+'>移除照片</button></div>'+
+    '</div>'
+    :'<div class="shopping-photo-field-actions shopping-photo-field-actions-single"><button type="button" class="btn ghost" onclick="document.getElementById(\'shoppingPhotoInput\').click()"'+disabled+'>選擇照片</button></div>';
   return '<div class="shopping-field"><span class="shopping-field-label">照片附件（選填）</span><input id="shoppingPhotoInput" type="file" accept="image/*" hidden onchange="selectShoppingPhoto(this)"'+disabled+'>'+
-    '<div class="shopping-photo-field-actions'+(hasPhoto?'':' shopping-photo-field-actions-single')+'"><button type="button" class="btn ghost" onclick="document.getElementById(\'shoppingPhotoInput\').click()"'+disabled+'>'+(hasPhoto?'更換照片':'選擇照片')+'</button>'+
-    (hasPhoto?'<button type="button" class="btn ghost" onclick="removeShoppingFormPhoto()"'+disabled+'>移除照片</button>':'')+'</div>'+
+    previewMarkup+
     '<p class="shopping-photo-note'+(error||unavailable?' shopping-photo-inline-error':'')+'" role="status" aria-live="polite">'+escapeHtml(message)+'</p>'+
     (error==='儲存空間不足，照片尚未加入'?shoppingPhotoManageStorageButton():'')+'</div>';
 }
@@ -5368,16 +5495,24 @@ function renderShoppingItem(item,context){
   /* 已記帳標記一律走 allocation 聚合 resolver,不得只看 ledgerLinks.length。 */
   var linkSummary=buyToLedgerDomain.inspectItem(item,shoppingLedgerContext());
   var badge=shoppingCardLinkBadge(item,linkSummary);
-  var photoStatus=shoppingPhotoStatus(item),photoIndicator='';
+  var photoStatus=shoppingPhotoStatus(item),photoIndicator='',photoThumb='';
   if(photoStatus==='invalid'){
     photoIndicator='<button type="button" class="shopping-photo-indicator shopping-photo-indicator-invalid" aria-label="附件已遺失" onclick="event.stopPropagation();openShoppingPhotoRepair(\''+jsString(item.id)+'\',this)">'+
       '<svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 12.5 5.7-5.7a3 3 0 0 1 4.2 4.2l-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5"></path></svg><span class="shopping-photo-warning-mark" aria-hidden="true">!</span></button>';
   }else if(photoStatus!=='none'){
-    photoIndicator='<span class="shopping-photo-indicator" role="img" aria-label="有照片附件"><svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 12.5 5.7-5.7a3 3 0 0 1 4.2 4.2l-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5"></path></svg></span>';
+    var cachedThumb=typeof shoppingPhotoThumbCachedUrl==='function'?shoppingPhotoThumbCachedUrl(item.photoId):'';
+    photoThumb='<button type="button" class="shopping-photo-thumb shopping-photo-indicator'+(cachedThumb?' has-image':'')+'" aria-label="有照片附件" data-shopping-thumb-id="'+escapeHtml(item.photoId||'')+'" onclick="event.stopPropagation();openShoppingPhotoViewer(\''+jsString(item.id)+'\')">'+
+      '<img alt=""'+(cachedThumb?' src="'+escapeHtml(cachedThumb)+'"':' hidden')+'>'+
+      '<span class="shopping-photo-thumb-fallback" aria-hidden="true"><svg class="app-icon" viewBox="0 0 24 24" focusable="false"><path d="m9.5 12.5 5.7-5.7a3 3 0 0 1 4.2 4.2l-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5"></path></svg></span>'+
+      '<span class="shopping-photo-thumb-zoom" aria-hidden="true">🔍</span>'+
+    '</button>';
   }
-  var targetModel=shoppingCardTargetModel(item),quantitySummary=shoppingItemQuantitySummary(item);
+  var targetModel=shoppingCardTargetModel(item);
+  var quantitySummary=(context&&context.personQuantity!=null)?(String(context.personQuantity)+(item.unit?' '+item.unit:'')):shoppingItemQuantitySummary(item);
   var purchaseSummary=item.splitGroupId?shoppingPurchaseSummary(item,shoppingListStore.all()):'';
-  var targetMarkup=renderProxyTargetMarkup(targetModel,'shopping-card-target-summary');
+  var targetMarkup=(context&&context.hideTargets)?'':renderProxyTargetMarkup(targetModel,'shopping-card-target-summary');
+  var doneTime=(page==='done'&&item.completedAt&&typeof formatShoppingDoneTime==='function')?formatShoppingDoneTime(item.completedAt):'';
+  var noteText=String(item&&item.note||'').trim();
   /* 待買頁的群組標題已是位置來源，不把同一地點再放進卡片與無障礙樹；
      已買頁只有單一平鋪群組，因此仍由卡片保留地點。 */
   var location=page==='done'?shoppingItemLocationLine(item,stop,state):'';
@@ -5390,10 +5525,11 @@ function renderShoppingItem(item,context){
   return '<article class="shopping-item'+(state==='orphan'?' shopping-item-orphan':'')+'" data-shopping-item-id="'+escapeHtml(item.id)+'">'+check+
     '<div class="shopping-item-body" role="button" tabindex="0" aria-label="查看 '+escapeHtml(item.name)+' 詳情" onclick="handleShoppingItemBodyClick(\''+jsString(item.id)+'\',event)" onkeydown="handleShoppingItemBodyClick(\''+jsString(item.id)+'\',event)"><div class="shopping-item-title-row"><strong>'+escapeHtml(item.name)+'</strong>'+
       targetMarkup+photoIndicator+badge+'</div>'+
-      (item.category||quantitySummary?'<div class="shopping-item-meta">'+(item.category?'<span class="shopping-category-badge">'+escapeHtml(item.category)+'</span>':'')+(quantitySummary?'<span>'+escapeHtml(quantitySummary)+'</span>':'')+'</div>':'')+
+      (item.category||quantitySummary||doneTime?'<div class="shopping-item-meta">'+(item.category?'<span class="shopping-category-badge">'+escapeHtml(item.category)+'</span>':'')+(quantitySummary?'<span>'+escapeHtml(quantitySummary)+'</span>':'')+(doneTime?'<span>· '+escapeHtml(doneTime)+'</span>':'')+'</div>':'')+
+      (noteText?'<div class="shopping-item-note">'+escapeHtml(noteText)+'</div>':'')+
       (purchaseSummary?'<div class="shopping-item-meta shopping-purchase-summary">'+escapeHtml(purchaseSummary)+'</div>':'')+
       (location?'<div class="shopping-item-location">'+escapeHtml(location)+'</div>':'')+
-    '</div><div class="shopping-item-actions">'+inlineAction+menu+'</div></article>';
+    '</div><div class="shopping-item-actions">'+photoThumb+inlineAction+menu+'</div></article>';
 }
 function handleShoppingItemBodyClick(id,event){
   if(event&&event.stopPropagation)event.stopPropagation();
@@ -5445,6 +5581,7 @@ function renderShoppingItemDetail(item){
     ['原需求',model.originalTotal==null?'—':model.originalTotal+(model.unit?' '+model.unit:'')],
     ['購買進度',shoppingPurchaseSummary(item,allItems)],
     ['狀態',shoppingStatusPresentation(item,model.linkSummary).purchaseLabel+' · '+shoppingDetailLedgerSummary(model.linkSummary)],
+    ['備註／規格',String(item.note||'').trim()],
     ['完成時間',completed],
     ['行程站點',model.locationText]
   ].filter(function(row){return String(row[1]||'').trim();}).map(function(row){
@@ -5471,7 +5608,11 @@ function renderShoppingItemDetail(item){
     ?'<p class="shopping-detail-ledger-wait-note" role="status">'+escapeHtml(ledgerAction.note)+'</p>'
     :'';
   var photoStatus=shoppingPhotoStatus(item);
-  var photo=item.photoId?'<section class="shopping-detail-section"><h3>照片附件</h3><button type="button" class="btn ghost shopping-photo-detail-action" onclick="'+(photoStatus==='invalid'?'openShoppingPhotoRepair':'openShoppingPhotoViewer')+'(\''+jsHtmlAttrString(item.id)+'\',this)">'+(photoStatus==='invalid'?'修復照片附件':'查看照片')+'</button><p class="shopping-photo-note">'+(photoStatus==='invalid'?'照片已遺失，請重新選擇或移除附件引用。':'此照片只存在本裝置。')+'</p></section>':'';
+  var detailCachedUrl=(item.photoId&&photoStatus!=='invalid'&&typeof shoppingPhotoThumbCachedUrl==='function')?shoppingPhotoThumbCachedUrl(item.photoId):'';
+  var detailThumbHtml=(item.photoId&&photoStatus!=='invalid')
+    ?'<button type="button" class="shopping-photo-thumb'+(detailCachedUrl?' has-image':'')+'" aria-label="放大檢視照片" data-shopping-thumb-id="'+escapeHtmlAttr(item.photoId)+'" onclick="openShoppingPhotoViewer(\''+jsHtmlAttrString(item.id)+'\')"><img alt=""'+(detailCachedUrl?' src="'+escapeHtmlAttr(detailCachedUrl)+'"':' hidden')+'><span class="shopping-photo-thumb-fallback" aria-hidden="true"><svg class="app-icon" viewBox="0 0 24 24" focusable="false"><path d="m9.5 12.5 5.7-5.7a3 3 0 0 1 4.2 4.2l-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5"></path></svg></span><span class="shopping-photo-thumb-zoom" aria-hidden="true">🔍</span></button>'
+    :'';
+  var photo=item.photoId?'<section class="shopping-detail-section"><h3>照片附件</h3><div class="shopping-detail-photo-row">'+detailThumbHtml+'<button type="button" class="btn ghost shopping-photo-detail-action" onclick="'+(photoStatus==='invalid'?'openShoppingPhotoRepair':'openShoppingPhotoViewer')+'(\''+jsHtmlAttrString(item.id)+'\',this)">'+(photoStatus==='invalid'?'修復照片附件':'查看照片')+'</button></div><p class="shopping-photo-note">'+(photoStatus==='invalid'?'照片已遺失，請重新選擇或移除附件引用。':'此照片只存在本裝置。')+'</p></section>':'';
   return '<dl class="ledger-detail-rows">'+rows+'</dl>'+photo+'<section class="shopping-detail-section"><h3>代購對象與記帳紀錄</h3>'+allocations+'</section>'+
     ledgerWaitNote+'<div class="ledger-detail-actions shopping-detail-footer-actions'+(ledgerActionMarkup?'':' shopping-detail-footer-actions-single')+'"><button type="button" class="btn ghost" onclick="closeShoppingItemDetail();startShoppingEdit(\''+jsHtmlAttrString(item.id)+'\',\'detail\')">編輯</button>'+ledgerActionMarkup+'</div>';
 }
@@ -5482,7 +5623,9 @@ function openShoppingItemDetail(id){
   var overlay=document.createElement('div');overlay.id='shoppingItemDetail';overlay.className='ledger-sheet-overlay shopping-detail-overlay';
   overlay.dataset.itemId=String(id);
   overlay.innerHTML='<section class="ledger-sheet ledger-detail-sheet" role="dialog" aria-modal="true" aria-labelledby="shoppingItemDetailTitle"><div class="ledger-sheet-head"><h2 id="shoppingItemDetailTitle">'+escapeHtml(item.name)+'</h2><button class="settings-close" aria-label="關閉" onclick="closeShoppingItemDetail()">×</button></div>'+renderShoppingItemDetail(item)+'</section>';
+  overlay.addEventListener('click',function(event){if(event.target===overlay)closeShoppingItemDetail();});
   document.body.appendChild(overlay);
+  if(typeof hydrateShoppingPhotoThumbs==='function')hydrateShoppingPhotoThumbs(overlay);
 }
 var shoppingPhotoRepairState={itemId:'',trigger:null,pending:false,error:''};
 function setShoppingPhotoRepairUnderlyingInert(inert){
@@ -5593,6 +5736,93 @@ function closeShoppingPhotoViewer(){
   if(shoppingPhotoViewerObjectUrl&&typeof URL!=='undefined'&&URL.revokeObjectURL)URL.revokeObjectURL(shoppingPhotoViewerObjectUrl);
   shoppingPhotoViewerObjectUrl='';
 }
+var shoppingPhotoThumbUrls={},shoppingPhotoThumbLoading={};
+function shoppingPhotoThumbCachedUrl(photoId){
+  var id=String(photoId||'').trim();
+  return id&&shoppingPhotoThumbUrls[id]?shoppingPhotoThumbUrls[id]:'';
+}
+function revokeShoppingPhotoThumb(photoId){
+  var id=String(photoId||'').trim();
+  if(!id||!shoppingPhotoThumbUrls[id])return;
+  try{if(typeof URL!=='undefined'&&URL.revokeObjectURL)URL.revokeObjectURL(shoppingPhotoThumbUrls[id]);}catch(ignore){}
+  delete shoppingPhotoThumbUrls[id];
+}
+function applyShoppingPhotoThumbToDom(photoId,url){
+  if(!photoId||!url||typeof document==='undefined')return;
+  var nodes=document.querySelectorAll('[data-shopping-thumb-id]');
+  for(var i=0;i<nodes.length;i++){
+    if(nodes[i].getAttribute('data-shopping-thumb-id')!==photoId)continue;
+    var img=nodes[i].querySelector('img');
+    if(img){img.src=url;img.hidden=false;}
+    nodes[i].classList.add('has-image');
+  }
+}
+function hydrateShoppingPhotoThumbs(root){
+  if(typeof document==='undefined'||typeof shoppingPhotoStore==='undefined'||!shoppingPhotoStore||typeof shoppingPhotoStore.get!=='function')return;
+  var scope=root||document;
+  var nodes=scope.querySelectorAll('[data-shopping-thumb-id]');
+  var needed={};
+  for(var i=0;i<nodes.length;i++){
+    var id=String(nodes[i].getAttribute('data-shopping-thumb-id')||'').trim();
+    if(!id)continue;
+    if(shoppingPhotoThumbUrls[id]){
+      var img=nodes[i].querySelector('img');
+      if(img){img.src=shoppingPhotoThumbUrls[id];img.hidden=false;}
+      nodes[i].classList.add('has-image');
+    }else if(!shoppingPhotoThumbLoading[id]){
+      needed[id]=true;
+    }
+  }
+  Object.keys(needed).forEach(function(photoId){
+    shoppingPhotoThumbLoading[photoId]=true;
+    Promise.resolve(shoppingPhotoStore.get(photoId)).then(function(blob){
+      delete shoppingPhotoThumbLoading[photoId];
+      if(!blob||typeof URL==='undefined'||!URL.createObjectURL)return;
+      if(!shoppingPhotoThumbUrls[photoId])shoppingPhotoThumbUrls[photoId]=URL.createObjectURL(blob);
+      applyShoppingPhotoThumbToDom(photoId,shoppingPhotoThumbUrls[photoId]);
+    }).catch(function(){delete shoppingPhotoThumbLoading[photoId];});
+  });
+}
+function openShoppingPhotoPreviewById(photoId,title){
+  var pid=String(photoId||'').trim();
+  if(!pid){toast('找不到照片附件');return Promise.resolve(false);}
+  closeShoppingPhotoViewer();
+  var overlay=document.createElement('div');overlay.id='shoppingPhotoViewer';overlay.className='shopping-photo-viewer';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','shoppingPhotoViewerTitle');
+  overlay.innerHTML='<div class="shopping-photo-viewer-head"><strong id="shoppingPhotoViewerTitle">'+escapeHtml(title||'照片預覽')+'</strong><button type="button" class="shopping-photo-viewer-close" aria-label="關閉照片" onclick="closeShoppingPhotoViewer()">×</button></div><div class="shopping-photo-viewer-stage"><span class="shopping-photo-viewer-status">照片載入中…</span></div>';
+  installOverlayDismiss(overlay,closeShoppingPhotoViewer);
+  document.body.appendChild(overlay);
+  return shoppingPhotoStore.get(pid).then(function(blob){
+    var current=document.getElementById('shoppingPhotoViewer');if(current!==overlay)return false;
+    if(!blob)throw new Error('照片附件已不存在於本裝置');
+    shoppingPhotoViewerObjectUrl=URL.createObjectURL(blob);
+    overlay.querySelector('.shopping-photo-viewer-stage').innerHTML='<img src="'+escapeHtml(shoppingPhotoViewerObjectUrl)+'" alt="'+escapeHtml(title||'照片預覽')+' 的照片附件">';
+    return true;
+  }).catch(function(error){
+    var current=document.getElementById('shoppingPhotoViewer');
+    if(current===overlay)overlay.querySelector('.shopping-photo-viewer-stage').innerHTML='<span class="shopping-photo-viewer-status">'+escapeHtml(error&&error.message||'照片讀取失敗')+'</span>';
+    return false;
+  });
+}
+function formatShoppingDoneTime(iso){
+  var raw=String(iso||'').trim();
+  if(!raw)return '';
+  var ms=Date.parse(raw);if(!isFinite(ms))return '';var d=timestampDate(ms);
+  if(!isFinite(d.getTime()))return '';
+  var mm=String(d.getMonth()+1),dd=String(d.getDate());
+  var hh=String(d.getHours()),mi=String(d.getMinutes());
+  if(hh.length<2)hh='0'+hh;
+  if(mi.length<2)mi='0'+mi;
+  return mm+'/'+dd+' '+hh+':'+mi;
+}
+function sortShoppingDoneItemsLatest(items){
+  return (items||[]).map(function(item,idx){return {item:item,idx:idx};}).sort(function(a,b){
+    var ta=String(a.item&&a.item.completedAt||''),tb=String(b.item&&b.item.completedAt||'');
+    if(ta&&tb&&ta!==tb)return tb.localeCompare(ta);
+    if(ta&&!tb)return -1;
+    if(!ta&&tb)return 1;
+    return a.idx-b.idx;
+  }).map(function(entry){return entry.item;});
+}
 function openShoppingPhotoViewer(id){
   var item=shoppingListStore.all().filter(function(value){return value.id===String(id);})[0];
   if(!item||!item.photoId){toast('這筆採買項目沒有照片附件');return Promise.resolve(false);}
@@ -5638,9 +5868,37 @@ document.addEventListener('keydown',function(event){if(event.key==='Escape')clos
 window.addEventListener('scroll',closeShoppingItemActions,{capture:true,passive:true});window.addEventListener('resize',closeShoppingItemActions);
 function renderShoppingGroups(items){
   if(!items.length)return shoppingUiState.tab==='done'?'<div class="shopping-empty">尚無已買項目</div>':'<div class="shopping-empty"><strong>尚無待買項目</strong><button type="button" class="btn cta" onclick="startShoppingAdd()">新增第一項採買</button></div>';
-  /* 已買頁不在本批排序範圍:維持既有 store order 平鋪。目前 Shopping Item 沒有
-     completedAt／purchasedAt,store order 不等於購買時間順序,不得對外宣稱為購買順序。 */
-  if(shoppingUiState.tab==='done')return '<section class="shopping-group"><div class="shopping-group-title">已買</div>'+items.map(function(item){return renderShoppingItem(item,{page:'done'});}).join('')+'</section>';
+  if(shoppingUiState.tab==='done'){
+    var doneView=(typeof shoppingListFilterState!=='undefined'&&shoppingListFilterState&&shoppingListFilterState.doneView)?String(shoppingListFilterState.doneView):'latest';
+    var sorted=typeof sortShoppingDoneItemsLatest==='function'?sortShoppingDoneItemsLatest(items):items;
+    if(doneView==='by-target'){
+      var byPerson={},personOrder=[];
+      sorted.forEach(function(item){
+        var allocs=shoppingItemAllocations(item);
+        if(!allocs.length)allocs=[{target:'',quantity:null}];
+        allocs.forEach(function(a){
+          var rawTarget=String(a&&a.target||'').trim();
+          var key=(!rawTarget||rawTarget==='自己')?'自己':rawTarget;
+          if(!byPerson[key]){byPerson[key]=[];personOrder.push(key);}
+          byPerson[key].push({item:item,qty:a&&a.quantity!=null?a.quantity:null});
+        });
+      });
+      personOrder.sort(function(a,b){
+        if(a==='自己')return -1;
+        if(b==='自己')return 1;
+        return a.localeCompare(b,'zh-Hant');
+      });
+      return personOrder.map(function(person){
+        var entries=byPerson[person];
+        var heading=(person==='自己'?'👤 自己':'🎁 幫 '+person+' 代購')+' · '+entries.length+' 項';
+        return '<section class="shopping-group"><div class="shopping-group-title">'+escapeHtml(heading)+'</div>'+
+          entries.map(function(entry){return renderShoppingItem(entry.item,{page:'done',personQuantity:entry.qty,hideTargets:true});}).join('')+
+        '</section>';
+      }).join('');
+    }
+    var doneHeading=doneView==='unlinked'?'已買 · 尚未記帳（最新優先）':'已買 · 最近購買優先';
+    return '<section class="shopping-group"><div class="shopping-group-title">'+doneHeading+'</div>'+sorted.map(function(item){return renderShoppingItem(item,{page:'done'});}).join('')+'</section>';
+  }
   var stops={},stopGroups=[],unknown=[],orphans=[],pending=[],authority=shoppingTripAuthority();
   items.forEach(function(item){
     var stop=shoppingStopById(item.stopRef),state=resolveShoppingStopState(item.stopRef,stop,authority);
@@ -5767,32 +6025,44 @@ function renderShoppingSplitForm(){
     '<div class="shopping-field"><label for="shoppingSplitStop">剩餘待買的站點</label><select class="shopping-select" id="shoppingSplitStop" onchange="updateShoppingSplitField(\'remainderStopRef\',this.value)">'+options+'</select></div>'+
     '<div class="shopping-form-actions"><button type="button" class="btn ghost" onclick="cancelShoppingSplit()">取消</button><button type="submit" class="btn">拆成兩筆</button></div></form>';
 }
-var shoppingListFilterState={query:'',target:''};
+var shoppingListFilterState={query:'',target:'',doneView:'latest'};
 function shoppingCurrentTabItems(){
   return shoppingListStore.all().filter(function(item){
     return shoppingUiState.tab==='done'?item.done:!item.done;
   });
 }
 function shoppingListTargetsFor(items){
-  var seen={},list=[];
+  var hasSelf=false,seen={},list=[];
   (items||[]).forEach(function(item){
-    shoppingItemAllocations(item).forEach(function(a){
+    var allocs=shoppingItemAllocations(item);
+    if(!allocs.length){hasSelf=true;return;}
+    allocs.forEach(function(a){
       var t=String(a&&a.target||'').trim();
-      if(t&&!seen[t]){seen[t]=true;list.push(t);}
+      if(!t||t==='自己'){hasSelf=true;return;}
+      if(!seen[t]){seen[t]=true;list.push(t);}
     });
   });
-  return list;
+  return hasSelf?['自己'].concat(list):list;
 }
 function shoppingFilteredTabItems(tabItems){
   var q=String(shoppingListFilterState.query||'').trim().toLowerCase(),target=String(shoppingListFilterState.target||'').trim();
+  var unlinkedOnly=shoppingUiState.tab==='done'&&shoppingListFilterState.doneView==='unlinked';
+  var context=unlinkedOnly?shoppingLedgerContext():null;
   return (tabItems||[]).filter(function(item){
+    if(unlinkedOnly){
+      var insp=buyToLedgerDomain.inspectItem(item,context);
+      if(!(insp&&(insp.state==='unlinked'||insp.state==='partial')))return false;
+    }
     if(target){
-      var hasTarget=shoppingItemAllocations(item).some(function(a){return String(a&&a.target||'').trim()===target;});
+      var allocs=shoppingItemAllocations(item);
+      var hasTarget=target==='自己'
+        ?(!allocs.length||allocs.some(function(a){var t=String(a&&a.target||'').trim();return !t||t==='自己';}))
+        :allocs.some(function(a){return String(a&&a.target||'').trim()===target;});
       if(!hasTarget)return false;
     }
     if(q){
-      var targets=shoppingItemAllocations(item).map(function(a){return String(a&&a.target||'');}).join(' ');
-      var hay=[item.name||'',item.note||'',item.storeName||'',targets].join(' ').toLowerCase();
+      var targets=shoppingItemAllocations(item).map(function(a){var t=String(a&&a.target||'').trim();return t||'自己';}).join(' ');
+      var hay=[item.name||'',item.note||'',item.storeName||'',item.category||'',targets].join(' ').toLowerCase();
       if(hay.indexOf(q)<0)return false;
     }
     return true;
@@ -5812,6 +6082,21 @@ function openShoppingUnlinkedLedgerEntry(){
   if(!unlinked.length){toast('目前沒有尚未記帳的已買項目');return;}
   return openShoppingMultiLedgerEntry(unlinked);
 }
+function setShoppingDoneView(view){
+  shoppingListFilterState.doneView=(view==='by-target'||view==='unlinked')?view:'latest';
+  if(shoppingListFilterState.doneView==='by-target')shoppingListFilterState.target='';
+  renderShoppingListOverlay();
+}
+function renderShoppingDoneViewBar(tabItems){
+  if(shoppingUiState.tab!=='done'||shoppingUiState.selectionMode||!tabItems.length)return '';
+  var view=String(shoppingListFilterState.doneView||'latest');
+  var unlinkedCount=shoppingUnlinkedDoneItems(tabItems).length;
+  return '<div class="shopping-done-views" role="group" aria-label="已買檢視方式">'+
+    '<button type="button" aria-pressed="'+(view==='latest'?'true':'false')+'" onclick="setShoppingDoneView(\'latest\')">全部（最新）</button>'+
+    '<button type="button" aria-pressed="'+(view==='by-target'?'true':'false')+'" onclick="setShoppingDoneView(\'by-target\')">依對象分組</button>'+
+    '<button type="button" aria-pressed="'+(view==='unlinked'?'true':'false')+'" onclick="setShoppingDoneView(\'unlinked\')">僅未記帳'+(unlinkedCount?' ('+unlinkedCount+')':'')+'</button>'+
+  '</div>';
+}
 function renderShoppingUnlinkedBanner(tabItems){
   if(shoppingUiState.tab!=='done'||shoppingUiState.selectionMode)return '';
   var unlinked=shoppingUnlinkedDoneItems(tabItems);
@@ -5820,17 +6105,20 @@ function renderShoppingUnlinkedBanner(tabItems){
 }
 function renderShoppingFilterBar(tabItems){
   var q=String(shoppingListFilterState.query||''),target=String(shoppingListFilterState.target||'');
-  if(tabItems.length<6&&!q&&!target)return '';
   var targets=shoppingListTargetsFor(tabItems);
-  var chips=targets.length>=2?'<div class="shopping-target-chips" role="group" aria-label="依對象篩選">'+
+  var showSearch=tabItems.length>=4||!!q;
+  var showChips=(targets.length>=2||!!target)&&!(shoppingUiState.tab==='done'&&shoppingListFilterState.doneView==='by-target');
+  if(!showSearch&&!showChips)return '';
+  var searchHtml=showSearch?'<div class="shopping-list-search-wrap"><input id="shoppingListSearch" type="search" placeholder="搜尋品項、對象或備註" value="'+escapeHtmlAttr(q)+'" oninput="setShoppingListSearch(this.value)"><button type="button" id="shoppingListSearchClear" class="shopping-search-clear" aria-label="清除搜尋"'+(q?'':' hidden')+' onclick="clearShoppingListSearch()">×</button></div>':'';
+  var chips=showChips?'<div class="shopping-target-chips" role="group" aria-label="依對象篩選">'+
     '<button type="button" aria-pressed="'+(!target?'true':'false')+'" onclick="setShoppingListTarget(\'\')">全部</button>'+
     targets.map(function(t){return '<button type="button" aria-pressed="'+(target===t?'true':'false')+'" onclick="setShoppingListTarget(\''+jsHtmlAttrString(t)+'\')">'+escapeHtml(t)+'</button>';}).join('')+
     '</div>':'';
-  return '<div class="shopping-list-filter"><div class="shopping-list-search-wrap"><input id="shoppingListSearch" type="search" placeholder="搜尋品項、對象或備註" value="'+escapeHtmlAttr(q)+'" oninput="setShoppingListSearch(this.value)"><button type="button" id="shoppingListSearchClear" class="shopping-search-clear" aria-label="清除搜尋"'+(q?'':' hidden')+' onclick="clearShoppingListSearch()">×</button></div>'+chips+'</div>';
+  return '<div class="shopping-list-filter">'+searchHtml+chips+'</div>';
 }
 function renderShoppingDynamicBody(tabItems){
   var items=shoppingFilteredTabItems(tabItems);
-  var filtering=!!(String(shoppingListFilterState.query||'').trim()||String(shoppingListFilterState.target||'').trim());
+  var filtering=!!(String(shoppingListFilterState.query||'').trim()||String(shoppingListFilterState.target||'').trim()||(shoppingUiState.tab==='done'&&shoppingListFilterState.doneView==='unlinked'));
   var countLabel=(shoppingUiState.tab==='pending'?'待買商品':'已買商品')+' · '+(filtering?items.length+' / '+tabItems.length:items.length)+' 項';
   var groupsHtml=items.length?renderShoppingGroups(items):(filtering?'<div class="empty-state"><strong>找不到符合條件的採買項目</strong><div>試試其他關鍵字或切回「全部」。</div></div>':renderShoppingGroups(items));
   return '<div class="shopping-list-tools"><strong>'+countLabel+'</strong>'+renderShoppingListSelectionControls(items)+'</div>'+groupsHtml+renderShoppingSelectionToolbar();
@@ -5840,7 +6128,7 @@ function setShoppingListSearch(value){
   var clear=document.getElementById('shoppingListSearchClear');
   if(clear)clear.hidden=!shoppingListFilterState.query;
   var body=document.getElementById('shoppingListDynamicBody');
-  if(body)body.innerHTML=renderShoppingDynamicBody(shoppingCurrentTabItems());
+  if(body){body.innerHTML=renderShoppingDynamicBody(shoppingCurrentTabItems());hydrateShoppingPhotoThumbs(body);}
 }
 function clearShoppingListSearch(){
   shoppingListFilterState.query='';
@@ -5849,7 +6137,7 @@ function clearShoppingListSearch(){
   var clear=document.getElementById('shoppingListSearchClear');
   if(clear)clear.hidden=true;
   var body=document.getElementById('shoppingListDynamicBody');
-  if(body)body.innerHTML=renderShoppingDynamicBody(shoppingCurrentTabItems());
+  if(body){body.innerHTML=renderShoppingDynamicBody(shoppingCurrentTabItems());hydrateShoppingPhotoThumbs(body);}
 }
 function setShoppingListTarget(target){
   shoppingListFilterState.target=String(target||'');
@@ -5868,14 +6156,19 @@ function renderShoppingListSelectionControls(items){
 function renderShoppingListOverlay(){
   var panel=document.querySelector('#shoppingListOverlay .shopping-list-panel');if(!panel)return;
   closeShoppingItemActions();   // 重繪後原本的觸發按鈕已不存在,浮層必須跟著收掉
+  var allItems=shoppingListStore.all();
+  var pendingTotal=allItems.filter(function(item){return item&&!item.done;}).length;
+  var doneTotal=allItems.filter(function(item){return item&&item.done;}).length;
   var tabItems=shoppingCurrentTabItems();
   if(shoppingListFilterState.target&&shoppingListTargetsFor(tabItems).indexOf(shoppingListFilterState.target)<0)shoppingListFilterState.target='';
   panel.innerHTML='<header class="shopping-list-head"><h2 id="shoppingListTitle">採買清單</h2><div class="shopping-list-head-actions"><button type="button" class="shopping-add-button" aria-label="新增採買項目" onclick="startShoppingAdd()">＋</button><button type="button" class="settings-close shopping-list-close" aria-label="關閉採買清單" onclick="closeShoppingList()">×</button></div></header>'+
-    '<nav class="shopping-list-segment" aria-label="採買狀態"><div class="shopping-list-segment-track"><button type="button" class="'+(shoppingUiState.tab==='pending'?'on':'')+'" aria-pressed="'+(shoppingUiState.tab==='pending'?'true':'false')+'" onclick="setShoppingTab(\'pending\')">待買</button><button type="button" class="'+(shoppingUiState.tab==='done'?'on':'')+'" aria-pressed="'+(shoppingUiState.tab==='done'?'true':'false')+'" onclick="setShoppingTab(\'done\')">已買</button></div></nav>'+
+    '<nav class="shopping-list-segment" aria-label="採買狀態"><div class="shopping-list-segment-track"><button type="button" class="'+(shoppingUiState.tab==='pending'?'on':'')+'" aria-pressed="'+(shoppingUiState.tab==='pending'?'true':'false')+'" onclick="setShoppingTab(\'pending\')">待買<span class="shopping-tab-count" aria-hidden="true"> ('+pendingTotal+')</span></button><button type="button" class="'+(shoppingUiState.tab==='done'?'on':'')+'" aria-pressed="'+(shoppingUiState.tab==='done'?'true':'false')+'" onclick="setShoppingTab(\'done\')">已買<span class="shopping-tab-count" aria-hidden="true"> ('+doneTotal+')</span></button></div></nav>'+
     renderShoppingSplitForm()+
     renderShoppingUnlinkedBanner(tabItems)+
+    renderShoppingDoneViewBar(tabItems)+
     renderShoppingFilterBar(tabItems)+
     '<div id="shoppingListDynamicBody">'+renderShoppingDynamicBody(tabItems)+'</div>';
+  hydrateShoppingPhotoThumbs(panel);
   renderShoppingFormSheet();
 }
 function toggleShoppingPageSelection(){
@@ -6121,7 +6414,12 @@ function confirmShoppingRelease(){
 /* ================= 購物模式(資料來自 Shopping 表) ================= */
 var _shopQ='';
 var shopPlaceFilter='all';
+var shopMustFilter=false;
+var shopTaxFreeFilter=false;
 var shopOpenFloors={};
+function toggleShopMustFilter(){shopMustFilter=!shopMustFilter;renderShopResults();}
+function toggleShopTaxFreeFilter(){shopTaxFreeFilter=!shopTaxFreeFilter;renderShopResults();}
+function clearShopTagFilters(){shopMustFilter=false;shopTaxFreeFilter=false;renderShopResults();}
 var shopWantListOpen={};
 /* 舊 key 轉換的提示在同一次 session 內只吐一次。轉換本身是冪等的 ——
    舊格式 key 第一次就被消化光,之後 dropped 必為 0,因此不需要額外的 localStorage 旗標。 */
@@ -6197,7 +6495,18 @@ function shopStoreMatches(store,query){
   if(!q) return true;
   var s=store||{};
   if(String(s.name||'').toLowerCase().indexOf(q)>=0) return true;
-  return String(s.cat||'').toLowerCase().indexOf(q)>=0;
+  if(String(s.cat||'').toLowerCase().indexOf(q)>=0) return true;
+  if(String(s.floor||'').toLowerCase().indexOf(q)>=0) return true;
+  if(String(s.note||'').toLowerCase().indexOf(q)>=0) return true;
+  if(/是|y|✓|v/i.test(s.must||'')&&'必逛'.indexOf(q)>=0) return true;
+  if(/是|y|✓|v/i.test(s.taxfree||'')&&'免稅'.indexOf(q)>=0) return true;
+  return false;
+}
+function shopStorePassesTagFilters(store){
+  var s=store||{};
+  if(shopMustFilter&&!/是|y|✓|v/i.test(s.must||'')) return false;
+  if(shopTaxFreeFilter&&!/是|y|✓|v/i.test(s.taxfree||'')) return false;
+  return true;
 }
 var SHOP_SEARCH_DEBOUNCE_MS=120;
 var shopSearchTimer=null;
@@ -6407,6 +6716,11 @@ function storeRow(s,id,on){
     '<span class="st-n">'+escapeHtml(s.name)+(s.cat?' <span class="store-cat">'+escapeHtml(s.cat)+'</span>':'')+(must?' <span class="st-must">必逛</span>':'')+(tax?' <span class="st-tax">免稅</span>':'')+'</span>'+
     '<span class="st-f">'+escapeHtml([s.floor,s.note?s.note.replace('櫃位 ',''):''].filter(Boolean).join('·'))+'</span></div>';
 }
+function storeWantRowWithAdd(mall,s,id,on){
+  var pid=mall&&mall.place&&mall.place.placeId?mall.place.placeId:'';
+  return '<div class="store-row-with-add">'+storeRow(s,id,on)+
+    '<button type="button" class="store-add-list-btn" aria-label="從 '+escapeHtmlAttr(s.name||'')+' 新增採買項目" onclick="openShoppingAddFromStore(\''+jsHtmlAttrString(pid)+'\',\''+jsHtmlAttrString(s.name||'')+'\')">＋清單</button></div>';
+}
 function renderShop(){
   var view=document.getElementById('view-shop');
   /* 採買清單與購物地點資料無關,連沒有購物地點時也該給得到入口 */
@@ -6436,10 +6750,15 @@ function renderShopResults(){
     }
   }
   var wants=migration.wants;
-  var wantTotal=0;
+  var wantTotal=0,hasAnyMust=false,hasAnyTaxFree=false;
   malls.forEach(function(m,mi){
-    wantTotal+=m.stores.filter(function(s){return wants[shopWantStoreKey(m.place,mi,s)];}).length;
+    m.stores.forEach(function(s){
+      if(wants[shopWantStoreKey(m.place,mi,s)]) wantTotal++;
+      if(/是|y|✓|v/i.test(s.must||'')) hasAnyMust=true;
+      if(/是|y|✓|v/i.test(s.taxfree||'')) hasAnyTaxFree=true;
+    });
   });
+  var tagFilterActive=!!(shopMustFilter||shopTaxFreeFilter);
   h+='<div class="shop-filter" id="shopFilterBar">'+
     /* 兩個全域 chip 的數字是不同實體(地點 vs 家),把單位寫出來;
        各購物地點 chip 維持純數字 —— 名稱＋數字在情境中已無歧義。
@@ -6452,9 +6771,16 @@ function renderShopResults(){
       return '<button class="shop-filter-btn '+(shopPlaceFilter===key?'on':'')+'" onclick="setShopPlaceFilter(\''+jsHtmlAttrString(key)+'\')">'+escapeHtml(label)+'<small>'+m.stores.length+'</small></button>';
     }).join('')+
     '</div>';
+  if(hasAnyMust||hasAnyTaxFree||tagFilterActive){
+    h+='<div class="shop-tag-filter" id="shopTagFilterBar" role="group" aria-label="店家標籤篩選">'+
+      (hasAnyMust||shopMustFilter?'<button type="button" class="shop-tag-btn" aria-pressed="'+(shopMustFilter?'true':'false')+'" onclick="toggleShopMustFilter()">⭐ 只看必逛</button>':'')+
+      (hasAnyTaxFree||shopTaxFreeFilter?'<button type="button" class="shop-tag-btn" aria-pressed="'+(shopTaxFreeFilter?'true':'false')+'" onclick="toggleShopTaxFreeFilter()">🏷 只看免稅</button>':'')+
+      (tagFilterActive?'<button type="button" class="shop-tag-reset" onclick="clearShopTagFilters()">重設</button>':'')+
+      '</div>';
+  }
   /* 只在想逛模式且真的有資料時出現:破壞性操作不該常駐在探索用的「全部」頁籤上 */
   /* v199:還沒勾任何想逛店家時,只在這裡提示一次(原本每個商場各寫一次「想逛店家：0 家」) */
-  if(shopPlaceFilter!=='wants'&&!wantTotal&&!_shopQ){
+  if(shopPlaceFilter!=='wants'&&!wantTotal&&!_shopQ&&!tagFilterActive){
     h+='<div class="shop-wants-hint">⭐ 在樓層裡勾選店家，就會加入「想逛」</div>';
   }
   /* v201(Bar 2026-11-18):「清除全部想逛」一次清掉全部,移到清單最下面避免誤按 */
@@ -6468,16 +6794,15 @@ function renderShopResults(){
     var wanted=m.stores.filter(function(s){return wants[shopWantStoreKey(m.place,mi,s)];});
     if(shopPlaceFilter==='wants'&&!wanted.length) return;
     if(shopPlaceFilter!=='all'&&shopPlaceFilter!=='wants'&&shopPlaceFilter!==pkey) return;
-    if(_shopQ){
+    if(_shopQ||tagFilterActive){
       var searchBase=(shopPlaceFilter==='wants')?wanted:m.stores;
-      var hits=searchBase.filter(function(s){return shopStoreMatches(s,_shopQ);});
-      /* 沒命中就整塊不渲染。原本會留下一塊只寫著「找不到」的空殼,
-         搜尋 UNIQLO 實測產生 3 塊空殼 —— 要捲過三個死標題才看得到 2 筆結果。 */
+      var hits=searchBase.filter(function(s){return shopStoreMatches(s,_shopQ)&&shopStorePassesTagFilters(s);});
+      /* 沒命中就整塊不渲染。原本會留下一塊空殼,搜尋 UNIQLO 實測產生 3 塊空殼。 */
       if(!hits.length) return;
       searchHits+=hits.length;
       searchPlaces++;
       h+='<div class="shop-mall sm-tone-'+(mi%5)+'" id="shopmall_'+cssId(pkey)+'"><div class="sm-name">'+lineIcon('🏬')+escapeHtml(p.name)+'</div>'+
-        hits.map(function(s){var id=shopWantStoreKey(m.place,mi,s);return storeRow(s,id,!!wants[id]);}).join('')+'</div>';
+        hits.map(function(s){var id=shopWantStoreKey(m.place,mi,s);return (shopPlaceFilter==='wants')?storeWantRowWithAdd(m,s,id,true):storeRow(s,id,!!wants[id]);}).join('')+'</div>';
       rendered++;
       return;
     }
@@ -6489,7 +6814,7 @@ function renderShopResults(){
        不得在此另行 sort()。 */
     if(shopPlaceFilter==='wants'){
       h+='<div class="shop-mall sm-tone-'+(mi%5)+'" id="shopmall_'+cssId(pkey)+'"><div class="sm-name">'+lineIcon('🏬')+escapeHtml(p.name)+'</div>'+
-        wanted.map(function(s){return storeRow(s,shopWantStoreKey(m.place,mi,s),true);}).join('')+'</div>';
+        wanted.map(function(s){return storeWantRowWithAdd(m,s,shopWantStoreKey(m.place,mi,s),true);}).join('')+'</div>';
       rendered++;
       return;
     }
@@ -6502,7 +6827,7 @@ function renderShopResults(){
       var wopen=!!shopWantListOpen[wkey];
       h+='<div class="want-box" data-want-box="'+escapeHtml(wkey)+'"><button class="want-head '+(wopen?'on':'')+'" onclick="toggleShopWantList(\''+jsHtmlAttrString(wkey)+'\')">'+
         '<span data-want-head="'+escapeHtml(wkey)+'">⭐ 想逛店家：'+wanted.length+' 家</span><span>'+(wopen?'收合':'展開')+'</span></button>'+
-        (wopen?'<div class="want-body">'+wanted.map(function(s){return storeRow(s,shopWantStoreKey(m.place,mi,s),true);}).join('')+'</div>':'')+
+        (wopen?'<div class="want-body">'+wanted.map(function(s){return storeWantRowWithAdd(m,s,shopWantStoreKey(m.place,mi,s),true);}).join('')+'</div>':'')+
         '</div>';
     }  /* v199:沒有想逛店家時不再每個商場重複「0 家」,只在頁面最上面提示一次 */
     var floors={};
@@ -6532,15 +6857,21 @@ function renderShopResults(){
     h=h.slice(0,summaryAt)+
       '<div class="shop-search-summary" role="status">找到 '+searchHits+' 家店 · '+searchPlaces+' 個購物地點</div>'+
       h.slice(summaryAt);
+  }else if(tagFilterActive&&searchHits){
+    h=h.slice(0,summaryAt)+
+      '<div class="shop-tag-summary" role="status">篩選結果：'+searchHits+' 家店 · '+searchPlaces+' 個購物地點</div>'+
+      h.slice(summaryAt);
   }
   if(!rendered){
     /* 搜尋語意優先:使用者輸入了字串卻沒結果,該說的是找不到那個字串,
        而不是「目前沒有符合條件的購物資料」。 */
     h+='<div class="empty-state">'+
       (_shopQ?'找不到「'+escapeHtml(_shopQ)+'」'
-        :(shopPlaceFilter==='wants'
-          ?'尚未加入想逛店家，可從「全部」頁籤加入<div class="shop-empty-actions"><button type="button" class="btn" onclick="setShopPlaceFilter(\'all\')">回到全部</button></div>'
-          :'目前沒有符合條件的購物資料'))+'</div>';
+        :(tagFilterActive
+          ?'目前沒有符合條件的購物資料<div class="shop-empty-actions"><button type="button" class="btn" onclick="clearShopTagFilters()">重設篩選</button></div>'
+          :(shopPlaceFilter==='wants'
+            ?'尚未加入想逛店家，可從「全部」頁籤加入<div class="shop-empty-actions"><button type="button" class="btn" onclick="setShopPlaceFilter(\'all\')">回到全部</button></div>'
+            :'目前沒有符合條件的購物資料')))+'</div>';
   }
   /* 刻意不在這裡置中篩選 chip:重繪不代表篩選改變,每次都捲動會把使用者
      手動捲到的位置一直拉回去。改由 setShopPlaceFilter() 與首次渲染呼叫。 */
@@ -6581,8 +6912,11 @@ var SHOPPING_CATEGORIES=['必買','伴手禮','生活用品','其他'];
 /* v11 起(v178,backlog #63)個人帳每筆可帶 taxAmount、refundAmount、refundMethod、refundDate(退稅追蹤)。
    舊版 App 的 normalizePersonalLedgerRecord 會把這幾欄丟掉 —— 實際收到的退稅會靜默消失、又變回待退,
    所以升版讓舊 App 明確拒絕。v1–v10 的個人帳沒有這幾欄,還原時一律是 null／空字串(沒有稅額、還沒退)。 */
-var PERSONAL_STATE_VERSION=11;
-var PERSONAL_STATE_SUPPORTED_VERSIONS=[1,2,3,4,5,6,7,8,9,10,11];
+/* v12 起(v217,P7)採買項目新增選填 note(備註／規格,最多 120 字)。
+   舊版 App 的 normalizeShoppingItem 會把 note 丟掉,還原後規格與預算上限靜默消失,
+   因此升版讓舊 App 明確拒絕。v1–v11 備份沒有 note,還原時一律補空字串。 */
+var PERSONAL_STATE_VERSION=12;
+var PERSONAL_STATE_SUPPORTED_VERSIONS=[1,2,3,4,5,6,7,8,9,10,11,12];
 function isSupportedPersonalStateVersion(version){
   return typeof version==='number'&&PERSONAL_STATE_SUPPORTED_VERSIONS.indexOf(version)>=0;
 }
@@ -6774,6 +7108,7 @@ function newShoppingForm(seed){
   return {
     id:String(seed.id||''),
     name:String(seed.name||''),
+    note:String(seed.note||''),
     category:String(seed.category||''),
     quantity:quantity,
     unit:unit,
@@ -6854,6 +7189,7 @@ function shoppingFormPayload(form){
   return {
     id:String(form.id||''),
     name:String(form.name||''),
+    note:String(form.note||''),
     category:String(form.category||''),
     unit:normalizeShoppingUnit(form.unit),
     legacyQtyText:'',
@@ -7270,6 +7606,11 @@ function normalizeShoppingItem(source,options){
   var amount=Array.isArray(source.allocations)
     ?{quantity:null,unit:normalizeShoppingUnit(source.unit),legacyQtyText:String(source.legacyQtyText||'').trim()}
     :resolveShoppingQuantity(source);
+  var note=source.note;
+  if(note===undefined||note===null)note='';
+  if(typeof note!=='string')throw new Error('採買備註格式錯誤');
+  note=note.replace(/\r?\n/g,' ').replace(/\u3000/g,' ').replace(/\s+/g,' ').trim();
+  if(note.length>120)throw new Error('採買備註最多 120 個字');
   var photoId=source.photoId;
   if(photoId===undefined||photoId===null)photoId='';
   if(typeof photoId!=='string')throw new Error('照片附件 ID 格式錯誤');
@@ -7278,6 +7619,7 @@ function normalizeShoppingItem(source,options){
   return {
     id:itemId,
     name:name,
+    note:note,
     category:category,
     unit:amount.unit,
     legacyQtyText:amount.legacyQtyText,
@@ -8467,6 +8809,21 @@ function selectLatestLedgerDateExpenses(records){
   sorted.some(function(record){latest=ledgerLocalDateKey(record&&record.time);return !!latest;});
   return latest?sorted.filter(function(record){return ledgerLocalDateKey(record&&record.time)===latest;}):[];
 }
+function ledgerDistinctDateKeys(records){
+  var seen={},keys=[];
+  sortLedgerExpenses(records).forEach(function(record){
+    var key=ledgerLocalDateKey(record&&record.time);
+    if(key&&!seen[key]){seen[key]=true;keys.push(key);}
+  });
+  return keys;
+}
+function selectRecentLedgerDateExpenses(records,windowMode){
+  if(windowMode!=='3d')return selectLatestLedgerDateExpenses(records);
+  var sorted=sortLedgerExpenses(records),keys=ledgerDistinctDateKeys(sorted).slice(0,3);
+  if(!keys.length)return [];
+  var allow={};keys.forEach(function(k){allow[k]=true;});
+  return sorted.filter(function(record){return !!allow[ledgerLocalDateKey(record&&record.time)];});
+}
 /* v201(Bar 2026-11-18):日期標題和行程頁一樣寫成 10/19(一) */
 function formatLedgerDateKey(value){
   var m=String(value||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return String(value||'').replace(/-/g,'/');
@@ -8622,6 +8979,9 @@ function filterLedgerHistory(records,query,filters){
     if(options.payMethod&&options.payMethod!=='all'&&record.payMethod!==options.payMethod)return false;
     if(options.proxy==='proxy'&&!meta.isProxy)return false;
     if(options.proxy==='non-proxy'&&meta.isProxy)return false;
+    if(options.proxyTarget&&canonicalMemberName(meta.proxyTarget||'')!==canonicalMemberName(options.proxyTarget))return false;
+    if(options.payer&&options.payer!=='all'&&canonicalMemberName(record&&record.member||'')!==canonicalMemberName(options.payer))return false;
+    if(options.relatedMember&&typeof isLedgerRecordRelatedToMember==='function'&&!isLedgerRecordRelatedToMember(record,options.relatedMember))return false;
     if(options.taxExempt==='tax-exempt'&&!meta.isTaxFree)return false;
     if(options.taxExempt==='non-tax-exempt'&&meta.isTaxFree)return false;
     return true;
@@ -11291,6 +11651,21 @@ function renderSettingsHealthPage(){
   return header+renderSettingsDataHealth()+'<h3 class="settings-subheading">照片附件</h3>'+renderSettingsStorageBody();
 }
 var APP_RELEASE_NOTES=[
+  {version:'v218',date:'2026-12-12',title:'分帳頁面與記帳體驗全面升級',items:[
+    '消費明細與次層彈窗支援點擊背景遮罩關閉，明細底部新增「編輯」與「複製再記」；記帳表單自動列出最常記的 3 間店名快選膠囊。',
+    '代購對象彙總可展開逐筆明細並一鍵複製請款清單；完整紀錄補「付款人／與我有關／代購對象」篩選與可移除條件膠囊。',
+    '「我的總花費」補日均花費、個人／團體比例條與點擊類別鑽取；團體結算計算明細補「墊付 − 分攤 = 淨額」公式卡；列表補單行備註與「最新一天／近 3 天」切換。'
+  ]},
+  {version:'v217',date:'2026-12-11',title:'採買頁面與清單全面升級',items:[
+    '商場頁新增「只看必逛／只看免稅」快篩，搜尋範圍擴大到樓層與櫃位備註；「想逛」清單每家店新增「＋清單」一鍵帶入站點加入採買。',
+    '採買清單頁籤即時顯示待買／已買筆數，2 種以上對象（含自己）立即出現快篩；卡片與表單直接顯示照片縮圖，點縮圖一次放大比對包裝。',
+    '已買頁預設依最近購買排序，並新增「全部（最新）／依對象分組／僅未記帳」切換；表單新增選填「備註／規格」（個人備份格式升為 v12），詳情點灰底即可關閉。'
+  ]},
+  {version:'v216',date:'2026-12-09',title:'診斷面板更實用好查',items:[
+    '診斷面板新增「檢查 App 更新」與「立即重新同步」按鈕，主動確認新版與離線快取就緒狀態。',
+    '目前旅程區塊補上「連線與離線」及「身分與空間」狀態列；資料檢查發現問題時可直接展開完整清單。',
+    '補齊點擊背景遮罩關閉、繪本主題粗邊框適配、頂欄雙擊開啟，並將清除提示改為白話「紀錄已清除」。'
+  ]},
   {version:'v215',date:'2026-12-08',title:'過往旅程穩定停留與行程無感更新時間',items:[
     '修正已封存旅程檢視過往旅程超過約 1 分鐘、或切去開地圖再切回來時，背景重繪誤關設定頁並中斷 Google Drive 連線的問題。',
     '進行中旅程的「現在」時間線在同一站段內改為原地只更新時間文字、不整頁重建 DOM，且有彈窗開啟時不背景重繪，看行程與複製資訊不再被打斷。'
@@ -11299,20 +11674,6 @@ var APP_RELEASE_NOTES=[
     '過往旅程總覽對齊個人帳淨額與團體分攤口徑，圓餅圖中心補日均花費與付款方式比例，新增每日花費長條圖，並支援點摘要格／類別／長條圖直接跳轉篩選。',
     '行程頁僅在有綁定地點時顯示地圖鈕，當天花費可原地展開明細；團體帳結算高亮自己並標示淨額與「我分攤」金額；個人帳補代購對象小結、快速篩選與備註。',
     '採買頁補已買總額、台幣換算、備註與未記帳標記；筆記頁預設收合新增框並顯示已修改日期；5 分頁列捲動置頂，「顯示原始資料」收斂至總覽最底。'
-  ]},
-  {version:'v213',date:'2026-12-08',title:'日常操作手感與換旅程整理',items:[
-    '封存完成後停在完成頁（僅從旅伴邀請連結進來才自動彈出連接頁）；連接新旅程預覽直接列出分帳程式版本與收據辨識狀態。',
-    '今天頁清單點整列即可跳行程；採買清單項目多時提供搜尋與對象篩選，已買頁補上未記帳項目「一次記帳」捷徑。',
-    '記帳表單有輸入內容或收據照片時點 × 會防誤關確認；分帳完整紀錄補 × 清除搜尋鈕；首頁匯率膠囊可直接點去調整匯率。'
-  ]},
-  {version:'v212',date:'2026-12-07',title:'過往旅程更準更好用',items:[
-    '摘要卡與退稅金額全面對齊有效帳目：團體帳不再算入刪除或結算紀錄，總覽／當天花費／個人帳一致扣除實際退稅並標示退稅金額，圓餅圖不再重複出現「其他」。',
-    '採買頁同步顯示團體帳關聯金額；行程頁補上各站與飯店地圖捷徑並等寬對齊時間；筆記頁切換分頁不掉草稿，並顯示當時記下的旅途紀錄。',
-    '過往旅程清單依出發日由新到舊排列，新封存檔改為點開時再下載，切換分頁自動回到頁首。'
-  ]},
-  {version:'v211',date:'2026-12-07',title:'幕後效能與程式整理',items:[
-    '手機捲動事件全面改用不阻塞滑動的監聽方式，頁面上下滑動更流暢。',
-    '移除內嵌重複的資料規格與防錯程式，直接共用已快取的獨立檔案，畫面與功能不變。'
   ]},
 ];
 function renderAppReleaseNote(note){
@@ -13010,6 +13371,25 @@ function editLedgerRecord(id){
   var returnContext=captureLedgerEntryReturnContext();ledgerBackgroundScrollY=returnContext.scrollY;closeLedgerRecordDetail();closeLedgerEntrySheet(false);
   return ledgerUiWorkflow.dispatch({type:'open-entry-edit',draft:ledgerDraftFromRecords(records,track),editing:{track:track,originals:records},sessionId:createLedgerEntrySessionId(),returnContext:returnContext,focusTarget:''});
 }
+function duplicateLedgerRecord(id){
+  if(isTimeSimulationActive()){toast('時間模擬中不可記帳');return;}
+  var track=ledgerUiState.track,source=track==='personal'?personalLedgerRepository.all():mergedLedgerRecords(),records=ledgerEditSelection(source,id);
+  if(!records.length){toast('找不到可複製的紀錄');return;}
+  var first=records[0],meta=ledgerRecordMetadata(first);
+  var draft=createLedgerEntryDraft(track);
+  draft.storeName=String(first.storeName||'');
+  draft.category=normalizeLedgerCategoryName(first.category);
+  draft.payMethod=String(first.payMethod||draft.payMethod);
+  if(meta.inputCurrency==='JPY'||meta.inputCurrency==='TWD')draft.currency=meta.inputCurrency;
+  draft.priceMode=meta.priceMode||draft.priceMode;
+  draft.entryDetailsOpen=true;
+  if(track==='personal'){draft.isProxy=meta.isProxy;draft.proxyTarget=meta.proxyTarget||'';}
+  else{var parts=parseParticipants(first,function(){})||[];if(parts.length)draft.participants=parts;}
+  var returnContext=captureLedgerEntryReturnContext();ledgerBackgroundScrollY=returnContext.scrollY;
+  closeLedgerRecordDetail();closeLedgerEntrySheet(false);
+  ledgerUiWorkflow.dispatch({type:'open-entry-create',draft:draft,sessionId:createLedgerEntrySessionId(),returnContext:returnContext,focusTarget:'ledgerAmount'});
+  toast('已帶入店名與分類，輸入金額即可儲存');
+}
 function openLedgerCorrectionSheet(recordId){
   if(isTimeSimulationActive()){toast('時間模擬中不可更正收據');return;}
   var member=getCurrentMember(),records=mergedLedgerRecords(),model=ledgerRecordActionModel(records,recordId,member,true);
@@ -13457,7 +13837,45 @@ function renderLedgerMultiItemFields(draft){
   return '<div class="ledger-sheet-field"><span class="ledger-sheet-label">品項</span>'+items+'<button class="ledger-multi-add" onclick="addLedgerDraftItem()">＋ 新增品項</button>'+renderLedgerMultiRefundTax(draft)+'</div>';
 }
 function renderLedgerPaymentFields(draft,multi){return '<div class="ledger-sheet-field"><span class="ledger-sheet-label">支付方式'+ledgerReceiptTag(draft,'payMethod')+'</span><div class="ledger-sheet-choice-grid">'+ledgerSheetChoiceButtons(ledgerDraftOptions('payMethod',draft),draft.payMethod,'selectLedgerPayMethod','ledger-pay-option ledger-form-open-choice')+'</div></div>';}
-function renderLedgerStoreField(draft,required){var error=draft.formErrors&&draft.formErrors.storeName||'';return '<div class="ledger-sheet-field"><label for="ledgerStoreName">'+(required?'店家名稱':'店家（選填）')+ledgerReceiptTag(draft,'storeName')+'</label><input class="ledger-sheet-input '+(error?'ledger-field-invalid':'')+'" id="ledgerStoreName" '+(required?'enterkeyhint="next" onkeydown="handleLedgerStoreDone(event)" required aria-required="true" ':'')+'aria-invalid="'+(error?'true':'false')+'" value="'+escapeHtml(draft.storeName)+'" oninput="updateLedgerDraftField(\'storeName\',this.value)">'+(error?'<div class="ledger-inline-error" id="ledgerStoreNameError">'+escapeHtml(error)+'</div>':'')+'</div>';}
+function ledgerTopFrequentStores(limit){
+  var cap=Math.max(1,Number(limit)||3);
+  var counts=Object.create(null),latestAt=Object.create(null),names=Object.create(null);
+  var lists=[];
+  try{lists.push(personalLedgerRepository.all());}catch(ignore){}
+  try{if(typeof mergedLedgerRecords==='function')lists.push(mergedLedgerRecords());}catch(ignore){}
+  lists.forEach(function(list){
+    (list||[]).forEach(function(r){
+      if(!r||r.recordType==='settlement'||r.recordType==='identity_registration'||r.deleted)return;
+      var s=String(r.storeName||'').trim();
+      if(!s)return;
+      var key=s.toLowerCase();
+      counts[key]=(counts[key]||0)+1;
+      names[key]=s;
+      var t=String(r.time||'');
+      if(!latestAt[key]||t>latestAt[key])latestAt[key]=t;
+    });
+  });
+  return Object.keys(counts).sort(function(a,b){
+    if(counts[b]!==counts[a])return counts[b]-counts[a];
+    return String(latestAt[b]||'').localeCompare(String(latestAt[a]||''));
+  }).slice(0,cap).map(function(k){return names[k];});
+}
+function pickLedgerFrequentStore(name){
+  updateLedgerDraftField('storeName',name);
+  var input=document.getElementById('ledgerStoreName');
+  if(input)input.value=name;
+  document.querySelectorAll('.ledger-store-chip').forEach(function(btn){
+    btn.classList.toggle('on',btn.getAttribute('data-store-name')===name);
+  });
+}
+function renderLedgerStoreField(draft,required){
+  var error=draft.formErrors&&draft.formErrors.storeName||'';
+  var frequent=ledgerTopFrequentStores(3);
+  var chips=frequent.length?'<div class="ledger-store-chips" role="group" aria-label="最常記的 3 間店名">'+
+    frequent.map(function(st){return '<button type="button" class="ledger-store-chip'+(draft.storeName===st?' on':'')+'" data-store-name="'+escapeHtmlAttr(st)+'" onclick="pickLedgerFrequentStore(\''+jsHtmlAttrString(st)+'\')">'+escapeHtml(st)+'</button>';}).join('')+
+    '</div>':'';
+  return '<div class="ledger-sheet-field"><label for="ledgerStoreName">'+(required?'店家名稱':'店家（選填）')+ledgerReceiptTag(draft,'storeName')+'</label><input class="ledger-sheet-input '+(error?'ledger-field-invalid':'')+'" id="ledgerStoreName" '+(required?'enterkeyhint="next" onkeydown="handleLedgerStoreDone(event)" required aria-required="true" ':'')+'aria-invalid="'+(error?'true':'false')+'" value="'+escapeHtml(draft.storeName)+'" oninput="updateLedgerDraftField(\'storeName\',this.value)">'+chips+(error?'<div class="ledger-inline-error" id="ledgerStoreNameError">'+escapeHtml(error)+'</div>':'')+'</div>';
+}
 function renderLedgerCategoryApply(draft){var current=ledgerCategoryEmoji(draft.categoryApply)+' '+draft.categoryApply;return '<div class="ledger-sheet-field ledger-category-apply"><div class="ledger-category-apply-heading"><span class="ledger-sheet-label">預設類別</span><span class="ledger-category-apply-help">新品項自動帶入，可逐筆調整</span></div><div class="ledger-category-apply-main"><button type="button" class="ledger-item-category-toggle" aria-expanded="'+(draft.categoryApplyOpen?'true':'false')+'" onclick="toggleLedgerCategoryApply()"><span class="ledger-item-category-face"><span>'+escapeHtml(current)+'</span><span>⌄</span></span></button><button type="button" class="ledger-category-apply-all" onclick="applyLedgerCategoryApplyToAll()">套用至全部</button></div><div class="ledger-category-apply-options" '+(draft.categoryApplyOpen?'':'hidden')+'><div class="ledger-sheet-choice-grid">'+ledgerSheetChoiceButtons(ledgerCategoryStore.all(),draft.categoryApply,'selectLedgerCategoryApply','ledger-form-open-choice')+'</div></div></div>';}
 function ledgerMultiSummaryText(draft){return [ledgerOptionalDateLabel(draft.occurredDate,appNow()),'預設 '+draft.categoryApply,draft.payMethod].join(' · ');}
 function toggleLedgerMultiBillDetails(){var draft=ledgerUiState.draft;if(draft){draft.multiBillDetailsOpen=!draft.multiBillDetailsOpen;withLedgerSheetPosition(renderLedgerEntrySheet);}}
@@ -14549,8 +14967,10 @@ function renderLedgerRecentRecord(record,shared,currency){
   /* v206(Bar 2026-11-20):分類名稱要看得到 —— 分類放前面,空間不夠時省略的是店名 */
   var storeCategory=[record.category?ledgerCategoryEmoji(record.category)+' '+record.category:'',record.storeName].filter(Boolean).join(' · ');
   var locationMarkup='<span class="ledger-recent-location">'+escapeHtml(storeCategory)+'</span>';
+  var visibleNote=typeof ledgerVisibleNote==='function'?ledgerVisibleNote(record).replace(LEDGER_PROXY_RECORDER_PATTERN,'').trim():'';
+  var noteMarkup=visibleNote?'<span class="ledger-recent-note">'+escapeHtml(visibleNote)+'</span>':'';
   var modeClass=ledgerUiState.selectionMode?'ledger-selection-card ':'',menu=ledgerUiState.selectionMode?'':'<button class="ledger-record-menu-button" aria-label="消費操作" onclick="openLedgerRecordActions(\''+jsHtmlAttrString(record.id)+'\',event)">⋯</button>';
-  return '<article class="ledger-recent-row '+modeClass+(selected?'selected':'')+'">'+renderLedgerSelectionControl([record])+'<button class="ledger-recent-body" onclick="handleLedgerRecordCardClick(\''+jsHtmlAttrString(record.id)+'\',event)"><span class="ledger-recent-main"><span class="ledger-recent-line ledger-recent-primary-line"><span class="ledger-recent-detail"><strong>'+escapeHtml(record.detail||'未命名')+'</strong></span>'+proxyTargetMarkup+'</span><span class="ledger-recent-line ledger-recent-secondary-line">'+locationMarkup+sharedParticipantMarkup+'<span class="ledger-recent-statuses">'+statuses.join('')+'</span></span></span>'+formatLedgerDualAmounts(record)+'</button>'+menu+'</article>';
+  return '<article class="ledger-recent-row '+modeClass+(selected?'selected':'')+'">'+renderLedgerSelectionControl([record])+'<button class="ledger-recent-body" onclick="handleLedgerRecordCardClick(\''+jsHtmlAttrString(record.id)+'\',event)"><span class="ledger-recent-main"><span class="ledger-recent-line ledger-recent-primary-line"><span class="ledger-recent-detail"><strong>'+escapeHtml(record.detail||'未命名')+'</strong></span>'+proxyTargetMarkup+'</span><span class="ledger-recent-line ledger-recent-secondary-line">'+locationMarkup+sharedParticipantMarkup+'<span class="ledger-recent-statuses">'+statuses.join('')+'</span></span>'+noteMarkup+'</span>'+formatLedgerDualAmounts(record)+'</button>'+menu+'</article>';
 }
 function renderLedgerBatchCard(records,shared,currency){
   var first=records[0],batchId=String(first.batchId||''),expanded=!!ledgerUiState.expandedBatches[batchId],selection=ledgerBatchSelectionState(records,ledgerUiState.selectedRecordIds||{}),totals=records.reduce(function(sum,record){sum.amountJpy+=Number(record.amountJpy||0);sum.amountTwd+=Number(record.amountTwd||0);return sum;},{amountJpy:0,amountTwd:0});
@@ -14620,6 +15040,7 @@ function openLedgerInfoSheet(title,body,kind){
      以 kind 決定,不接受呼叫端傳入任意 JS,避免 onclick 注入面。 */
   var back=ledgerInfoSheetReturnsToSettlement(kind)?'<button class="ledger-sheet-back" aria-label="返回團體結算" onclick="openLedgerSettlementPanel()">‹ 返回</button>':'';
   overlay.innerHTML='<section class="ledger-sheet ledger-detail-sheet" role="dialog" aria-modal="true" aria-labelledby="ledgerInfoTitle"><div class="ledger-sheet-head">'+back+'<h2 id="ledgerInfoTitle">'+escapeHtml(title)+'</h2><button class="settings-close" aria-label="關閉" onclick="closeLedgerInfoSheet()">×</button></div>'+body+'</section>';
+  if(typeof overlay.addEventListener==='function')overlay.addEventListener('click',function(event){if(event.target===overlay)closeLedgerInfoSheet();});
   document.body.appendChild(overlay);document.body.classList.add('ledger-sheet-open');
 }
 function closeLedgerRecordActions(){var popover=document.getElementById('ledgerRecordActionPopover');if(popover)popover.remove();}
@@ -14850,7 +15271,19 @@ function openSettlementBreakdownSheet(){
   // 參考幣別由結算幣別換算,不取另一幣獨立累計的餘額,否則結算幣別已結清時會殘留幻影欠款。
   var otherSuggestions=settlementReferenceTransfers(model.suggestions,rate);
   var invalid=model.settlement.balances.invalidRecords.length?'<div class="ledger-settlement-warning">已排除 '+model.settlement.balances.invalidRecords.length+' 筆異常紀錄，請檢查資料。</div>':'';
-  var body='<section class="ledger-settlement-section"><h3>我的淨額</h3><div class="ledger-settlement-list">'+ledgerSettlementLines([model.settlement.current],model.currency,rate)+'</div></section>'+
+  var cur=model.settlement.current||{};
+  var isTwd=model.currency==='TWD';
+  var paid=isTwd?Number(cur.paidTwd||0):Number(cur.paidJpy||0);
+  var owed=isTwd?Number(cur.owedTwd||0):Number(cur.owedJpy||0);
+  var net=isTwd?Number(cur.netTwd||0):Number(cur.netJpy||0);
+  var settledOffset=(paid-owed)-net;
+  var formulaCard='<section class="ledger-formula-card"><div class="ledger-formula-title">淨額公式拆解</div><div class="ledger-formula-grid">'+
+    '<div class="ledger-formula-cell"><small>我先墊付</small><strong>'+escapeHtml(formatLedgerCurrencyAmount(model.currency,paid))+'</strong></div>'+
+    '<div class="ledger-formula-cell"><small>我分攤</small><strong>− '+escapeHtml(formatLedgerCurrencyAmount(model.currency,owed))+'</strong></div>'+
+    '<div class="ledger-formula-cell net"><small>目前淨額</small><strong>'+(net>0?'+':'')+escapeHtml(formatLedgerCurrencyAmount(model.currency,net))+'</strong></div>'+
+    '</div><p class="ledger-formula-eq">墊付 '+escapeHtml(formatLedgerCurrencyAmount(model.currency,paid))+' − 分攤 '+escapeHtml(formatLedgerCurrencyAmount(model.currency,owed))+
+    (settledOffset?' − 已確認結清 '+escapeHtml(formatLedgerCurrencyAmount(model.currency,settledOffset)):'')+' = '+escapeHtml(status.label)+' '+escapeHtml(formatLedgerCurrencyAmount(model.currency,Math.abs(net)))+'</p></section>';
+  var body=formulaCard+'<section class="ledger-settlement-section"><h3>我的淨額</h3><div class="ledger-settlement-list">'+ledgerSettlementLines([model.settlement.current],model.currency,rate)+'</div></section>'+
     '<section class="ledger-settlement-section"><h3>'+escapeHtml(model.currency)+' 轉帳建議</h3><div class="ledger-settlement-list">'+(model.suggestions.length?ledgerTransferLines(model.suggestions):'<div class="empty-state">目前不需轉帳</div>')+'</div></section>'+
     '<section class="ledger-settlement-section"><h3>'+escapeHtml(other)+' 轉帳建議（參考）</h3><div class="ledger-settlement-list">'+(otherSuggestions.length?ledgerTransferLines(otherSuggestions):'<div class="empty-state">目前不需轉帳</div>')+'</div></section>'+
     '<p class="settings-help">結算以 '+escapeHtml(model.currency)+' 為準,'+escapeHtml(other)+' 為換算參考值,不會單獨掛帳。淨額為「你付出的」減「你分攤的」,已確認的結清會直接抵銷雙方淨額。本機時間偏移:'+escapeHtml(clockOffsetLabel(ledgerFastPullState.offsetMs))+'</p>'+invalid;
@@ -15156,11 +15589,17 @@ function renderMyTripSpendPanel(spend,currency){
   var primary=currency==='TWD'?'TWD':'JPY',secondary=primary==='JPY'?'TWD':'JPY';
   var field=primary==='JPY'?'amountJpy':'amountTwd',secondaryField=secondary==='JPY'?'amountJpy':'amountTwd';
   var catPersonal=primary==='JPY'?'personalJpy':'personalTwd',catGroup=primary==='JPY'?'groupJpy':'groupTwd',catTotal=primary==='JPY'?'totalJpy':'totalTwd',share=primary==='JPY'?'shareJpy':'shareTwd';
+  var spendTotalNum=Math.max(0,Number(spend.total[field]||0));
   var categories=spend.categories.map(function(item){
     var parts=[];
     if(item[catGroup])parts.push('團體 '+myTripSpendAmount(primary,item[catGroup]));
     if(item[catPersonal])parts.push('個人 '+myTripSpendAmount(primary,item[catPersonal]));
-    return '<div class="ledger-spend-row"><span><b>'+escapeHtml(item.category)+'</b><small>'+escapeHtml(parts.join(' · '))+'</small></span><b>'+escapeHtml(myTripSpendAmount(primary,item[catTotal]))+'</b></div>';
+    var catVal=Math.max(0,Number(item[catTotal]||0));
+    var pct=spendTotalNum>0?Math.round((catVal/spendTotalNum)*100):0;
+    return '<button type="button" class="ledger-spend-cat-btn" onclick="openMyTripSpendCategory(\''+jsHtmlAttrString(item.category)+'\')">'+
+      '<div class="ledger-spend-cat-top"><span><b>'+escapeHtml(item.category)+'</b> <small style="color:var(--ink-faint)">('+pct+'% · '+escapeHtml(parts.join(' · '))+')</small></span><b>'+escapeHtml(myTripSpendAmount(primary,item[catTotal]))+' ›</b></div>'+
+      '<div class="ledger-spend-cat-bar"><div class="ledger-spend-cat-fill" style="width:'+pct+'%"></div></div>'+
+    '</button>';
   }).join('');
   var items=spend.groupItems.map(function(item){
     var title=[myTripSpendDateLabel(item.time),item.detail||item.storeName||item.category].filter(Boolean).join(' ');
@@ -15174,10 +15613,31 @@ function renderMyTripSpendPanel(spend,currency){
   if(spend.group.pendingCount)notes.push('含 '+spend.group.pendingCount+' 筆還沒同步的團體帳。');
   if(spend.group.unattributedCount)notes.push(spend.group.unattributedCount+' 筆團體帳缺少分攤成員，沒有算進來。');
   if(ledgerUniverseMode()==='test')notes.push('測試帳本的紀錄不算在內。');
-  return '<div class="ledger-spend-hero"><strong>'+escapeHtml(myTripSpendAmount(primary,spend.total[field]))+'</strong><span>≈ '+escapeHtml(myTripSpendAmount(secondary,spend.total[secondaryField]))+'</span><p>個人（不含代購）'+escapeHtml(myTripSpendAmount(primary,spend.personal[field]))+' · 團體份額 '+escapeHtml(myTripSpendAmount(primary,spend.group[field]))+'</p></div>'+
+  var avgDays=(typeof myTripSpendDayCount==='function')?myTripSpendDayCount():1;
+  var avgVal=avgDays>0?Math.round(spendTotalNum/avgDays):spendTotalNum;
+  var pShare=Math.max(0,Number(spend.personal[field]||0)),pPct=spendTotalNum>0?Math.round((pShare/spendTotalNum)*100):0,gPct=spendTotalNum>0?(100-pPct):0;
+  var ratioBar=spendTotalNum>0?'<div class="ledger-spend-ratio-bar" aria-hidden="true"><div class="ledger-spend-ratio-personal" style="width:'+pPct+'%"></div><div class="ledger-spend-ratio-group" style="width:'+gPct+'%"></div></div>':'';
+  return '<div class="ledger-spend-hero"><strong>'+escapeHtml(myTripSpendAmount(primary,spend.total[field]))+'</strong><span>≈ '+escapeHtml(myTripSpendAmount(secondary,spend.total[secondaryField]))+'</span><div class="ledger-spend-avg">日均 '+escapeHtml(myTripSpendAmount(primary,avgVal))+' / 天（'+avgDays+' 天）</div><p>個人（不含代購）'+escapeHtml(myTripSpendAmount(primary,spend.personal[field]))+' ('+pPct+'%) · 團體份額 '+escapeHtml(myTripSpendAmount(primary,spend.group[field]))+' ('+gPct+'%)</p>'+ratioBar+'</div>'+
     (categories?'<h3 class="ledger-spend-heading">依類別</h3><div class="ledger-spend-list">'+categories+'</div>':'')+
     (items?'<h3 class="ledger-spend-heading">團體份額明細 · '+spend.group.count+' 筆</h3><div class="ledger-spend-list" id="myTripSpendGroupItems">'+items+'</div>':'')+
     '<ul class="ledger-spend-notes">'+notes.map(function(note){return '<li>'+escapeHtml(note)+'</li>';}).join('')+'</ul>';
+}
+function myTripSpendDayCount(){
+  var tripDays=(typeof DB!=='undefined'&&DB&&DB.trip&&Array.isArray(DB.trip.days))?DB.trip.days.length:0;
+  if(tripDays>0)return tripDays;
+  var seen={},count=0;
+  try{personalLedgerRepository.all().forEach(function(r){var k=ledgerLocalDateKey(r&&r.time);if(k&&!seen[k]){seen[k]=true;count++;}});}catch(ignore){}
+  return Math.max(1,count);
+}
+function openMyTripSpendCategory(category){
+  closeLedgerInfoSheet();
+  if(typeof ledgerHistoryExtraFilters!=='undefined'){
+    ledgerHistoryExtraFilters={payer:'all',relatedOnly:false,proxyTarget:''};
+  }
+  ledgerUiWorkflow.dispatch({type:'open-history'});
+  ledgerUiWorkflow.dispatch({type:'clear-history-filters'});
+  if(category)ledgerUiWorkflow.dispatch({type:'toggle-history-choice',field:'historyCategories',value:category});
+  renderSplit();
 }
 function openMyTripSpendPanel(){
   var settings=null;try{settings=currentLedgerSettings();}catch(ignore){}
@@ -15343,19 +15803,96 @@ function departureRefundReminderHtml(isLastDay){
   }catch(error){return '';}
 }
 function openLedgerRefundFromToday(){switchView('split');openLedgerRefundPanel();}
+function ledgerProxyRecordsByTarget(){
+  var groups=Object.create(null);
+  ledgerTrackRecords().forEach(function(record){
+    var meta=ledgerRecordMetadata(record||{});
+    if(!record||!meta.isProxy)return;
+    var target=String(meta.proxyTarget||'').trim()||'未指定';
+    if(!groups[target])groups[target]=[];
+    groups[target].push(record);
+  });
+  return groups;
+}
+function toggleLedgerProxyTargetDetail(targetKey){
+  var el=document.getElementById('proxyItems_'+cssId(targetKey));
+  var arrow=document.getElementById('proxyArrow_'+cssId(targetKey));
+  if(!el)return;
+  var willOpen=el.hidden;
+  el.hidden=!willOpen;
+  if(arrow)arrow.textContent=willOpen?'▲':'▼';
+}
+function copyLedgerProxyBill(target){
+  var groups=ledgerProxyRecordsByTarget();
+  var list=sortLedgerExpenses(groups[target]||[]);
+  if(!list.length){toast('沒有可複製的代購明細');return;}
+  var totalJpy=list.reduce(function(s,r){return s+ledgerAmountValue(r.amountJpy);},0);
+  var totalTwd=list.reduce(function(s,r){return s+ledgerAmountValue(r.amountTwd);},0);
+  var tripTitle=(typeof DB!=='undefined'&&DB&&DB.trip&&DB.trip.name)?DB.trip.name:'旅程';
+  var lines=['【'+tripTitle+' 代購請款｜'+target+'】'];
+  list.forEach(function(r,idx){
+    var date=myTripSpendDateLabel(r.time);
+    var note=ledgerVisibleNote(r).replace(LEDGER_PROXY_RECORDER_PATTERN,'').trim();
+    lines.push((idx+1)+'. '+(date?date+' ':'')+String(r.detail||'消費')+(note?'（'+note+'）':'')+' — '+formatLedgerCurrencyAmount('JPY',r.amountJpy)+'（'+formatLedgerCurrencyAmount('TWD',r.amountTwd)+'）');
+  });
+  lines.push('合計：'+formatLedgerCurrencyAmount('JPY',totalJpy)+'（'+formatLedgerCurrencyAmount('TWD',totalTwd)+'）');
+  var text=lines.join('\n');
+  if(typeof navigator!=='undefined'&&navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
+    navigator.clipboard.writeText(text).then(function(){toast('已複製「'+target+'」代購請款明細');},function(){toast('已準備「'+target+'」明細（請手動複製）');});
+  }else{
+    toast('已複製「'+target+'」代購請款明細');
+  }
+}
 function openLedgerProxyPanel(){
   var summary=buildProxySummary(ledgerTrackRecords(),getCurrentMember());
-  var rows=summary.targets.length?summary.targets.map(function(item){return '<div class="ledger-settlement-line"><span>'+escapeHtml(item.target)+' · '+item.count+' 筆</span><span>'+formatLedgerCurrencyAmount('JPY',item.amountJpy)+' · '+formatLedgerCurrencyAmount('TWD',item.amountTwd)+'</span></div>';}).join(''):'<div class="empty-state">目前沒有代購紀錄</div>';
-  openLedgerInfoSheet('代購對象彙總','<div class="ledger-settlement-list">'+rows+'</div>');
+  var byTarget=ledgerProxyRecordsByTarget();
+  var cards=summary.targets.length?summary.targets.map(function(item,idx){
+    var list=sortLedgerExpenses(byTarget[item.target]||[]);
+    var cid=cssId(item.target);
+    var open=idx===0;
+    var itemsHtml=list.map(function(r){
+      var date=myTripSpendDateLabel(r.time);
+      var note=ledgerVisibleNote(r).replace(LEDGER_PROXY_RECORDER_PATTERN,'').trim();
+      return '<div class="ledger-proxy-item"><div class="ledger-proxy-item-main"><b>'+escapeHtml(r.detail||'消費')+'</b><small>'+escapeHtml([date,r.storeName,note].filter(Boolean).join(' · '))+'</small></div><div class="ledger-proxy-item-amt"><b>'+escapeHtml(formatLedgerCurrencyAmount('JPY',r.amountJpy))+'</b><small>'+escapeHtml(formatLedgerCurrencyAmount('TWD',r.amountTwd))+'</small></div></div>';
+    }).join('');
+    return '<div class="ledger-proxy-card"><div class="ledger-proxy-card-head">'+
+      '<button type="button" class="ledger-proxy-toggle" onclick="toggleLedgerProxyTargetDetail(\''+jsHtmlAttrString(item.target)+'\')">'+
+        '<strong>'+escapeHtml(item.target)+' · '+item.count+' 筆 <span id="proxyArrow_'+cid+'">'+(open?'▲':'▼')+'</span></strong>'+
+        '<span>'+escapeHtml(formatLedgerCurrencyAmount('JPY',item.amountJpy)+' · '+formatLedgerCurrencyAmount('TWD',item.amountTwd))+'</span>'+
+      '</button>'+
+      '<button type="button" class="ledger-proxy-copy" onclick="copyLedgerProxyBill(\''+jsHtmlAttrString(item.target)+'\')">複製明細</button>'+
+      '</div><div class="ledger-proxy-items" id="proxyItems_'+cid+'"'+(open?'':' hidden')+'>'+itemsHtml+'</div></div>';
+  }).join(''):'<div class="empty-state">目前沒有代購紀錄</div>';
+  openLedgerInfoSheet('代購對象彙總','<div>'+cards+'</div>');
 }
 function showLedgerFullList(){ledgerUiWorkflow.dispatch({type:'open-history'});}
-function clearLedgerHistoryFilters(){ledgerUiWorkflow.dispatch({type:'clear-history-filters'});}
-function closeLedgerFullList(){ledgerUiWorkflow.dispatch({type:'close-history'});}
+var ledgerHistoryExtraFilters={payer:'all',relatedOnly:false,proxyTarget:''};
+function clearLedgerHistoryFilters(){
+  ledgerHistoryExtraFilters={payer:'all',relatedOnly:false,proxyTarget:''};
+  ledgerUiWorkflow.dispatch({type:'clear-history-filters'});
+  renderSplit();
+}
+function closeLedgerFullList(){
+  ledgerHistoryExtraFilters={payer:'all',relatedOnly:false,proxyTarget:''};
+  ledgerUiWorkflow.dispatch({type:'close-history'});
+}
 function returnLedgerDashboard(){
   if(document.body.classList.contains('ledger-sheet-open'))return false;
+  ledgerHistoryExtraFilters={payer:'all',relatedOnly:false,proxyTarget:''};
   ledgerUiWorkflow.dispatch({type:'return-dashboard'});return true;
 }
-function ledgerHistoryFilteredRecords(records){return filterLedgerHistory(records,ledgerUiState.historyQuery,{categories:ledgerUiState.historyCategories,payMethods:ledgerUiState.historyPayMethods,proxy:ledgerUiState.track==='personal'?ledgerUiState.historyProxy:'all',taxExempt:tripTaxSettings().taxFree?ledgerUiState.historyTaxExempt:'all'});}
+function ledgerHistoryFilteredRecords(records){
+  var shared=ledgerUiState.track==='shared',extra=ledgerHistoryExtraFilters||{};
+  return filterLedgerHistory(records,ledgerUiState.historyQuery,{
+    categories:ledgerUiState.historyCategories,
+    payMethods:ledgerUiState.historyPayMethods,
+    proxy:shared?'all':ledgerUiState.historyProxy,
+    proxyTarget:(!shared&&extra.proxyTarget)?extra.proxyTarget:'',
+    payer:(shared&&extra.payer&&extra.payer!=='all')?(extra.payer==='__me__'?getCurrentMember():extra.payer):'all',
+    relatedMember:(shared&&extra.relatedOnly)?getCurrentMember():'',
+    taxExempt:tripTaxSettings().taxFree?ledgerUiState.historyTaxExempt:'all'
+  });
+}
 function renderLedgerHistoryGrouped(records,shared,currency){
   if(!records.length)return '<div class="empty-state">沒有符合條件的紀錄</div>';
   if(ledgerUiState.historyGrouping==='date')return renderLedgerRecentGroups(records,shared,currency);
@@ -15374,7 +15911,10 @@ function renderLedgerHistoryResults(){
   var summary=document.getElementById('ledgerHistorySummary');if(summary)summary.textContent=ledgerHistorySummary(visible);
   var count=ledgerHistoryActiveFilterCount(),badge=document.getElementById('ledgerHistoryFilterBadge'),button=document.getElementById('ledgerHistoryFilterButton');
   var clear=document.getElementById('ledgerHistoryClearFilters'),toolbar=document.getElementById('ledgerSelectionToolbarHost');
-  if(badge){badge.textContent=String(count);badge.hidden=!count;}if(button)button.classList.toggle('on',count>0);if(clear)clear.hidden=!count;if(toolbar)toolbar.innerHTML=renderLedgerSelectionToolbar();
+  var pillsHost=document.getElementById('ledgerHistoryActivePills');
+  if(badge){badge.textContent=String(count);badge.hidden=!count;}if(button)button.classList.toggle('on',count>0);if(clear)clear.hidden=!count;
+  if(pillsHost&&typeof renderLedgerHistoryActivePills==='function')pillsHost.innerHTML=renderLedgerHistoryActivePills();
+  if(toolbar)toolbar.innerHTML=renderLedgerSelectionToolbar();
 }
 function setLedgerHistorySearch(value){
   ledgerUiWorkflow.dispatch({type:'set-history-search',value:value});
@@ -15398,7 +15938,61 @@ function setLedgerHistoryProxy(value){var outcome=ledgerUiWorkflow.dispatch({typ
 function setLedgerHistoryTaxExempt(value){var outcome=ledgerUiWorkflow.dispatch({type:'set-history-tax',value:value});if(outcome.changed)updateLedgerHistoryPillState('setLedgerHistoryTaxExempt',outcome.state.historyTaxExempt);}
 function setLedgerHistoryGrouping(value){var outcome=ledgerUiWorkflow.dispatch({type:'set-history-grouping',value:value});if(outcome.changed)document.querySelectorAll('[data-history-group]').forEach(function(button){button.classList.toggle('on',button.getAttribute('data-history-group')===outcome.state.historyGrouping);});}
 function ledgerHistoryPills(values,selected,handler){return values.map(function(value){var key=typeof value==='string'?value:value[0],label=typeof value==='string'?(value==='all'?'全部':value):value[1],on=Array.isArray(selected)?selected.indexOf(key)>=0:selected===key;return '<button class="ledger-sheet-choice '+(on?'on':'')+'" aria-pressed="'+(on?'true':'false')+'" data-history-filter="'+handler+'" data-history-value="'+escapeHtml(key)+'" onclick="'+handler+'(\''+jsString(key)+'\')">'+escapeHtml(label)+'</button>';}).join('');}
-function ledgerHistoryActiveFilterCount(){return TripLedgerUiState.activeHistoryFilterCount(ledgerUiState);}
+function ledgerHistoryExtraFilterCount(){
+  var extra=ledgerHistoryExtraFilters||{},n=0;
+  if(ledgerUiState.track==='shared'){
+    if(extra.payer&&extra.payer!=='all')n++;
+    if(extra.relatedOnly)n++;
+  }else if(extra.proxyTarget){n++;}
+  return n;
+}
+function ledgerHistoryActiveFilterCount(){return TripLedgerUiState.activeHistoryFilterCount(ledgerUiState)+ledgerHistoryExtraFilterCount();}
+function setLedgerHistoryPayer(value){
+  ledgerHistoryExtraFilters.payer=String(value||'all');
+  document.querySelectorAll('[data-history-payer]').forEach(function(btn){btn.classList.toggle('on',btn.getAttribute('data-history-payer')===ledgerHistoryExtraFilters.payer);});
+  renderLedgerHistoryResults();
+}
+function setLedgerHistoryRelatedOnly(checked){
+  ledgerHistoryExtraFilters.relatedOnly=!!checked;
+  renderLedgerHistoryResults();
+}
+function setLedgerHistoryProxyTarget(target){
+  var val=String(target||'');
+  ledgerHistoryExtraFilters.proxyTarget=(ledgerHistoryExtraFilters.proxyTarget===val)?'':val;
+  document.querySelectorAll('[data-history-proxy-target]').forEach(function(btn){btn.classList.toggle('on',btn.getAttribute('data-history-proxy-target')===ledgerHistoryExtraFilters.proxyTarget);});
+  renderLedgerHistoryResults();
+}
+function removeLedgerHistoryActivePill(kind,value){
+  if(kind==='category'){setLedgerHistoryCategory(value);return;}
+  if(kind==='payMethod'){setLedgerHistoryPayMethod(value);return;}
+  if(kind==='proxy'){setLedgerHistoryProxy('all');renderSplit();return;}
+  if(kind==='tax'){setLedgerHistoryTaxExempt('all');renderSplit();return;}
+  if(kind==='payer'){ledgerHistoryExtraFilters.payer='all';renderSplit();return;}
+  if(kind==='related'){ledgerHistoryExtraFilters.relatedOnly=false;renderSplit();return;}
+  if(kind==='proxyTarget'){ledgerHistoryExtraFilters.proxyTarget='';renderSplit();return;}
+}
+function renderLedgerHistoryActivePills(){
+  var pills=[];
+  (ledgerUiState.historyCategories||[]).forEach(function(c){pills.push({kind:'category',value:c,label:c});});
+  (ledgerUiState.historyPayMethods||[]).forEach(function(p){pills.push({kind:'payMethod',value:p,label:p});});
+  if(ledgerUiState.track==='shared'){
+    if(ledgerHistoryExtraFilters.payer&&ledgerHistoryExtraFilters.payer!=='all'){
+      pills.push({kind:'payer',value:'',label:'付款：'+(ledgerHistoryExtraFilters.payer==='__me__'?'我付的':ledgerHistoryExtraFilters.payer)});
+    }
+    if(ledgerHistoryExtraFilters.relatedOnly)pills.push({kind:'related',value:'',label:'僅與我有關'});
+  }else{
+    if(ledgerUiState.historyProxy==='proxy')pills.push({kind:'proxy',value:'',label:'只看代購'});
+    else if(ledgerUiState.historyProxy==='non-proxy')pills.push({kind:'proxy',value:'',label:'非代購'});
+    if(ledgerHistoryExtraFilters.proxyTarget)pills.push({kind:'proxyTarget',value:'',label:'對象：'+ledgerHistoryExtraFilters.proxyTarget});
+  }
+  if(tripTaxSettings().taxFree&&ledgerUiState.historyTaxExempt!=='all'){
+    pills.push({kind:'tax',value:'',label:ledgerUiState.historyTaxExempt==='tax-exempt'?'可退稅':'不可退稅'});
+  }
+  if(!pills.length)return '';
+  return pills.map(function(pill){
+    return '<button type="button" class="ledger-history-active-pill" onclick="removeLedgerHistoryActivePill(\''+pill.kind+'\',\''+jsHtmlAttrString(pill.value)+'\')">'+escapeHtml(pill.label)+' <span aria-hidden="true">×</span></button>';
+  }).join('');
+}
 function toggleLedgerHistoryFilters(){ledgerUiWorkflow.dispatch({type:'toggle-history-panel'});}
 function ledgerHistorySummary(records){records=records||[];return '找到 '+records.length+' 筆 · '+formatLedgerInlineTotals(ledgerAmountTotals(records));}
 function renderLedgerCorrectionHistory(receipt){
@@ -15439,9 +16033,20 @@ function renderLedgerCorrectionArchive(){
 }
 function renderLedgerFullHistory(records,shared,currency){
   var visible=ledgerHistoryFilteredRecords(records),categories=ledgerCategoryStore.all(),payments=ledgerPayMethodStore.all();
-  var proxyFilter=shared?'':'<div class="ledger-history-filter-group"><span class="ledger-sheet-label">代購</span><div class="ledger-segment">'+ledgerHistoryPills([['all','全部'],['proxy','代購'],['non-proxy','非代購']],ledgerUiState.historyProxy,'setLedgerHistoryProxy')+'</div></div>';
+  var proxyTargets=(!shared&&typeof buildProxySummary==='function')?buildProxySummary(records,getCurrentMember()).targets:[];
+  var proxyTargetChips=proxyTargets.length?'<div class="ledger-sheet-choice-grid ledger-history-compact-options" style="margin-top:6px">'+proxyTargets.map(function(item){
+    var on=ledgerHistoryExtraFilters.proxyTarget===item.target;
+    return '<button type="button" class="ledger-sheet-choice '+(on?'on':'')+'" data-history-proxy-target="'+escapeHtmlAttr(item.target)+'" onclick="setLedgerHistoryProxyTarget(\''+jsHtmlAttrString(item.target)+'\')">幫 '+escapeHtml(item.target)+'</button>';
+  }).join('')+'</div>':'';
+  var payerList=shared?(function(){var seen={},out=[];records.forEach(function(r){var m=String(r&&r.member||'').trim();if(m&&canonicalMemberName(m)!==canonicalMemberName(getCurrentMember())&&!seen[m]){seen[m]=true;out.push(m);}});return out;})():[];
+  var sharedFilter=shared?'<div class="ledger-history-filter-group ledger-entry-divider"><span class="ledger-sheet-label">付款人</span><div class="ledger-sheet-choice-grid ledger-history-compact-options">'+
+    '<button type="button" class="ledger-sheet-choice '+(ledgerHistoryExtraFilters.payer==='all'?'on':'')+'" data-history-payer="all" onclick="setLedgerHistoryPayer(\'all\')">全部</button>'+
+    '<button type="button" class="ledger-sheet-choice '+(ledgerHistoryExtraFilters.payer==='__me__'?'on':'')+'" data-history-payer="__me__" onclick="setLedgerHistoryPayer(\'__me__\')">我付的</button>'+
+    payerList.map(function(m){return '<button type="button" class="ledger-sheet-choice '+(ledgerHistoryExtraFilters.payer===m?'on':'')+'" data-history-payer="'+escapeHtmlAttr(m)+'" onclick="setLedgerHistoryPayer(\''+jsHtmlAttrString(m)+'\')">'+escapeHtml(m)+'</button>';}).join('')+
+    '</div></div><label class="ledger-history-related-row" for="ledgerHistoryRelatedOnly"><span>僅看與我有關（我有付或我有分攤）</span><input id="ledgerHistoryRelatedOnly" type="checkbox" '+(ledgerHistoryExtraFilters.relatedOnly?'checked':'')+' onchange="setLedgerHistoryRelatedOnly(this.checked)"></label>':'';
+  var proxyFilter=shared?sharedFilter:'<div class="ledger-history-filter-group"><span class="ledger-sheet-label">代購</span><div class="ledger-segment">'+ledgerHistoryPills([['all','全部'],['proxy','代購'],['non-proxy','非代購']],ledgerUiState.historyProxy,'setLedgerHistoryProxy')+'</div>'+proxyTargetChips+'</div>';
   var active=ledgerHistoryActiveFilterCount(),filterPanel='<div class="ledger-history-filter-panel" id="ledgerHistoryFilterPanel" '+(ledgerUiState.historyFiltersOpen?'':'hidden')+'><div class="ledger-history-filter-panel-head"><strong>篩選條件</strong><button type="button" class="ledger-history-clear" id="ledgerHistoryClearFilters" '+(active?'':'hidden')+' onclick="clearLedgerHistoryFilters()">清除篩選</button></div><div class="ledger-history-filter-group ledger-entry-divider"><span class="ledger-sheet-label">類別</span><div class="ledger-sheet-choice-grid ledger-history-compact-options">'+ledgerHistoryPills(categories,ledgerUiState.historyCategories,'setLedgerHistoryCategory')+'</div></div><div class="ledger-history-filter-group ledger-entry-divider"><span class="ledger-sheet-label">支付方式</span><div class="ledger-sheet-choice-grid ledger-history-compact-options">'+ledgerHistoryPills(payments,ledgerUiState.historyPayMethods,'setLedgerHistoryPayMethod')+'</div></div>'+proxyFilter+(tripTaxSettings().taxFree?'<div class="ledger-history-filter-group"><span class="ledger-sheet-label">可退稅</span><div class="ledger-segment">'+ledgerHistoryPills([['all','全部'],['tax-exempt','可退稅'],['non-tax-exempt','不可退稅']],ledgerUiState.historyTaxExempt,'setLedgerHistoryTaxExempt')+'</div></div>':'')+'</div>';
-  var controls='<div class="ledger-history-controls"><div class="ledger-history-search-row"><div class="ledger-history-search-wrap"><input class="ledger-sheet-input" id="ledgerHistorySearch" type="search" value="'+escapeHtml(ledgerUiState.historyQuery)+'" placeholder="搜尋品名、店名或備註" oninput="setLedgerHistorySearch(this.value)"><button type="button" id="ledgerHistorySearchClear" class="ledger-search-clear" aria-label="清除搜尋"'+(ledgerUiState.historyQuery?'':' hidden')+' onclick="clearLedgerHistorySearch()">×</button></div><button type="button" class="ledger-history-filter-btn '+(active?'on':'')+'" id="ledgerHistoryFilterButton" aria-expanded="'+(ledgerUiState.historyFiltersOpen?'true':'false')+'" onclick="toggleLedgerHistoryFilters()">⌁ 篩選<span class="ledger-filter-badge" id="ledgerHistoryFilterBadge" '+(active?'':'hidden')+'>'+active+'</span></button></div>'+filterPanel+'<div class="ledger-segment"><button class="ledger-segment-btn '+(ledgerUiState.historyGrouping==='date'?'on':'')+'" data-history-group="date" onclick="setLedgerHistoryGrouping(\'date\')">按日期</button><button class="ledger-segment-btn '+(ledgerUiState.historyGrouping==='category'?'on':'')+'" data-history-group="category" onclick="setLedgerHistoryGrouping(\'category\')">按類別</button></div><div class="ledger-history-summary" id="ledgerHistorySummary">'+escapeHtml(ledgerHistorySummary(visible))+'</div></div>';
+  var controls='<div class="ledger-history-controls"><div class="ledger-history-search-row"><div class="ledger-history-search-wrap"><input class="ledger-sheet-input" id="ledgerHistorySearch" type="search" value="'+escapeHtml(ledgerUiState.historyQuery)+'" placeholder="搜尋品名、店名或備註" oninput="setLedgerHistorySearch(this.value)"><button type="button" id="ledgerHistorySearchClear" class="ledger-search-clear" aria-label="清除搜尋"'+(ledgerUiState.historyQuery?'':' hidden')+' onclick="clearLedgerHistorySearch()">×</button></div><button type="button" class="ledger-history-filter-btn '+(active?'on':'')+'" id="ledgerHistoryFilterButton" aria-expanded="'+(ledgerUiState.historyFiltersOpen?'true':'false')+'" onclick="toggleLedgerHistoryFilters()">⌁ 篩選<span class="ledger-filter-badge" id="ledgerHistoryFilterBadge" '+(active?'':'hidden')+'>'+active+'</span></button></div><div class="ledger-history-active-pills" id="ledgerHistoryActivePills">'+renderLedgerHistoryActivePills()+'</div>'+filterPanel+'<div class="ledger-segment"><button class="ledger-segment-btn '+(ledgerUiState.historyGrouping==='date'?'on':'')+'" data-history-group="date" onclick="setLedgerHistoryGrouping(\'date\')">按日期</button><button class="ledger-segment-btn '+(ledgerUiState.historyGrouping==='category'?'on':'')+'" data-history-group="category" onclick="setLedgerHistoryGrouping(\'category\')">按類別</button></div><div class="ledger-history-summary" id="ledgerHistorySummary">'+escapeHtml(ledgerHistorySummary(visible))+'</div></div>';
   var selectionActions=ledgerUiState.selectionMode?'<button class="ledger-view-all" onclick="toggleLedgerSelectAll()">全選</button><button class="ledger-view-all" onclick="cancelLedgerSelectionMode()">取消</button>':'<button class="ledger-view-all" onclick="enterLedgerSelectionMode()">選取</button>';
   return '<div class="ledger-history"><div class="ledger-history-head"><button class="ledger-history-back" aria-label="返回分帳首頁" onclick="closeLedgerFullList()">←</button><h2>'+(shared?'團體':'個人')+'完整紀錄</h2><div class="ledger-history-head-actions">'+selectionActions+'</div></div>'+controls+'<div class="ledger-recent-list" id="ledgerHistoryResults">'+renderLedgerHistoryGrouped(visible,shared,currency)+'</div>'+(shared?renderLedgerCorrectionArchive():'')+'</div>';
 }
@@ -15471,13 +16076,19 @@ function renderLedgerRecordDetail(record){
   var history=track==='shared'&&record._correctionProtected?'<div class="ledger-detail-actions"><button class="btn ghost" onclick="openLedgerCorrectionHistorySheet(\''+jsHtmlAttrString(record.id)+'\')">查看不可改寫歷史</button></div>':'';
   var receipts=typeof ledgerReceiptPhotosForRecord==='function'?ledgerReceiptPhotosForRecord(record):[];
   var receiptHtml=receipts.length?'<section class="ledger-detail-receipts" aria-label="收據照片"><h3>收據照片</h3><div class="ledger-receipt-row">'+ledgerReceiptThumbs(receipts,false)+'</div><p class="ledger-receipt-note">只存在這支手機</p></section>':'';
-  return '<dl class="ledger-detail-rows">'+rows+'</dl>'+receiptHtml+lockNote+history;
+  var canEdit=(track==='personal')||(typeof ledgerRecordActionModel==='function'&&ledgerRecordActionModel(mergedLedgerRecords(),record.id,getCurrentMember(),false).canEdit);
+  var quickActions='<div class="ledger-detail-actions-row'+(canEdit?'':' single')+'">'+
+    (canEdit?'<button type="button" class="btn ghost" onclick="editLedgerRecord(\''+jsHtmlAttrString(record.id)+'\')">編輯</button>':'')+
+    '<button type="button" class="btn" onclick="duplicateLedgerRecord(\''+jsHtmlAttrString(record.id)+'\')">複製再記</button>'+
+    '</div>';
+  return '<dl class="ledger-detail-rows">'+rows+'</dl>'+receiptHtml+lockNote+history+quickActions;
 }
 function openLedgerRecordDetail(id){
   var record=ledgerTrackRecords().filter(function(item){return item.id===id;})[0];if(!record){toast('紀錄已不存在');return;}
   closeLedgerRecordDetail();ledgerUiState.selectedRecordId=id;
   var overlay=document.createElement('div');overlay.id='ledgerRecordDetail';overlay.className='ledger-sheet-overlay';
   overlay.innerHTML='<section class="ledger-sheet ledger-detail-sheet" role="dialog" aria-modal="true" aria-labelledby="ledgerDetailTitle"><div class="ledger-sheet-head"><h2 id="ledgerDetailTitle">消費明細</h2><button class="settings-close" aria-label="關閉" onclick="closeLedgerRecordDetail()">×</button></div>'+renderLedgerRecordDetail(record)+'</section>';
+  if(typeof overlay.addEventListener==='function')overlay.addEventListener('click',function(event){if(event.target===overlay)closeLedgerRecordDetail();});
   document.body.appendChild(overlay);document.body.classList.add('ledger-sheet-open');
   if(typeof hydrateLedgerReceiptImages==='function')hydrateLedgerReceiptImages(overlay);
 }
@@ -15499,7 +16110,12 @@ function renderSplit(){
   var proxy=shared?null:buildProxySummary(records,member);
   var presentation=shared?ledgerSummaryPresentation(period,currency):personalSummaryPresentation(myTripSpendSnapshot(),proxy,currency);
   var status=pending?'● '+pending+' 筆待同步':settings?'1 '+tripLocalCurrencyCode()+' ≈ NT$'+settings.exchangeRate:(settingsError||'匯率未設定');
-  var recent=selectLatestLedgerDateExpenses(records),recentMarkup=recent.length?(shared?'':ledgerOtherIdentityNote(records))+renderLedgerRecentGroups(recent,shared,currency,true):'<div class="empty-state"><strong>尚無消費紀錄</strong><div>旅途中第一筆支出可以從這裡開始。</div><div class="empty-actions"><button class="btn cta" onclick="openLedgerQuickEntryFromFab()">記一筆消費</button></div></div>',recentDate=ledgerRecentDateLabel(recent,Date.now()),recentSummary=recent.length?renderLedgerDateSummary(recentDate,recent,true):'';
+  var win=(typeof ledgerRecentWindow!=='undefined'&&ledgerRecentWindow==='3d')?'3d':'latest';
+  var recent=win==='3d'?selectRecentLedgerDateExpenses(records,'3d'):selectLatestLedgerDateExpenses(records);
+  var multiDayRecent=typeof ledgerDistinctDateKeys==='function'&&ledgerDistinctDateKeys(records).length>1;
+  var recentMarkup=recent.length?(shared?'':ledgerOtherIdentityNote(records))+renderLedgerRecentGroups(recent,shared,currency,win!=='3d'):'<div class="empty-state"><strong>尚無消費紀錄</strong><div>旅途中第一筆支出可以從這裡開始。</div><div class="empty-actions"><button class="btn cta" onclick="openLedgerQuickEntryFromFab()">記一筆消費</button></div></div>';
+  var recentDate=ledgerRecentDateLabel(recent,Date.now()),recentSummary=(recent.length&&win!=='3d')?renderLedgerDateSummary(recentDate,recent,true):'';
+  var windowToggle=multiDayRecent?'<div class="ledger-recent-window" role="group" aria-label="最近消費範圍"><button type="button" aria-pressed="'+(win==='latest'?'true':'false')+'" onclick="setLedgerRecentWindow(\'latest\')">最新一天</button><button type="button" aria-pressed="'+(win==='3d'?'true':'false')+'" onclick="setLedgerRecentWindow(\'3d\')">近 3 天</button></div>':'';
   var testWarning=shared&&lsGet('trip_ledger_test_mode',false)?'<div class="ledger-test-warning"><strong>⚠ 目前顯示測試帳本</strong><div>不影響正式分帳</div><button class="btn ghost" onclick="openSettings(\'ledgerTestModeSection\')">前往設定關閉</button></div>':'';
   var settlementCard=shared&&hasRecords?renderLedgerSettlementCard(mergedLedgerRecords(),member,currency):'';
   var chevron='<span class="ledger-card-chevron" aria-hidden="true">〉</span>';
@@ -15512,7 +16128,12 @@ function renderSplit(){
   view.innerHTML=testWarning+'<div class="ledger-dashboard '+(shared?'ledger-shared-dashboard':'')+'">'+
     '<section class="ledger-summary-card"><div class="ledger-track-grid" role="group" aria-label="記帳模式"><button class="ledger-track-btn '+(!shared?'on':'')+'" aria-pressed="'+(!shared?'true':'false')+'" onclick="setLedgerTrack(\'personal\')">個人</button><button class="ledger-track-btn '+(shared?'on':'')+'" aria-pressed="'+(shared?'true':'false')+'" onclick="setLedgerTrack(\'shared\')">團體</button></div><div class="ledger-summary-meta"><button id="ledgerPendingStatus" class="ledger-status-pill ledger-summary-rate '+(pending?'pending':'')+'" aria-label="'+(pending?'查看待同步紀錄':'調整匯率設定')+'" onclick="openLedgerStatusPill()">'+escapeHtml(status)+'</button><button type="button" class="ledger-summary-info" aria-label="記帳說明" onclick="openLedgerSummaryInfo()">ⓘ</button></div><div class="ledger-summary-count"><span>'+escapeHtml(presentation.todayLabel)+'</span>'+summaryNote+'</div><button class="ledger-summary-amount" onclick="toggleLedgerDisplayCurrency()" aria-label="切換今日與旅程累計顯示幣別"><strong>'+escapeHtml(presentation.todayPrimary)+'</strong><span>≈ '+escapeHtml(presentation.todaySecondary)+'</span></button>'+summaryFooter+'</section>'+
     settlementCard+
-    '<section class="ledger-recent-section">'+renderLedgerRecentHeading(selectionButton,hasRecords)+recentSummary+'<div class="ledger-recent-list">'+recentMarkup+'</div></section></div>'+renderLedgerSelectionToolbar()+'<button class="ledger-fab" aria-label="新增消費" onclick="openLedgerQuickEntryFromFab()">＋</button>';
+    '<section class="ledger-recent-section">'+renderLedgerRecentHeading(selectionButton,hasRecords)+windowToggle+recentSummary+'<div class="ledger-recent-list">'+recentMarkup+'</div></section></div>'+renderLedgerSelectionToolbar()+'<button class="ledger-fab" aria-label="新增消費" onclick="openLedgerQuickEntryFromFab()">＋</button>';
+}
+var ledgerRecentWindow='latest';
+function setLedgerRecentWindow(mode){
+  ledgerRecentWindow=(mode==='3d')?'3d':'latest';
+  renderSplit();
 }
 
 /* ================= 導覽 / 啟動 ================= */
@@ -15823,7 +16444,7 @@ function diagnosticTripModel(now){
     var result;
     try{result=read();}catch(error){result={value:'無法讀取',chip:'無法讀取',tone:'bad'};}
     if(!result||typeof result!=='object')result={value:result};
-    rows.push({key:key,label:label,value:String(result.value==null?'':result.value),chip:result.chip||'',tone:result.tone||'',detail:result.detail||'',alert:result.alert||''});
+    rows.push({key:key,label:label,value:String(result.value==null?'':result.value),chip:result.chip||'',tone:result.tone||'',detail:result.detail||'',detailId:result.detailId||'',alert:result.alert||''});
   }
   var mode='';
   try{mode=TripLifecycle.readState(localStorage).mode;}catch(ignore){}
@@ -15858,13 +16479,109 @@ function diagnosticTripModel(now){
     if(pending)return {value:text+(waiting?'；'+waiting:''),chip:pending+' 筆待送',tone:'warn',detail:'連上網路後會自動補送'+(waiting?'；'+waiting:''),alert:'團體帳 '+pending+' 筆還沒送出，連上網路後會自動補送'};
     return {value:text+(waiting?'；'+waiting:''),chip:'沒有待送',tone:'ok',detail:waiting};
   });
+  /* v216 G2: 補上連線與離線狀態、目前身分與本機儲存 */
+  row('network','連線與離線',function(){
+    var online=typeof navigator==='undefined'||navigator.onLine!==false;
+    return {value:online?'已連線':'離線中',chip:online?'已連線':'離線中',tone:online?'ok':'muted',detailId:'diagSwStatus',detail:'離線快取檢查中…'};
+  });
+  row('member','身分與空間',function(){
+    var who=mode==='active'?(typeof getCurrentMember==='function'?getCurrentMember():''):'';
+    if(mode!=='active')return {value:'無進行中旅程',detailId:'diagStorageStatus',detail:''};
+    return {value:who||'尚未選擇',chip:who||'尚未選擇',tone:who?'ok':'warn',detailId:'diagStorageStatus',detail:''};
+  });
   return rows;
 }
 function renderDiagnosticTripSection(rows){
   return '<div class="diag-section" id="diagTripSection"><h3>目前旅程</h3><dl class="diag-kv">'+rows.map(function(item){
-    var value=item.chip?'<span class="diag-chip '+escapeHtml(item.tone||'muted')+'">'+escapeHtml(item.chip)+'</span>'+(item.detail?'<small>'+escapeHtml(item.detail)+'</small>':''):escapeHtml(item.value);
+    var detail=item.detailId?'<small id="'+escapeHtml(item.detailId)+'">'+escapeHtml(item.detail||'')+'</small>':(item.detail?'<small>'+escapeHtml(item.detail)+'</small>':'');
+    var value=item.chip?'<span class="diag-chip '+escapeHtml(item.tone||'muted')+'">'+escapeHtml(item.chip)+'</span>'+detail:escapeHtml(item.value)+detail;
     return '<dt>'+escapeHtml(item.label)+'</dt><dd class="diag-trip-row" data-key="'+escapeHtml(item.key)+'">'+value+'</dd>';
   }).join('')+'</dl></div>';
+}
+function fillDiagnosticRuntimeStatus(){
+  var swNode=document.getElementById('diagSwStatus');
+  if(swNode){
+    if(typeof navigator!=='undefined'&&navigator.serviceWorker&&typeof navigator.serviceWorker.getRegistration==='function'){
+      navigator.serviceWorker.getRegistration().then(function(reg){
+        var node=document.getElementById('diagSwStatus');if(!node)return;
+        if(!reg){node.textContent='離線功能尚未啟用';return;}
+        if(reg.waiting){node.textContent='有新版已下載，關閉重開 App 即可更新';return;}
+        if(reg.installing){node.textContent='正在背景下載新版…';return;}
+        node.textContent=reg.active?'離線功能已就緒':'離線功能準備中';
+      }).catch(function(){var node=document.getElementById('diagSwStatus');if(node)node.textContent='離線狀態無法讀取';});
+    }else swNode.textContent='此環境不支援離線快取';
+  }
+  var stNode=document.getElementById('diagStorageStatus');
+  if(stNode){
+    var photoCount=0;
+    try{
+      var items=typeof shoppingListStore!=='undefined'&&shoppingListStore&&typeof shoppingListStore.all==='function'?shoppingListStore.all():[];
+      items.forEach(function(it){if(it&&it.photoId)photoCount++;});
+    }catch(ignore){}
+    var setStorage=function(usedText){
+      var node=document.getElementById('diagStorageStatus');if(!node)return;
+      var parts=[];
+      if(photoCount)parts.push('採買照片 '+photoCount+' 張');
+      if(usedText)parts.push(usedText);
+      node.textContent=parts.join(' · ');
+    };
+    if(typeof navigator!=='undefined'&&navigator.storage&&typeof navigator.storage.estimate==='function'){
+      navigator.storage.estimate().then(function(est){
+        var used=est&&typeof est.usage==='number'?est.usage:0;
+        var mb=used>=1048576?(used/1048576).toFixed(1)+' MB':(used>=1024?Math.round(used/1024)+' KB':'');
+        setStorage(mb?'本機快取約 '+mb:'');
+      }).catch(function(){setStorage('');});
+    }else setStorage('');
+  }
+}
+function renderDiagnosticQuickActions(mode){
+  return '<div class="diag-quick-wrap" id="diagQuickActions"><div class="diag-quick-actions">'+
+    '<button type="button" class="diag-quick-btn" onclick="checkDiagnosticAppUpdate(this)">檢查 App 更新</button>'+
+    (mode==='active'?'<button type="button" class="diag-quick-btn" onclick="syncFromDiagnostics(this)">立即重新同步</button>':'')+
+    '</div><p class="diag-action-status" id="diagActionStatus" role="status" aria-live="polite"></p></div>';
+}
+function setDiagnosticActionStatus(text){
+  var el=document.getElementById('diagActionStatus');if(el)el.textContent=text||'';
+}
+function checkDiagnosticAppUpdate(btn){
+  if(typeof navigator!=='undefined'&&navigator.onLine===false){setDiagnosticActionStatus('目前離線，連網後才能檢查更新');return;}
+  if(typeof navigator==='undefined'||!navigator.serviceWorker||typeof navigator.serviceWorker.getRegistration!=='function'){
+    setDiagnosticActionStatus('此瀏覽器環境無法檢查離線更新');return;
+  }
+  if(btn)btn.disabled=true;
+  setDiagnosticActionStatus('正在檢查更新…');
+  navigator.serviceWorker.getRegistration().then(function(reg){
+    if(!reg){setDiagnosticActionStatus('離線服務尚未啟用，請重新開啟 App');return;}
+    return Promise.resolve(reg.update()).then(function(){
+      if(reg.waiting||reg.installing){
+        setDiagnosticActionStatus('發現新版，關閉重開 App 即可啟用');
+      }else{
+        setDiagnosticActionStatus('目前已是最新版本');
+      }
+      fillDiagnosticRuntimeStatus();
+      fillDiagnosticShellVersion();
+    });
+  }).catch(function(){
+    setDiagnosticActionStatus('檢查更新失敗，請稍後再試');
+  }).then(function(){if(btn)btn.disabled=false;});
+}
+function syncFromDiagnostics(btn){
+  if(typeof navigator!=='undefined'&&navigator.onLine===false){setDiagnosticActionStatus('目前離線，連網後可同步');return;}
+  if(typeof syncAll!=='function'){setDiagnosticActionStatus('目前無法執行同步');return;}
+  if(btn)btn.disabled=true;
+  setDiagnosticActionStatus('正在同步行程與帳務…');
+  Promise.resolve(syncAll(false)).then(function(){
+    if(!document.getElementById('diagnosticOverlay'))return;
+    var findings=currentHealthFindings(),logEntries=AppLog.snapshot(),tripRows=diagnosticTripModel();
+    var sumEl=document.getElementById('diagSummary');if(sumEl)sumEl.outerHTML=renderDiagnosticSummary(diagnosticSummaryModel(tripRows,findings,logEntries),findings);
+    var tripEl=document.getElementById('diagTripSection');if(tripEl)tripEl.outerHTML=renderDiagnosticTripSection(tripRows);
+    refreshDiagnosticAppLog();
+    fillDiagnosticShellVersion();
+    fillDiagnosticRuntimeStatus();
+    setDiagnosticActionStatus('同步完成');
+  },function(){
+    setDiagnosticActionStatus('同步未完成，請檢視下方狀態');
+  }).then(function(){if(btn)btn.disabled=false;});
 }
 function diagnosticReportContext(){
   return {version:appVersionLabel(),trip:diagnosticTripModel()};
@@ -15909,7 +16626,8 @@ function diagnosticSummaryModel(rows,findings,entries){
   return {level:level,title:items.length?'⚠️ '+items.length+' 項需注意':'✅ 一切正常',items:items};
 }
 function renderDiagnosticSummary(summary,findings){
-  return '<div class="diag-summary '+summary.level+'" id="diagSummary"><div class="diag-summary-title">'+escapeHtml(summary.title)+'</div>'+(summary.items.length?'<ul>'+summary.items.map(function(item){return '<li>'+escapeHtml(item)+'</li>';}).join('')+'</ul>':'')+'<div class="diag-summary-meta">App 版本 <span id="diagShellVersion">讀取中…</span> · '+(findings.length?'資料檢查 '+findings.length+' 項提醒':'資料檢查正常')+'</div></div>';
+  var findingsList=findings&&findings.length?'<details class="diag-findings"><summary>查看全部問題（'+findings.length+' 項）</summary><ul>'+findings.map(function(item){return '<li>'+escapeHtml(item)+'</li>';}).join('')+'</ul></details>':'';
+  return '<div class="diag-summary '+summary.level+'" id="diagSummary"><div class="diag-summary-title">'+escapeHtml(summary.title)+'</div>'+(summary.items.length?'<ul>'+summary.items.map(function(item){return '<li>'+escapeHtml(item)+'</li>';}).join('')+'</ul>':'')+'<div class="diag-summary-meta">App 版本 <span id="diagShellVersion">讀取中…</span> · '+(findings.length?'資料檢查 '+findings.length+' 項提醒':'資料檢查正常')+'</div>'+findingsList+'</div>';
 }
 /* v202:沒有白話翻譯的工程訊息,標題改成白話,原文只放在「技術細節」;同樣的訊息合併並標次數 */
 function diagnosticLogFriendlyTitle(entry,projected){
@@ -15957,7 +16675,7 @@ function copyDiagnosticsReport(){
 function clearDiagnosticAppLog(){
   AppLog.clear();
   refreshDiagnosticAppLog();
-  toast('AppLog 已清除');
+  toast('紀錄已清除');
 }
 /* ---- DIAGNOSTIC APPLOG END ---- */
 /* v153 測試工具：預設收合；展開或收合只重畫這一區，不重開整個面板。 */
@@ -16001,10 +16719,14 @@ function openDiagnostics(){
   el.className='diag-overlay';
   el.innerHTML='<section class="diag-panel" role="dialog" aria-modal="true" aria-labelledby="diagTitle" tabindex="-1"><div class="diag-head"><h2 id="diagTitle">診斷面板</h2><button class="diag-close" aria-label="關閉診斷面板" onclick="closeDiagnostics()">×</button></div><div class="diag-body">'+
     renderDiagnosticSummary(diagnosticSummaryModel(tripRows,findings,logEntries),findings)+
+    renderDiagnosticQuickActions(mode)+
     renderDiagnosticTripSection(tripRows)+
     renderDiagnosticAppLogSection(logEntries)+
     (mode==='active'?renderDiagnosticToolsSection():'')+
     '</div><div class="diag-foot"><button class="diag-copy" onclick="copyDiagnosticsReport()">複製除錯報告</button></div></section>';
+  el.addEventListener('click',function(event){
+    if(event.target===el)closeDiagnostics();
+  });
   el.addEventListener('keydown',function(event){
     if(event.key!=='Escape'&&event.key!=='Esc')return;
     event.preventDefault();
@@ -16015,11 +16737,12 @@ function openDiagnostics(){
   /* v203(Bar 2026-11-19):面板開著時後面的頁面不跟著捲 */
   document.documentElement.classList.add('diag-open');document.body.classList.add('diag-open');
   fillDiagnosticShellVersion();
+  fillDiagnosticRuntimeStatus();
   /* 焦點放在對話框本身：讀屏會先唸「診斷面板」，Esc 也有作用，關閉鈕不會一打開就出現焦點框。 */
   var panel=el.querySelector('.diag-panel');
   if(panel)panel.focus();
 }
-function setupDiagnostics(){ var badge=document.getElementById('diagnosticBadge'),last=0; if(!badge) return; badge.addEventListener('touchend',function(e){ var now=Date.now(); if(now-last<300){ e.preventDefault(); openDiagnostics(); } last=now; },{passive:false}); updateSimulationMarker(); }
+function setupDiagnostics(){ var badge=document.getElementById('diagnosticBadge'),last=0; if(!badge) return; badge.addEventListener('touchend',function(e){ var now=Date.now(); if(now-last<300){ e.preventDefault(); openDiagnostics(); } last=now; },{passive:false}); badge.addEventListener('dblclick',function(e){ e.preventDefault(); openDiagnostics(); }); updateSimulationMarker(); }
 /* iOS 雙擊放大抑制（相容性定案，勿刪）:
    目標 iPhone 三次開關對照顯示，document 上的手勢觀測 listener
    集合會改變 WebKit 雙擊縮放仲裁；診斷關閉後現象再現。

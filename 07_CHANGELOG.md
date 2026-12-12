@@ -1,6 +1,18 @@
 # 07 版本紀錄
 
-## 2026-12-11 — v217 採買頁面與清單全面升級（P2–P8）
+## 2026-12-12 — v218 分帳頁面與記帳體驗全面升級（F1–F7）
+
+- **來源**:Bar 2026-12-11 審閱分帳頁面互動 Mockup 後核准實作 `F1–F7`（其中 `F5` 僅保留公式拆解、不加複製轉帳鈕；`F7` 改為最常記的 3 間店名膠囊）。
+- **F1 明細遮罩關閉＋編輯／複製再記**:`openLedgerRecordDetail()` 與 `openLedgerInfoSheet()` 補點擊背景遮罩即關閉；明細底部補「編輯」（未鎖帳時）與「複製再記」（`duplicateLedgerRecord()` 自動帶入店名、類別、支付方式、分攤成員或代購對象並聚焦金額）。
+- **F2 代購對象彙總展開與一鍵複製請款**:`openLedgerProxyPanel()` 每位對象可展開逐筆消費明細與金額，並附「複製明細」鈕（`copyLedgerProxyBill()`）產出可直接貼到 LINE 的請款清單。
+- **F3 完整紀錄進階篩選＋可移除條件膠囊**:`filterLedgerHistory()` 與 `renderLedgerFullHistory()` 團體帳補「付款人（全部／我付的／成員）」與「僅看與我有關」，個人帳補特定「幫 XX」對象快篩；上方即時顯示可單顆移除的條件膠囊（`renderLedgerHistoryActivePills()`）。
+- **F4 我的總花費日均＋類別佔比條與鑽取**:`renderMyTripSpendPanel()` 頂部補「日均花費／天」與個人／團體比例條；各類別補佔比色條並可點擊直跳完整紀錄套用該類別篩選（`openMyTripSpendCategory()`）。
+- **F5 團體結算公式拆解**:`openSettlementBreakdownSheet()` 補「我先墊付 − 我分攤 − 已確認結清 = 目前淨額」公式拆解卡。
+- **F6 列表單行備註＋首頁近 3 天切換**:`renderLedgerRecentRecord()` 顯示單行 `.ledger-recent-note` 備註；`renderSplit()` 在多日紀錄時提供 `最新一天` / `近 3 天` 切換（`selectRecentLedgerDateExpenses()`）。
+- **F7 表單最常記 3 間店名快選**:`renderLedgerStoreField()` 透過 `ledgerTopFrequentStores(3)` 自動統計本趟最常記的 3 間店名膠囊，點一下直接填入。
+- **整理**:刪除 `shell/v215`，保留 `shell/v216–v218`；發布說明保留 `v214–v218`；新增 `tests/browser/ledger-ux-v218.spec.js`。
+
+## 2026-12-11 — v217 採買頁面與清單全面升級（P2–P8，已上線 main，tag `production-v217`）
 
 - **來源**:Bar 2026-12-11 審閱採買頁面與清單互動 Mockup（`P2–P8`，略過 `P1`）後核准實作與合併。
 - **P2 商場快篩與擴大搜尋**:`renderShopResults()` 補上「⭐ 只看必逛」「🏷 只看免稅」快篩與重設鈕；`shopStoreMatches()` 擴充比對樓層、櫃位備註與必逛／免稅標籤。
@@ -11,6 +23,7 @@
 - **P7 採買備註／規格欄位（備份格式 v11 → v12）**:表單新增單行選填「備註／規格（最多 120 字）」，卡片顯示一行摘要、詳情顯示全文並納入搜尋；`PERSONAL_STATE_VERSION` 升為 `12`（`SUPPORTED=[1..12]`），v1–v11 舊備份自動補空字串，同步更新 `docs/personal-state-compatibility.md` 與還原矩陣測試。
 - **P8 詳情背景遮罩關閉**:`openShoppingItemDetail()` 補點擊背景遮罩即關閉，對齊診斷面板手感。
 - **整理**:刪除 `shell/v214`，保留 `shell/v215–v217`；發布說明保留 `v213–v217`；新增 `tests/browser/shopping-ux-v217.spec.js` 並更新個人備份 v12 單元測試。
+- **線上核對與 tag**:PR [#237](https://github.com/nick80912-dev/ai-native-projects/pull/237)（`77eaa88`）與 Release PR [#238](https://github.com/nick80912-dev/ai-native-projects/pull/238)（`main` `193ffb3`）全綠合併；正式站 `sw.js` 為 `v217`、`shell/v217/index.html` SHA-256 與 `origin/main` 一致，`v215–v217` 為 200、`v214` 為 404；`production-tags` workflow 建立 `production-v217` → `193ffb3`。
 
 ## 2026-12-09 — v216 診斷面板優化（G1–G4，已上線 main，tag `production-v216`）
 
