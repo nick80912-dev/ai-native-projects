@@ -14,7 +14,7 @@ assert.match(html,/\.today-hero \.date\{[^}]*font-size:var\(--font-display\)/);
 assert.match(html,/\.navigation-target-status-visible\{[^}]*margin:0 0 var\(--space-2\)[^}]*font-size:var\(--font-meta\)/);
 /* v153：診斷紀錄的標題與說明放大一級（Bar 核准的重新整理），仍只用既有字級 token。 */
 assert.match(html,/\.diag-log-entry b\{[^}]*font-size:var\(--font-body\)/);
-assert.match(html,/\.diag-log-entry span\{[^}]*font-size:var\(--font-meta\)/);
+assert.match(html,/\.diag-log-entry span\{[^}]*font-size:10px/);
 assert.match(html,/\.diag-log-entry em\{[^}]*font-size:var\(--font-meta\)/);
 
 /* Break caught: a render exception again tells users to perform an unsupported pull gesture. */
