@@ -12,7 +12,7 @@
 
 29. ~~**多處字級低於準則下限**~~ **(2026-11-09 Bar 裁定不列入:「這些我認為都不是問題,不列入優化討論」,本項關閉,之後稽核不再列出)**:`04_UI_GUIDELINES.md` 寫「輔助 11-13px」,實測行程頁 `.dow` 星期為 **9.5px**(6 處)、`.drive-chip`／`.tag` 10.5px(13 處)、今天頁 `.h-lbl` 10.5px(6 處)、購物頁 `.fl-arw` 10px(11 處)、分帳 `ledger-status-pill`／`ledger-summary-helper` 10px。改動散布廣,需逐一評估會不會撐破既有版面。**Bar 於 2026-09-10 裁定暫不處理。** 屬 Tier 2。
     - **2026-09-23 複審補量(v126)**:全 stylesheet 共 **45 處** `font-size < 11px`,最小 **8.5px**,分佈 8.5／9／9.5／10／10.5px。原記錄只涵蓋其中一部分。清除死 CSS 後這個數字已是活規則的實數。**本項範圍因此比原記述大**,動工前重新盤點。
-    - **2026-10-03 A 批部分處理（v142 本機候選，未推送）**：依 Bar 的保守尺寸要求，星期、今天摘要標籤與最近帳務代買前後字／對象共四個 selector 改為 11px；其餘候選保留。見 `docs/ui-font-audit-2026-10-03.md`，不表示本項全面完成或真機驗收通過。
+    - **2026-10-03 A 批部分處理（v142 本機候選，未推送）**：依 Bar 的保守尺寸要求，星期、今天摘要標籤與最近帳務代買前後字／對象共四個 selector 改為 11px；其餘候選保留。見 `docs/archive/ui-font-audit-2026-10-03.md`，不表示本項全面完成或真機驗收通過。
 
 41. ~~**Ledger 表單一批觸控目標低於 44px**~~ **(2026-11-09 Bar 裁定不列入:「這些我認為都不是問題,不列入優化討論」,本項關閉,之後稽核不再列出)**:`.ledger-participant-choice` **28px**、`.ledger-proxy-add-row button` 30px、`.ledger-category-apply-actions button` 34px、`.ledger-history-compact-options .ledger-sheet-choice` 34px、`.ledger-option-row button`／`.ledger-action-popover button`／`.ledger-form-open-choice`／`.ledger-entry-heading-row .ledger-sheet-toggle` 36px、`.travel-note-kind button` 36px、`.settings-identity-actions .btn` 38px。
 

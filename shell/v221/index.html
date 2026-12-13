@@ -311,8 +311,8 @@ input,select,textarea{font-size:16px}
 
 /* ===== 日期橫向 ===== */
 .daybar{
-  background:var(--sea);display:flex;gap:7px;overflow-x:auto;padding:8px 12px;
-  scrollbar-width:none;
+  background:var(--sea);display:flex;gap:7px;overflow-x:auto;padding:8px 24px 8px 12px;
+  scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent 100%);
 }
 .daybar::-webkit-scrollbar{display:none}
 .day-chip{
@@ -478,6 +478,7 @@ button:focus-visible,[role="button"]:focus-visible,summary:focus-visible,.qa-btn
 .field input:focus,.field select:focus{outline:none;border-color:var(--sea)}
 
 .empty-state{text-align:center;padding:30px 20px;color:var(--ink-faint);font-size:13.5px;line-height:1.7}
+#view-split .ledger-recent-list .empty-state{padding:14px 16px}
 .shop-empty-actions{margin-top:14px}
 .shop-top{display:flex;align-items:stretch;gap:8px;margin-bottom:12px}
 .shop-top .shop-search{flex:1 1 auto;min-width:0;margin-bottom:0}
@@ -677,7 +678,7 @@ html.font-huninn .brand .t{letter-spacing:0}
 .sm-hours{font-size:13px;color:var(--ink-soft);margin-top:4px;line-height:1.5;display:flex;gap:4px}
 .sm-hours-list{white-space:pre-line;min-width:0}.shop-wants-hint{margin:2px 2px 10px;font-size:12.5px;font-weight:800;color:var(--ink-soft)}
 .sm-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.shop-filter{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:8px;scrollbar-width:none}
+.shop-filter{display:flex;gap:7px;overflow-x:auto;padding:2px 22px 10px 2px;margin-bottom:8px;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent 100%)}
 .shop-filter::-webkit-scrollbar{display:none}
 .shop-filter-btn{min-height:44px;flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:800;font-family:inherit;box-shadow:var(--shadow);cursor:pointer}
 .shop-filter-btn.on{background:var(--sea);border-color:var(--sea);color:#fff}
@@ -1086,7 +1087,7 @@ html[data-theme="ehon"] .diag-copy{background:var(--ehon-yellow);color:var(--eho
 .member-panel{min-height:calc(100vh - 48px);min-height:calc(100dvh - 48px);display:flex;flex-direction:column;justify-content:center}.member-copy{color:var(--ink-soft);font-size:14px;margin-bottom:15px}
 .member-entry{margin-top:12px}.member-entry input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;font:inherit}.member-actions{display:flex;gap:9px;margin-top:12px}.member-actions .btn{flex:1;min-height:44px}.member-error{margin-top:10px;color:var(--coral-ink);font-size:13px;font-weight:700}.member-confirm{padding:16px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:center;font-weight:800}.member-confirm-note{display:block;margin-top:8px}
 .state-box{width:100%;min-height:112px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:13px;resize:vertical;background:#fff}.settings-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.settings-actions .btn{flex:1;min-height:44px}
-.state-dialog-overlay{z-index:140;background:rgba(247,245,238,.98)}.state-dialog-overlay.over-settings{z-index:var(--z-member-over-settings)}.state-dialog-panel{padding-top:18px}.state-dialog-copy{width:100%;min-height:180px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:13px;resize:vertical;background:#fff}
+.state-dialog-overlay{z-index:140;background:var(--paper)}.state-dialog-overlay.over-settings{z-index:var(--z-member-over-settings)}.state-dialog-panel{padding-top:18px}.state-dialog-copy{width:100%;min-height:180px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:13px;resize:vertical;background:#fff}
 .ledger-duplicate-overlay{display:grid;place-items:center;padding:16px;background:rgba(10,45,50,.38)}.ledger-duplicate-panel{width:min(100%,320px);padding:16px;border-radius:10px;background:var(--paper);box-shadow:var(--shadow-lg)}
 .ledger-delete-copy{font-size:14px;color:var(--ink);margin:8px 0 14px}.ledger-delete-label{display:block;font-size:13px;font-weight:800;color:var(--ink);margin-bottom:6px}.ledger-delete-reason{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;background:#fff}.ledger-delete-error{min-height:18px;color:var(--coral-ink);font-size:12px;font-weight:800;margin-top:6px}
 .settings-health-heading{display:flex;align-items:center;gap:10px}.settings-health-heading h3{flex:1;min-width:0;margin:0}.settings-health-summary-status{color:var(--ink-soft);font-size:11px;text-align:right;overflow-wrap:anywhere}.settings-data-health>.settings-health-list{padding-top:10px}
@@ -1138,7 +1139,7 @@ html[data-theme="ehon"] .trip-inactive-action.primary small{color:var(--ehon-ink
 .ledger-summary-card .ledger-track-grid{margin-bottom:8px;border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.1)}.ledger-summary-card .ledger-track-btn{color:rgba(255,255,255,.72)}.ledger-summary-card .ledger-track-btn.on{background:#fff;color:var(--sea-deep);box-shadow:none}.ledger-summary-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0;margin-bottom:10px}.ledger-summary-rate{min-width:0;min-height:0;padding:0;border:0;border-radius:0;background:transparent;color:rgba(255,255,255,.72);font:inherit;font-size:10px;font-weight:800;line-height:1.3;white-space:nowrap}.ledger-summary-rate.pending{background:transparent;color:rgba(255,240,190,.9);cursor:pointer;padding:9px 6px;margin:-9px -6px}.ledger-summary-rate:disabled{opacity:1}.ledger-summary-helper{min-width:0;color:rgba(255,255,255,.56);font-size:10px;font-weight:400;line-height:1.3;text-align:right;white-space:nowrap}.ledger-summary-count{font-size:12px;color:rgba(255,255,255,.72);font-weight:800}.ledger-summary-amount{width:100%;min-height:68px;border:0;background:transparent;color:inherit;text-align:left;font:inherit;padding:7px 0}.ledger-summary-amount strong{display:block;font-size:30px;line-height:1.15;overflow-wrap:anywhere}.ledger-summary-amount span{display:block;font-size:13px;color:rgba(255,255,255,.7);margin-top:4px}.ledger-summary-trip{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,255,255,.2);padding-top:9px;color:rgba(255,255,255,.72);font-size:11px;font-weight:800;min-width:0}.ledger-summary-trip span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ledger-summary-trip strong{flex:0 0 auto;color:#fff;font-size:13px;font-variant-numeric:tabular-nums}.ledger-summary-count{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:8px;row-gap:2px;min-width:0}.ledger-summary-note{min-width:0;font-size:10px;font-weight:400;line-height:1.3;color:rgba(255,255,255,.56)}.ledger-other-identity-note{margin:0 0 8px;font-size:12px;line-height:1.45;color:var(--ink-soft)}.ledger-category-apply-help,.ledger-proxy-help,.ledger-tax-help,.ledger-settlement-hint,.ledger-detail-lock-note,.member-confirm-note,.settings-health-main span,.shopping-photo-storage-note,.ledger-payer-note{font-size:10px;font-weight:400;line-height:1.3;color:var(--note-ink)}.settings-help,.diag-help,.ledger-spend-notes,.diag-log-entry span{font-size:var(--font-meta);font-weight:400;color:var(--note-ink)}.ledger-summary-row{display:flex;width:100%;min-width:0;min-height:44px;align-items:center;gap:8px;margin:0;border:0;border-top:1px solid rgba(255,255,255,.2);border-radius:0;padding:4px 0;background:transparent;color:rgba(255,255,255,.78);font:inherit;font-size:12px;font-weight:800;text-align:left;cursor:pointer}.ledger-summary-row>span:first-child{flex:0 0 auto}.ledger-summary-row .ledger-summary-note{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ledger-summary-row strong{flex:0 0 auto;margin-left:auto;color:#fff;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}.ledger-summary-row .ledger-card-chevron{color:#fff}.ledger-summary-row:last-child{margin-bottom:-4px}.ledger-recent-section{margin-top:-4px}.ledger-shared-dashboard .ledger-recent-section{margin-top:-2px}
 .ledger-compact-card{min-width:0;min-height:112px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left}.ledger-compact-card h3{font-size:12px;color:var(--ink-soft);margin-bottom:7px}.ledger-compact-card strong{display:block;font-size:18px;color:var(--sea-deep);line-height:1.3;overflow-wrap:anywhere}.ledger-compact-card p{font-size:11px;color:var(--ink-faint);margin-top:5px;line-height:1.45}.ledger-compact-card h3,.ledger-compact-card strong,.ledger-compact-card p{width:100%;margin-left:0;margin-right:0}.ledger-section-head{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;min-width:0;flex-wrap:wrap}.ledger-section-head h3{font-size:15px;color:var(--sea-deep)}.ledger-recent-heading{flex:1 1 150px}.ledger-section-head-actions{display:flex;align-items:center;flex:0 0 auto;white-space:nowrap}.ledger-view-all{min-height:44px;border:0;background:transparent;color:var(--sea);font:inherit;font-size:13px;font-weight:900;padding:5px 0 5px 12px}.ledger-home-summary-card{width:100%;min-height:106px;padding:10px 12px;border-radius:8px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(39px,1fr) auto;gap:5px}.ledger-home-summary-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}.ledger-home-summary-head h3{min-width:0;margin:0}.ledger-card-head-action{display:inline-flex;align-items:center;gap:10px;flex:0 0 auto;white-space:nowrap}.ledger-card-chevron{display:inline-flex;width:18px;height:18px;align-items:center;justify-content:center;font-family:inherit;font-size:18px;font-weight:700;line-height:1;color:var(--sea);opacity:1}
 .ledger-shared-settlement-amount{align-self:start;margin-top:0;font-size:18px!important}.ledger-shared-settlement-card.receivable .ledger-shared-settlement-amount{color:var(--sea-deep)}.ledger-shared-settlement-card.payable .ledger-shared-settlement-amount{color:var(--coral-ink)}.ledger-shared-settlement-progress{min-width:0;margin-top:0!important;color:var(--ink-soft)!important;font-size:11px!important;font-weight:800;line-height:1.35;overflow-wrap:anywhere}.ledger-sync-summary{margin-bottom:10px;color:var(--ink-soft);font-size:13px;font-weight:800}.ledger-sync-message{margin-bottom:10px;padding:9px;border-radius:8px;background:var(--line-soft);color:var(--ink-soft);font-size:12px;line-height:1.45;overflow-wrap:anywhere}.ledger-sync-records{display:grid;gap:0;margin-bottom:12px}.ledger-sync-record{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:9px 0;border-bottom:1px solid var(--line-soft);min-width:0}.ledger-sync-record strong{min-width:0;overflow-wrap:anywhere}.ledger-sync-record time{grid-column:1/-1;color:var(--ink-faint);font-size:11px}.ledger-sync-retry{width:100%;min-height:44px}.ledger-sync-retry:disabled{opacity:.55}
-.ledger-recent-list{display:grid;gap:12px;min-width:0}.ledger-date-group{display:grid;gap:7px;min-width:0}.ledger-recent-row,.ledger-batch-card{position:relative;width:100%;min-width:0;min-height:72px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0;display:grid;grid-template-columns:minmax(0,1fr) 44px;overflow:visible}.ledger-recent-row.ledger-selection-card,.ledger-batch-card.ledger-selection-card{grid-template-columns:44px minmax(0,1fr)}.ledger-recent-body,.ledger-batch-body{min-width:0;border:0;background:transparent;padding:10px;text-align:left;font:inherit;color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;align-items:center}.ledger-recent-main{min-width:0}.ledger-recent-body .ledger-recent-main,.ledger-batch-body .ledger-recent-main{min-width:0;display:grid;grid-template-rows:repeat(2,minmax(0,auto));gap:2px;overflow:hidden}.ledger-recent-line{display:flex;align-items:center;gap:3px 5px;min-width:0;white-space:nowrap;overflow:hidden}.ledger-recent-detail,.ledger-recent-location{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ledger-recent-detail strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ledger-recent-body .ledger-recent-context,.ledger-batch-body .ledger-recent-context{display:inline-flex;flex:0 1 auto;min-width:0;max-width:55%;align-items:center;flex-wrap:nowrap;gap:3px;overflow:hidden;white-space:nowrap}.ledger-recent-context .shopping-target-affix{font-size:8.5px;white-space:nowrap}.ledger-recent-context .shopping-target-badge{min-width:0;padding:1px 5px;font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ledger-recent-location{color:var(--sea-deep);font-size:10px}.ledger-recent-statuses{display:flex;flex:0 1 auto;min-width:0;align-items:center;gap:3px;overflow:hidden;white-space:nowrap}.ledger-recent-statuses:empty{display:none}.ledger-recent-statuses .ledger-recent-badge,.ledger-recent-context .ledger-recent-badge{flex:0 1 auto;min-width:0;padding:1px 6px;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ledger-recent-main strong{display:block;font-size:14px;overflow-wrap:anywhere}.ledger-dual-amounts{display:grid;justify-items:end;align-self:center;white-space:nowrap;font-variant-numeric:tabular-nums}.ledger-dual-amounts strong{font-size:14px;color:var(--sea-deep)}.ledger-dual-amounts span{font-size:10px;color:var(--ink-soft);margin-top:2px}.ledger-recent-badge{display:inline-flex;border-radius:999px;background:var(--line-soft);color:var(--ink-soft);padding:2px 7px;font-size:11px;font-weight:800}.ledger-recent-badge.pending{background:var(--status-pending-bg);color:var(--status-pending-ink)}.ledger-record-menu-button{border:0;background:transparent;color:var(--ink-soft);font-size:22px;min-width:44px;min-height:44px;}.ledger-select-check{display:grid;place-items:center;width:44px;min-width:44px}.ledger-select-check input{width:19px;height:19px;margin:0}.ledger-batch-card.partial{border-color:var(--gold)}.ledger-batch-card.selected,.ledger-recent-row.selected{border-color:var(--sea);box-shadow:0 0 0 1px var(--sea)}.ledger-batch-children{grid-column:1/-1;display:grid;gap:7px;padding:0 8px 8px 24px}.ledger-batch-children[hidden]{display:none}.ledger-batch-child{box-shadow:none}.ledger-batch-chevron{display:inline-block;margin-left:5px;transition:transform .2s}.ledger-batch-card.expanded .ledger-batch-chevron{transform:rotate(180deg)}.ledger-action-popover{position:fixed;z-index:155;width:104px;box-sizing:border-box;padding:4px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:var(--shadow-lg);display:grid;gap:2px}.ledger-action-popover.readonly{width:min(260px,calc(100vw - 16px))}.ledger-action-message{margin:0;padding:8px;color:var(--ink-soft);font-size:12px;line-height:1.45;overflow-wrap:anywhere}.ledger-action-popover button{min-height:36px;border:0;border-radius:7px;background:transparent;color:var(--ink);font:inherit;font-size:12px;text-align:left;padding:6px 8px}.ledger-action-popover button,.shopping-action-popover button{display:flex;align-items:center;gap:8px}.ledger-action-popover button .app-icon,.shopping-action-popover button .app-icon{width:16px;height:16px;flex:0 0 16px;stroke:currentColor;fill:none;stroke-width:2}.ledger-action-popover button:active{background:var(--line-soft)}.ledger-action-popover .danger{color:var(--action-destructive-ink-on-surface)}.ledger-selection-toolbar{position:fixed;z-index:120;left:12px;right:12px;bottom:calc(var(--tabbar-height) + env(safe-area-inset-bottom) + 10px);max-width:596px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;background:var(--sea-deep);color:#fff;box-shadow:var(--shadow-lg)}.ledger-selection-toolbar span{flex:1;min-width:0;font-size:13px;font-weight:900}.ledger-selection-toolbar button{min-height:40px;border:0;border-radius:999px;padding:7px 12px;background:#fff;color:var(--sea-deep);font:inherit;font-size:12px;font-weight:900}.ledger-selection-toolbar button.danger{background:var(--action-destructive-bg);color:var(--action-destructive-ink)}.ledger-selection-toolbar button:disabled{opacity:.45}.ledger-selection-mode .ledger-fab{display:none}.ledger-selection-mode .ledger-dashboard{padding-bottom:88px}.ledger-fab{position:fixed;right:16px;bottom:calc(var(--tabbar-height) + env(safe-area-inset-bottom) + 14px);z-index:90;width:52px;height:52px;border-radius:50%;border:0;color:#fff;font:inherit;font-size:28px;line-height:1;box-shadow:var(--shadow-lg)}
+.ledger-recent-list{display:grid;gap:12px;min-width:0}.ledger-date-group{display:grid;gap:7px;min-width:0}.ledger-recent-row,.ledger-batch-card{position:relative;width:100%;min-width:0;min-height:72px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0;display:grid;grid-template-columns:minmax(0,1fr) 44px;overflow:visible}.ledger-recent-row.ledger-selection-card,.ledger-batch-card.ledger-selection-card{grid-template-columns:44px minmax(0,1fr)}.ledger-recent-body,.ledger-batch-body{min-width:0;border:0;background:transparent;padding:10px;text-align:left;font:inherit;color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;align-items:center}.ledger-recent-main{min-width:0}.ledger-recent-body .ledger-recent-main,.ledger-batch-body .ledger-recent-main{min-width:0;display:grid;grid-template-rows:repeat(2,minmax(0,auto));gap:2px;overflow:hidden}.ledger-recent-line{display:flex;align-items:center;gap:3px 5px;min-width:0;white-space:nowrap;overflow:hidden}.ledger-recent-detail,.ledger-recent-location{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ledger-recent-detail strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ledger-recent-body .ledger-recent-context,.ledger-batch-body .ledger-recent-context{display:inline-flex;flex:0 1 auto;min-width:0;max-width:55%;align-items:center;flex-wrap:nowrap;gap:3px;overflow:hidden;white-space:nowrap}.ledger-recent-context .shopping-target-affix{font-size:8.5px;white-space:nowrap}.ledger-recent-context .shopping-target-badge{min-width:0;padding:1px 5px;font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ledger-recent-location{color:var(--sea-deep);font-size:10px}.ledger-recent-statuses{display:flex;flex:0 1 auto;min-width:0;align-items:center;gap:3px;overflow:hidden;white-space:nowrap}.ledger-recent-statuses:empty{display:none}.ledger-recent-statuses .ledger-recent-badge,.ledger-recent-context .ledger-recent-badge{flex:0 1 auto;min-width:0;padding:1px 6px;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ledger-recent-main strong{display:block;font-size:14px;overflow-wrap:anywhere}.ledger-dual-amounts{display:grid;justify-items:end;align-self:center;white-space:nowrap;font-variant-numeric:tabular-nums}.ledger-dual-amounts strong{font-size:14px;color:var(--sea-deep)}.ledger-dual-amounts span{font-size:10px;color:var(--ink-soft);margin-top:2px}.ledger-recent-badge{display:inline-flex;border-radius:999px;background:var(--line-soft);color:var(--ink-soft);padding:2px 7px;font-size:11px;font-weight:800}.ledger-recent-badge.pending{background:var(--status-pending-bg);color:var(--status-pending-ink)}.ledger-record-menu-button{border:0;background:transparent;color:var(--ink-soft);font-size:22px;min-width:44px;min-height:44px;}.ledger-select-check{display:grid;place-items:center;width:44px;min-width:44px}.ledger-select-check input{width:19px;height:19px;margin:0}.ledger-batch-card.partial{border-color:var(--gold)}.ledger-batch-card.selected,.ledger-recent-row.selected{border-color:var(--sea);box-shadow:0 0 0 1px var(--sea)}.ledger-batch-children{grid-column:1/-1;display:grid;gap:7px;padding:0 8px 8px 24px}.ledger-batch-children[hidden]{display:none}.ledger-batch-child{box-shadow:none}.ledger-batch-chevron{display:inline-block;margin-left:5px;transition:transform .2s}.ledger-batch-card.expanded .ledger-batch-chevron{transform:rotate(180deg)}.ledger-action-popover{position:fixed;z-index:155;width:104px;box-sizing:border-box;padding:4px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:var(--shadow-lg);display:grid;gap:2px}.ledger-action-popover.readonly{width:min(260px,calc(100vw - 16px))}.ledger-action-message{margin:0;padding:8px;color:var(--ink-soft);font-size:12px;line-height:1.45;overflow-wrap:anywhere}.ledger-action-popover button{min-height:36px;border:0;border-radius:7px;background:transparent;color:var(--ink);font:inherit;font-size:12px;text-align:left;padding:6px 8px}.ledger-action-popover button,.shopping-action-popover button{display:flex;align-items:center;gap:8px}.ledger-action-popover button .app-icon,.shopping-action-popover button .app-icon{width:16px;height:16px;flex:0 0 16px;stroke:currentColor;fill:none;stroke-width:2}.ledger-action-popover button:active{background:var(--line-soft)}.ledger-action-popover .danger{color:var(--action-destructive-ink-on-surface)}.ledger-selection-toolbar{position:fixed;z-index:120;left:12px;right:12px;bottom:calc(var(--tabbar-height) + env(safe-area-inset-bottom) + 10px);max-width:596px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;background:var(--sea-deep);color:#fff;box-shadow:var(--shadow-lg)}.ledger-selection-toolbar span{flex:1;min-width:0;font-size:13px;font-weight:900}.ledger-selection-toolbar button{min-height:40px;border:0;border-radius:999px;padding:7px 12px;background:#fff;color:var(--sea-deep);font:inherit;font-size:12px;font-weight:900}.ledger-selection-toolbar button.danger{background:var(--action-destructive-bg);color:var(--action-destructive-ink)}.ledger-selection-toolbar button:disabled{opacity:.45}.ledger-selection-mode .ledger-fab{display:none}.ledger-selection-mode .ledger-dashboard{padding-bottom:88px}.ledger-fab{position:fixed;right:16px;bottom:calc(var(--tabbar-height) + env(safe-area-inset-bottom) + 22px);z-index:90;width:52px;height:52px;border-radius:50%;border:0;color:#fff;font:inherit;font-size:28px;line-height:1;box-shadow:var(--shadow-lg)}
 .ledger-history-controls{display:grid;gap:10px;margin:10px 0 14px}.ledger-history-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.ledger-history-filter-btn{position:relative;min-height:46px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--sea-deep);padding:8px 14px;font:inherit;font-weight:900}.ledger-history-filter-btn.on{background:var(--mint)}.ledger-filter-badge{position:absolute;right:-5px;top:-7px;min-width:20px;height:20px;border-radius:999px;background:var(--coral-ink);color:#fff;display:grid;place-items:center;font-size:11px}.ledger-history-filter-panel{display:grid;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}.ledger-history-filter-panel[hidden],.ledger-filter-badge[hidden]{display:none!important}.ledger-history-filter-group{display:grid;gap:6px}.ledger-history-summary{color:var(--ink-soft);}
 .ledger-spend-hero{text-align:center;padding:2px 0 10px}.ledger-spend-hero strong{display:block;font-size:26px;font-weight:900;color:var(--ink)}.ledger-spend-hero span{font-size:13px;color:var(--ink-soft)}.ledger-spend-hero p{margin-top:6px;font-size:13px;color:var(--ink)}.ledger-spend-heading{font-size:13px;color:var(--sea-deep);margin:10px 0 4px}.ledger-spend-list{display:grid}.ledger-spend-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.ledger-spend-row>span{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;line-height:1.35}.ledger-spend-row>span b{font-size:13px;color:var(--ink);overflow-wrap:anywhere}.ledger-spend-row>span small{font-size:12px;color:var(--ink-soft)}.ledger-spend-row>b{flex:0 0 auto;font-size:14px;color:var(--ink);white-space:nowrap}.ledger-spend-notes{margin:10px 0 0;padding-left:18px;line-height:1.6}
 .ledger-compact-action{width:100%;appearance:none;-webkit-appearance:none;text-align:left;font:inherit;color:inherit}.ledger-compact-action:active{transform:translateY(1px)}.ledger-history{display:grid;gap:12px}.ledger-history-head{display:flex;align-items:center;gap:8px}.ledger-history-head h2{font-size:19px;color:var(--sea-deep)}.ledger-history-back{width:44px;height:44px;border:0;background:transparent;color:var(--sea-deep);font-size:22px}.ledger-history-filter{display:grid;grid-template-columns:1fr 1fr;gap:7px}.ledger-history-filter button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink-soft);font:inherit;font-weight:900}.ledger-history-filter button.on{background:var(--sea);border-color:var(--sea);color:#fff}.ledger-detail-sheet{max-height:85dvh}.ledger-detail-rows{display:grid;gap:0}.ledger-detail-row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.ledger-detail-row dt{color:var(--ink-faint);font-weight:800}.ledger-detail-row dd{margin:0;color:var(--ink);overflow-wrap:anywhere}.ledger-detail-actions{margin-top:14px}.ledger-detail-lock-note{margin-top:12px}.ledger-detail-actions .btn{width:100%;min-height:44px}.ledger-settlement-status{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.ledger-settlement-status strong{font-size:16px;color:var(--sea-deep)}.ledger-settlement-section{margin-top:14px}.ledger-settlement-section h3{font-size:13px;color:var(--ink-soft);margin-bottom:7px}.ledger-settlement-list{display:grid;gap:6px}.ledger-settlement-line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:12px}.ledger-settlement-line>span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ledger-settle-actions{display:inline-flex;gap:6px;flex:0 0 auto}.ledger-settle-row{flex-direction:column;align-items:stretch;gap:6px}.ledger-settle-main,.ledger-settle-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}.ledger-settle-who{min-width:0;overflow-wrap:anywhere}.ledger-settle-state{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}.ledger-settle-pending{opacity:.92}.ledger-settle-rejected{opacity:.75}.ledger-settle-reject-quick{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.ledger-receiver-settle-options{display:grid;gap:8px;margin:12px 0}.ledger-receiver-settle-option{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:52px;text-align:left;padding:8px 12px;white-space:normal}.ledger-receiver-settle-option b{font-size:15px}.ledger-receiver-settle-option small{font-size:12px;font-weight:400;opacity:.85}.ledger-settlement-line span:last-child{text-align:right;font-weight:900}.ledger-settlement-warning{margin-top:12px;color:var(--coral-ink);font-size:12px;font-weight:800}.ledger-settle-chip{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:#eef4f5;color:var(--ink-soft);font-size:11px;font-weight:900;white-space:nowrap}.ledger-settle-awaiting-you .ledger-settle-chip{background:#fdf0e6;color:#b45309}.ledger-settle-rejected .ledger-settle-chip{background:#fdeaea;color:var(--coral-ink)}.ledger-settle-sync-error .ledger-settle-chip{background:#fdeaea;color:var(--coral-ink)}.ledger-settle-sync{font-size:11px;font-weight:800;color:var(--ink-faint);white-space:nowrap}.ledger-settle-reason{min-width:0;flex:1;font-size:11px;font-weight:700;color:var(--ink-faint);overflow-wrap:anywhere}.ledger-settle-note{font-size:11px;font-weight:700;color:var(--ink-faint)}.ledger-settlement-amount{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right;font-size:13.5px}.ledger-settlement-hint{font-style:normal}.ledger-settlement-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.ledger-settlement-links .btn{flex:1 1 auto}.tabbar-badge{position:absolute;top:-2px;right:-6px;width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 2px #fff}.tabbar-btn .ic{position:relative}
@@ -1309,7 +1310,7 @@ html[data-theme="ehon"] .settings-theme-live-btn{background:var(--ehon-coral);co
 .shopping-search-clear[hidden],.ledger-search-clear[hidden]{display:none}
 .shopping-target-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .shopping-target-chips::-webkit-scrollbar{display:none}
-.shopping-target-chips button{flex:0 0 auto;min-height:32px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.shopping-target-chips button{flex:0 0 auto;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
 .shopping-target-chips button[aria-pressed="true"]{background:var(--sea-deep);border-color:var(--sea-deep);color:#fff}
 .shopping-unlinked-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin-bottom:10px;border-radius:14px;background:var(--mint);border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:700}
 .shopping-unlinked-bar .btn{min-height:36px;padding:0 12px;font-size:13px;flex:none;white-space:nowrap}
@@ -1323,17 +1324,17 @@ html[data-theme="ehon"] .shopping-unlinked-bar{background:var(--ehon-yellow);bor
 html[data-theme="ehon"] .shopping-unlinked-bar .btn{background:#fff;color:var(--ehon-ink);border:2px solid var(--ehon-ink);box-shadow:none}
 /* v217: 採買頁與清單優化（P2–P8） */
 .shop-tag-filter{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-2px 0 10px}
-.shop-tag-btn{min-height:32px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.shop-tag-btn{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
 .shop-tag-btn[aria-pressed="true"]{background:var(--coral-bg);border-color:var(--coral);color:var(--coral-ink)}
-.shop-tag-reset{min-height:32px;padding:4px 8px;border:0;background:transparent;color:var(--sea);font:inherit;font-size:12px;font-weight:800;text-decoration:underline;cursor:pointer}
+.shop-tag-reset{min-height:36px;padding:4px 10px;border:0;background:transparent;color:var(--sea);font:inherit;font-size:12px;font-weight:800;text-decoration:underline;cursor:pointer}
 .shop-tag-summary{font-size:12px;font-weight:800;color:var(--sea-deep);margin:0 0 8px 2px}
 .store-row-with-add{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line-soft)}
 .store-row-with-add:first-child{border-top:0}
 .store-row-with-add>.store-row{flex:1;min-width:0;border-top:0}
-.store-add-list-btn{flex:none;min-height:30px;padding:0 9px;margin-right:4px;border-radius:999px;border:1px solid var(--sea);background:var(--card);color:var(--sea-deep);font:inherit;font-size:11.5px;font-weight:900;white-space:nowrap;cursor:pointer}
+.store-add-list-btn{flex:none;min-height:34px;padding:0 10px;margin-right:4px;border-radius:999px;border:1px solid var(--sea);background:var(--card);color:var(--sea-deep);font:inherit;font-size:11.5px;font-weight:900;white-space:nowrap;cursor:pointer}
 .shopping-tab-count{font-size:11.5px;opacity:.78;font-weight:800}
 .shopping-done-views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
-.shopping-done-views button{min-height:34px;padding:4px 6px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shopping-done-views button{min-height:36px;padding:4px 6px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shopping-done-views button[aria-pressed="true"]{background:var(--t-select-bg);border-color:var(--sea);color:var(--sea-deep)}
 .shopping-item-note{margin-top:3px;color:var(--ink-soft);font-size:11.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shopping-photo-thumb{position:relative;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin-right:4px;border-radius:9px;border:1px solid var(--line);background:var(--line-soft);overflow:hidden;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
@@ -1359,7 +1360,7 @@ html[data-theme="ehon"] .shopping-photo-form-preview{border:2px solid var(--ehon
 /* v218: 分帳頁面與記帳體驗升級（F1–F7） */
 .ledger-recent-note{font-size:11.5px;color:var(--ink-soft);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ledger-recent-window{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:999px;background:var(--line-soft);border:1px solid var(--line)}
-.ledger-recent-window button{min-height:26px;padding:2px 9px;border:0;border-radius:999px;background:transparent;color:var(--ink-soft);font:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.ledger-recent-window button{min-height:30px;padding:2px 10px;border:0;border-radius:999px;background:transparent;color:var(--ink-soft);font:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
 .ledger-recent-window button[aria-pressed="true"]{background:var(--card);color:var(--sea-deep);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .ledger-detail-actions-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
 .ledger-detail-actions-row.single{grid-template-columns:1fr}
@@ -1381,7 +1382,7 @@ html[data-theme="ehon"] .shopping-photo-form-preview{border:2px solid var(--ehon
 .ledger-proxy-item-amt b{display:block;color:var(--sea-deep)}
 .ledger-proxy-item-amt small{display:block;font-size:10.5px;color:var(--ink-faint)}
 .ledger-history-active-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
-.ledger-history-active-pill{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:3px 10px;border-radius:999px;border:1px solid var(--sea);background:var(--t-select-bg);color:var(--sea-deep);font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+.ledger-history-active-pill{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:4px 11px;border-radius:999px;border:1px solid var(--sea);background:var(--t-select-bg);color:var(--sea-deep);font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
 .ledger-history-related-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--line-soft);font-size:12.5px;font-weight:800;color:var(--ink)}
 .ledger-history-related-row input{width:18px;height:18px;margin:0}
 .ledger-spend-avg{font-size:12px;font-weight:800;opacity:.9;margin-top:2px}
@@ -1402,17 +1403,20 @@ html[data-theme="ehon"] .shopping-photo-form-preview{border:2px solid var(--ehon
 .ledger-formula-cell.net strong{color:var(--sea-deep)}
 .ledger-formula-eq{margin:8px 0 0;font-size:11.5px;color:var(--ink-faint);line-height:1.4}
 .ledger-store-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
-.ledger-store-chip{min-height:30px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+.ledger-store-chip{min-height:34px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
 .ledger-store-chip.on{background:var(--t-select-bg);border-color:var(--sea);color:var(--sea-deep)}
 html[data-theme="ehon"] .ledger-recent-window{border:2px solid var(--ehon-ink);background:var(--line-soft)}
 html[data-theme="ehon"] .ledger-recent-window button[aria-pressed="true"]{background:var(--ehon-yellow);color:var(--ehon-ink);box-shadow:none}
 html[data-theme="ehon"] .ledger-proxy-card,html[data-theme="ehon"] .ledger-formula-card,html[data-theme="ehon"] .ledger-spend-cat-btn{border:2px solid var(--ehon-ink)}
 html[data-theme="ehon"] .ledger-proxy-copy,html[data-theme="ehon"] .ledger-store-chip,html[data-theme="ehon"] .ledger-history-active-pill{border:2px solid var(--ehon-ink);background:#fff;color:var(--ehon-ink)}
 html[data-theme="ehon"] .ledger-store-chip.on,html[data-theme="ehon"] .ledger-history-active-pill{background:var(--ehon-yellow)}
+/* v219 U3: 繪本主題確認／退稅小視窗粗邊框與大圓角統一 */
+html[data-theme="ehon"] .shopping-choice-panel,html[data-theme="ehon"] .ledger-refund-edit,html[data-theme="ehon"] .state-dialog-overlay>.settings-panel{border:3px solid var(--ehon-ink);border-radius:22px;background:var(--card);box-shadow:none}
+html[data-theme="ehon"] textarea#personalStateBox{border:2px solid var(--ehon-ink);border-radius:14px}
 </style>
-<script src="shell/v218/app-version.js"></script>
-<script id="builtinSnapshotMarker">var BUILTIN_HTML_VERSION='v218';var BUILTIN_HTML_TS=1790861998387;</script>
-<script src="shell/v218/builtin-snapshot.js"></script>
+<script src="shell/v221/app-version.js"></script>
+<script id="builtinSnapshotMarker">var BUILTIN_HTML_VERSION='v221';var BUILTIN_HTML_TS=1790861998387;</script>
+<script src="shell/v221/builtin-snapshot.js"></script>
 <script src="navigation-intent.js"></script>
 <script src="diagnostic-impact.js"></script>
 <script src="today-view.js"></script>
@@ -3345,7 +3349,8 @@ function renderItem(it,checks,currentItemId,dayProgress,timeline){
   if(!cat){
     var s=it.act+(it.place||'');
     if(/早餐|午餐|晚餐|吃/.test(s)) cat={cls:'food',label:'🍜 美食'};
-    else if(/前往|出發|抵達|回|機場|>>|搭/.test(it.act)) cat={cls:'move',label:'🚗 移動'};
+    else if(/機場|航班|起飛|降落/.test(it.act)) cat={cls:'move',label:'🛫 移動'};
+    else if(/前往|出發|抵達|回|>>|搭/.test(it.act)) cat={cls:'move',label:'🚗 移動'};
     else cat=null;
   }
   var hasPlaceTxt=it.place&&it.place.trim();
@@ -5278,6 +5283,7 @@ function openShoppingCompletedEditConfirm(form,payload){
   shoppingCompletedEditPending={form:form,payload:payload};
   var overlay=document.createElement('div');overlay.id='shoppingCompletedEditDialog';overlay.className='shopping-choice-overlay';
   overlay.innerHTML='<section class="shopping-choice-panel" role="dialog" aria-modal="true" aria-labelledby="shoppingCompletedEditTitle"><h3 id="shoppingCompletedEditTitle">修正已買數量或對象？</h3><p>這筆已標記為已買。確認後只會修正尚未記帳的對象與數量；已記帳或狀態待確認的分配仍會鎖定。</p><div class="shopping-form-actions"><button type="button" class="btn ghost" onclick="closeShoppingCompletedEditConfirm()">取消</button><button type="button" class="btn" onclick="confirmShoppingCompletedEdit()">確認修正</button></div></section>';
+  overlay.addEventListener('click',function(event){if(event.target===overlay)closeShoppingCompletedEditConfirm();});
   document.body.appendChild(overlay);
 }
 function commitShoppingFormPayload(form,payload,saveAnother){
@@ -6392,6 +6398,7 @@ function releaseShoppingLedgerLink(id,allocationId){
   var target=String(selected.target||'').trim();
   var overlay=document.createElement('div');overlay.id='shoppingReleaseDialog';overlay.className='shopping-choice-overlay';
   overlay.innerHTML='<section class="shopping-choice-panel" role="dialog" aria-modal="true" aria-labelledby="shoppingReleaseTitle"><h3 id="shoppingReleaseTitle">改回未記帳？</h3><p>'+(target?'「'+escapeHtml(target)+'」':'這個採買項目')+'只會移除採買這一側的「已記帳」標記，不會刪除或修改帳本中的消費紀錄。</p><p class="shopping-release-risk">若帳本中的原紀錄仍在，再次記帳可能產生重複消費。</p><div class="shopping-form-actions"><button type="button" class="btn ghost" onclick="closeShoppingReleaseConfirm()">取消</button><button type="button" class="btn" onclick="confirmShoppingRelease()">改回未記帳</button></div></section>';
+  overlay.addEventListener('click',function(event){if(event.target===overlay)closeShoppingReleaseConfirm();});
   document.body.appendChild(overlay);
 }
 function closeShoppingReleaseConfirm(){
@@ -6486,7 +6493,6 @@ function toggleShopWantList(key){
 function setShopPlaceFilter(key){
   shopPlaceFilter=key||'all';
   renderShopResults();
-  requestAnimationFrame(centerShopFilterChip);
 }
 /* 比對名稱與分類。分類本來就顯示在每一列上,搜不到只是介面自己造成的期待落差。 */
 function shopStoreMatches(store,query){
@@ -6738,6 +6744,8 @@ function renderShop(){
 }
 function renderShopResults(){
   var box=document.getElementById('shopResults'); if(!box) return;
+  var existingBar=document.getElementById('shopFilterBar'),cardsHost=document.getElementById('shopCardsHost');
+  var canReuseFilterBar=!!(existingBar&&cardsHost&&cardsHost.parentNode===box);
   var h='', malls=shopMalls();
   /* 舊索引型 key 在這裡消化掉:轉換是冪等的,只有真的動到資料才寫回。 */
   var migration=migrateShopWantKeys(getWants(),malls);
@@ -6758,18 +6766,27 @@ function renderShopResults(){
     });
   });
   var tagFilterActive=!!(shopMustFilter||shopTaxFreeFilter);
-  h+='<div class="shop-filter" id="shopFilterBar">'+
-    /* 兩個全域 chip 的數字是不同實體(地點 vs 家),把單位寫出來;
-       各購物地點 chip 維持純數字 —— 名稱＋數字在情境中已無歧義。
-       單位放在計數元素**之外**,就地更新才不會把單位一起洗掉。 */
-    '<button class="shop-filter-btn '+(shopPlaceFilter==='all'?'on':'')+'" onclick="setShopPlaceFilter(\'all\')">全部<small>'+malls.length+' 個地點</small></button>'+
-    '<button class="shop-filter-btn '+(shopPlaceFilter==='wants'?'on':'')+'" onclick="setShopPlaceFilter(\'wants\')">想逛<small><span id="shopWantTotal">'+wantTotal+'</span> 家</small></button>'+
-    malls.map(function(m){
-      var key=(m.place.placeId||m.place.name||'').toUpperCase();
-      var label=m.place.name||key;
-      return '<button class="shop-filter-btn '+(shopPlaceFilter===key?'on':'')+'" onclick="setShopPlaceFilter(\''+jsHtmlAttrString(key)+'\')">'+escapeHtml(label)+'<small>'+m.stores.length+'</small></button>';
-    }).join('')+
-    '</div>';
+  if(canReuseFilterBar&&box.dataset.mallCount===String(malls.length)){
+    existingBar.querySelectorAll('.shop-filter-btn[data-place-key]').forEach(function(btn){
+      btn.classList.toggle('on',btn.getAttribute('data-place-key')===shopPlaceFilter);
+    });
+    var wantTotalEl=document.getElementById('shopWantTotal');
+    if(wantTotalEl) wantTotalEl.textContent=String(wantTotal);
+  }else{
+    canReuseFilterBar=false;
+    h+='<div class="shop-filter" id="shopFilterBar">'+
+      /* 兩個全域 chip 的數字是不同實體(地點 vs 家),把單位寫出來;
+         各購物地點 chip 維持純數字 —— 名稱＋數字在情境中已無歧義。
+         單位放在計數元素**之外**,就地更新才不會把單位一起洗掉。 */
+      '<button class="shop-filter-btn '+(shopPlaceFilter==='all'?'on':'')+'" data-place-key="all" onclick="setShopPlaceFilter(\'all\')">全部<small>'+malls.length+' 個地點</small></button>'+
+      '<button class="shop-filter-btn '+(shopPlaceFilter==='wants'?'on':'')+'" data-place-key="wants" onclick="setShopPlaceFilter(\'wants\')">想逛<small><span id="shopWantTotal">'+wantTotal+'</span> 家</small></button>'+
+      malls.map(function(m){
+        var key=(m.place.placeId||m.place.name||'').toUpperCase();
+        var label=m.place.name||key;
+        return '<button class="shop-filter-btn '+(shopPlaceFilter===key?'on':'')+'" data-place-key="'+escapeHtmlAttr(key)+'" onclick="setShopPlaceFilter(\''+jsHtmlAttrString(key)+'\')">'+escapeHtml(label)+'<small>'+m.stores.length+'</small></button>';
+      }).join('')+
+      '</div><div id="shopCardsHost">';
+  }
   if(hasAnyMust||hasAnyTaxFree||tagFilterActive){
     h+='<div class="shop-tag-filter" id="shopTagFilterBar" role="group" aria-label="店家標籤篩選">'+
       (hasAnyMust||shopMustFilter?'<button type="button" class="shop-tag-btn" aria-pressed="'+(shopMustFilter?'true':'false')+'" onclick="toggleShopMustFilter()">⭐ 只看必逛</button>':'')+
@@ -6874,7 +6891,9 @@ function renderShopResults(){
   }
   /* 刻意不在這裡置中篩選 chip:重繪不代表篩選改變,每次都捲動會把使用者
      手動捲到的位置一直拉回去。改由 setShopPlaceFilter() 與首次渲染呼叫。 */
-  box.innerHTML=h+(rendered?clearWantsHtml:'');
+  var cardsPayload=h+(rendered?clearWantsHtml:'');
+  if(canReuseFilterBar){ cardsHost.innerHTML=cardsPayload; }
+  else{ box.innerHTML=cardsPayload+'</div>'; box.dataset.mallCount=String(malls.length); }
 }
 
 /* ================= ledgerRepository(Apps Script append-only 寫入) ================= */
@@ -10595,7 +10614,7 @@ function renderMemberSelector(existingOverlay){
   var close=forced?'':'<button class="settings-close" aria-label="關閉" onclick="closeMemberSelector()">×</button>';
   var body='';
   if(memberSelectorState.stage==='confirm'&&memberSelectorState.candidate){
-    body=(memberSelectorState.lastHint?'<p class="member-last-hint">上一趟你是「'+escapeHtml(memberSelectorState.lastHint)+'」，這趟也是嗎？不是的話按「重選」。</p>':'')+'<div class="member-confirm">將以「'+escapeHtml(memberSelectorState.candidate.name)+'」身分記帳<span class="member-confirm-note">切換後將無法編輯舊身分建立的消費紀錄(可切回原身分處理)。</span></div>'+
+    body=(memberSelectorState.lastHint?'<p class="member-last-hint">上一趟你是「'+escapeHtml(memberSelectorState.lastHint)+'」，這趟也是嗎？不是的話按「重選」。</p>':'')+'<div class="member-confirm">將以「'+escapeHtml(memberSelectorState.candidate.name)+'」身分記帳<span class="member-confirm-note">切換後將無法編輯舊身分建立的消費紀錄（可切回原身分處理）。</span></div>'+
       (memberSelectorState.error?'<div class="member-error">'+escapeHtml(memberSelectorState.error)+'</div>':'')+
       '<div class="member-actions"><button class="btn ghost" onclick="reselectMember()">重選</button><button class="btn" onclick="confirmMemberSelection(this)"'+(memberSelectorState.busy?' disabled':'')+'>確認</button></div>';
   }else{
@@ -11123,6 +11142,7 @@ function openPersonalStateCopyFallback(text){
   /* v161(稽核 L1):從設定頁開啟,原本的 z-index 140 被設定頁(170)蓋住,看不到也點不到 */
   overlay.id='personalStateDialog'; overlay.className='settings-overlay state-dialog-overlay over-settings'; overlay.setAttribute('data-dialog-kind','copy-fallback');
   overlay.innerHTML='<section class="settings-panel state-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="personalStateDialogTitle"><div class="settings-head"><h2 id="personalStateDialogTitle">手動複製備份</h2><button class="settings-close" aria-label="關閉" onclick="closePersonalStateDialog()">×</button></div><p class="settings-help">無法自動存取剪貼簿，請複製下方完整 JSON。</p><textarea class="state-dialog-copy" id="personalStateBox" readonly>'+escapeHtml(text)+'</textarea><div class="settings-actions"><button class="btn ghost" onclick="closePersonalStateDialog()">關閉</button><button class="btn" onclick="retryPersonalStateCopy()">再次複製</button></div></section>';
+  overlay.addEventListener('click',function(event){if(event.target===overlay)closePersonalStateDialog();});
   document.body.appendChild(overlay);
   var box=document.getElementById('personalStateBox'); if(box){box.focus();box.select();}
 }
@@ -11139,6 +11159,7 @@ function openPersonalStateRestore(){
   var overlay=document.createElement('div');
   overlay.id='personalStateDialog'; overlay.className='settings-overlay state-dialog-overlay over-settings'; overlay.setAttribute('data-dialog-kind','restore');
   overlay.innerHTML='<section class="settings-panel state-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="personalStateDialogTitle"><div class="settings-head"><h2 id="personalStateDialogTitle">從 JSON 還原</h2><button class="settings-close" aria-label="關閉" onclick="closePersonalStateDialog()">×</button></div><p class="settings-help">還原會覆蓋目前裝置上的打卡、想逛、採買清單、身分、個人帳、代購對象、自訂選項、主題、採買單位、旅途紀錄及待同步記帳。只能還原同一趟旅程匯出的備份。</p><textarea class="state-dialog-copy" id="personalStateBox" placeholder="貼上備份 JSON"></textarea><div class="settings-actions"><button class="btn ghost" onclick="closePersonalStateDialog()">取消</button><button class="btn" onclick="restorePersonalState()">驗證並還原</button></div></section>';
+  overlay.addEventListener('click',function(event){if(event.target===overlay)closePersonalStateDialog();});
   document.body.appendChild(overlay);
   var box=document.getElementById('personalStateBox'); if(box)box.focus();
 }
@@ -11650,6 +11671,20 @@ function renderSettingsHealthPage(){
   return header+renderSettingsDataHealth()+'<h3 class="settings-subheading">照片附件</h3>'+renderSettingsStorageBody();
 }
 var APP_RELEASE_NOTES=[
+  {version:'v221',date:'2026-12-13',title:'購物清單局部重繪與測試／文件瘦身',items:[
+    '購物頁篩選與搜尋改為只局部重繪下方店家卡片區（#shopCardsHost），上方地點列原地更新高亮與數量、徹底不重建 DOM。',
+    '整理並合併過往旅程與介面拋光瀏覽器測試套件，並將較早的版本紀錄與階段性稽核文件封存歸檔。'
+  ]},
+  {version:'v220',date:'2026-12-12',title:'購物地點列固定與畫面細節打磨',items:[
+    '修正購物頁點選上方地點篩選膠囊時橫向列跳回第一個的問題，點選後維持目前滑動位置不重置。',
+    '分帳「個人」空狀態卡片收合留白並將右下角 ＋ 按鈕上移避讓導覽列；行程與購物橫向捲動條右緣補上淡出提示。',
+    '成員確認提示改用全形括號、桃園機場報到圖示改為 🛫。'
+  ]},
+  {version:'v219',date:'2026-12-12',title:'全站彈窗手感與繪本主題統一拋光',items:[
+    '補齊 7 個確認與備份小視窗點擊背景遮罩即可關閉（取消不執行）；複製／還原與確認視窗背景改隨 7 組主題底色變換。',
+    '採買確認框、退稅編輯框與防誤關／重複確認彈窗統一補上繪本主題 3px 墨灰粗邊框與大圓角。',
+    '微調商場／採買／分帳次要快篩膠囊高度至 30–36px，手機單手點擊更準不易誤觸。'
+  ]},
   {version:'v218',date:'2026-12-12',title:'分帳頁面與記帳體驗全面升級',items:[
     '消費明細與次層彈窗支援點擊背景遮罩關閉，明細底部新增「編輯」與「複製再記」；記帳表單自動列出最常記的 3 間店名快選膠囊。',
     '代購對象彙總可展開逐筆明細並一鍵複製請款清單；完整紀錄補「付款人／與我有關／代購對象」篩選與可移除條件膠囊。',
@@ -11659,20 +11694,6 @@ var APP_RELEASE_NOTES=[
     '商場頁新增「只看必逛／只看免稅」快篩，搜尋範圍擴大到樓層與櫃位備註；「想逛」清單每家店新增「＋清單」一鍵帶入站點加入採買。',
     '採買清單頁籤即時顯示待買／已買筆數，2 種以上對象（含自己）立即出現快篩；卡片與表單直接顯示照片縮圖，點縮圖一次放大比對包裝。',
     '已買頁預設依最近購買排序，並新增「全部（最新）／依對象分組／僅未記帳」切換；表單新增選填「備註／規格」（個人備份格式升為 v12），詳情點灰底即可關閉。'
-  ]},
-  {version:'v216',date:'2026-12-09',title:'診斷面板更實用好查',items:[
-    '診斷面板新增「檢查 App 更新」與「立即重新同步」按鈕，主動確認新版與離線快取就緒狀態。',
-    '目前旅程區塊補上「連線與離線」及「身分與空間」狀態列；資料檢查發現問題時可直接展開完整清單。',
-    '補齊點擊背景遮罩關閉、繪本主題粗邊框適配、頂欄雙擊開啟，並將清除提示改為白話「紀錄已清除」。'
-  ]},
-  {version:'v215',date:'2026-12-08',title:'過往旅程穩定停留與行程無感更新時間',items:[
-    '修正已封存旅程檢視過往旅程超過約 1 分鐘、或切去開地圖再切回來時，背景重繪誤關設定頁並中斷 Google Drive 連線的問題。',
-    '進行中旅程的「現在」時間線在同一站段內改為原地只更新時間文字、不整頁重建 DOM，且有彈窗開啟時不背景重繪，看行程與複製資訊不再被打斷。'
-  ]},
-  {version:'v214',date:'2026-12-08',title:'封存旅程儀表板與分頁全面升級',items:[
-    '過往旅程總覽對齊個人帳淨額與團體分攤口徑，圓餅圖中心補日均花費與付款方式比例，新增每日花費長條圖，並支援點摘要格／類別／長條圖直接跳轉篩選。',
-    '行程頁僅在有綁定地點時顯示地圖鈕，當天花費可原地展開明細；團體帳結算高亮自己並標示淨額與「我分攤」金額；個人帳補代購對象小結、快速篩選與備註。',
-    '採買頁補已買總額、台幣換算、備註與未記帳標記；筆記頁預設收合新增框並顯示已修改日期；5 分頁列捲動置頂，「顯示原始資料」收斂至總覽最底。'
   ]},
 ];
 function renderAppReleaseNote(note){
@@ -14621,6 +14642,7 @@ function confirmSharedLedgerDuplicate(record){
     ledgerDuplicateResolve=resolve;
     var overlay=document.createElement('div');overlay.id='ledgerDuplicateDialog';overlay.className='settings-overlay state-dialog-overlay ledger-duplicate-overlay';
     overlay.innerHTML='<section class="settings-panel state-dialog-panel ledger-duplicate-panel" role="dialog" aria-modal="true" aria-labelledby="ledgerDuplicateTitle"><div class="settings-head"><h2 id="ledgerDuplicateTitle">可能重複</h2></div><p class="settings-help">90 秒內已有一筆相同的 '+escapeHtml(formatLedgerPrimaryTotal(String(record.inputCurrency||'JPY').toUpperCase(),[record]))+'「'+escapeHtml(record.category)+'」。</p><div class="settings-actions"><button class="btn ghost" onclick="closeLedgerDuplicateConfirm(false)">取消</button><button class="btn" onclick="closeLedgerDuplicateConfirm(true)">仍要儲存</button></div></section>';
+    if(overlay.addEventListener)overlay.addEventListener('click',function(event){if(event.target===overlay)closeLedgerDuplicateConfirm(false);});
     document.body.appendChild(overlay);
   });
 }
@@ -14849,6 +14871,7 @@ function openSharedLedgerDeleteBatch(ids){
   overlay.id='ledgerDeleteDialog';overlay.className='settings-overlay state-dialog-overlay';overlay.setAttribute('data-target-ids',JSON.stringify(originals.map(function(record){return record.id;})));
   var receiptHint=originals.length===1?ledgerSingleDeleteBatchHint(originals[0],allRecords):'';
   overlay.innerHTML='<section class="settings-panel state-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="ledgerDeleteTitle"><div class="settings-head"><h2 id="ledgerDeleteTitle">確定刪除 '+originals.length+' 筆團體紀錄？</h2><button class="settings-close" aria-label="關閉" onclick="closeSharedLedgerDelete()">×</button></div><p class="ledger-delete-copy">此操作會同步對所有裝置生效，並為每筆原始紀錄建立刪除紀錄。</p>'+(receiptHint?'<p class="ledger-delete-copy">'+escapeHtml(receiptHint)+'</p>':'')+'<label class="ledger-delete-label" for="ledgerDeleteReason">共用刪除原因（必填）：</label><input id="ledgerDeleteReason" class="ledger-delete-reason" maxlength="50" autocomplete="off"><div id="ledgerDeleteError" class="ledger-delete-error" role="alert"></div><div class="settings-actions"><button class="btn ghost" onclick="closeSharedLedgerDelete()">取消</button><button id="ledgerDeleteConfirm" class="btn danger" onclick="submitSharedLedgerDeletion()">確認刪除 '+originals.length+' 筆</button></div></section>';
+  overlay.addEventListener('click',function(event){if(event.target===overlay)closeSharedLedgerDelete();});
   document.body.appendChild(overlay);
   var input=document.getElementById('ledgerDeleteReason');if(input)input.focus();
 }
@@ -15454,6 +15477,7 @@ function ledgerRejectSettlementClaim(id){
   var overlay=document.createElement('div');overlay.id='ledgerSettlementRejectDialog';overlay.className='settings-overlay state-dialog-overlay';
   var safeId=jsHtmlAttrString(id);
   overlay.innerHTML='<section class="settings-panel state-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="ledgerSettleRejectTitle"><div class="settings-head"><h2 id="ledgerSettleRejectTitle">退回這筆結清？</h2><button class="settings-close" aria-label="關閉" onclick="closeSettlementRejectDialog()">×</button></div><p class="ledger-delete-copy">'+escapeHtml(entry.from)+' → '+escapeHtml(entry.to)+' '+escapeHtml(formatLedgerCurrencyAmount(entry.currency,entry.amount))+'；退回後款項維持掛帳，對方可重新標記。</p><div class="ledger-settle-reject-quick"><button class="btn ghost" onclick="submitSettlementReject(\''+safeId+'\',\'未收到\')">未收到</button><button class="btn ghost" onclick="submitSettlementReject(\''+safeId+'\',\'金額不對\')">金額不對</button><button class="btn ghost" onclick="submitSettlementReject(\''+safeId+'\',\'重複\')">重複</button></div><label class="ledger-delete-label" for="ledgerSettleRejectReason">其他原因（選填）：</label><input id="ledgerSettleRejectReason" class="ledger-delete-reason" maxlength="50" autocomplete="off"><div class="settings-actions"><button class="btn ghost" onclick="closeSettlementRejectDialog()">取消</button><button class="btn cta" onclick="submitSettlementReject(\''+safeId+'\')">退回</button></div></section>';
+  overlay.addEventListener('click',function(event){if(event.target===overlay)closeSettlementRejectDialog();});
   document.body.appendChild(overlay);
 }
 function submitSettlementReject(id,quickReason){
@@ -15511,6 +15535,7 @@ function openReceiverSettleDialog(from,amount,currency){
     '<button class="btn ledger-receiver-settle-option" onclick="submitReceiverSettle('+args+',\'received\')"><b>已收到</b><small>對方已用現金或其他方式付給你</small></button>'+
     '<button class="btn ghost ledger-receiver-settle-option" onclick="submitReceiverSettle('+args+',\'waived\')"><b>不用付了</b><small>免收，這筆不用再付</small></button></div>'+
     '<div class="settings-actions"><button class="btn ghost" onclick="closeReceiverSettleDialog()">取消</button></div></section>';
+  overlay.addEventListener('click',function(event){if(event.target===overlay)closeReceiverSettleDialog();});
   document.body.appendChild(overlay);
 }
 function submitReceiverSettle(from,amount,currency,kind){
