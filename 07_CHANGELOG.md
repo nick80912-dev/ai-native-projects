@@ -1,11 +1,21 @@
 # 07 版本紀錄
 
-## 2026-12-13 — v221 購物清單局部重繪與測試／文件瘦身
+## 2026-12-13 — v222 設定頁備份檔案化與輔助說明瘦身（S1–S4, S6）
+- **S1 本機備份檔案下載與匯入**：`renderSettingsDataPage()` 新增「下載備份 (.json)」（`downloadPersonalStateFile()`）與「從檔案匯入」（`importPersonalStateFile()`），保留「複製備份 JSON」與「從 JSON 還原」作為備援。
+- **S2 設定頁鎖定底層捲動**：開啟 `#settingsOverlay` 時為 `document.body` 加上 `.settings-overlay-open`（`overflow: hidden`），關閉時移除，消除手機雙捲軸與背景穿透。
+- **S3 疑難排解異常提醒膠囊**：`settingsNavRow()` 支援 `.settings-row-summary.is-alert` 醒目膠囊，異常時於設定根頁一眼可見。
+- **S4 主題頁同步顯示繪本插圖開關**：切至繪本主題時，`renderSettingsThemePage()` 同步提供 `#settingsThemeEhonArt` 開關。
+- **S6 打包清除前阻擋預覽**：`tripEndLocalBlockerSummary()` 於按鈕上方預先提示待同步或未結清阻擋（已就緒時不佔版面）。
+- **輔助說明字級統一 10px 與版面瘦身**：全站 `.settings-help`／`.diag-help`／`.ledger-spend-notes` 統一為 `10px`，並移除 `資料與版本` 頁與 `ⓘ` 重複的長段說明（`S5` 依 Bar 裁定不施作）。
+- **整理**：刪除 `shell/v219`，保留 `shell/v220–v222`；發布說明保留 `v218–v222`；擴充 `tests/browser/ui-polish.spec.js`。
+
+## 2026-12-13 — v221 購物清單局部重繪與測試／文件瘦身（已上線 main，tag `production-v221`）
 - **1-1 局部容器更新**：`renderShopResults()` 拆出 `#shopCardsHost`，後續篩選、搜尋或勾選想逛時僅原地更新 `#shopFilterBar` 按鈕狀態與 `#shopWantTotal`，不再重建上方地點列 DOM，徹底根除橫向捲動跳回問題。
 - **1-2 單一來源前置**：岡山專用來源與 `builtin-snapshot.js` 維持現狀，待「仙台行」全數換機後整包執行 S4 移除。
 - **二 測試瘦身**：合併 `ui-polish-v219.spec.js`＋`ui-polish-v220.spec.js` 為 [ui-polish.spec.js](tests/browser/ui-polish.spec.js)，並合併 `past-trips-v212/214/215.spec.js` 為 [past-trips.spec.js](tests/browser/past-trips.spec.js)（全數 121 支 Node 單元測試與 `v1–v12` 備份相容邏輯維持不動）。
 - **三 文件瘦身**：將 `v190–v210`（2026-11-15 ～ 2026-12-07）原文封存至 `docs/archive/07_CHANGELOG-2026-11-15_to_2026-12-07.md`；將 `docs/ui-font-audit-2026-10-03.md` 移入 `docs/archive/`；清理 `tasks/backlog.md` 已結案劃線項目。
 - **整理**：刪除 `shell/v218`，保留 `shell/v219–v221`；發布說明保留 `v217–v221`。
+- **線上核對與 tag**：PR [#245](https://github.com/nick80912-dev/ai-native-projects/pull/245)（`04891f5`）與 Release PR [#246](https://github.com/nick80912-dev/ai-native-projects/pull/246)（`main` `1137178`）全綠合併；正式站 `sw.js` 為 `v221`、`shell/v221/index.html` SHA-256 與 `origin/main` 一致，`v219–v221` 為 200、`v218` 為 404；`production-tags` workflow 建立 `production-v221` → `1137178`。
 
 ## 2026-12-12 — v220 購物地點列固定與畫面細節打磨（V3, V6–V9，已上線 main，tag `production-v220`）
 - **購物地點列固定不重置**:`renderShopResults()` 重繪前保存 `#shopFilterBar.scrollLeft` 並於重繪後立即還原，`setShopPlaceFilter()` 移除 `centerShopFilterChip()` 自動置中，點選上方任意地點膠囊後保持當前橫向位置不跳回第一個。

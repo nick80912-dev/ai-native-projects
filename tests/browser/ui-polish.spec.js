@@ -237,3 +237,68 @@ test('v220: shop filter scroll preserved on tap, V3/V6/V7/V8/V9 polish', async (
 
   expect(errors).toEqual([]);
 });
+
+test('v222 S1-S4, S6 & 10px helper text: settings scroll lock, alert pill, theme ehon art, file backup/import, precheck', async ({ page }) => {
+  const errors = collectPageErrors(page);
+  await installOfflineAppNetwork(page);
+  await installFixedDate(page, '2026-10-20T10:00:00+09:00');
+  await openApp(page);
+  await waitForSyncToSettle(page);
+
+  await page.evaluate(() => {
+    memberRegistrationBridge.push({ id: 'v222-m1', time: '2026-10-18T00:00:00.000Z', member: 'Bar', recordType: 'identity_registration' });
+    closeMemberSelector();
+    travelNoteStore.add({ kind: 'suggestion', text: '測試提醒' });
+    ledgerRepository.enqueueBatch([{
+      id: 'v222-q1', time: '2026-10-20T09:00:00.000Z', member: 'Bar',
+      category: '餐飲', detail: '午餐', storeName: '車站',
+      amountJpy: 1000, amountTwd: 210, inputCurrency: 'JPY',
+      participants: '["Bar"]', payMethod: '現金', recordType: 'expense',
+      isTaxFree: false, priceMode: 'included', taxRate: 10, couponAmount: 0,
+      note: '', batchId: '', replacesRecordId: ''
+    }]);
+    openSettings();
+  });
+
+  // S2: body scroll lock while settings overlay is open
+  await expect(page.locator('#settingsOverlay')).toBeVisible();
+  const bodyLocked = await page.evaluate(() => ({
+    hasClass: document.body.classList.contains('settings-overlay-open'),
+    overflow: getComputedStyle(document.body).overflow,
+  }));
+  expect(bodyLocked.hasClass).toBe(true);
+  expect(bodyLocked.overflow).toBe('hidden');
+
+  // S3: troubleshoot alert pill when travel notes pending
+  const alertPill = page.locator('#settingsOverlay .settings-row-summary.is-alert');
+  await expect(alertPill).toBeVisible();
+  await expect(alertPill).toContainText(/待評估|需注意/);
+
+  // S4: theme subpage shows ehon art toggle when ehon selected
+  await page.evaluate(() => {
+    applyTheme('ehon');
+    openSettingsPage('theme');
+  });
+  await expect(page.locator('#settingsThemeEhonArt')).toBeVisible();
+
+  // S1, S6 & 10px helper text on Data & Version subpage
+  await page.evaluate(() => openSettingsPage('data'));
+  await expect(page.getByRole('button', { name: '下載備份 (.json)' })).toBeVisible();
+  await expect(page.getByRole('button', { name: '從檔案匯入' })).toBeVisible();
+  await expect(page.locator('#personalStateFileInput')).toHaveCount(1);
+  await expect(page.locator('.trip-lifecycle-precheck')).toBeVisible();
+
+  // Check 10px helper text size inside settings info dialog
+  await page.locator('.settings-info-button').first().click();
+  const helpSize = await page.evaluate(() => getComputedStyle(document.getElementById('settingsInfoText')).fontSize);
+  expect(helpSize).toBe('10px');
+  await page.locator('#settingsInfoDialog .settings-close').click();
+
+  // S2: close settings unlocks body scroll
+  await page.evaluate(() => closeSettings());
+  const bodyUnlocked = await page.evaluate(() => document.body.classList.contains('settings-overlay-open'));
+  expect(bodyUnlocked).toBe(false);
+
+  expect(errors).toEqual([]);
+});
+
