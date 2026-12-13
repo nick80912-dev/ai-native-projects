@@ -5,20 +5,20 @@
 
 ## 📌 現況
 
-- **正式站是 v219**（2026-12-12 發布，PR #242，`main` `3e78ff1`），最新正式 tag 是 `production-v219`（v157–v219 每一版都有 tag）。
-- **v220 購物地點列固定與畫面細節打磨（V3, V6–V9）**（Bar 2026-12-12 實機檢視回饋後核准）：購物頁點選上方地點篩選膠囊時固定當前橫向捲動位置不重置（`renderShopResults()` 保存／還原 `scrollLeft`）、分帳空狀態收合（V3）、分帳 FAB 上移避讓（V6）、行程／購物橫向捲動條右緣漸層淡出（V7）、成員確認全形括號（V8）與桃園機場報到 `🛫` 圖示（V9）。
+- **正式站是 v220**（2026-12-12 發布，PR #244，`main` `87d388a`），最新正式 tag 是 `production-v220`（v157–v220 每一版都有 tag）。
+- **v221 購物清單局部重繪與測試／文件瘦身**（Bar 2026-12-13 核准 `1-1, 1-2, 二, 三全部`）：購物頁 `renderShopResults()` 改為只局部重繪 `#shopCardsHost`（`#shopFilterBar` 原地更新 `.on` 與數量、徹底不重建 DOM）；整合 `ui-polish.spec.js` 與 `past-trips.spec.js`；將 `07_CHANGELOG.md` 的 `v190–v210`（2026-11-15 ～ 2026-12-07）與 `ui-font-audit-2026-10-03.md` 歸檔至 `docs/archive/` 並清理 `tasks/backlog.md` 已結案劃線項。
 - **下一趟「仙台行」**：試算表已建立並部署新版 Apps Script（版本 2026-11-19，收據辨識已設定）；TripConfig 的 Trip ID、名稱與日期待 Bar 填。填好後 Bar 先連接，再用「設定 → 邀請旅伴」分享連結（v205）。
-- **岡山**：旅程（10/18–10/23）已結束、全員已結清；已封存手機自動脫離岡山設定，repo 內的 `builtin-snapshot.js` 與舊來源等所有手機都換到仙台後再整包移除。
+- **岡山**：旅程（10/18–10/23）已結束、全員已結清；已封存手機自動脫離岡山設定，repo 內的 `builtin-snapshot.js` 與舊來源等所有手機都換到仙台後再整包移除（S4）。
 - **工作方式**（Bar 選定）：每批一版、逐版送 main 給 Bar 手機審查；改畫面先截圖或 Mockup 給 Bar 確認，確認後才跑完整測試；上線後用 production-tags workflow 建 tag。
 
 | 項目 | 值 |
 |---|---|
-| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v219** |
-| **`origin/main`** | `3e78ff1`（PR [#242](https://github.com/nick80912-dev/ai-native-projects/pull/242)，merge commit） |
-| **`dev`** | v219（PR [#241](https://github.com/nick80912-dev/ai-native-projects/pull/241) 合併為 `372a30d`）；v220 分支進行中 |
+| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v220** |
+| **`origin/main`** | `87d388a`（PR [#244](https://github.com/nick80912-dev/ai-native-projects/pull/244)，merge commit） |
+| **`dev`** | v220（PR [#243](https://github.com/nick80912-dev/ai-native-projects/pull/243) 合併為 `9241185`）；v221 分支進行中 |
 | 個人備份格式 | **v12**（v217 起；`PERSONAL_STATE_VERSION=12`；相容策略見 `docs/personal-state-compatibility.md`） |
-| 最新正式 tag | **`production-v219`** → `3e78ff1`（v157–v219 都有 tag；上一個 `production-v218` → `9cffd23`） |
-| shell 世代 | repo 只保留最近三代（目前 v218 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
+| 最新正式 tag | **`production-v220`** → `87d388a`（v157–v220 都有 tag；上一個 `production-v219` → `3e78ff1`） |
+| shell 世代 | repo 只保留最近三代（目前 v219 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
 | CI | `sanity`／`browser-qa`（3-shard 並行）跑 `ubuntu-latest`、Node 22、Playwright 1.65.1；觸發：PR 與 main push（2026-11-21 起不再跑 dev push）；每 shard 時限 20 分鐘 |
 
 ## ⏳ 還掛著的事（只有 Bar 能做）
@@ -30,7 +30,7 @@
 
 ## 🔜 接下來
 
-1. v220 發布與線上驗證。
+1. v221 發布與線上驗證。
 2. 所有手機都換到仙台後：整包移除岡山專用程式與 `builtin-snapshot.js`（S4）。
 3. 依 `tasks/backlog.md`：只剩 #3 驗收後微調；S2 過往旅程搜尋與離線快取暫緩；#58 Logo 維持現狀。
 
