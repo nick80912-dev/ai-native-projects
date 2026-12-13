@@ -1,6 +1,11 @@
 # 07 版本紀錄
 
-## 2026-12-13 — v222 設定頁備份檔案化與輔助說明瘦身（S1–S4, S6）
+## 2026-12-13 — v223 出發前住宿標示與行程待買提示（H2, P3）
+- **H2 出發前預覽對比與住宿標籤**：提升 `.pretrip-first-stop` 不透明度至 `.96`，並於出發前 `行程重點` 每日卡片右上方透過 `preTripDayHotelName()` 顯示當晚住宿膠囊（`🏨`）。
+- **P3 行程站點待買提示**：`renderTripTimeline()` 透過 `nextStopBuyModel(it.id)` 檢查該站未買採買項目，有待買項目時於標籤列顯示可點擊的 `.trip-buy-badge`（`🛍 待買 N`），點一下直達該站採買清單；同步適配繪本主題樣式。
+- **整理**：刪除 `shell/v220`，保留 `shell/v221–v223`；發布說明保留 `v219–v223`；擴充 `tests/browser/ui-polish.spec.js`（依 Bar 裁定僅施作 H2、P3）。
+
+## 2026-12-13 — v222 設定頁備份檔案化與輔助說明瘦身（S1–S4, S6，已上線 main，tag `production-v222`）
 - **S1 本機備份檔案下載與匯入**：`renderSettingsDataPage()` 新增「下載備份 (.json)」（`downloadPersonalStateFile()`）與「從檔案匯入」（`importPersonalStateFile()`），保留「複製備份 JSON」與「從 JSON 還原」作為備援。
 - **S2 設定頁鎖定底層捲動**：開啟 `#settingsOverlay` 時為 `document.body` 加上 `.settings-overlay-open`（`overflow: hidden`），關閉時移除，消除手機雙捲軸與背景穿透。
 - **S3 疑難排解異常提醒膠囊**：`settingsNavRow()` 支援 `.settings-row-summary.is-alert` 醒目膠囊，異常時於設定根頁一眼可見。
@@ -8,6 +13,7 @@
 - **S6 打包清除前阻擋預覽**：`tripEndLocalBlockerSummary()` 於按鈕上方預先提示待同步或未結清阻擋（已就緒時不佔版面）。
 - **輔助說明字級統一 10px 與版面瘦身**：全站 `.settings-help`／`.diag-help`／`.ledger-spend-notes` 統一為 `10px`，並移除 `資料與版本` 頁與 `ⓘ` 重複的長段說明（`S5` 依 Bar 裁定不施作）。
 - **整理**：刪除 `shell/v219`，保留 `shell/v220–v222`；發布說明保留 `v218–v222`；擴充 `tests/browser/ui-polish.spec.js`。
+- **線上核對與 tag**：PR [#247](https://github.com/nick80912-dev/ai-native-projects/pull/247)（`49392b0`）與 Release PR [#248](https://github.com/nick80912-dev/ai-native-projects/pull/248)（`main` `c444a84`）全綠合併；正式站 `sw.js` 為 `v222`、`shell/v222/index.html` SHA-256 與 `origin/main` 一致，`v220–v222` 為 200、`v219` 為 404；`production-tags` workflow 建立 `production-v222` → `c444a84`。
 
 ## 2026-12-13 — v221 購物清單局部重繪與測試／文件瘦身（已上線 main，tag `production-v221`）
 - **1-1 局部容器更新**：`renderShopResults()` 拆出 `#shopCardsHost`，後續篩選、搜尋或勾選想逛時僅原地更新 `#shopFilterBar` 按鈕狀態與 `#shopWantTotal`，不再重建上方地點列 DOM，徹底根除橫向捲動跳回問題。

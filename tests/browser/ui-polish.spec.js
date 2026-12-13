@@ -302,3 +302,41 @@ test('v222 S1-S4, S6 & 10px helper text: settings scroll lock, alert pill, theme
   expect(errors).toEqual([]);
 });
 
+test('v223 H2 & P3: pretrip hotel pill and itinerary stop pending buy badge', async ({ page }) => {
+  const errors = collectPageErrors(page);
+  await installOfflineAppNetwork(page);
+  await installFixedDate(page, '2026-10-10T10:00:00+09:00');
+  await openApp(page);
+  await waitForSyncToSettle(page);
+
+  // H2: Pre-trip today view shows .today-pretrip-hotel pill on day cards & high-opacity first-stop
+  const pretrip = await page.evaluate(() => {
+    const first = document.querySelector('.pretrip-first-stop');
+    const hotel = document.querySelector('.today-pretrip-hotel');
+    return {
+      firstOpacity: first ? parseFloat(getComputedStyle(first).opacity) : 0,
+      hotelText: hotel ? hotel.textContent.trim() : '',
+    };
+  });
+  expect(pretrip.firstOpacity).toBeGreaterThanOrEqual(0.95);
+  expect(pretrip.hotelText).toContain('🏨');
+
+  // P3: Itinerary stop with bound unbought shopping item shows 🛍 待買 N badge and opens shopping list
+  await page.evaluate(() => {
+    const firstStopId = DB.trip.days[0].items[0].id;
+    shoppingListStore.add({
+      name: '伴手禮', stopRef: firstStopId, quantity: 1, unit: '盒',
+      allocations: [{ target: '自己', quantity: 1 }]
+    });
+    switchView('trip');
+  });
+  const buyBadge = page.locator('#view-trip .trip-buy-badge').first();
+  await expect(buyBadge).toBeVisible();
+  await expect(buyBadge).toContainText('待買 1');
+  await buyBadge.click();
+  await expect(page.locator('#shoppingListOverlay')).toBeVisible();
+
+  expect(errors).toEqual([]);
+});
+
+
