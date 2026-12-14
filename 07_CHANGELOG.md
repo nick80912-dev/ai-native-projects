@@ -1,9 +1,16 @@
 # 07 版本紀錄
 
-## 2026-12-13 — v223 出發前住宿標示與行程待買提示（H2, P3）
+## 2026-12-14 — v224 分帳每人試算與退稅狀態標記（L1–L4, L6）
+- **L4 分攤成員即時每人試算**：`ledgerParticipantSummaryText()` 與 `updateLedgerConversionPreview()` 串聯，團體記帳輸入金額或增減分攤旅伴時，`#ledgerParticipantSummaryText` 即時顯示 `· 每人約 ¥XXX`。
+- **L6 個人帳退稅狀態微標記**：`renderLedgerRecentRecord()` 對個人帳可退稅紀錄依 `refundAmount`／`refundMethod` 區分顯示 `待退`（`.refund-pending`）、`已退`（`.refund-done`）或 `不退`；團體帳維持 `可退稅`。
+- **L1–L3 既有能力核對**：`儲存並再記一筆`（`.ledger-save-another-quiet`）、`其他資訊（選填）` 摺疊、金額旁即時換算 `#ledgerConvertedPreview` 均已於現行介面就緒並納入驗收（`L5` 依 Bar 裁定不施作）。
+- **整理**：刪除 `shell/v221`，保留 `shell/v222–v224`；發布說明保留 `v220–v224`；擴充 `tests/browser/ui-polish.spec.js`。
+
+## 2026-12-13 — v223 出發前住宿標示與行程待買提示（H2, P3，已上線 main，tag `production-v223`）
 - **H2 出發前預覽對比與住宿標籤**：提升 `.pretrip-first-stop` 不透明度至 `.96`，並於出發前 `行程重點` 每日卡片右上方透過 `preTripDayHotelName()` 顯示當晚住宿膠囊（`🏨`）。
 - **P3 行程站點待買提示**：`renderTripTimeline()` 透過 `nextStopBuyModel(it.id)` 檢查該站未買採買項目，有待買項目時於標籤列顯示可點擊的 `.trip-buy-badge`（`🛍 待買 N`），點一下直達該站採買清單；同步適配繪本主題樣式。
 - **整理**：刪除 `shell/v220`，保留 `shell/v221–v223`；發布說明保留 `v219–v223`；擴充 `tests/browser/ui-polish.spec.js`（依 Bar 裁定僅施作 H2、P3）。
+- **線上核對與 tag**：PR [#249](https://github.com/nick80912-dev/ai-native-projects/pull/249)（`c118c2d`）與 Release PR [#250](https://github.com/nick80912-dev/ai-native-projects/pull/250)（`main` `ff1e804`）全綠合併；正式站 `sw.js` 為 `v223`、`shell/v223/index.html` SHA-256 與 `origin/main` 一致，`v221–v223` 為 200、`v220` 為 404；`production-tags` workflow 建立 `production-v223` → `ff1e804`。
 
 ## 2026-12-13 — v222 設定頁備份檔案化與輔助說明瘦身（S1–S4, S6，已上線 main，tag `production-v222`）
 - **S1 本機備份檔案下載與匯入**：`renderSettingsDataPage()` 新增「下載備份 (.json)」（`downloadPersonalStateFile()`）與「從檔案匯入」（`importPersonalStateFile()`），保留「複製備份 JSON」與「從 JSON 還原」作為備援。
