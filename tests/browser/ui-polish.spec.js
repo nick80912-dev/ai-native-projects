@@ -339,4 +339,56 @@ test('v223 H2 & P3: pretrip hotel pill and itinerary stop pending buy badge', as
   expect(errors).toEqual([]);
 });
 
+test('v224 L1-L4 & L6: per-person split preview, personal refund badges, and form controls', async ({ page }) => {
+  const errors = collectPageErrors(page);
+  await installOfflineAppNetwork(page);
+  await installFixedDate(page, '2026-10-20T12:00:00+09:00');
+  await openApp(page);
+  await waitForSyncToSettle(page);
+
+  // L6: Personal tax-free records show 待退 and 已退 badges
+  await page.evaluate(() => {
+    memberRegistrationBridge.push({ id: 'v224-m1', time: '2026-10-18T00:00:00.000Z', member: 'Bar', recordType: 'identity_registration' });
+    memberRegistrationBridge.push({ id: 'v224-m2', time: '2026-10-18T00:01:00.000Z', member: 'Jane', recordType: 'identity_registration' });
+    closeMemberSelector();
+    personalLedgerRepository.add({
+      id: 'v224-p1', time: '2026-10-20T09:00:00.000Z', member: 'Bar',
+      category: '美妝', detail: '化妝水', storeName: '松本清',
+      amountJpy: 5500, amountTwd: 1155, inputCurrency: 'JPY',
+      isTaxFree: true, priceMode: 'included', taxRate: 10, couponAmount: 0,
+      note: '', payMethod: '信用卡', isProxy: false, proxyTarget: '',
+      batchId: '', replacesRecordId: ''
+    });
+    personalLedgerRepository.add({
+      id: 'v224-p2', time: '2026-10-20T08:00:00.000Z', member: 'Bar',
+      category: '購物', detail: '球鞋', storeName: 'ABC-MART',
+      amountJpy: 12000, amountTwd: 2520, inputCurrency: 'JPY',
+      isTaxFree: true, priceMode: 'included', taxRate: 10, couponAmount: 0,
+      refundAmount: 1000, refundMethod: '現金', refundDate: '2026-10-20',
+      note: '', payMethod: '信用卡', isProxy: false, proxyTarget: '',
+      batchId: '', replacesRecordId: ''
+    });
+    switchView('split');
+    setLedgerTrack('personal');
+  });
+  await expect(page.locator('#view-split .ledger-recent-badge.refund-pending')).toContainText('待退');
+  await expect(page.locator('#view-split .ledger-recent-badge.refund-done')).toContainText('已退');
+
+  // L1-L4: Shared entry form shows L1 save-another, L2 optional summary, L3 conversion preview, and L4 per-person estimate
+  await page.evaluate(() => {
+    setLedgerTrack('shared');
+    openLedgerEntrySheet(true, 'shared');
+  });
+  await expect(page.locator('#ledgerEntrySheet')).toBeVisible();
+  await expect(page.locator('#ledgerOptionalSummary')).toBeVisible();
+  await expect(page.locator('#ledgerEntrySheet .ledger-save-another-quiet')).toBeVisible();
+
+  await page.locator('#ledgerAmount').fill('3600');
+  await expect(page.locator('#ledgerConvertedPreview')).toContainText('NT$');
+  await expect(page.locator('#ledgerParticipantSummaryText')).toContainText('每人約 ¥1,800');
+
+  expect(errors).toEqual([]);
+});
+
+
 
