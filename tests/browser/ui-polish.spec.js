@@ -390,5 +390,47 @@ test('v224 L1-L4 & L6: per-person split preview, personal refund badges, and for
   expect(errors).toEqual([]);
 });
 
+test('v225 Items 1-4: modal CTA/danger hierarchy, reject chip fills input, copy/restore cleanup', async ({ page }) => {
+  const errors = collectPageErrors(page);
+  await installOfflineAppNetwork(page);
+  await openApp(page);
+  await waitForSyncToSettle(page);
+
+  // Item 1 & 3: Restore dialog has shortened copy and .btn.cta; Copy fallback removes duplicate close button and uses .btn.cta
+  await page.evaluate(() => { openPersonalStateRestore(); });
+  await expect(page.locator('#personalStateDialog .settings-help')).toContainText('還原會覆蓋本機所有個人紀錄與未同步項目');
+  await expect(page.locator('#personalStateDialog .settings-actions .btn.cta')).toContainText('驗證並還原');
+  await page.evaluate(() => { openPersonalStateCopyFallback('{"test":1}'); });
+  await expect(page.locator('#personalStateDialog .settings-actions .btn')).toHaveCount(1);
+  await expect(page.locator('#personalStateDialog .settings-actions .btn.cta')).toContainText('再次複製');
+  await page.evaluate(() => { closePersonalStateDialog(); });
+
+  // Item 1 & 2: Reject dialog quick chip fills reason input and highlights without submitting, and bottom button uses .btn.danger
+  await page.evaluate(() => {
+    closeMemberSelector();
+    localStorage.setItem('trip_member', 'Bar');
+    memberRegistrationBridge = [
+      { id: 'v225-m1', time: '2026-10-18T00:00:00.000Z', member: 'Bar', category: '其他', detail: '[身分註冊]', amountJpy: 0, amountTwd: 0, note: '', participants: '', payMethod: '', recordType: 'identity_registration', targetRecordId: '', deleteReason: '', batchId: '' },
+      { id: 'v225-m2', time: '2026-10-18T00:01:00.000Z', member: 'Jane', category: '其他', detail: '[身分註冊]', amountJpy: 0, amountTwd: 0, note: '', participants: '', payMethod: '', recordType: 'identity_registration', targetRecordId: '', deleteReason: '', batchId: '' }
+    ];
+    DB.ledger = [{
+      id: 'v225-claim-1', time: '2026-10-20T10:00:00.000Z', member: 'Jane', category: '其他',
+      detail: '[結清] Jane → Bar', amountJpy: 1500, amountTwd: 0, note: '',
+      participants: JSON.stringify(['Bar']), payMethod: '', recordType: 'settlement_claim',
+      targetRecordId: '', deleteReason: '', batchId: '', inputCurrency: 'JPY'
+    }];
+    ledgerRejectSettlementClaim('v225-claim-1');
+  });
+  await expect(page.locator('#ledgerSettlementRejectDialog')).toBeVisible();
+  await expect(page.locator('#ledgerSettlementRejectDialog .settings-actions .btn.danger')).toContainText('退回');
+  await page.locator('#ledgerSettlementRejectDialog .ledger-settle-reject-quick .btn', { hasText: '金額不對' }).click();
+  await expect(page.locator('#ledgerSettlementRejectDialog')).toBeVisible();
+  await expect(page.locator('#ledgerSettleRejectReason')).toHaveValue('金額不對');
+  await expect(page.locator('#ledgerSettlementRejectDialog .ledger-settle-reject-quick .btn.is-selected')).toContainText('金額不對');
+
+  expect(errors).toEqual([]);
+});
+
+
 
 
