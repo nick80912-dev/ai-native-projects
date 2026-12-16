@@ -533,6 +533,45 @@ test('v227: night theme, calculator CTA & 44px close, and trip cross-day search'
   expect(errors).toEqual([]);
 });
 
+test('v229: night dark ledger-dashboard, SVG art-off stamp, and ledger budget progress bar', async ({ page }) => {
+  const errors = collectPageErrors(page);
+  await installOfflineAppNetwork(page);
+  await installFixedDate(page, '2026-10-10T10:00:00+09:00');
+  await openApp(page);
+  await waitForSyncToSettle(page);
+
+  // Ehon art-off renders inline SVG stamp
+  await page.evaluate(() => {
+    document.documentElement.setAttribute('data-theme', 'ehon');
+    lsSet(EHON_ART_KEY, false);
+    renderToday();
+  });
+  await expect(page.locator('#view-today .ehon-art-stamp svg')).toBeVisible();
+
+  // Night theme keeps ledger-dashboard dark and renders budget progress bar
+  await page.evaluate(() => {
+    closeMemberSelector();
+    localStorage.setItem('trip_member', 'Bar');
+    memberRegistrationBridge = [
+      { id: 'v229-m1', time: '2026-10-18T00:00:00.000Z', member: 'Bar', category: '其他', detail: '[身分註冊]', amountJpy: 0, amountTwd: 0, note: '', participants: '', payMethod: '', recordType: 'identity_registration', targetRecordId: '', deleteReason: '', batchId: '' }
+    ];
+    document.documentElement.setAttribute('data-theme', 'night');
+    switchView('split');
+    setLedgerTrack('personal');
+  });
+  const dashBg = await page.evaluate(() => getComputedStyle(document.querySelector('#view-split .ledger-dashboard')).backgroundColor);
+  expect(dashBg).toBe('rgb(17, 24, 34)');
+
+  await page.locator('.ledger-budget-edit').click();
+  await page.locator('#ledgerBudgetInput').fill('100000');
+  await page.locator('.ledger-budget-form button').click();
+  await expect(page.locator('.ledger-budget-box')).toContainText('已花');
+  await expect(page.locator('.ledger-budget-box')).toContainText('¥100,000');
+
+  expect(errors).toEqual([]);
+});
+
+
 
 
 
