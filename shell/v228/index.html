@@ -67,31 +67,48 @@
   --today-hero-weather-shadow:rgba(8,36,27,.2);
   --shadow:0 2px 12px rgba(24,44,52,.08);
   --shadow-lg:0 8px 28px rgba(24,44,52,.16);
+  --hero-glow:rgba(223,95,58,.35);--card-radius:16px;
 }
 [data-theme="ivory"]{
+  --hero-glow:rgba(147,197,253,.30);--card-radius:12px;
   --t-paper:#faf9f5;--t-card:#ffffff;--t-chrome:#16243d;--t-action:#264270;--t-select-bg:#dce5f2;
   --t-cta-bg:#c74f0d;--t-accent:#e25a0f;--t-accent-ink:#be4c0d;--t-accent-bg:#fdece2;--t-ink:#16243d;--t-ink-soft:#4a5361;
   --t-ink-faint:#697281;--t-line:#dcd8cc;--t-line-soft:#e8e5dc;
   --t-tabbar:rgba(255,255,255,.96);--t-secondary:#7659a0;
 }
 [data-theme="wisteria"]{
+  --hero-glow:rgba(232,121,169,.32);--card-radius:18px;
   --t-paper:#f6f3f7;--t-card:#ffffff;--t-chrome:#3b2d4d;--t-action:#6a3d7d;--t-select-bg:#e2d9e6;
   --t-cta-bg:#c0416e;--t-accent:#c0416e;--t-accent-ink:#c0416e;--t-accent-bg:#fae9ef;--t-ink:#2a2331;--t-ink-soft:#575061;
   --t-ink-faint:#736b7d;--t-line:#e6dee9;--t-line-soft:#efe9f2;
   --t-tabbar:rgba(255,255,255,.96);--t-secondary:#2f6f6a;
 }
 [data-theme="cedar"]{
+  --hero-glow:rgba(234,179,8,.28);--card-radius:16px;
   --t-paper:#edf3ec;--t-card:#fbfdf9;--t-chrome:#1f3b2a;--t-action:#2f6b4f;--t-select-bg:#dbe5e0;
   --t-cta-bg:#bd4e24;--t-accent:#bd4e24;--t-accent-ink:#b74b23;--t-accent-bg:#f8e4d8;--t-ink:#1d2b21;--t-ink-soft:#475b4d;
   --t-ink-faint:#606f64;--t-line:#d3dfd1;--t-line-soft:#e4ece2;
   --t-tabbar:rgba(251,253,249,.96);--t-secondary:#6f6532;
 }
 [data-theme="tea"]{
+  --hero-glow:rgba(245,158,11,.28);--card-radius:18px;
   --t-paper:#f7f0e7;--t-card:#fff9f1;--t-chrome:#49362b;--t-action:#896748;--t-select-bg:#e7e0da;
   --t-cta-bg:#405c7a;--t-accent:#405c7a;--t-accent-ink:#405c7a;--t-accent-bg:#e5edf5;--t-ink:#33261d;--t-ink-soft:#5f4e42;
   --t-ink-faint:#7a695d;--t-line:#ddcbb9;--t-line-soft:#eadfd2;
   --t-tabbar:rgba(255,249,241,.96);--t-secondary:#9a4f30;
 }
+[data-theme="night"]{
+  --hero-glow:rgba(77,163,184,.30);--card-radius:16px;
+  --t-paper:#111822;--t-card:#192330;--t-chrome:#132638;--t-action:#58b4cb;--t-select-bg:#c9e4ef;
+  --t-cta-bg:#c25529;--t-accent:#e08256;--t-accent-ink:#f3a37e;--t-accent-bg:#2b211f;--t-ink:#eef3f8;--t-ink-soft:#a5b6c8;
+  --t-ink-faint:#8799ad;--t-line:#273547;--t-line-soft:#1f2c3c;
+  --t-tabbar:rgba(25,35,48,.96);--t-secondary:#9d86c4;
+  --action-destructive-ink-on-surface:#f28b82;
+}
+html[data-theme="night"]{color-scheme:dark}
+html[data-theme="night"] :is(.tl-card,.today-list-card,.state-dialog-overlay>.settings-panel,.settings-info-panel,.settings-group-card,.ledger-sheet,.shopping-form,.shopping-item,.state-dialog-copy,.ledger-delete-reason,.trip-search-input,input:not([type=checkbox]):not([type=radio]),select,textarea){background:var(--card);color:var(--ink);border-color:var(--line)}
+html[data-theme="night"] .btn.ghost{background:var(--line-soft);color:var(--ink)}
+html[data-theme="night"] :is(.settings-group-title,.settings-head h2,.settings-release-head strong,.settings-release-more>summary,.ledger-cat-head,.pretrip-checklist-head h3,.diag-head h2,.ledger-history-head h2,.ledger-settlement-status strong,.seg,.settings-row-icon,.settings-row-title,.settings-row-chev){color:var(--ink)}
 /* v187 第七個主題「繪本／和紙」(Bar 2026-11-11 核准,ADR 0008 增補):日系繪本風 —— 和紙白底、3px 墨灰粗線框、大圓角、平塗。
    與前六組不同,這組除了 13 個第一層 token,還用 html[data-theme="ehon"] 覆寫框線、圓角與陰影(外觀層,不動結構與語意角色)。
    四個強調色:珊瑚粉 #F2A497、山吹黃 #F6D27A、水色 #A8D3E6、若竹綠 #B9DAA5;淡色塊上的字一律墨灰 #3E3A39。
@@ -154,6 +171,45 @@ html[data-theme="ehon"] .qa-btn:active,html[data-theme="ehon"] .btn:active,html[
 html[data-theme="ehon"] .btn{background:var(--ehon-yellow)}
 html[data-theme="ehon"] .btn.cta,html[data-theme="ehon"] #view-split .empty-state .empty-actions .btn.cta{background:var(--ehon-coral);color:var(--ehon-ink);border:var(--ehon-line)}
 html[data-theme="ehon"] .btn.ghost,html[data-theme="ehon"] .btn.secondary,html[data-theme="ehon"] .btn.quiet{background:#fff}
+html[data-theme="ehon"] .btn.danger{background:#c84333;color:#fffdf8;border:var(--ehon-line)}
+html[data-theme="ehon"] .btn.danger-outline{background:#fff;color:#b83227;border-color:#b83227}
+.ledger-calculator-close,.diag-close{min-width:44px;min-height:44px}
+html[data-theme="ehon"] :is(.ledger-calculator-close,.diag-close){border:var(--ehon-line);border-radius:999px;background:#fff;color:var(--ehon-ink);box-shadow:var(--ehon-drop)}
+.trip-search-wrap{margin:8px 0 10px}.trip-search-input{width:100%;min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:13px}
+.trip-search-hits{display:grid;gap:7px;margin-bottom:12px}.trip-search-hit{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.trip-search-hit strong{display:block;font-size:13.5px}.trip-search-hit small{display:block;font-size:11.5px;color:var(--ink-soft)}.trip-search-day{flex:0 0 auto;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--mint);color:var(--sea-deep)}
+html[data-theme="ehon"] .ledger-settle-reject-quick .btn.is-selected{background:var(--ehon-yellow);border-color:var(--ehon-ink);color:var(--ehon-ink)}
+html[data-theme="ehon"] .ledger-delete-reason{border:2px solid var(--ehon-ink);background:#fffdf9;border-radius:12px}
+html[data-theme="ehon"] :is(.ledger-recent-badge,.trip-buy-badge,.today-pretrip-hotel,.ledger-settle-chip){border-width:1.5px;box-shadow:none}
+html[data-theme="ehon"] body,html[data-theme="ehon"] :is(.card,.today-list-card,.ledger-summary-card,.settings-group-card,.pretrip-checklist-card,.ledger-cat-card){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E")}
+.today-hero{position:relative}
+html[data-theme="ehon"] .today-hero.ehon-art-off::after{content:"✈️\A TRIP";white-space:pre;position:absolute;top:12px;right:12px;width:44px;height:44px;display:grid;place-items:center;text-align:center;font-size:10px;font-weight:900;line-height:1.15;color:var(--ehon-ink);background:var(--ehon-cream);border:2px dashed var(--ehon-ink);border-radius:10px;transform:rotate(6deg);pointer-events:none}
+.ehon-empty-art{display:none}html[data-theme="ehon"] .ehon-empty-art{display:block;margin:0 auto 6px;width:68px;height:68px}
+.pretrip-checklist-card{margin:12px 0;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+html[data-theme="ehon"] .pretrip-checklist-card,html[data-theme="ehon"] .ledger-cat-card{border:3px solid var(--ehon-ink);border-radius:22px;box-shadow:none}
+.pretrip-checklist-head{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none}
+.pretrip-checklist-head h3{margin:0;font-size:14px;font-weight:900;color:var(--sea-deep)}
+.pretrip-checklist-pill{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--mint);color:var(--sea-deep)}
+.pretrip-checklist-track{height:7px;border-radius:999px;background:var(--line-soft);overflow:hidden;margin:10px 0}
+.pretrip-checklist-fill{height:100%;background:var(--sea);border-radius:999px;transition:width .2s ease}
+.pretrip-checklist-items{display:grid;gap:6px}
+.pretrip-checklist-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;background:var(--line-soft);font-size:13px}
+.pretrip-checklist-row.is-done span{opacity:.6;text-decoration:line-through}
+.pretrip-checklist-row input{width:18px;height:18px;flex:0 0 auto;accent-color:var(--sea)}
+.pretrip-checklist-row span{flex:1;min-width:0;overflow-wrap:anywhere}
+.pretrip-checklist-del{border:0;background:transparent;color:var(--ink-faint);font-size:14px;min-width:28px;min-height:28px;cursor:pointer}
+.pretrip-checklist-add{display:flex;gap:8px;margin-top:9px}
+.pretrip-checklist-add input{flex:1;min-width:0;padding:7px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:12.5px;background:#fff}
+.ledger-cat-card{margin:10px 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.ledger-cat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:13px;font-weight:900;color:var(--sea-deep)}
+.ledger-cat-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;border:1px solid var(--line);margin-bottom:10px}
+html[data-theme="ehon"] .ledger-cat-bar{border:2px solid var(--ehon-ink);height:14px}
+.ledger-cat-seg{height:100%}.ledger-cat-rows{display:grid;gap:5px}
+.ledger-cat-row{display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.ledger-cat-name{display:flex;align-items:center;gap:7px;font-weight:700}
+.ledger-cat-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+html[data-theme="ehon"] .ledger-cat-dot{border:1.5px solid var(--ehon-ink)}
+.ledger-cat-amt{font-weight:800;font-variant-numeric:tabular-nums}.ledger-cat-pct{font-size:11px;color:var(--ink-faint);margin-left:4px;font-weight:600}
 html[data-theme="ehon"] .qa-btn{background:#fff}
 html[data-theme="ehon"] .qa-btn.drv{background:#fff}
 html[data-theme="ehon"] .item.now-item .qa-btn.drv,html[data-theme="ehon"] .nx-drive-btn{background:var(--ehon-yellow)}
@@ -336,12 +392,12 @@ input,select,textarea{font-size:16px}
 /* 今日首頁 hero */
 .today-hero{
   background:linear-gradient(140deg,var(--sea-deep),var(--sea));color:#fff;
-  border-radius:16px;padding:11px 14px 12px;margin-bottom:0;box-shadow:var(--shadow-lg);
+  border-radius:var(--card-radius,16px);padding:11px 14px 12px;margin-bottom:0;box-shadow:var(--shadow-lg);
   position:relative;overflow:hidden;
 }
 .today-hero::after{
   content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;
-  background:radial-gradient(circle,rgba(223,95,58,.35),transparent 70%);
+  background:radial-gradient(circle,var(--hero-glow,rgba(223,95,58,.35)),transparent 70%);
 }
 .today-hero .lbl{font-size:var(--font-caption);letter-spacing:.14em;opacity:.75;font-weight:600}
 /* v132(backlog #48):出發前預覽的日期標頭沿用 .lbl,但它比 TODAY 那行低,落在漸層較亮的
@@ -1146,7 +1202,7 @@ html[data-theme="ehon"] .trip-inactive-action.primary small{color:var(--ehon-ink
 .ledger-recent-list{display:grid;gap:12px;min-width:0}.ledger-date-group{display:grid;gap:7px;min-width:0}.ledger-recent-row,.ledger-batch-card{position:relative;width:100%;min-width:0;min-height:72px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0;display:grid;grid-template-columns:minmax(0,1fr) 44px;overflow:visible}.ledger-recent-row.ledger-selection-card,.ledger-batch-card.ledger-selection-card{grid-template-columns:44px minmax(0,1fr)}.ledger-recent-body,.ledger-batch-body{min-width:0;border:0;background:transparent;padding:10px;text-align:left;font:inherit;color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;align-items:center}.ledger-recent-main{min-width:0}.ledger-recent-body .ledger-recent-main,.ledger-batch-body .ledger-recent-main{min-width:0;display:grid;grid-template-rows:repeat(2,minmax(0,auto));gap:2px;overflow:hidden}.ledger-recent-line{display:flex;align-items:center;gap:3px 5px;min-width:0;white-space:nowrap;overflow:hidden}.ledger-recent-detail,.ledger-recent-location{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ledger-recent-detail strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ledger-recent-body .ledger-recent-context,.ledger-batch-body .ledger-recent-context{display:inline-flex;flex:0 1 auto;min-width:0;max-width:55%;align-items:center;flex-wrap:nowrap;gap:3px;overflow:hidden;white-space:nowrap}.ledger-recent-context .shopping-target-affix{font-size:8.5px;white-space:nowrap}.ledger-recent-context .shopping-target-badge{min-width:0;padding:1px 5px;font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ledger-recent-location{color:var(--sea-deep);font-size:10px}.ledger-recent-statuses{display:flex;flex:0 1 auto;min-width:0;align-items:center;gap:3px;overflow:hidden;white-space:nowrap}.ledger-recent-statuses:empty{display:none}.ledger-recent-statuses .ledger-recent-badge,.ledger-recent-context .ledger-recent-badge{flex:0 1 auto;min-width:0;padding:1px 6px;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ledger-recent-main strong{display:block;font-size:14px;overflow-wrap:anywhere}.ledger-dual-amounts{display:grid;justify-items:end;align-self:center;white-space:nowrap;font-variant-numeric:tabular-nums}.ledger-dual-amounts strong{font-size:14px;color:var(--sea-deep)}.ledger-dual-amounts span{font-size:10px;color:var(--ink-soft);margin-top:2px}.ledger-recent-badge{display:inline-flex;border-radius:999px;background:var(--line-soft);color:var(--ink-soft);padding:2px 7px;font-size:11px;font-weight:800}.ledger-recent-badge.pending{background:var(--status-pending-bg);color:var(--status-pending-ink)}.ledger-recent-badge.refund-pending{background:var(--status-pending-bg);color:var(--status-pending-ink)}.ledger-recent-badge.refund-done{background:var(--mint);color:var(--sea-deep)}.ledger-record-menu-button{border:0;background:transparent;color:var(--ink-soft);font-size:22px;min-width:44px;min-height:44px;}.ledger-select-check{display:grid;place-items:center;width:44px;min-width:44px}.ledger-select-check input{width:19px;height:19px;margin:0}.ledger-batch-card.partial{border-color:var(--gold)}.ledger-batch-card.selected,.ledger-recent-row.selected{border-color:var(--sea);box-shadow:0 0 0 1px var(--sea)}.ledger-batch-children{grid-column:1/-1;display:grid;gap:7px;padding:0 8px 8px 24px}.ledger-batch-children[hidden]{display:none}.ledger-batch-child{box-shadow:none}.ledger-batch-chevron{display:inline-block;margin-left:5px;transition:transform .2s}.ledger-batch-card.expanded .ledger-batch-chevron{transform:rotate(180deg)}.ledger-action-popover{position:fixed;z-index:155;width:104px;box-sizing:border-box;padding:4px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:var(--shadow-lg);display:grid;gap:2px}.ledger-action-popover.readonly{width:min(260px,calc(100vw - 16px))}.ledger-action-message{margin:0;padding:8px;color:var(--ink-soft);font-size:12px;line-height:1.45;overflow-wrap:anywhere}.ledger-action-popover button{min-height:36px;border:0;border-radius:7px;background:transparent;color:var(--ink);font:inherit;font-size:12px;text-align:left;padding:6px 8px}.ledger-action-popover button,.shopping-action-popover button{display:flex;align-items:center;gap:8px}.ledger-action-popover button .app-icon,.shopping-action-popover button .app-icon{width:16px;height:16px;flex:0 0 16px;stroke:currentColor;fill:none;stroke-width:2}.ledger-action-popover button:active{background:var(--line-soft)}.ledger-action-popover .danger{color:var(--action-destructive-ink-on-surface)}.ledger-selection-toolbar{position:fixed;z-index:120;left:12px;right:12px;bottom:calc(var(--tabbar-height) + env(safe-area-inset-bottom) + 10px);max-width:596px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;background:var(--sea-deep);color:#fff;box-shadow:var(--shadow-lg)}.ledger-selection-toolbar span{flex:1;min-width:0;font-size:13px;font-weight:900}.ledger-selection-toolbar button{min-height:40px;border:0;border-radius:999px;padding:7px 12px;background:#fff;color:var(--sea-deep);font:inherit;font-size:12px;font-weight:900}.ledger-selection-toolbar button.danger{background:var(--action-destructive-bg);color:var(--action-destructive-ink)}.ledger-selection-toolbar button:disabled{opacity:.45}.ledger-selection-mode .ledger-fab{display:none}.ledger-selection-mode .ledger-dashboard{padding-bottom:88px}.ledger-fab{position:fixed;right:16px;bottom:calc(var(--tabbar-height) + env(safe-area-inset-bottom) + 22px);z-index:90;width:52px;height:52px;border-radius:50%;border:0;color:#fff;font:inherit;font-size:28px;line-height:1;box-shadow:var(--shadow-lg)}
 .ledger-history-controls{display:grid;gap:10px;margin:10px 0 14px}.ledger-history-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.ledger-history-filter-btn{position:relative;min-height:46px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--sea-deep);padding:8px 14px;font:inherit;font-weight:900}.ledger-history-filter-btn.on{background:var(--mint)}.ledger-filter-badge{position:absolute;right:-5px;top:-7px;min-width:20px;height:20px;border-radius:999px;background:var(--coral-ink);color:#fff;display:grid;place-items:center;font-size:11px}.ledger-history-filter-panel{display:grid;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}.ledger-history-filter-panel[hidden],.ledger-filter-badge[hidden]{display:none!important}.ledger-history-filter-group{display:grid;gap:6px}.ledger-history-summary{color:var(--ink-soft);}
 .ledger-spend-hero{text-align:center;padding:2px 0 10px}.ledger-spend-hero strong{display:block;font-size:26px;font-weight:900;color:var(--ink)}.ledger-spend-hero span{font-size:13px;color:var(--ink-soft)}.ledger-spend-hero p{margin-top:6px;font-size:13px;color:var(--ink)}.ledger-spend-heading{font-size:13px;color:var(--sea-deep);margin:10px 0 4px}.ledger-spend-list{display:grid}.ledger-spend-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.ledger-spend-row>span{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;line-height:1.35}.ledger-spend-row>span b{font-size:13px;color:var(--ink);overflow-wrap:anywhere}.ledger-spend-row>span small{font-size:12px;color:var(--ink-soft)}.ledger-spend-row>b{flex:0 0 auto;font-size:14px;color:var(--ink);white-space:nowrap}.ledger-spend-notes{margin:10px 0 0;padding-left:18px;line-height:1.6}
-.ledger-compact-action{width:100%;appearance:none;-webkit-appearance:none;text-align:left;font:inherit;color:inherit}.ledger-compact-action:active{transform:translateY(1px)}.ledger-history{display:grid;gap:12px}.ledger-history-head{display:flex;align-items:center;gap:8px}.ledger-history-head h2{font-size:19px;color:var(--sea-deep)}.ledger-history-back{width:44px;height:44px;border:0;background:transparent;color:var(--sea-deep);font-size:22px}.ledger-history-filter{display:grid;grid-template-columns:1fr 1fr;gap:7px}.ledger-history-filter button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink-soft);font:inherit;font-weight:900}.ledger-history-filter button.on{background:var(--sea);border-color:var(--sea);color:#fff}.ledger-detail-sheet{max-height:85dvh}.ledger-detail-rows{display:grid;gap:0}.ledger-detail-row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.ledger-detail-row dt{color:var(--ink-faint);font-weight:800}.ledger-detail-row dd{margin:0;color:var(--ink);overflow-wrap:anywhere}.ledger-detail-actions{margin-top:14px}.ledger-detail-lock-note{margin-top:12px}.ledger-detail-actions .btn{width:100%;min-height:44px}.ledger-settlement-status{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.ledger-settlement-status strong{font-size:16px;color:var(--sea-deep)}.ledger-settlement-section{margin-top:14px}.ledger-settlement-section h3{font-size:13px;color:var(--ink-soft);margin-bottom:7px}.ledger-settlement-list{display:grid;gap:6px}.ledger-settlement-line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:12px}.ledger-settlement-line>span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ledger-settle-actions{display:inline-flex;gap:6px;flex:0 0 auto}.ledger-settle-row{flex-direction:column;align-items:stretch;gap:6px}.ledger-settle-main,.ledger-settle-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}.ledger-settle-who{min-width:0;overflow-wrap:anywhere}.ledger-settle-state{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}.ledger-settle-pending{opacity:.92}.ledger-settle-rejected{opacity:.75}.ledger-settle-reject-quick{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px}.ledger-settle-reject-quick .btn.is-selected{background:var(--sea);border-color:var(--sea);color:#fff}.ledger-settle-reject-hint{margin:8px 0 0;font-size:10px;color:var(--ink-faint)}.ledger-receiver-settle-options{display:grid;gap:8px;margin:12px 0}.ledger-receiver-settle-option{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:52px;text-align:left;padding:8px 12px;white-space:normal}.ledger-receiver-settle-option b{font-size:15px}.ledger-receiver-settle-option small{font-size:12px;font-weight:400;opacity:.85}.ledger-settlement-line span:last-child{text-align:right;font-weight:900}.ledger-settlement-warning{margin-top:12px;color:var(--coral-ink);font-size:12px;font-weight:800}.ledger-settle-chip{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:#eef4f5;color:var(--ink-soft);font-size:11px;font-weight:900;white-space:nowrap}.ledger-settle-awaiting-you .ledger-settle-chip{background:#fdf0e6;color:#b45309}.ledger-settle-rejected .ledger-settle-chip{background:#fdeaea;color:var(--coral-ink)}.ledger-settle-sync-error .ledger-settle-chip{background:#fdeaea;color:var(--coral-ink)}.ledger-settle-sync{font-size:11px;font-weight:800;color:var(--ink-faint);white-space:nowrap}.ledger-settle-reason{min-width:0;flex:1;font-size:11px;font-weight:700;color:var(--ink-faint);overflow-wrap:anywhere}.ledger-settle-note{font-size:11px;font-weight:700;color:var(--ink-faint)}.ledger-settlement-amount{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right;font-size:13.5px}.ledger-settlement-hint{font-style:normal}.ledger-settlement-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.ledger-settlement-links .btn{flex:1 1 auto}.tabbar-badge{position:absolute;top:-2px;right:-6px;width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 2px #fff}.tabbar-btn .ic{position:relative}
+.ledger-compact-action{width:100%;appearance:none;-webkit-appearance:none;text-align:left;font:inherit;color:inherit}.ledger-compact-action:active{transform:translateY(1px)}.ledger-history{display:grid;gap:12px}.ledger-history-head{display:flex;align-items:center;gap:8px}.ledger-history-head h2{font-size:19px;color:var(--sea-deep)}.ledger-history-back{width:44px;height:44px;border:0;background:transparent;color:var(--sea-deep);font-size:22px}.ledger-history-filter{display:grid;grid-template-columns:1fr 1fr;gap:7px}.ledger-history-filter button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink-soft);font:inherit;font-weight:900}.ledger-history-filter button.on{background:var(--sea);border-color:var(--sea);color:#fff}.ledger-detail-sheet{max-height:85dvh}.ledger-detail-rows{display:grid;gap:0}.ledger-detail-row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.ledger-detail-row dt{color:var(--ink-faint);font-weight:800}.ledger-detail-row dd{margin:0;color:var(--ink);overflow-wrap:anywhere}.ledger-detail-actions{margin-top:14px}.ledger-detail-lock-note{margin-top:12px}.ledger-detail-actions .btn{width:100%;min-height:44px}.ledger-settlement-status{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.ledger-settlement-status strong{font-size:16px;color:var(--sea-deep)}.ledger-settlement-section{margin-top:14px}.ledger-settlement-section h3{font-size:13px;color:var(--ink-soft);margin-bottom:7px}.ledger-settlement-list{display:grid;gap:6px}.ledger-settlement-line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:12px}.ledger-settlement-line>span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ledger-settle-actions{display:inline-flex;gap:6px;flex:0 0 auto}.ledger-settle-row{flex-direction:column;align-items:stretch;gap:6px}.ledger-settle-main,.ledger-settle-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}.ledger-settle-who{min-width:0;overflow-wrap:anywhere}.ledger-settle-state{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}.ledger-settle-pending{opacity:.92}.ledger-settle-rejected{opacity:.75}.ledger-settle-reject-quick{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px}.ledger-settle-reject-quick .btn.is-selected{background:var(--sea);border-color:var(--sea);color:#fff}.ledger-settle-reject-hint{margin:8px 0 0;font-size:10px;color:var(--ink-faint)}.ledger-receiver-settle-options{display:grid;gap:8px;margin:12px 0}.ledger-receiver-settle-option{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:52px;text-align:left;padding:8px 12px;white-space:normal}.ledger-receiver-settle-option b{font-size:15px}.ledger-receiver-settle-option small{font-size:12px;font-weight:400;opacity:.85}.ledger-settlement-line span:last-child{text-align:right;font-weight:900}.ledger-settlement-warning{margin-top:12px;color:var(--coral-ink);font-size:12px;font-weight:800}.ledger-settle-chip{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:var(--mint);color:var(--sea-deep);font-size:11px;font-weight:900;white-space:nowrap}.ledger-settle-awaiting-you .ledger-settle-chip{background:#fdf0e6;color:#b45309}.ledger-settle-rejected .ledger-settle-chip{background:#fdeaea;color:var(--coral-ink)}.ledger-settle-sync-error .ledger-settle-chip{background:#fdeaea;color:var(--coral-ink)}.ledger-settle-sync{font-size:11px;font-weight:800;color:var(--ink-faint);white-space:nowrap}.ledger-settle-reason{min-width:0;flex:1;font-size:11px;font-weight:700;color:var(--ink-faint);overflow-wrap:anywhere}.ledger-settle-note{font-size:11px;font-weight:700;color:var(--ink-faint)}.ledger-settlement-amount{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right;font-size:13.5px}.ledger-settlement-hint{font-style:normal}.ledger-settlement-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.ledger-settlement-links .btn{flex:1 1 auto}.tabbar-badge{position:absolute;top:-2px;right:-6px;width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 2px #fff}.tabbar-btn .ic{position:relative}
 body.ledger-sheet-open{overflow:hidden}.ledger-sheet-overlay{position:fixed;inset:0;z-index:135;background:rgba(10,45,50,.38);display:flex;align-items:flex-end}.ledger-sheet{width:100%;max-width:620px;max-height:calc(100dvh - env(safe-area-inset-top) - 56px);margin:0 auto;background:var(--paper);border-radius:8px 8px 0 0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:14px 12px calc(16px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg)}.ledger-sheet>*{min-width:0;max-width:100%}.ledger-sheet button,.ledger-sheet input,.ledger-sheet select,.ledger-sheet textarea{touch-action:manipulation;box-sizing:border-box;max-width:100%}.ledger-sheet input,.ledger-sheet textarea{font-size:16px}.ledger-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.ledger-sheet-head h2{font-size:19px;min-width:0;flex:1}.ledger-sheet-back{min-height:44px;padding:6px 12px;border:0;border-radius:var(--radius-pill);background:var(--action-quiet-bg);color:var(--action-quiet-ink);font:inherit;font-size:var(--font-body);font-weight:900;flex:0 0 auto}.ledger-entry-divider{border-bottom:1px solid var(--line);padding-bottom:8px}.ledger-entry-heading-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding-top:4px}.ledger-entry-heading-row .ledger-sheet-member{min-width:0;padding:5px 0}.ledger-entry-heading-row .ledger-sheet-toggle{flex:0 0 auto;border:0;padding:0;gap:6px;min-height:36px}.ledger-sheet-field{margin-top:13px;min-width:0}.ledger-sheet-field>label,.ledger-sheet-label{display:block;font-size:12px;font-weight:900;color:var(--ink-soft);margin-bottom:6px}.ledger-sheet-input{width:100%;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px 11px;font:inherit}.ledger-sheet textarea.ledger-sheet-input{min-height:76px;resize:vertical}.ledger-sheet-choice-grid{display:flex;flex-wrap:wrap;gap:7px;min-width:0}.ledger-sheet-choice{min-height:44px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink-soft);padding:7px 13px;font:inherit;font-size:13px;font-weight:800}.ledger-sheet-choice.on{background:var(--sea);border-color:var(--sea);color:#fff}.ledger-sheet-member{font-size:13px;color:var(--ink-soft);padding:9px 0}.ledger-sheet-member b{color:var(--ink)}.ledger-payer-note{display:block;margin-top:2px}.ledger-payer-line label{color:var(--ink-soft)}.ledger-payer-select{font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:36px;padding:2px 6px;max-width:150px}.ledger-sheet-retained{font-size:11px;color:var(--gold);font-weight:800;margin-top:6px}.ledger-sheet-actions{position:sticky;z-index:2;bottom:calc(-16px - env(safe-area-inset-bottom));background:var(--paper);padding:12px 0 calc(12px + env(safe-area-inset-bottom));display:grid;gap:8px}.ledger-sheet-actions .btn{min-height:44px}.ledger-sheet-actions .btn:disabled{opacity:.5}.ledger-sheet-toggle{min-height:44px;border-bottom:1px solid var(--line);padding:6px 0}
 .ledger-amount-field-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}.ledger-amount-field-head>label{min-width:0;margin:0;color:var(--ink-soft);font-size:12px;font-weight:900}.ledger-calculator-trigger{display:grid;place-items:center;flex:0 0 auto;width:44px;height:44px;border:0;border-radius:9px;background:transparent;color:var(--sea-deep);padding:0}.ledger-calculator-trigger svg{width:22px;height:22px}.ledger-calculator-trigger:focus-visible{outline:2px solid var(--sea);outline-offset:2px}.ledger-item-amount-field{position:relative}.ledger-item-amount-field .ledger-sheet-input{padding-right:46px}.ledger-item-amount-field .ledger-calculator-trigger{position:absolute;z-index:1;top:1px;right:1px}.ledger-calculator-overlay{position:fixed;inset:0;z-index:180;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,45,50,.48)}.ledger-calculator-sheet{width:min(100%,480px);max-height:calc(100dvh - env(safe-area-inset-top) - 12px);overflow-y:auto;border-radius:20px 20px 0 0;background:var(--paper);padding:14px 14px calc(16px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg)}.ledger-calculator-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.ledger-calculator-head h2{font-size:20px;color:var(--ink)}.ledger-calculator-close{display:grid;place-items:center;flex:0 0 auto;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--ink);padding:0}.ledger-calculator-close svg{width:24px;height:24px}.ledger-calculator-display{min-height:108px;margin-top:8px;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--line-soft);display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch}.ledger-calculator-expression{min-height:24px;color:var(--ink-soft);font-size:14px;font-weight:800;line-height:1.35;text-align:right;white-space:nowrap;overflow-x:auto;overflow-y:hidden;font-variant-numeric:tabular-nums}.ledger-calculator-result{display:flex;align-items:flex-end;justify-content:flex-end;margin-top:4px;color:var(--ink);font-variant-numeric:tabular-nums}.ledger-calculator-result strong{max-width:100%;color:var(--ink);font-size:38px;line-height:1.1;overflow-x:auto;white-space:nowrap}.ledger-calculator-apply-hint{min-height:17px;margin-top:5px;color:var(--ink-soft);font-size:11px;font-weight:900;text-align:right}.ledger-calculator-error{min-height:18px;margin-top:4px;color:var(--coral-ink);font-size:12px;font-weight:900}.ledger-calculator-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}.ledger-calculator-key{min-width:44px;min-height:48px;border:0;border-radius:13px;background:#fff;color:var(--ink);font:inherit;font-size:19px;font-weight:900}.ledger-calculator-key.utility{background:var(--line-soft);color:var(--ink-soft)}.ledger-calculator-key.operator,.ledger-calculator-key.equal{background:var(--coral-ink);color:#fff}.ledger-calculator-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;margin-top:12px}.ledger-calculator-actions .btn{min-height:48px}.ledger-calculator-sheet button:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
 .ledger-multi-bill-info,.ledger-single-basic-info{min-width:0;margin-top:13px;padding:11px;border:1px solid var(--line);border-radius:8px;background:#fff}.ledger-multi-bill-info h3{font-size:14px;margin:0 0 2px}.ledger-multi-bill-info .ledger-sheet-field,.ledger-single-basic-info .ledger-sheet-field{margin-top:10px}.ledger-multi-bill-info .ledger-datetime-grid,.ledger-single-basic-info .ledger-datetime-grid{border-bottom:0;padding-bottom:0}.ledger-multi-bill-info .ledger-sheet-choice-grid{gap:6px}.ledger-multi-bill-secondary{display:flow-root;min-width:0;margin-top:0;padding:0 11px 11px;border:1px solid var(--entry-secondary-border);border-top:0;border-radius:0 0 10px 10px;background:var(--entry-secondary-bg)}.ledger-multi-bill-secondary .ledger-datetime-grid{margin-top:10px}.ledger-form-open-choice{min-height:36px;border-radius:8px;padding:6px 10px}.ledger-field-invalid{border-color:var(--coral)!important;box-shadow:0 0 0 1px rgba(209,91,74,.12)}.ledger-inline-error{margin-top:4px;color:var(--coral-ink);font-size:11px;font-weight:900}.ledger-category-apply{padding-top:10px;border-top:1px solid var(--line-soft)}.ledger-item-editor{min-width:0;border:1px solid var(--line);border-radius:8px;background:#fff;padding:10px;margin-top:10px}.ledger-item-primary-row{display:grid;grid-template-columns:32px minmax(0,1fr) minmax(112px,120px) 36px;gap:6px;align-items:start}.ledger-item-primary-row.no-remove{grid-template-columns:32px minmax(0,1fr) minmax(112px,120px)}.ledger-item-primary-row>*{min-width:0}.ledger-item-sequence{align-self:center;text-align:center;color:var(--ink-soft);font-size:13px;font-weight:900}.ledger-item-primary-row .ledger-sheet-field{margin-top:0}.ledger-item-primary-row .ledger-sheet-input{padding-left:8px;padding-right:8px}.ledger-item-remove{width:36px;height:46px;border:0;background:transparent;color:var(--action-destructive-ink-on-surface);font-size:22px}.ledger-item-control-row{display:grid;grid-template-columns:minmax(0,120px) auto auto;gap:6px;align-items:center;margin-top:8px}.ledger-item-category-toggle{width:100%;min-width:0;max-width:120px;min-height:44px;border:0;border-radius:8px;background:transparent;color:var(--ink);padding:6px 0;text-align:left;font:inherit;font-size:11px;font-weight:900}.ledger-item-category-face{width:100%;max-width:120px;height:32px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:4px 8px;display:flex;align-items:center;justify-content:space-between;gap:5px}.ledger-item-category-face span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ledger-item-categories{margin-top:7px}.ledger-item-categories[hidden]{display:none}.ledger-item-categories .ledger-sheet-choice{min-height:38px;padding:5px 9px;font-size:12px}.ledger-compact-check{display:inline-flex;align-items:center;gap:4px;min-height:44px;white-space:nowrap;font-size:12px;font-weight:800;color:var(--ink-soft)}.ledger-compact-check input{margin:0;width:18px;height:18px}.ledger-item-flag{position:relative;justify-content:center;height:32px;min-height:32px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:4px 8px}.ledger-item-flag.on{border-color:var(--sea-deep);background:var(--mint);color:var(--sea-deep)}.ledger-item-flag input{position:absolute;width:1px;height:1px;opacity:0}.ledger-item-flag-check{width:15px;height:15px;border:1px solid var(--line);border-radius:4px;display:grid;place-items:center;color:transparent;font-size:10px}.ledger-item-flag.on .ledger-item-flag-check{border-color:var(--sea);background:var(--sea);color:#fff}.ledger-item-proxy{margin-top:8px;padding:7px;border:1px solid var(--entry-secondary-border);border-radius:9px;background:var(--entry-secondary-bg)}.ledger-proxy-heading{display:flex;align-items:baseline;gap:5px;min-width:0;margin-bottom:6px}.ledger-proxy-heading .ledger-sheet-label{flex:0 0 auto;margin-bottom:0}.ledger-proxy-help{min-width:0;margin:0}.ledger-item-proxy .ledger-sheet-choice{min-height:28px;border-radius:7px;padding:4px 7px;font-size:10px}.ledger-proxy-add-row{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:5px;margin-top:6px}.ledger-proxy-add-row>*{min-width:0}.ledger-proxy-add-row .ledger-sheet-input{min-height:30px;padding:4px 8px;font-size:10px}.ledger-proxy-add-row button{min-height:30px;border:1px dashed var(--sea);border-radius:7px;background:#fff;color:var(--sea);font-size:14px}.ledger-multi-entry .ledger-multi-open-choice{min-height:36px;border-radius:8px;padding:6px 10px}.ledger-multi-entry .ledger-item-proxy .ledger-sheet-choice{min-height:28px;border-radius:7px;padding:4px 7px;font-size:10px}.ledger-disclosure{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.ledger-disclosure-toggle{width:100%;min-height:44px;border:1px solid var(--entry-secondary-border);background:var(--entry-secondary-bg);color:var(--ink);border-radius:8px;padding:9px 11px;text-align:left;font:inherit;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:space-between;gap:8px}.ledger-disclosure-toggle .chevron,.ledger-entry-summary .chevron{transition:transform .2s}.ledger-disclosure-toggle[aria-expanded="true"] .chevron,.ledger-entry-summary[aria-expanded="true"] .chevron{transform:rotate(180deg)}.ledger-disclosure-toggle[aria-expanded="true"]{border-radius:8px 8px 0 0}
@@ -1418,9 +1474,9 @@ html[data-theme="ehon"] .ledger-store-chip.on,html[data-theme="ehon"] .ledger-hi
 html[data-theme="ehon"] .shopping-choice-panel,html[data-theme="ehon"] .ledger-refund-edit,html[data-theme="ehon"] .state-dialog-overlay>.settings-panel{border:3px solid var(--ehon-ink);border-radius:22px;background:var(--card);box-shadow:none}
 html[data-theme="ehon"] textarea#personalStateBox{border:2px solid var(--ehon-ink);border-radius:14px}
 </style>
-<script src="shell/v225/app-version.js"></script>
-<script id="builtinSnapshotMarker">var BUILTIN_HTML_VERSION='v225';var BUILTIN_HTML_TS=1790861998387;</script>
-<script src="shell/v225/builtin-snapshot.js"></script>
+<script src="shell/v228/app-version.js"></script>
+<script id="builtinSnapshotMarker">var BUILTIN_HTML_VERSION='v228';var BUILTIN_HTML_TS=1790861998387;</script>
+<script src="shell/v228/builtin-snapshot.js"></script>
 <script src="navigation-intent.js"></script>
 <script src="diagnostic-impact.js"></script>
 <script src="today-view.js"></script>
@@ -1453,7 +1509,7 @@ function appVersionLabel(){
 }
 /* ---- /APP_VERSION SAFE ACCESS ---- */
 var THEME_STORAGE_KEY='trip_theme';
-var THEME_IDS=['ocean','ivory','wisteria','cedar','tea','ehon'];
+var THEME_IDS=['ocean','ivory','wisteria','cedar','tea','ehon','night'];
 /* v204(Bar 2026-11-19):霧藍和海洋太像,合併成海洋。舊手機存的 mist 直接換成 ocean,不算「未知主題」。 */
 var THEME_MERGED={mist:'ocean'};
 var THEME_REGISTRY={
@@ -1462,7 +1518,8 @@ var THEME_REGISTRY={
   wisteria:{id:'wisteria',name:'藤紫',chrome:'#3b2d4d'},
   cedar:{id:'cedar',name:'杉林綠',chrome:'#1f3b2a'},
   tea:{id:'tea',name:'焙茶暖',chrome:'#49362b'},
-  ehon:{id:'ehon',name:'繪本和紙',chrome:'#FFFCF6'}
+  ehon:{id:'ehon',name:'繪本和紙',chrome:'#FFFCF6'},
+  night:{id:'night',name:'夜航深色',chrome:'#132638'}
 };
 var themeDiagnosticQueue=[];
 var themeUnknownLogged={};
@@ -3450,6 +3507,29 @@ function selectCurrentTripItem(day,dayIndex,checks){
   var current=child&&child.item?child.item:parent;
   return current&&current.id?current.id:null;
 }
+var tripSearchQuery='';
+function setTripSearchQuery(val){
+  tripSearchQuery=String(val||'');
+  renderTrip();
+  var inp=document.getElementById('tripSearchInput');
+  if(inp){inp.focus();try{var len=inp.value.length;inp.setSelectionRange(len,len);}catch(ignore){}}
+}
+function renderTripCrossDaySearchResults(t,query){
+  var q=String(query||'').trim().toLowerCase();
+  if(!q||!t||!t.days)return '';
+  var hits=[];
+  t.days.forEach(function(d,di){
+    (d.items||[]).forEach(function(it){
+      var res=resolveRef(it),p=tripItemPresentation(it,res);
+      var hay=(String(p.title||'')+' '+String(it.note||'')+' '+String(it.time||'')).toLowerCase();
+      if(hay.indexOf(q)>=0)hits.push({dayIdx:di,date:d.date,time:it.time||'',title:p.title||'',note:it.note||''});
+    });
+  });
+  if(!hits.length)return '<div class="empty-state">找不到符合「'+escapeHtml(query)+'」的行程站點</div>';
+  return '<div class="trip-search-hits">'+hits.map(function(h){
+    return '<button type="button" class="trip-search-hit" onclick="tripSearchQuery=\'\';gotoDay('+h.dayIdx+')"><div><strong>'+escapeHtml(h.title)+'</strong><small>'+escapeHtml((h.time?h.time+' · ':'')+(h.note||''))+'</small></div><span class="trip-search-day">第 '+(h.dayIdx+1)+' 天 ('+escapeHtml(h.date)+')</span></button>';
+  }).join('')+'</div>';
+}
 function renderTrip(){
   var view=document.getElementById('view-trip');
   var t=DB.trip;
@@ -3484,6 +3564,8 @@ function renderTrip(){
     /* v186(Bar 2026-11-11 UI/UX 第 3 項):「顯示全部／隱藏已完成」原本是整列兩格大切換,比行程本身還醒目;
        改成右側一個小開關(仍是 aria-pressed 按鈕,class 保留 trip-filter-btn 供焦點還原退路)。 */
     /* v192:行程頁一律單純瀏覽,「隱藏已完成」不再出現;旅程中看別天時仍保留「回到現在」 */
+    '<div class="trip-search-wrap"><input id="tripSearchInput" class="trip-search-input" type="search" value="'+escapeHtmlAttr(tripSearchQuery)+'" placeholder="搜尋全部天數行程（站名、備註）…" oninput="setTripSearchQuery(this.value)"></div>'+
+    (tripSearchQuery.trim()?renderTripCrossDaySearchResults(t,tripSearchQuery):
     '<div class="trip-filter"'+(browse&&!(findToday()!==null&&findToday()!==curDay)?' style="display:none"':'')+'>'+
     (browse?'':'<button type="button" class="trip-filter-btn trip-hide-toggle'+(tripHideDone?' on':'')+'" aria-pressed="'+(tripHideDone?'true':'false')+'" onclick="setTripHideDone(!tripHideDone)"><span class="trip-hide-switch" aria-hidden="true"></span>隱藏已完成</button>')+
     /* 只在「它做得到別處做不到的事」時出現,兩個條件都必要:
@@ -3495,7 +3577,7 @@ function renderTrip(){
     (findToday()!==null&&findToday()!==curDay
       ?'<button type="button" class="trip-back-now" onclick="backToNow()">⏱ 回到現在</button>':'')+
     '</div>'+
-    (visibleActs.length?'<div class="tl">'+renderTripTimeline(visibleItems,checks,currentItemId,progress,clock)+'</div>':'<div class="empty-state">今天的行程都已完成 ✓</div>');
+    (visibleActs.length?'<div class="tl">'+renderTripTimeline(visibleItems,checks,currentItemId,progress,clock)+'</div>':'<div class="empty-state">今天的行程都已完成 ✓</div>'));
 }
 
 /* ================= 今天模式 ================= */
@@ -4528,6 +4610,63 @@ function daysUntilStart(){
   return Math.ceil((startStamp-todayStamp)/86400000);
 }
 /* v149(Bar 2026-10-11):出發前首頁不再寫「今天沒有排定行程」,改在標題下列出第一站的日期、時間與內容。 */
+var PRETRIP_CHECKLIST_KEY='trip_pretrip_checklist';
+var PRETRIP_CHECKLIST_OPEN_KEY='trip_pretrip_checklist_open';
+var PRETRIP_CHECKLIST_DEFAULTS=[
+  {id:'passport',label:'護照效期確認（6 個月以上）',done:false},
+  {id:'vjw',label:'Visit Japan Web 填寫並截圖 QR',done:false},
+  {id:'esim',label:'日本 eSIM / 漫遊開通',done:false},
+  {id:'cash',label:'日幣現金與海外回饋信用卡',done:false},
+  {id:'battery',label:'行動電源（隨身手提，勿託運）',done:false}
+];
+function loadPreTripChecklist(){
+  var saved=lsGet(PRETRIP_CHECKLIST_KEY,null);
+  if(Array.isArray(saved)&&saved.length)return saved;
+  return PRETRIP_CHECKLIST_DEFAULTS.map(function(it){return {id:it.id,label:it.label,done:false};});
+}
+function savePreTripChecklist(items){lsSet(PRETRIP_CHECKLIST_KEY,items);}
+function togglePreTripChecklistItem(idx){
+  var items=loadPreTripChecklist();
+  if(!items[idx])return;
+  items[idx].done=!items[idx].done;
+  savePreTripChecklist(items);
+  renderToday();
+}
+function addPreTripChecklistItem(){
+  var input=document.getElementById('pretripChecklistInput');
+  var val=String(input&&input.value||'').trim();
+  if(!val)return;
+  var items=loadPreTripChecklist();
+  items.push({id:'custom_'+Date.now(),label:val.slice(0,40),done:false,custom:true});
+  savePreTripChecklist(items);
+  renderToday();
+}
+function removePreTripChecklistItem(idx){
+  var items=loadPreTripChecklist();
+  items.splice(idx,1);
+  savePreTripChecklist(items);
+  renderToday();
+}
+function togglePreTripChecklistOpen(){
+  var open=lsGet(PRETRIP_CHECKLIST_OPEN_KEY,true)!==false;
+  lsSet(PRETRIP_CHECKLIST_OPEN_KEY,!open);
+  renderToday();
+}
+function renderPreTripChecklistCard(){
+  var items=loadPreTripChecklist(),done=items.filter(function(i){return i.done;}).length,total=items.length;
+  var pct=total?Math.round(done/total*100):0,open=lsGet(PRETRIP_CHECKLIST_OPEN_KEY,true)!==false;
+  var rows=items.map(function(it,idx){
+    return '<label class="pretrip-checklist-row'+(it.done?' is-done':'')+'"><input type="checkbox" '+(it.done?'checked':'')+' onchange="togglePreTripChecklistItem('+idx+')"><span>'+escapeHtml(it.label)+'</span>'+(it.custom?'<button type="button" class="pretrip-checklist-del" aria-label="刪除" onclick="event.preventDefault();removePreTripChecklistItem('+idx+')">×</button>':'')+'</label>';
+  }).join('');
+  return '<section class="pretrip-checklist-card" aria-label="行前準備檢查">'+
+    '<div class="pretrip-checklist-head" role="button" tabindex="0" aria-expanded="'+(open?'true':'false')+'" onclick="togglePreTripChecklistOpen()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();togglePreTripChecklistOpen();}">'+
+      '<h3>🧳 行前準備檢查</h3><span class="pretrip-checklist-pill">已完成 '+done+' / '+total+'</span>'+
+    '</div>'+
+    (open?'<div class="pretrip-checklist-track"><div class="pretrip-checklist-fill" style="width:'+pct+'%"></div></div>'+
+      '<div class="pretrip-checklist-items">'+rows+'</div>'+
+      '<div class="pretrip-checklist-add"><input id="pretripChecklistInput" type="text" maxlength="40" placeholder="新增行前待辦（例如：常備藥）" onkeydown="if(event.key===\'Enter\'){event.preventDefault();addPreTripChecklistItem();}"><button type="button" class="btn ghost" onclick="addPreTripChecklistItem()">新增</button></div>':'')+
+  '</section>';
+}
 function preTripDayHotelName(day,dayIndex,totalDays){
   if(!day||!Array.isArray(day.items))return '';
   for(var i=0;i<day.items.length;i++){
@@ -4793,7 +4932,7 @@ function renderTodayList(day,ti){
   var nextTitle=next?tripItemPresentation(next,resolveRef(next)).title:'';
   var nextLabel=next?'下一站 '+(next.time||'')+' '+nextTitle:'共 '+stops.length+' 站';
   /* Bar 2026-11-15「今天頁上方的資訊卡縮小一點」:清單模式用精簡版 —— 日期與完成數同一行,天氣／採買一行,繪本插圖不顯示 */
-  var h='<div class="today-hero today-hero-trip today-hero-compact'+(weather&&weather.status==='fresh'?' weather-on':'')+'">'+
+  var h='<div class="today-hero today-hero-trip today-hero-compact'+(weather&&weather.status==='fresh'?' weather-on':'')+(!ehonArtEnabled()?' ehon-art-off':'')+'">'+
     /* 繪本插圖:在頂端時完整顯示;往下捲看行程時,資訊卡凍結在上方、插圖收成細長版(只露出下半段的橋、海、船) */
     (ehonArtEnabled()?'<div class="today-hero-art">'+renderEhonArt(weather)+'</div>':'')+
     '<div class="today-hero-top"><div class="today-hero-compact-title"><span class="lbl">第 '+(ti+1)+' 天</span><span class="date">'+day.date+(day.dow?' ('+day.dow+')':'')+'</span></div>'+
@@ -4945,12 +5084,13 @@ function renderToday(){
   var checks=getChecks();
   if(ti===null){
     var days=DB.trip?DB.trip.days:[];
-    view.innerHTML='<div class="today-hero">'+renderEhonArt()+'<div class="lbl">今天 · '+todayMD()+'</div>'+
+    view.innerHTML='<div class="today-hero'+(!ehonArtEnabled()?' ehon-art-off':'')+'">'+renderEhonArt()+'<div class="lbl">今天 · '+todayMD()+'</div>'+
       '<div class="today-pretrip-title-row"><div class="date">還沒到出發日</div>'+renderPreTripCountdown()+'</div>'+
       renderPreTripFirstStop(days)+renderPrepTodayEntry()+
       '<div class="today-hero-actions">'+renderShoppingTodayEntry(null,'')+
       '<button class="today-jump today-hero-action" onclick="switchView(\'trip\')">查看完整行程 →</button></div></div>'+
       renderHomeFlights('pretrip')+
+      renderPreTripChecklistCard()+
       (days.length?'<div class="seg">行程重點</div>':'')+
       days.map(function(d,i){
         var hl=preTripDestinationHighlights(d,3).items.map(function(item){return item.title;}).join('、');
@@ -5695,7 +5835,7 @@ function openShoppingPhotoRepair(itemId,trigger){
   closeShoppingPhotoRepair(false);
   shoppingPhotoRepairState={itemId:item.id,trigger:trigger||document.activeElement,pending:false,error:''};
   var overlay=document.createElement('div');overlay.id='shoppingPhotoRepair';overlay.className='shopping-photo-repair-overlay';
-  overlay.innerHTML='<section class="shopping-photo-repair-sheet" role="dialog" aria-modal="true" aria-labelledby="shoppingPhotoRepairTitle"><div class="shopping-photo-repair-head"><h2 id="shoppingPhotoRepairTitle">修復照片附件</h2><button type="button" class="settings-close" aria-label="關閉" onclick="closeShoppingPhotoRepair()">×</button></div><p class="shopping-photo-repair-copy">照片可能已被瀏覽器清除，或 App 儲存空間不足。</p><p id="shoppingPhotoRepairStatus" class="shopping-photo-note shopping-photo-inline-error" role="status" aria-live="polite" hidden></p><input id="shoppingPhotoRepairInput" type="file" accept="image/*" hidden onchange="repairShoppingPhoto(this)"><div class="shopping-photo-repair-actions"><button type="button" class="btn" onclick="document.getElementById(\'shoppingPhotoRepairInput\').click()">重新選擇照片</button><button type="button" class="btn ghost" onclick="removeInvalidShoppingPhotoReference(\''+jsHtmlAttrString(item.id)+'\')">移除附件引用</button></div></section>';
+  overlay.innerHTML='<section class="shopping-photo-repair-sheet" role="dialog" aria-modal="true" aria-labelledby="shoppingPhotoRepairTitle"><div class="shopping-photo-repair-head"><h2 id="shoppingPhotoRepairTitle">修復照片附件</h2><button type="button" class="settings-close" aria-label="關閉" onclick="closeShoppingPhotoRepair()">×</button></div><p class="shopping-photo-repair-copy">照片可能已被瀏覽器清除，或 App 儲存空間不足。</p><p id="shoppingPhotoRepairStatus" class="shopping-photo-note shopping-photo-inline-error" role="status" aria-live="polite" hidden></p><input id="shoppingPhotoRepairInput" type="file" accept="image/*" hidden onchange="repairShoppingPhoto(this)"><div class="shopping-photo-repair-actions"><button type="button" class="btn danger-outline" onclick="removeInvalidShoppingPhotoReference(\''+jsHtmlAttrString(item.id)+'\')">移除附件引用</button><button type="button" class="btn cta" onclick="document.getElementById(\'shoppingPhotoRepairInput\').click()">重新選擇照片</button></div></section>';
   installOverlayDismiss(overlay,closeShoppingPhotoRepair);setShoppingPhotoRepairUnderlyingInert(true);document.body.appendChild(overlay);
   setTimeout(function(){var button=overlay.querySelector('.shopping-photo-repair-actions .btn');if(button)button.focus();},0);
   return true;
@@ -6145,7 +6285,7 @@ function renderShoppingDynamicBody(tabItems){
   var items=shoppingFilteredTabItems(tabItems);
   var filtering=!!(String(shoppingListFilterState.query||'').trim()||String(shoppingListFilterState.target||'').trim()||(shoppingUiState.tab==='done'&&shoppingListFilterState.doneView==='unlinked'));
   var countLabel=(shoppingUiState.tab==='pending'?'待買商品':'已買商品')+' · '+(filtering?items.length+' / '+tabItems.length:items.length)+' 項';
-  var groupsHtml=items.length?renderShoppingGroups(items):(filtering?'<div class="empty-state"><strong>找不到符合條件的採買項目</strong><div>試試其他關鍵字或切回「全部」。</div></div>':renderShoppingGroups(items));
+  var groupsHtml=items.length?renderShoppingGroups(items):(filtering?'<div class="empty-state">'+ehonEmptyArtSvg('shop')+'<strong>找不到符合條件的採買項目</strong><div>試試其他關鍵字或切回「全部」。</div></div>':renderShoppingGroups(items));
   return '<div class="shopping-list-tools"><strong>'+countLabel+'</strong>'+renderShoppingListSelectionControls(items)+'</div>'+groupsHtml+renderShoppingSelectionToolbar();
 }
 function setShoppingListSearch(value){
@@ -10498,7 +10638,7 @@ function renderLedgerCalculatorSheet(){
     {key:'.',label:'.',name:'小數點',kind:'utility'},{key:'0'},{key:'00',name:'雙零'},{key:'=',label:'=',name:'等於',kind:'equal',action:'evaluateLedgerCalculator()'}
   ];
   var buttons=keys.map(function(item){var action=item.action||"inputLedgerCalculatorKey('"+item.key+"')";return '<button type="button" class="ledger-calculator-key '+(item.kind||'')+'" data-calculator-key="'+item.key+'" aria-label="'+(item.name||item.key)+'" onclick="'+action+'">'+(item.label||item.key)+'</button>';}).join('');
-  overlay.innerHTML='<section class="ledger-calculator-sheet" role="dialog" aria-modal="true" aria-labelledby="ledgerCalculatorTitle"><div class="ledger-calculator-head"><h2 id="ledgerCalculatorTitle">計算金額</h2><button type="button" class="ledger-calculator-close" aria-label="關閉金額計算機" onclick="closeLedgerCalculator(true)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="ledger-calculator-display"><div class="ledger-calculator-expression" id="ledgerCalculatorExpression"></div><div class="ledger-calculator-result" aria-live="polite"><strong id="ledgerCalculatorResult">—</strong></div><div class="ledger-calculator-apply-hint" id="ledgerCalculatorApplyHint"></div></div><div class="ledger-calculator-error" id="ledgerCalculatorError" role="status" aria-live="polite"></div><div class="ledger-calculator-keys">'+buttons+'</div><div class="ledger-calculator-actions"><button type="button" class="btn ghost" onclick="closeLedgerCalculator(true)">取消</button><button type="button" class="btn" id="ledgerCalculatorApply" onclick="applyLedgerCalculator()">套用金額</button></div></section>';
+  overlay.innerHTML='<section class="ledger-calculator-sheet" role="dialog" aria-modal="true" aria-labelledby="ledgerCalculatorTitle"><div class="ledger-calculator-head"><h2 id="ledgerCalculatorTitle">計算金額</h2><button type="button" class="ledger-calculator-close" aria-label="關閉金額計算機" onclick="closeLedgerCalculator(true)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="ledger-calculator-display"><div class="ledger-calculator-expression" id="ledgerCalculatorExpression"></div><div class="ledger-calculator-result" aria-live="polite"><strong id="ledgerCalculatorResult">—</strong></div><div class="ledger-calculator-apply-hint" id="ledgerCalculatorApplyHint"></div></div><div class="ledger-calculator-error" id="ledgerCalculatorError" role="status" aria-live="polite"></div><div class="ledger-calculator-keys">'+buttons+'</div><div class="ledger-calculator-actions"><button type="button" class="btn ghost" onclick="closeLedgerCalculator(true)">取消</button><button type="button" class="btn cta" id="ledgerCalculatorApply" onclick="applyLedgerCalculator()">套用金額</button></div></section>';
   updateLedgerCalculatorDisplay();
 }
 function openLedgerCalculator(target){
@@ -11721,6 +11861,19 @@ function renderSettingsHealthPage(){
   return header+renderSettingsDataHealth()+'<h3 class="settings-subheading">照片附件</h3>'+renderSettingsStorageBody();
 }
 var APP_RELEASE_NOTES=[
+  {version:'v228',date:'2026-12-16',title:'夜航深色設定頁無邊界融合',items:[
+    '修正「夜航深色」主題開啟設定頁時四周出現較深邊界框線的問題，讓設定頁背景與四周完全融合。'
+  ]},
+  {version:'v227',date:'2026-12-16',title:'夜航深色主題、跨主題一致性與行程跨天搜尋',items:[
+    '新增第 7 組「夜航深色」主題，並讓五組標準主題的 Hero 光暈與圓角各具專屬氣氛；補齊行前檢查卡底色／陰影、柔和化分帳花費分布配色並讓結算膠囊隨主題連動。',
+    '統一計算金額「套用金額」為 .btn.cta、修復照片彈窗改為左警示／右主動作、修復繪本 .btn.danger-outline 撞色並統一 44px 關閉鈕。',
+    '行程頁新增跨天數快速搜尋框，輸入關鍵字即時列出命中站點與第 N 天，點一下直達該天。'
+  ]},
+  {version:'v226',date:'2026-12-16',title:'繪本和紙升級、行前檢查卡與分帳花費分布',items:[
+    '修復繪本主題下危險／退回按鈕變黃色的問題，統一選中膠囊與輸入框風格，並拉開可點按鈕與狀態標籤的線條層次；關閉插圖時改以小郵票維持識別，同步加入極淡和紙紋理與空狀態小插畫。',
+    '出發前首頁新增可折疊「行前準備檢查」卡（護照、VJW、eSIM、日幣、行動電源，支援勾選與自訂新增），出發後自動退場。',
+    '分帳頁新增「花費分布」占比卡，即時以堆疊長條顯示餐飲、購物、交通、住宿等分類金額與比例。'
+  ]},
   {version:'v225',date:'2026-12-16',title:'視窗按鈕階層與互動微調',items:[
     '統一全站彈窗主按鈕（cta）與退回／刪除（danger）視覺階層，窄螢幕雙按鈕改為等寬好點擊。',
     '「退回結清」常用原因膠囊改為先帶入輸入框並高亮，避免單手誤觸直接送出。',
@@ -11729,19 +11882,6 @@ var APP_RELEASE_NOTES=[
   {version:'v224',date:'2026-12-14',title:'分帳每人試算與退稅狀態標記',items:[
     '團體記帳輸入金額或增減分攤旅伴時，分攤成員列即時顯示「每人約 ¥XXX」均分試算。',
     '個人帳最近消費列表的可退稅紀錄直接區分顯示「待退」、「已退」或「不退」狀態膠囊。'
-  ]},
-  {version:'v223',date:'2026-12-13',title:'出發前住宿標示與行程待買提示',items:[
-    '出發前「今天」頁提高第一站預覽文字對比度，並在下方「行程重點」卡片補上當晚住宿標籤（🏨）。',
-    '行程頁站點若綁定採買清單且仍有未買項目，卡片直接顯示「🛍 待買 N」膠囊，點一下直達該站採買清單。'
-  ]},
-  {version:'v222',date:'2026-12-13',title:'設定頁備份檔案化與輔助說明瘦身',items:[
-    '資料與版本頁新增「下載備份 (.json)」與「從檔案匯入」，保留既有複製／貼上 JSON 作為備援；打包清除旅程前預先顯示未結清或待同步提醒。',
-    '開啟設定頁鎖定底層畫面捲動，疑難排解異常改以醒目提醒膠囊標示；切換繪本主題時可直接於主題頁切換「繪本插圖」。',
-    '全站輔助說明字級統一為 10px，並將重複長說明收斂進 ⓘ 彈窗提示。'
-  ]},
-  {version:'v221',date:'2026-12-13',title:'購物清單局部重繪與測試／文件瘦身',items:[
-    '購物頁篩選與搜尋改為只局部重繪下方店家卡片區（#shopCardsHost），上方地點列原地更新高亮與數量、徹底不重建 DOM。',
-    '整理並合併過往旅程與介面拋光瀏覽器測試套件，並將較早的版本紀錄與階段性稽核文件封存歸檔。'
   ]}
 ];
 function renderAppReleaseNote(note){
@@ -16203,6 +16343,33 @@ function renderLedgerSelectionToolbar(){
   var visible=ledgerSelectionVisibleRecords(),selected=ledgerSelectedRecords(),all=visible.length&&selected.length===visible.length;
   return '<div class="ledger-selection-toolbar" role="toolbar" aria-label="批次選取"><span>已選 '+selected.length+' / '+visible.length+' 筆</span><button onclick="toggleLedgerSelectAll()">'+(all?'取消全選':'全選')+'</button><button class="danger" '+(selected.length?'':'disabled')+' onclick="deleteSelectedLedgerRecords()">刪除 '+selected.length+' 筆</button></div>';
 }
+function ehonEmptyArtSvg(kind){
+  if(kind==='shop'){
+    return '<svg class="ehon-empty-art" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 28H60L56 64H24L20 28Z" fill="#9AD0EC" stroke="#2B211A" stroke-width="2.5" stroke-linejoin="round"/><path d="M31 28V22C31 17.5 35 14 40 14C45 14 49 17.5 49 22V28" stroke="#2B211A" stroke-width="2.5" stroke-linecap="round"/><circle cx="40" cy="46" r="6" fill="#F28B6B" stroke="#2B211A" stroke-width="2"/></svg>';
+  }
+  return '<svg class="ehon-empty-art" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="14" width="48" height="54" rx="8" fill="#FFFDF8" stroke="#2B211A" stroke-width="2.5"/><path d="M26 28H54M26 39H50M26 50H42" stroke="#2B211A" stroke-width="2.5" stroke-linecap="round"/><circle cx="56" cy="54" r="11" fill="#F7D36A" stroke="#2B211A" stroke-width="2.5"/><path d="M56 48V60M52 52H60M52 56H60" stroke="#2B211A" stroke-width="2" stroke-linecap="round"/></svg>';
+}
+var LEDGER_CAT_COLORS={'餐飲':'#d89b3c','購物':'#4b83a6','交通':'#4a9470','住宿':'#8668a6','門票':'#c97b4b','其他':'#8a969e'};
+function renderLedgerCategoryBreakdown(records,currency){
+  var spends=spendLedgerRecords(records||[]);
+  if(!spends.length)return '';
+  var buckets={},total=0;
+  spends.forEach(function(r){
+    var amt=currency==='TWD'?Number(r.amountTwd||0):Number(r.amountJpy||0);
+    if(!(amt>0))return;
+    var cat=String(r.category||'其他').trim()||'其他';
+    buckets[cat]=(buckets[cat]||0)+amt;
+    total+=amt;
+  });
+  if(!(total>0))return '';
+  var rows=Object.keys(buckets).map(function(cat){return {name:cat,amount:buckets[cat],color:LEDGER_CAT_COLORS[cat]||'#95a5a6'};}).sort(function(a,b){return b.amount-a.amount;});
+  var bar=rows.map(function(it){return '<div class="ledger-cat-seg" style="width:'+(it.amount/total*100).toFixed(1)+'%;background:'+it.color+'"></div>';}).join('');
+  var list=rows.map(function(it){
+    var pct=Math.round(it.amount/total*100);
+    return '<div class="ledger-cat-row"><span class="ledger-cat-name"><span class="ledger-cat-dot" style="background:'+it.color+'"></span>'+escapeHtml(it.name)+'</span><span class="ledger-cat-amt">'+escapeHtml(formatLedgerCurrencyAmount(currency,it.amount))+'<span class="ledger-cat-pct">('+pct+'%)</span></span></div>';
+  }).join('');
+  return '<section class="ledger-cat-card" aria-label="花費分布"><div class="ledger-cat-head"><span>📊 花費分布</span><span>'+escapeHtml(formatLedgerCurrencyAmount(currency,total))+'</span></div><div class="ledger-cat-bar">'+bar+'</div><div class="ledger-cat-rows">'+list+'</div></section>';
+}
 function renderSplit(){
   // 徽章不需先開啟結算面板即可看到,因此每次分帳畫面重繪都重新計算。
   if(typeof updateSettlementBadge==='function')updateSettlementBadge();
@@ -16219,10 +16386,11 @@ function renderSplit(){
   var win=(typeof ledgerRecentWindow!=='undefined'&&ledgerRecentWindow==='3d')?'3d':'latest';
   var recent=win==='3d'?selectRecentLedgerDateExpenses(records,'3d'):selectLatestLedgerDateExpenses(records);
   var multiDayRecent=typeof ledgerDistinctDateKeys==='function'&&ledgerDistinctDateKeys(records).length>1;
-  var recentMarkup=recent.length?(shared?'':ledgerOtherIdentityNote(records))+renderLedgerRecentGroups(recent,shared,currency,win!=='3d'):'<div class="empty-state"><strong>尚無消費紀錄</strong><div>旅途中第一筆支出可以從這裡開始。</div><div class="empty-actions"><button class="btn cta" onclick="openLedgerQuickEntryFromFab()">記一筆消費</button></div></div>';
+  var recentMarkup=recent.length?(shared?'':ledgerOtherIdentityNote(records))+renderLedgerRecentGroups(recent,shared,currency,win!=='3d'):'<div class="empty-state">'+ehonEmptyArtSvg('ledger')+'<strong>尚無消費紀錄</strong><div>旅途中第一筆支出可以從這裡開始。</div><div class="empty-actions"><button class="btn cta" onclick="openLedgerQuickEntryFromFab()">記一筆消費</button></div></div>';
   var recentDate=ledgerRecentDateLabel(recent,Date.now()),recentSummary=(recent.length&&win!=='3d')?renderLedgerDateSummary(recentDate,recent,true):'';
   var windowToggle=multiDayRecent?'<div class="ledger-recent-window" role="group" aria-label="最近消費範圍"><button type="button" aria-pressed="'+(win==='latest'?'true':'false')+'" onclick="setLedgerRecentWindow(\'latest\')">最新一天</button><button type="button" aria-pressed="'+(win==='3d'?'true':'false')+'" onclick="setLedgerRecentWindow(\'3d\')">近 3 天</button></div>':'';
   var testWarning=shared&&lsGet('trip_ledger_test_mode',false)?'<div class="ledger-test-warning"><strong>⚠ 目前顯示測試帳本</strong><div>不影響正式分帳</div><button class="btn ghost" onclick="openSettings(\'ledgerTestModeSection\')">前往設定關閉</button></div>':'';
+  var categoryCard=hasRecords?renderLedgerCategoryBreakdown(counted.length?counted:records,currency):'';
   var settlementCard=shared&&hasRecords?renderLedgerSettlementCard(mergedLedgerRecords(),member,currency):'';
   var chevron='<span class="ledger-card-chevron" aria-hidden="true">〉</span>';
   var summaryNote=presentation.todayNote?'<span class="ledger-summary-note">'+escapeHtml(presentation.todayNote)+'</span>':'';
@@ -16233,6 +16401,7 @@ function renderSplit(){
   var selectionButton=hasRecords?'<button class="ledger-view-all" onclick="'+(ledgerUiState.selectionMode?'cancelLedgerSelectionMode()':'enterLedgerSelectionMode()')+'">'+(ledgerUiState.selectionMode?'取消':'選取')+'</button>':'';
   view.innerHTML=testWarning+'<div class="ledger-dashboard '+(shared?'ledger-shared-dashboard':'')+'">'+
     '<section class="ledger-summary-card"><div class="ledger-track-grid" role="group" aria-label="記帳模式"><button class="ledger-track-btn '+(!shared?'on':'')+'" aria-pressed="'+(!shared?'true':'false')+'" onclick="setLedgerTrack(\'personal\')">個人</button><button class="ledger-track-btn '+(shared?'on':'')+'" aria-pressed="'+(shared?'true':'false')+'" onclick="setLedgerTrack(\'shared\')">團體</button></div><div class="ledger-summary-meta"><button id="ledgerPendingStatus" class="ledger-status-pill ledger-summary-rate '+(pending?'pending':'')+'" aria-label="'+(pending?'查看待同步紀錄':'調整匯率設定')+'" onclick="openLedgerStatusPill()">'+escapeHtml(status)+'</button><button type="button" class="ledger-summary-info" aria-label="記帳說明" onclick="openLedgerSummaryInfo()">ⓘ</button></div><div class="ledger-summary-count"><span>'+escapeHtml(presentation.todayLabel)+'</span>'+summaryNote+'</div><button class="ledger-summary-amount" onclick="toggleLedgerDisplayCurrency()" aria-label="切換今日與旅程累計顯示幣別"><strong>'+escapeHtml(presentation.todayPrimary)+'</strong><span>≈ '+escapeHtml(presentation.todaySecondary)+'</span></button>'+summaryFooter+'</section>'+
+    categoryCard+
     settlementCard+
     '<section class="ledger-recent-section">'+renderLedgerRecentHeading(selectionButton,hasRecords)+windowToggle+recentSummary+'<div class="ledger-recent-list">'+recentMarkup+'</div></section></div>'+renderLedgerSelectionToolbar()+'<button class="ledger-fab" aria-label="新增消費" onclick="openLedgerQuickEntryFromFab()">＋</button>';
 }

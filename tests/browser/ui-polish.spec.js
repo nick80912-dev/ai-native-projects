@@ -496,10 +496,14 @@ test('v227: night theme, calculator CTA & 44px close, and trip cross-day search'
   await openApp(page);
   await waitForSyncToSettle(page);
 
-  // Night theme applies dark surface
+  // Night theme applies dark surface and keeps settings-panel seamless (transparent)
   await page.evaluate(() => { document.documentElement.setAttribute('data-theme', 'night'); });
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   expect(bg).toBe('rgb(17, 24, 34)');
+  await page.evaluate(() => { openSettings(); });
+  const settingsPanelBg = await page.evaluate(() => getComputedStyle(document.querySelector('#settingsOverlay .settings-panel')).backgroundColor);
+  expect(settingsPanelBg).toBe('rgba(0, 0, 0, 0)');
+  await page.evaluate(() => { closeSettings(); });
 
   // Calculator CTA & 44px close
   await page.evaluate(() => {
