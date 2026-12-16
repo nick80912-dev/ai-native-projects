@@ -489,6 +489,47 @@ test('v226 Ehon 1-4, E1, F1 & F2: ehon danger btn, empty-state art, pretrip chec
   expect(errors).toEqual([]);
 });
 
+test('v227: night theme, calculator CTA & 44px close, and trip cross-day search', async ({ page }) => {
+  const errors = collectPageErrors(page);
+  await installOfflineAppNetwork(page);
+  await installFixedDate(page, '2026-10-20T10:00:00+09:00');
+  await openApp(page);
+  await waitForSyncToSettle(page);
+
+  // Night theme applies dark surface
+  await page.evaluate(() => { document.documentElement.setAttribute('data-theme', 'night'); });
+  const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(bg).toBe('rgb(17, 24, 34)');
+
+  // Calculator CTA & 44px close
+  await page.evaluate(() => {
+    closeMemberSelector();
+    localStorage.setItem('trip_member', 'Bar');
+    memberRegistrationBridge = [
+      { id: 'v227-m1', time: '2026-10-18T00:00:00.000Z', member: 'Bar', category: '其他', detail: '[身分註冊]', amountJpy: 0, amountTwd: 0, note: '', participants: '', payMethod: '', recordType: 'identity_registration', targetRecordId: '', deleteReason: '', batchId: '' }
+    ];
+    openLedgerEntrySheet(true, 'shared');
+  });
+  await page.locator('#ledgerEntrySheet .ledger-calculator-trigger').first().click();
+  await expect(page.locator('#ledgerCalculatorApply.btn.cta')).toBeVisible();
+  const closeBox = await page.locator('.ledger-calculator-close').boundingBox();
+  expect(closeBox.width).toBeGreaterThanOrEqual(44);
+  expect(closeBox.height).toBeGreaterThanOrEqual(44);
+  await page.locator('.ledger-calculator-close').click();
+  await page.evaluate(() => { closeLedgerEntrySheet(true); });
+
+  // Trip cross-day search
+  await page.evaluate(() => { switchView('trip'); });
+  await expect(page.locator('#tripSearchInput')).toBeVisible();
+  await page.locator('#tripSearchInput').fill('岡山');
+  await expect(page.locator('.trip-search-hits .trip-search-hit').first()).toBeVisible();
+  await page.locator('.trip-search-hits .trip-search-hit').first().click();
+  await expect(page.locator('#tripSearchInput')).toHaveValue('');
+
+  expect(errors).toEqual([]);
+});
+
+
 
 
 
