@@ -1,11 +1,19 @@
 # 07 版本紀錄
 
-## 2026-12-16 — v226 繪本和紙升級、行前檢查卡與分帳花費分布（繪本 1–4, E1, F1, F2）
+## 2026-12-16 — v227 夜航深色主題、跨主題一致性與行程跨天搜尋
+- **夜航深色主題與全主題 Hero 升級**：新增第 7 組 `night`（「夜航深色」）主題；各主題 `.today-hero::after` 光暈改吃 `--hero-glow` 並依主題微調 `--card-radius`。
+- **五組主題 Token 與配色柔和化**：修正 `.pretrip-checklist-card`（`var(--shadow)`）與 `.pretrip-checklist-row`（`var(--line-soft)`）變數；`LEDGER_CAT_COLORS` 改為柔和質感色階；`.ledger-settle-chip` 改吃 `var(--mint)` 隨主題連動。
+- **視窗與按鈕細節 1–4**：計算金額「套用金額」改為 `.btn.cta`；修復照片彈窗改為左「移除附件引用」（`.btn.danger-outline`）／右「重新選擇照片」（`.btn.cta`）；補上 `html[data-theme="ehon"] .btn.danger-outline` 紅框白底；統一 `.ledger-calculator-close`／`.diag-close` 為 `44×44` 與繪本圓框。
+- **行程頁跨天數快速搜尋**：`renderTrip()` 新增 `#tripSearchInput` 搜尋框，輸入關鍵字即時跨全部天數列出命中站點與 `第 N 天`，點一下直接跳轉該天。
+- **整理**：刪除 `shell/v224`，保留 `shell/v225–v227`；發布說明保留 `v223–v227`；擴充 `tests/browser/ui-polish.spec.js` 與 `tests/theme-system.test.js`。
+
+## 2026-12-16 — v226 繪本和紙升級、行前檢查卡與分帳花費分布（繪本 1–4, E1, F1, F2，已上線 main，tag `production-v226`）
 - **繪本 1–4 修復與層次**：補上 `html[data-theme="ehon"] .btn.danger` 磚紅白字樣式（修復原本被覆蓋成黃色的問題）；選中退回膠囊與彈窗輸入框統一為和紙黃／`2px` 墨線；純狀態標籤降為 `1.5px` 輕量邊框；關閉繪本插圖時於 `.today-hero.ehon-art-off::after` 顯示小郵票印章。
 - **E1 繪本進階**：加入 `<1KB` inline SVG 和紙纖維紋理，並於分帳／採買空狀態補上輕量手繪插畫（`ehonEmptyArtSvg()`）。
 - **F1 出發前首頁行前準備檢查卡**：`renderPreTripChecklistCard()` 於出發前「今天」頁提供可折疊檢查清單（預設 5 項，支援勾選進度條與自訂新增），出發後自動退場。
 - **F2 分帳花費分布占比卡**：`renderLedgerCategoryBreakdown()` 於分帳頁即時以堆疊長條顯示餐飲、購物、交通、住宿等分類金額與比例。
 - **整理**：刪除 `shell/v223`，保留 `shell/v224–v226`；發布說明保留 `v222–v226`；擴充 `tests/browser/ui-polish.spec.js`。
+- **線上核對與 tag**：PR [#255](https://github.com/nick80912-dev/ai-native-projects/pull/255)（`695ec95`）與 Release PR [#256](https://github.com/nick80912-dev/ai-native-projects/pull/256)（`main` `7058247`）全綠合併；正式站 `sw.js` 為 `v226`、`shell/v226/index.html` SHA-256 與 `origin/main` 一致，`v224–v226` 為 200、`v223` 為 404；`production-tags` workflow 建立 `production-v226` → `7058247`。
 
 ## 2026-12-16 — v225 視窗按鈕階層與互動微調（Item 1–4，已上線 main，tag `production-v225`）
 - **1 視窗按鈕階層統一**：`openPersonalStateCopy()`（「再次複製」）、`openPersonalStateRestore()`（「驗證並還原」）與重複記帳提醒（「仍要儲存」）主按鈕統一為 `.btn.cta`；`openSettlementRejectDialog()`（「退回」）改為 `.btn.danger`。
