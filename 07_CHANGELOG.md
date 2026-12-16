@@ -1,10 +1,18 @@
 # 07 版本紀錄
 
-## 2026-12-14 — v224 分帳每人試算與退稅狀態標記（L1–L4, L6）
+## 2026-12-16 — v225 視窗按鈕階層與互動微調（Item 1–4）
+- **1 視窗按鈕階層統一**：`openPersonalStateCopy()`（「再次複製」）、`openPersonalStateRestore()`（「驗證並還原」）與重複記帳提醒（「仍要儲存」）主按鈕統一為 `.btn.cta`；`openSettlementRejectDialog()`（「退回」）改為 `.btn.danger`。
+- **2 退回結清防誤觸**：`openSettlementRejectDialog()` 常用原因膠囊改為 `selectSettlementRejectChip()` 先帶入 `#ledgerSettleRejectReason` 並加上 `.is-selected` 高亮與提示，不再一點即送出。
+- **3 備份／還原視窗瘦身**：移除「手動複製備份」與右上 `×` 重複的「關閉」按鈕；「從 JSON 還原」提醒文字濃縮為單段 2 行。
+- **4 手機版確認框等寬對齊**：`@media (max-width:480px)` 下 `.state-dialog-panel .settings-actions > .btn` 改為 `flex: 1` 均分寬度。
+- **整理**：刪除 `shell/v222`，保留 `shell/v223–v225`；發布說明保留 `v221–v225`；擴充 `tests/browser/ui-polish.spec.js`。
+
+## 2026-12-14 — v224 分帳每人試算與退稅狀態標記（L1–L4, L6，已上線 main，tag `production-v224`）
 - **L4 分攤成員即時每人試算**：`ledgerParticipantSummaryText()` 與 `updateLedgerConversionPreview()` 串聯，團體記帳輸入金額或增減分攤旅伴時，`#ledgerParticipantSummaryText` 即時顯示 `· 每人約 ¥XXX`。
 - **L6 個人帳退稅狀態微標記**：`renderLedgerRecentRecord()` 對個人帳可退稅紀錄依 `refundAmount`／`refundMethod` 區分顯示 `待退`（`.refund-pending`）、`已退`（`.refund-done`）或 `不退`；團體帳維持 `可退稅`。
 - **L1–L3 既有能力核對**：`儲存並再記一筆`（`.ledger-save-another-quiet`）、`其他資訊（選填）` 摺疊、金額旁即時換算 `#ledgerConvertedPreview` 均已於現行介面就緒並納入驗收（`L5` 依 Bar 裁定不施作）。
 - **整理**：刪除 `shell/v221`，保留 `shell/v222–v224`；發布說明保留 `v220–v224`；擴充 `tests/browser/ui-polish.spec.js`。
+- **線上核對與 tag**：PR [#251](https://github.com/nick80912-dev/ai-native-projects/pull/251)（`6ba654d`）與 Release PR [#252](https://github.com/nick80912-dev/ai-native-projects/pull/252)（`main` `044fa1b`）全綠合併；正式站 `sw.js` 為 `v224`、`shell/v224/index.html` SHA-256 與 `origin/main` 一致，`v222–v224` 為 200、`v221` 為 404；`production-tags` workflow 建立 `production-v224` → `044fa1b`。
 
 ## 2026-12-13 — v223 出發前住宿標示與行程待買提示（H2, P3，已上線 main，tag `production-v223`）
 - **H2 出發前預覽對比與住宿標籤**：提升 `.pretrip-first-stop` 不透明度至 `.96`，並於出發前 `行程重點` 每日卡片右上方透過 `preTripDayHotelName()` 顯示當晚住宿膠囊（`🏨`）。
