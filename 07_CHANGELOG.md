@@ -1,8 +1,15 @@
 # 07 版本紀錄
 
-## 2026-12-16 — v228 夜航深色設定頁無邊界融合
+## 2026-12-16 — v229 分帳預算進度條、圖示線條化與夜航深色完整適配（1+2+3）
+- **1 夜航深色主題淺底修復**：為 `html[data-theme="night"]` 補齊 `.ledger-dashboard`（`var(--paper)`）、`.detail`／`.panel`／`.diag-summary`（`var(--line-soft)`）及表單／採買／診斷／成員彈窗寫死 `#fff` 區塊的深底與淺字覆寫，並鎖定粉彩標籤深色文字對比。
+- **2 SVG 線條圖示統一微調**：將繪本關閉插圖郵票（`ehonArtOffStampHtml()`）、行前準備檢查、花費分布與行程待買徽章改為單色向量線條 SVG。
+- **3 分帳預算進度條**：`renderLedgerBudgetBox()` 於分帳總覽卡片內提供個人／公費獨立日幣預算上限設定，顯示已花百分比、進度條警示變色（80% 黃／100% 紅）與剩餘天數日均可用金額。
+- **整理**：刪除 `shell/v226`，保留 `shell/v227–v229`；發布說明保留 `v225–v229`；擴充 `tests/browser/ui-polish.spec.js`。
+
+## 2026-12-16 — v228 夜航深色設定頁無邊界融合（已上線 main，tag `production-v228`）
 - **夜航深色設定頁背景修正**：將 `html[data-theme="night"]` 中的 `.settings-panel` 改為僅針對彈窗 `.state-dialog-overlay > .settings-panel` 與 `.settings-info-panel` 套用 `var(--card)`，讓設定頁 `#settingsOverlay > .settings-panel` 維持透明並與外層 `var(--paper)` 完全融合，並補上 `color-scheme:dark`。
 - **整理**：刪除 `shell/v225`，保留 `shell/v226–v228`；發布說明保留 `v224–v228`；擴充 `tests/browser/ui-polish.spec.js`。
+- **線上核對與 tag**：PR [#259](https://github.com/nick80912-dev/ai-native-projects/pull/259)（`83ed5ca`）與 Release PR [#260](https://github.com/nick80912-dev/ai-native-projects/pull/260)（`main` `e635ec2`）全綠合併；正式站 `sw.js` 為 `v228`、`shell/v228/index.html` SHA-256 與 `origin/main` 一致，`v226–v228` 為 200、`v225` 為 404；`production-tags` workflow 建立 `production-v228` → `e635ec2`。
 
 ## 2026-12-16 — v227 夜航深色主題、跨主題一致性與行程跨天搜尋（已上線 main，tag `production-v227`）
 - **夜航深色主題與全主題 Hero 升級**：新增第 7 組 `night`（「夜航深色」）主題；各主題 `.today-hero::after` 光暈改吃 `--hero-glow` 並依主題微調 `--card-radius`。
