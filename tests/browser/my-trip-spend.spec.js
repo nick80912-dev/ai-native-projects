@@ -57,7 +57,7 @@ test.describe('v155 個人大卡：今天花費、代購、整趟旅程',()=>{
     expect(rows.length).toBe(2);
     rows.forEach(height=>expect(height).toBeGreaterThanOrEqual(44));
     const order=await page.evaluate(()=>Array.from(document.querySelectorAll('#view-split .ledger-dashboard > *'),el=>el.className));
-    expect(order).toEqual(['ledger-summary-card','ledger-recent-section']);
+    expect(order).toEqual(['ledger-summary-card','ledger-cat-card','ledger-recent-section']);
     await page.evaluate(()=>setLedgerTrack('shared'));
     await expect(page.locator('.ledger-summary-row')).toHaveCount(0);
     await expect(page.locator('.ledger-summary-trip')).toContainText('與我有關累計');

@@ -431,6 +431,65 @@ test('v225 Items 1-4: modal CTA/danger hierarchy, reject chip fills input, copy/
   expect(errors).toEqual([]);
 });
 
+test('v226 Ehon 1-4, E1, F1 & F2: ehon danger btn, empty-state art, pretrip checklist, and category breakdown', async ({ page }) => {
+  const errors = collectPageErrors(page);
+  await installOfflineAppNetwork(page);
+  await installFixedDate(page, '2026-10-10T10:00:00+09:00');
+  await openApp(page);
+  await waitForSyncToSettle(page);
+
+  // F1: Pre-trip checklist renders, toggles, and adds custom item
+  await expect(page.locator('.pretrip-checklist-card')).toBeVisible();
+  await expect(page.locator('.pretrip-checklist-pill')).toContainText('已完成 0 / 5');
+  await page.locator('.pretrip-checklist-row input[type="checkbox"]').first().check();
+  await expect(page.locator('.pretrip-checklist-pill')).toContainText('已完成 1 / 5');
+  await page.locator('#pretripChecklistInput').fill('常備藥');
+  await page.locator('.pretrip-checklist-add .btn').click();
+  await expect(page.locator('.pretrip-checklist-pill')).toContainText('已完成 1 / 6');
+
+  // Ehon 1 & E1: Ehon theme shows empty-state art and brick-red .btn.danger
+  await page.evaluate(() => {
+    closeMemberSelector();
+    localStorage.setItem('trip_member', 'Bar');
+    memberRegistrationBridge = [
+      { id: 'v226-m1', time: '2026-10-18T00:00:00.000Z', member: 'Bar', category: '其他', detail: '[身分註冊]', amountJpy: 0, amountTwd: 0, note: '', participants: '', payMethod: '', recordType: 'identity_registration', targetRecordId: '', deleteReason: '', batchId: '' },
+      { id: 'v226-m2', time: '2026-10-18T00:01:00.000Z', member: 'Jane', category: '其他', detail: '[身分註冊]', amountJpy: 0, amountTwd: 0, note: '', participants: '', payMethod: '', recordType: 'identity_registration', targetRecordId: '', deleteReason: '', batchId: '' }
+    ];
+    document.documentElement.setAttribute('data-theme', 'ehon');
+    switchView('split');
+    setLedgerTrack('personal');
+  });
+  await expect(page.locator('#view-split .ehon-empty-art')).toBeVisible();
+
+  await page.evaluate(() => {
+    DB.ledger = [{
+      id: 'v226-claim-1', time: '2026-10-20T10:00:00.000Z', member: 'Jane', category: '其他',
+      detail: '[結清] Jane → Bar', amountJpy: 1500, amountTwd: 0, note: '',
+      participants: JSON.stringify(['Bar']), payMethod: '', recordType: 'settlement_claim',
+      targetRecordId: '', deleteReason: '', batchId: '', inputCurrency: 'JPY'
+    }];
+    personalLedgerRepository.add({
+      id: 'v226-p1', time: '2026-10-20T09:00:00.000Z', member: 'Bar',
+      category: '餐飲', detail: '拉麵', storeName: '一蘭',
+      amountJpy: 2000, amountTwd: 420, inputCurrency: 'JPY',
+      isTaxFree: false, priceMode: 'included', taxRate: 10, couponAmount: 0,
+      note: '', payMethod: '現金', isProxy: false, proxyTarget: '',
+      batchId: '', replacesRecordId: ''
+    });
+    renderSplit();
+  });
+  // F2: Category breakdown card renders
+  await expect(page.locator('.ledger-cat-card')).toBeVisible();
+  await expect(page.locator('.ledger-cat-card')).toContainText('餐飲');
+
+  await page.evaluate(() => { ledgerRejectSettlementClaim('v226-claim-1'); });
+  const dangerBg = await page.locator('#ledgerSettlementRejectDialog .settings-actions .btn.danger').evaluate(el => getComputedStyle(el).backgroundColor);
+  expect(dangerBg).toBe('rgb(200, 67, 51)');
+
+  expect(errors).toEqual([]);
+});
+
+
 
 
 
