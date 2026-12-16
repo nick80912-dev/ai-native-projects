@@ -62,7 +62,7 @@ function extractThemeIds(html){
 
 (function(){
   const html=fs.readFileSync('shell/'+appVersion()+'/index.html','utf8');
-  const themeIds=['ocean','ivory','wisteria','cedar','tea','ehon'];   // v204:霧藍併入海洋
+  const themeIds=['ocean','ivory','wisteria','cedar','tea','ehon','night'];   // v204:霧藍併入海洋; v227:新增夜航深色
   const tokenNames=[
     '--t-paper','--t-card','--t-chrome','--t-action','--t-select-bg','--t-cta-bg','--t-accent','--t-accent-bg',
     '--t-ink','--t-ink-soft','--t-ink-faint','--t-line','--t-line-soft','--t-tabbar','--t-secondary'
@@ -158,7 +158,7 @@ function extractThemeIds(html){
   themeIds.forEach(id=>{
     const ctaBg=cssValue(themeBlock(html,id),'--t-cta-bg');
     assert(contrastRatio('#ffffff',ctaBg)>=4.5,id+' cta background carries white text');
-    assert(contrastRatio('#8c1d2c',cssValue(themeBlock(html,id),'--t-card'))>=4.5,id+' destructive red reads on the card surface');
+    assert(contrastRatio(id==='night'?'#f28b82':'#8c1d2c',cssValue(themeBlock(html,id),'--t-card'))>=4.5,id+' destructive red reads on the card surface');
   });
   assert.match(html,/\.ledger-sheet-back\{[^}]*border-radius:var\(--radius-pill\)[^}]*background:var\(--action-quiet-bg\)[^}]*color:var\(--action-quiet-ink\)[^}]*font-size:var\(--font-body\)/,
     'quiet sheet action consumes the shared quiet, radius, and typography roles');
@@ -348,7 +348,7 @@ function extractThemeIds(html){
      v187 的繪本主題說明已於 2026-11-15 隨 v192 加入而滾出,同前一個處理。
      v188 的航班卡說明已於 2026-11-16 隨 v193 加入而滾出,同前一個處理。
      v189 的資料健康說明已於 2026-11-16 隨 v194 加入而滾出,同前一個處理。 */
-  assert.deepStrictEqual(Array.from(notes.slice(1),function(note){return note.version;}),['v225','v224','v223','v222']);
+  assert.deepStrictEqual(Array.from(notes.slice(1),function(note){return note.version;}),['v226','v225','v224','v223']);
   /* v117 的選取表達說明已於 2026-09-12 隨 v122 加入而滾出五筆視窗，同前一個處理。
   /* v118 的顏色語意收斂說明已於 2026-09-13 隨 v123 加入而滾出五筆視窗,同前一個處理。
   /* v119 的攤疊區塊說明已於 2026-09-13 隨 v124 加入而滾出五筆視窗,同前一個處理。

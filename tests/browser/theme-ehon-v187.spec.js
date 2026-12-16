@@ -21,7 +21,7 @@ test('the seventh theme can be picked, restyles cards, and shows the home illust
   expect(await page.evaluate(()=>getComputedStyle(document.querySelector('#view-today .nx-ticket')).borderRadius)).toBe('20px');
   await page.evaluate(()=>openSettings('theme'));
   await expect(page.locator('.settings-theme-live-preview')).toBeVisible();
-  await expect(page.locator('.settings-theme-card')).toHaveCount(6);   // v204:霧藍併入海洋
+  await expect(page.locator('.settings-theme-card')).toHaveCount(7);   // v204:霧藍併入海洋; v227:新增夜航深色
   await page.locator('.settings-theme-card',{hasText:'繪本和紙'}).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme','ehon');
   await expect(page.locator('.settings-theme-card[aria-pressed="true"]')).toContainText('繪本和紙');
