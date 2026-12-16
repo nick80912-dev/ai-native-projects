@@ -5,20 +5,20 @@
 
 ## 📌 現況
 
-- **正式站是 v226**（2026-12-16 發布，PR #256，`main` `7058247`），最新正式 tag 是 `production-v226`（v157–v226 每一版都有 tag）。
-- **v227 夜航深色主題、跨主題一致性與行程跨天搜尋**（Bar 2026-12-16 審閱 Mockup 後核准）：新增第 7 組「夜航深色（`night`）」主題與各主題 Hero 光暈／圓角；補齊行前檢查卡 Token、柔和化花費分布與結算膠囊；統一計算機 CTA、修復照片順序、繪本 `.btn.danger-outline` 與 44px 關閉鈕；並於行程頁新增跨天數快速搜尋。
+- **正式站是 v227**（2026-12-16 發布，PR #258，`main` `43fa2ee`），最新正式 tag 是 `production-v227`（v157–v227 每一版都有 tag）。
+- **v228 夜航深色設定頁無邊界融合**（Bar 2026-12-16 實機截圖回報）：修正 `night` 主題設定頁 `.settings-panel` 被套用 `var(--card)` 造成外圍邊界感，改回透明融入 `var(--paper)`。
 - **下一趟「仙台行」**：試算表已建立並部署新版 Apps Script（版本 2026-11-19，收據辨識已設定）；TripConfig 的 Trip ID、名稱與日期待 Bar 填。填好後 Bar 先連接，再用「設定 → 邀請旅伴」分享連結（v205）。
 - **岡山**：旅程（10/18–10/23）已結束、全員已結清；已封存手機自動脫離岡山設定，repo 內的 `builtin-snapshot.js` 與舊來源等所有手機都換到仙台後再整包移除（S4）。
 - **工作方式**（Bar 選定）：每批一版、逐版送 main 給 Bar 手機審查；改畫面先截圖或 Mockup 給 Bar 確認，確認後才跑完整測試；上線後用 production-tags workflow 建 tag。
 
 | 項目 | 值 |
 |---|---|
-| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v226** |
-| **`origin/main`** | `7058247`（PR [#256](https://github.com/nick80912-dev/ai-native-projects/pull/256)，merge commit） |
-| **`dev`** | v226（PR [#255](https://github.com/nick80912-dev/ai-native-projects/pull/255) 合併為 `695ec95`）；v227 分支進行中 |
+| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v227** |
+| **`origin/main`** | `43fa2ee`（PR [#258](https://github.com/nick80912-dev/ai-native-projects/pull/258)，merge commit） |
+| **`dev`** | v227（PR [#257](https://github.com/nick80912-dev/ai-native-projects/pull/257) 合併為 `97516dc`）；v228 分支進行中 |
 | 個人備份格式 | **v12**（v217 起；`PERSONAL_STATE_VERSION=12`；相容策略見 `docs/personal-state-compatibility.md`） |
-| 最新正式 tag | **`production-v226`** → `7058247`（v157–v226 都有 tag；上一個 `production-v225` → `ed93e38`） |
-| shell 世代 | repo 只保留最近三代（目前 v225 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
+| 最新正式 tag | **`production-v227`** → `43fa2ee`（v157–v227 都有 tag；上一個 `production-v226` → `7058247`） |
+| shell 世代 | repo 只保留最近三代（目前 v226 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
 | CI | `sanity`／`browser-qa`（3-shard 並行）跑 `ubuntu-latest`、Node 22、Playwright 1.65.1；觸發：PR 與 main push（2026-11-21 起不再跑 dev push）；每 shard 時限 20 分鐘 |
 
 ## ⏳ 還掛著的事（只有 Bar 能做）
@@ -30,7 +30,7 @@
 
 ## 🔜 接下來
 
-1. v227 發布與線上驗證。
+1. v228 發布與線上驗證。
 2. 所有手機都換到仙台後：整包移除岡山專用程式與 `builtin-snapshot.js`（S4）。
 3. 依 `tasks/backlog.md`：只剩 #3 驗收後微調；S2 過往旅程搜尋與離線快取暫緩；#58 Logo 維持現狀。
 
