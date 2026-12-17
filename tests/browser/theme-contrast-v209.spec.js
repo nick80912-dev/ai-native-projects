@@ -58,7 +58,8 @@ test('every theme keeps text contrast at WCAG AA on the main screens',async({pag
     await go('personal',()=>{setLedgerTrack('personal');window.scrollTo(0,0);});
     await go('entry',()=>{setLedgerTrack('shared');openLedgerEntrySheet();});
     await go('settings',()=>{closeLedgerEntrySheet();openSettings('root');});
-    await page.evaluate(()=>closeSettings());
+    await go('diagnostics',()=>{closeSettings();openDiagnostics();});
+    await page.evaluate(()=>closeDiagnostics());
   }
   const failures=[];Object.entries(res).forEach(([t,scr])=>Object.entries(scr).forEach(([s,items])=>items.forEach(i=>failures.push(t+'/'+s+' '+i.sel+' 「'+i.text+'」 '+i.ratio+' < '+i.need))));
   expect(failures).toEqual([]);

@@ -379,6 +379,22 @@ test('v214 A1-A6: trip map filter & expandable spend, ledger highlights/proxy/fi
     return p.scrollWidth>p.clientWidth||document.documentElement.scrollWidth>document.documentElement.clientWidth;
   });
   expect(overflow).toBe(false);
+
+  // v231: night theme keeps archived Past Trip tabs and summary legible
+  const nightPast=await page.evaluate(()=>{
+    applyTheme('night',{persist:false});
+    const tab=document.querySelector('.past-trip-tabs button[aria-selected="true"]');
+    const sum=document.querySelector('.past-trip-summary');
+    return {
+      tabBg:tab?getComputedStyle(tab).backgroundColor:'',
+      tabFg:tab?getComputedStyle(tab).color:'',
+      sumFg:sum?getComputedStyle(sum).color:''
+    };
+  });
+  expect(nightPast.tabBg).toBe('rgb(88, 180, 203)');
+  expect(nightPast.tabFg).toBe('rgb(17, 24, 34)');
+  expect(nightPast.sumFg).toBe('rgb(238, 243, 248)');
+
   expect(errors).toEqual([]);
 });
 
