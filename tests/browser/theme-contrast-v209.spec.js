@@ -47,7 +47,7 @@ test('every theme keeps text contrast at WCAG AA on the main screens',async({pag
       out.push({sel:el.tagName.toLowerCase()+(cls?'.'+cls:''),text:t.textContent.trim().slice(0,16),ratio:Math.round(ratio*100)/100,need,fg:cs.color,size});}
     return out;});
   const res={};
-  for(const t of ['ocean','ivory','wisteria','cedar','tea','ehon']){
+  for(const t of ['ocean','ivory','wisteria','cedar','tea','ehon','night']){
     res[t]={};
     const go=async(name,fn)=>{await page.evaluate(fn);await page.waitForTimeout(250);res[t][name]=await audit();};
     await page.evaluate(t=>applyTheme(t,{persist:false}),t);

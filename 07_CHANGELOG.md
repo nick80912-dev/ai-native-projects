@@ -1,5 +1,11 @@
 # 07 版本紀錄
 
+## 2026-12-17 — v230 夜航深色 WCAG AA 對比修復、凹槽輸入框層次與工程整理
+- **夜航深色主題全面對比修復**：補齊 `night` 主題所有 WCAG AA 對比弱區（底欄選中圖示文字、`.daybar`／`.day-chip`、`.clock-next-tag`、`--action-cta-ink:#111822` 主按鈕與 `.ledger-fab`、`.pc-tip`／`.want-box`／`.note-alert`／`.note-clamp-btn`、記帳彈窗 `.ledger-single-primary`／`--entry-secondary-bg`／`.ledger-entry-context`／`.ledger-compact-check`、`.travel-note-card` 及高對比標題與金額），並將 `'night'` 納入 `tests/browser/theme-contrast-v209.spec.js` 回歸測試。
+- **方案 A 凹槽式輸入框與視窗層次分離**：全站 `night` 主題所有 `input`、`select`、`textarea`、`.trip-search-input`、`.state-dialog-copy`、`.state-box`、`.ledger-delete-reason` 統一採用凹槽深色 `#0f1620` ＋ 框線 `#33465d` ＋ `#58b4cb` Focus 外光暈；彈窗／卡片維持 `#192330`；彈窗內選項群組與膠囊提亮至 `#223144`。
+- **活文件版本同步檢查與 CSS 整理**：於 `tools/check-doc-generation.js` 補上 `tasks/current.md`「正式站是 vNNN」同步檢查（含 `tests/doc-generation.test.js` 正負向測試）；折疊重複 CSS 規則（`.tl-map .ln-ico`、`.shop-search`、`.diag-overlay`、`.diag-body`）。
+- **整理**：刪除 `shell/v227`，保留 `shell/v228–v230`；擴充 `tests/browser/ui-polish.spec.js` 驗證夜航輸入框層次。
+
 ## 2026-12-16 — v229 分帳預算進度條、圖示線條化與夜航深色完整適配（1+2+3）
 - **1 夜航深色主題淺底修復**：為 `html[data-theme="night"]` 補齊 `.ledger-dashboard`（`var(--paper)`）、`.detail`／`.panel`／`.diag-summary`（`var(--line-soft)`）及表單／採買／診斷／成員彈窗寫死 `#fff` 區塊的深底與淺字覆寫，並鎖定粉彩標籤深色文字對比。
 - **2 SVG 線條圖示統一微調**：將繪本關閉插圖郵票（`ehonArtOffStampHtml()`）、行前準備檢查、花費分布與行程待買徽章改為單色向量線條 SVG。

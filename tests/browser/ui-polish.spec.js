@@ -568,6 +568,23 @@ test('v229: night dark ledger-dashboard, SVG art-off stamp, and ledger budget pr
   await expect(page.locator('.ledger-budget-box')).toContainText('已花');
   await expect(page.locator('.ledger-budget-box')).toContainText('¥100,000');
 
+  // v230: Night theme Plan A recessed inputs (#0f1620) stay distinct from modal/card surface (#192330)
+  const nightHierarchy = await page.evaluate(() => {
+    openLedgerEntrySheet();
+    const sheetBg = getComputedStyle(document.querySelector('.ledger-sheet')).backgroundColor;
+    const amountBg = getComputedStyle(document.querySelector('#ledgerAmount')).backgroundColor;
+    closeLedgerEntrySheet();
+    switchView('trip');
+    const tripSearchBg = getComputedStyle(document.querySelector('#tripSearchInput')).backgroundColor;
+    switchView('shop');
+    const shopSearchBg = getComputedStyle(document.querySelector('#shopSearchInput')).backgroundColor;
+    return { sheetBg, amountBg, tripSearchBg, shopSearchBg };
+  });
+  expect(nightHierarchy.sheetBg).toBe('rgb(25, 35, 48)');
+  expect(nightHierarchy.amountBg).toBe('rgb(15, 22, 32)');
+  expect(nightHierarchy.tripSearchBg).toBe('rgb(15, 22, 32)');
+  expect(nightHierarchy.shopSearchBg).toBe('rgb(15, 22, 32)');
+
   expect(errors).toEqual([]);
 });
 
