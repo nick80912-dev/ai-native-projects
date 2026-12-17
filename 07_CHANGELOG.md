@@ -1,6 +1,11 @@
 # 07 版本紀錄
 
-## 2026-12-17 — v230 夜航深色 WCAG AA 對比修復、凹槽輸入框層次與工程整理
+## 2026-12-17 — v231 夜航深色過往旅程／封存頁與診斷面板對比修復
+- **過往旅程／封存頁（`past-trip-*`）夜航深色對比修復**：修正 `.past-trip-card b`、`.past-trip-donut-center b`、`.past-trip-shop-sum .amt b`（`var(--ink)`）、`.past-trip-time`／`.past-trip-back`／`.past-trip-map`／`.past-trip-dayspend-toggle`（`#8fd3e6`）、`.past-trip-summary` 深海藍漸層底、`aria-selected="true"`／`aria-pressed="true"` 選中按鈕（`var(--t-action)` 配 `#111822`）與 `.past-trip-row.past-trip-member-me` 半透明青藍高亮。
+- **診斷面板（`diag-*`）夜航深色對比修復**：修正 `.diag-findings summary`（「查看全部問題」）、`.diag-quick-btn`（「檢查 App 更新」）、`.diag-actions button`、`.diag-text-btn`／`.diag-more`／`.diag-tools-toggle` 與 `.diag-copy`（「複製除錯報告」`#111822` 深字）。
+- **測試與整理**：將 `diagnostics` 畫面納入 `tests/browser/theme-contrast-v209.spec.js` 全 7 主題 WCAG AA 稽核；刪除 `shell/v228`，保留 `shell/v229–v231`。
+
+## 2026-12-17 — v230 夜航深色 WCAG AA 對比修復、凹槽輸入框層次與工程整理（已上線 main）
 - **夜航深色主題全面對比修復**：補齊 `night` 主題所有 WCAG AA 對比弱區（底欄選中圖示文字、`.daybar`／`.day-chip`、`.clock-next-tag`、`--action-cta-ink:#111822` 主按鈕與 `.ledger-fab`、`.pc-tip`／`.want-box`／`.note-alert`／`.note-clamp-btn`、記帳彈窗 `.ledger-single-primary`／`--entry-secondary-bg`／`.ledger-entry-context`／`.ledger-compact-check`、`.travel-note-card` 及高對比標題與金額），並將 `'night'` 納入 `tests/browser/theme-contrast-v209.spec.js` 回歸測試。
 - **方案 A 凹槽式輸入框與視窗層次分離**：全站 `night` 主題所有 `input`、`select`、`textarea`、`.trip-search-input`、`.state-dialog-copy`、`.state-box`、`.ledger-delete-reason` 統一採用凹槽深色 `#0f1620` ＋ 框線 `#33465d` ＋ `#58b4cb` Focus 外光暈；彈窗／卡片維持 `#192330`；彈窗內選項群組與膠囊提亮至 `#223144`。
 - **活文件版本同步檢查與 CSS 整理**：於 `tools/check-doc-generation.js` 補上 `tasks/current.md`「正式站是 vNNN」同步檢查（含 `tests/doc-generation.test.js` 正負向測試）；折疊重複 CSS 規則（`.tl-map .ln-ico`、`.shop-search`、`.diag-overlay`、`.diag-body`）。
