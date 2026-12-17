@@ -83,6 +83,15 @@ function checkDocGeneration(sources) {
           '請在該行加上 generation-exempt 註解並寫明理由'
         );
       });
+      if (file === 'tasks/current.md') {
+        const liveMatch = /正式站是\s*(v\d+)/.exec(line);
+        if (liveMatch && liveMatch[1] !== current) {
+          errors.push(
+            file + ':' + (index + 1) + ' 寫著 `正式站是 ' + liveMatch[1] + '`,current generation 是 `' + current +
+            '` — 請同步更新 tasks/current.md 的正式站版本'
+          );
+        }
+      }
     });
   });
   return errors;

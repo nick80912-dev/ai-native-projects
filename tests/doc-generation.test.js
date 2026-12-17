@@ -87,4 +87,16 @@ mutated.docs['02_ARCHITECTURE.md'] = String(real.docs['02_ARCHITECTURE.md'])
 assert(checker.checkDocGeneration(mutated).length > 0,
   '把真實文件改回舊 generation 後 gate 必須失敗(否則前一條斷言是恆真)');
 
+/* ---- tasks/current.md 正式站版本必須與 sw.js 一致 ---- */
+assert.deepStrictEqual(
+  checker.checkDocGeneration(docs({ 'tasks/current.md': '目前進度：正式站是 v900。\n' })),
+  [],
+  'tasks/current.md 正式站版本與 sw.js 一致時通過'
+);
+const staleCurrentMd = checker.checkDocGeneration(docs({
+  'tasks/current.md': '目前進度：正式站是 v899。\n'
+}));
+assert.strictEqual(staleCurrentMd.length, 1, 'tasks/current.md 正式站版本落後時必須被攔下');
+assert(staleCurrentMd[0].indexOf('tasks/current.md:1') === 0, '錯誤訊息要帶 tasks/current.md 行號');
+
 console.log('doc generation tests passed');
