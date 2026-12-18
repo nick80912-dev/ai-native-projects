@@ -243,11 +243,11 @@ test('a missing navigation target reports failure without restoring unrelated ol
 async function openSomePanels(page) {
   return page.evaluate(() => {
     switchView('trip');
-    const buttons = Array.from(document.querySelectorAll('#view-trip .qa-btn[onclick^="togglePanel"]')).slice(0, 3);
+    const buttons = Array.from(document.querySelectorAll('#view-trip .tl-toggle')).slice(0, 3);
     buttons.forEach((b) => b.click());
     return {
       clicked: buttons.length,
-      open: document.querySelectorAll('#view-trip .panel.open, #view-trip [id^="pn_"].open').length,
+      open: document.querySelectorAll('#view-trip .tl-item.tl-open').length,
     };
   });
 }
@@ -265,17 +265,17 @@ test('detail panels of surviving items are kept when the trip page redraws', asy
     const survivors = items.slice(1);
     const opened = [];
     survivors.forEach((item) => {
-      const btn = item.querySelector('.qa-btn[onclick^="togglePanel"]');
+      const btn = item.querySelector('.tl-toggle');
       if (btn && opened.length < 3) { btn.click(); opened.push(item.id.replace(/^it_/, '')); }
     });
-    const before = document.querySelectorAll('#view-trip [id^="pn_"].open').length;
+    const before = document.querySelectorAll('#view-trip .tl-item.tl-open').length;
 
     renderTrip();   /* v192:行程頁沒有打卡了,直接重畫(原本由打卡觸發) */
 
     return {
       opened,
       before,
-      after: document.querySelectorAll('#view-trip [id^="pn_"].open').length,
+      after: document.querySelectorAll('#view-trip .tl-item.tl-open').length,
       victimGone: !document.getElementById('it_' + victimId),
       survivorsStillHere: opened.every((id) => !!document.getElementById('it_' + id)),
     };
@@ -294,7 +294,7 @@ test('detail panels survive leaving and returning to the trip tab', async ({ pag
     switchView('today');
     switchView('trip');
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-    return { open: document.querySelectorAll('#view-trip .panel.open, #view-trip [id^="pn_"].open').length };
+    return { open: document.querySelectorAll('#view-trip .tl-item.tl-open').length };
   });
   expect(after.open).toBe(before.open);
 });
@@ -304,7 +304,7 @@ test('panel state for items that are no longer rendered is dropped, not accumula
     switchView('trip');
     const firstItem = document.querySelector('#view-trip .item');
     const itemId = firstItem.id.replace(/^it_/, '');
-    const btn = firstItem.querySelector('.qa-btn[onclick^="togglePanel"]');
+    const btn = firstItem.querySelector('.tl-toggle');
     if (btn) btn.click();
     const keysBefore = Object.keys(viewUiState.trip.openPanels);
     /* v192:行程頁不再有「隱藏已完成」;改成讓這一站從資料裡消失(例如試算表刪掉),再重畫 */

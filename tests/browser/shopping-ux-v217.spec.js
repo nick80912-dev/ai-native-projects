@@ -28,25 +28,9 @@ test('v217 P2 & P3: mall must/tax-free filters, floor search, and 1-tap add to s
     switchView('shop');
   });
 
-  // P2: quick tag filter buttons exist and filter stores
-  const tagBar = page.locator('#shopTagFilterBar');
-  await expect(tagBar).toBeVisible();
-  const mustBtn = tagBar.locator('button', { hasText: '只看必逛' });
-  const taxBtn = tagBar.locator('button', { hasText: '只看免稅' });
-  await expect(mustBtn).toHaveAttribute('aria-pressed', 'false');
-
-  await mustBtn.click();
-  await expect(mustBtn).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.shop-tag-summary')).toBeVisible();
-  const mustOnlyOk = await page.evaluate(() => {
-    const rows = Array.from(document.querySelectorAll('#shopResults .store-row'));
-    return rows.length > 0 && rows.every((r) => !!r.querySelector('.st-must'));
-  });
-  expect(mustOnlyOk).toBe(true);
-
-  // Reset tag filters
-  await tagBar.locator('button', { hasText: '重設' }).click();
-  await expect(mustBtn).toHaveAttribute('aria-pressed', 'false');
+  // v237: tag filter pills and empty wants hint removed
+  await expect(page.locator('#shopTagFilterBar')).toHaveCount(0);
+  await expect(page.locator('.shop-wants-hint')).toHaveCount(0);
 
   // P2: search matches floor string
   const sampleFloor = await page.evaluate(() => {

@@ -97,23 +97,17 @@ test('v219 U1, U2, U3 & U5: backdrop close, state-dialog paper bg, ehon 3px/22px
   await settleOverlay.click({ position: { x: 8, y: 8 } });
   await expect(settleOverlay).toHaveCount(0);
 
-  // U5: Touch target min-heights on shop view (.shop-tag-btn, .store-add-list-btn)
+  // U5: Touch target min-heights on shop view (.store-add-list-btn)
   await page.evaluate(() => {
     switchView('shop');
   });
-  await expect(page.locator('.shop-tag-btn').first()).toBeVisible();
   const shopHeights = await page.evaluate(() => {
-    const tagBtn = document.querySelector('.shop-tag-btn');
     const addBtn = document.querySelector('.store-add-list-btn');
     return {
-      tagMinH: parseFloat(getComputedStyle(tagBtn).minHeight),
-      tagRectH: tagBtn.getBoundingClientRect().height,
       addMinH: addBtn ? parseFloat(getComputedStyle(addBtn).minHeight) : 0,
       addRectH: addBtn ? addBtn.getBoundingClientRect().height : 0,
     };
   });
-  expect(shopHeights.tagMinH).toBeGreaterThanOrEqual(36);
-  expect(shopHeights.tagRectH).toBeGreaterThanOrEqual(36);
   if (shopHeights.addMinH > 0) {
     expect(shopHeights.addMinH).toBeGreaterThanOrEqual(34);
     expect(shopHeights.addRectH).toBeGreaterThanOrEqual(34);
@@ -438,12 +432,13 @@ test('v226 Ehon 1-4, E1, F1 & F2: ehon danger btn, empty-state art, pretrip chec
   await openApp(page);
   await waitForSyncToSettle(page);
 
-  // F1: Pre-trip checklist renders, toggles, and adds custom item
+  // F1: Pre-trip checklist renders, toggles, and adds custom item (unified v237)
+  await expect(page.locator('.today-hero .prep-launcher')).toHaveCount(0);
   await expect(page.locator('.pretrip-checklist-card')).toBeVisible();
   await expect(page.locator('.pretrip-checklist-pill')).toContainText('已完成 0 / 5');
   await page.locator('.pretrip-checklist-row input[type="checkbox"]').first().check();
   await expect(page.locator('.pretrip-checklist-pill')).toContainText('已完成 1 / 5');
-  await page.locator('#pretripChecklistInput').fill('常備藥');
+  await page.locator('#pretripCardAddInput').fill('常備藥');
   await page.locator('.pretrip-checklist-add .btn').click();
   await expect(page.locator('.pretrip-checklist-pill')).toContainText('已完成 1 / 6');
   const pretripRadius = await page.locator('.pretrip-checklist-card').evaluate(el => parseFloat(getComputedStyle(el).borderTopLeftRadius));
@@ -454,7 +449,7 @@ test('v226 Ehon 1-4, E1, F1 & F2: ehon danger btn, empty-state art, pretrip chec
   await expect(page.locator('.pretrip-checklist-items')).toHaveCount(0);
   await page.locator('.pretrip-checklist-head').click();
   await expect(page.locator('.pretrip-checklist-head')).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.locator('.pretrip-checklist-items')).toBeVisible();
+  await expect(page.locator('.pretrip-checklist-items').first()).toBeVisible();
 
   // Ehon 1 & E1: Ehon theme shows empty-state art and brick-red .btn.danger
   await page.evaluate(() => {
