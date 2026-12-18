@@ -1,5 +1,22 @@
 # 07 版本紀錄
 
+## 2026-12-18 — v242 視窗、字體與圖示整理＋換旅程分帳殘留修正
+
+- **來源**：Bar 2026-12-18 要求檢視全專案的字重、圖示、視窗；看過 Mockup 後核准 W／F／I，並加入 S1／S2／S3。同日回報套用「仙台行」後分帳頁仍有岡山團體帳殘留。
+- **W 視窗**：整頁（設定、新增消費、採買清單）維持；底部抽屜（說明、結算、代購）上方 20px 圓角加拉把；確認類 6 個（結清、刪除、退回、重複提醒、關閉確認、還原）由整頁改為置中小視窗（`.state-dialog-overlay` 置中、遮罩、卡片 358px）；遮罩統一 `--win-scrim`；關閉鈕統一 36px 灰底圓形（繪本保留自己的粗墨線）；視窗標題統一 18px／700，設定頁標題 17px／700。
+- **F 字重與字級**：900／950 → 700，800 只留給 20px 以上的大數字（236 處）；字級最小 11px，收成固定級距（152 處），16px 輸入框（iOS 防縮放）不動；採買「幫／買」小字 11px、對象名稱 12px，維持差 1px。
+- **S2 圓角**：收成 6／10／14／20／999（162 處），4px 以下的細條不動。
+- **I 圖示**：分帳類別、「新成員」、診斷摘要的 emoji 改線條圖示（`LINE_ICON_PATHS` 新增 11 個，經 `iconLabelHtml`／`lineIcon` 繪製）；線條粗細統一 2。
+- **S3**：非付款人按「⋯」不再跳出紀錄旁的唯讀小框，改用 `toast`。
+- **S1 換旅程分帳殘留**：查明原因：仙台行是複製岡山表做的，「分帳紀錄」清空前手機用 Apps Script 即時讀回了岡山帳；讀回只在公開 CSV 出現同一筆時才移除，表清空後就永遠留著。修法：①讀回記下時間（`ledgerFastPullReadAt`，存進 `trip_ledger_readback.readAt`），網路下載的分帳 CSV 超過 1 小時仍沒有的不再補回（離線開 App 不判斷；v241 以前存的沒有時間，視為過期）；②「已送出待確認」橋接加上所屬旅程（`trip_ledger_delivery_bridge_owner`），不是目前這趟的直接丟掉。已確認仙台的試算表、公開 CSV（自動重新發布、發布版 96）與 Ledger Endpoint（`sendai-2028`）都沒有岡山紀錄。
+- **測試**：新增瀏覽器 `ledger-trip-residue-v242`（4 項）；單元測試中寫死舊字級／圓角／筆畫的 14 處改成新級距，`ledger-member-visibility` 改驗 toast，`diagnostics-app-log`／`ledger-225`／`registered-member-identity` 的沙盒補上圖示函式。
+- **文件**：`tasks/current.md` 更新到 v241 上線、v242 待發布。
+- **整理**：刪除 `shell/v239`，保留 `shell/v240–v242`；發布說明保留 v226–v242（v229–v240 當初未寫發布說明）。
+
+## 2026-12-18 — v230–v241 補建 production tag
+
+- 這 12 版上線時沒有建 tag；2026-12-18 以 production-tags workflow 補建，每個 tag 指向該版的發布 merge commit（`production-v230` → `ed21703` … `production-v241` → `20f0eab`）。
+
 ## 2026-12-18 — v241 清空「分帳紀錄」分頁與更換 Ledger Endpoint 時正確清除舊分帳殘留
 - **清空分帳紀錄分頁不再回退舊資料**：[`fetchSheet`](shell/v241/index.html) 針對 `ledger` 分頁遇到 HTTP 200 空 CSV 時改為回傳僅含表頭的空分帳 CSV（而非拋出「CSV為空」導致沿用舊快照或岡山內建 26 筆分帳）。
 - **隔絕岡山內建分帳**：`downloadAllSheets` 與 `hydrateSnapshotLedger` 於非岡山旅程（`sheet`）不再回退至 `BUILTIN.ledger`。

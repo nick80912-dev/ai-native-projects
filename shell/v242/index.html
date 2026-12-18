@@ -2234,7 +2234,7 @@ function syncAll(showToast){
     }
     RAW=candidate.snapshot.sheets;
     SRC={}; SHEETS.forEach(function(sheet){SRC[sheet.key]=download.partialSheets.indexOf(sheet.key)>=0?'cache':'online';});
-    if(typeof carryLedgerFastPullReadback==='function')carryLedgerFastPullReadback(candidate.db);
+    if(typeof carryLedgerFastPullReadback==='function')carryLedgerFastPullReadback(candidate.db,SRC.ledger==='online');   // v242:只有分帳分頁這次真的從網路下載時才判斷過期
     DB=candidate.db;
     CURRENT_SNAPSHOT=candidate.snapshot;
     if(typeof reconcileLedgerSettingsBridge==='function')reconcileLedgerSettingsBridge();
@@ -12021,7 +12021,7 @@ var APP_RELEASE_NOTES=[
   {version:'v242',date:'2026-12-18',title:'視窗、字體與圖示整理',items:[
     '跳出的視窗統一：說明與結算從下方拉起（圓角加拉把）、確認類（例如結清）改成畫面中間的小視窗；關閉鈕與標題大小一致，後方一律變暗。',
     '字重與字級收斂、小字放大到至少 11px；圓角統一；剩下的彩色 emoji（分帳類別、新成員、診斷）改成線條圖示。',
-    '不是付款人時按「⋯」改成上方提示；換旅程後不會再顯示上一趟已送出、還沒確認的分帳。'
+    '修正換新旅程後分帳頁殘留上一趟團體帳：試算表上已經沒有的帳不再一直顯示。不是付款人時按「⋯」改成提示訊息。'
   ]},
   {version:'v241',date:'2026-12-16',title:'分帳預算進度條、圖示線條化與夜航深色完整適配',items:[
     '分帳總覽新增「預算進度條」，可為個人與公費各自設定日幣上限，即時顯示已花百分比、剩餘天數日均可用金額與超支提醒。',
@@ -13382,6 +13382,12 @@ var ledgerFastPullState={after:0,total:0,offsetMs:null,lastFailureAt:0,lastSucce
    syncAll 若只用 CSV 換掉 DB,剛記的團體帳、還款與身分註冊會從帳本和餘額消失,
    而 after 游標已走過,這次工作階段都補不回來。只留在記憶體,CSV 追上就移除。 */
 var ledgerFastPullReadback=[];
+/* v242(Bar 2026-12-18):讀回的時間。讀回只是在等 CSV(發布到網路)追上,Google 通常幾分鐘內就會追上;
+   剛下載的 CSV 裡超過 1 小時還沒有的那筆,代表試算表上已經沒有了(例如仙台行是複製岡山表,
+   「分帳紀錄」清空前被即時讀回的岡山帳),不再補回畫面。只在網路下載成功的 CSV 上判斷,離線開 App 不會誤刪。
+   v241 以前存下的讀回沒有時間,視為已過期。 */
+var LEDGER_READBACK_STALE_MS=60*60*1000;
+var ledgerFastPullReadAt={};
 /* v166(B1 剩下的情況):上面這份讀回原本只在記憶體;CSV 還沒追上時關掉 App、在沒有網路的地方重開,
    剛記的團體帳要等連上網路才回來。現在同一份列也存進本機(綁目前旅程),開 App 時先補回帳本,
    CSV 追上就移除。這些是伺服器上已有的資料:不進個人備份,也不算待送(不擋清除旅程);
@@ -13392,6 +13398,8 @@ function readStoredLedgerReadback(){
     var stored=JSON.parse(localStorage.getItem(LEDGER_READBACK_KEY)||'null');
     if(!stored||stored.version!==1||!Array.isArray(stored.records))return [];
     if(stored.sourceKey!==currentTripSourceKey())return [];
+    var readAt=stored.readAt&&typeof stored.readAt==='object'?stored.readAt:{};
+    Object.keys(readAt).forEach(function(id){if(!ledgerFastPullReadAt[id])ledgerFastPullReadAt[id]=Number(readAt[id])||0;});
     return stored.records.filter(function(record){return record&&record.id;});
   }catch(error){
     AppLog.repo('讀回暫存讀取失敗:'+(error.message||error));
@@ -13400,14 +13408,18 @@ function readStoredLedgerReadback(){
 }
 function persistLedgerFastPullReadback(){
   try{
-    if(ledgerFastPullReadback.length)localStorage.setItem(LEDGER_READBACK_KEY,JSON.stringify({version:1,sourceKey:currentTripSourceKey(),records:ledgerFastPullReadback}));
+    var readAt={};ledgerFastPullReadback.forEach(function(record){if(record&&record.id&&ledgerFastPullReadAt[record.id])readAt[record.id]=ledgerFastPullReadAt[record.id];});
+    if(ledgerFastPullReadback.length)localStorage.setItem(LEDGER_READBACK_KEY,JSON.stringify({version:1,sourceKey:currentTripSourceKey(),records:ledgerFastPullReadback,readAt:readAt}));
     else localStorage.removeItem(LEDGER_READBACK_KEY);
   }catch(error){AppLog.repo('讀回暫存寫入失敗:'+(error.message||error)+' — 這筆帳仍在畫面上,重開 App 前連上網路即可');}
 }
-function carryLedgerFastPullReadback(db){
-  var inCsv={},before=ledgerFastPullReadback.length;
+function carryLedgerFastPullReadback(db,freshCsv){
+  var inCsv={},before=ledgerFastPullReadback.length,now=Date.now();
   (db.ledger||[]).forEach(function(record){if(record&&record.id)inCsv[record.id]=true;});
-  ledgerFastPullReadback=ledgerFastPullReadback.filter(function(record){return !inCsv[record.id];});
+  ledgerFastPullReadback=ledgerFastPullReadback.filter(function(record){
+    if(inCsv[record.id])return false;
+    if(freshCsv&&now-(ledgerFastPullReadAt[record.id]||0)>LEDGER_READBACK_STALE_MS){AppLog.repo('讀回超過 1 小時仍不在試算表,不再顯示:'+record.id);return false;}
+    return true;});
   ledgerFastPullReadback.forEach(function(record){db.ledger.push(record);});
   if(ledgerFastPullReadback.length!==before)persistLedgerFastPullReadback();
   return ledgerFastPullReadback.length;
@@ -13464,7 +13476,7 @@ function ledgerFastPull(reason){
       (DB.ledger||[]).forEach(function(record){if(record&&record.id)known[record.id]=true;});
       parsed.forEach(function(record){
         if(!record||!record.id||known[record.id])return;   // append-only:依 record.id 併入既有去重鏈
-        known[record.id]=true;DB.ledger.push(record);ledgerFastPullReadback.push(record);added++;
+        known[record.id]=true;DB.ledger.push(record);ledgerFastPullReadback.push(record);ledgerFastPullReadAt[record.id]=Date.now();added++;
       });
       if(added)persistLedgerFastPullReadback();
     }
