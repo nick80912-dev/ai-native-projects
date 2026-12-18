@@ -190,6 +190,7 @@ html[data-theme="ehon"] .ehon-art-stamp span{font-size:9px;font-weight:900;lette
 .ledger-budget-box{margin-top:10px;padding:10px 11px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
 html[data-theme="ehon"] .ledger-budget-box{background:#fff;border:2px solid var(--ehon-ink)}
 .ledger-budget-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:11.5px;font-weight:800}
+.ledger-budget-box.is-empty .ledger-budget-head{margin-bottom:0}
 .ledger-budget-title{display:inline-flex;align-items:center;gap:5px}
 .ledger-budget-edit{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:2px 9px;font:inherit;font-size:10.5px;font-weight:800;cursor:pointer}
 html[data-theme="ehon"] .ledger-budget-edit{background:var(--ehon-cream);border:1.5px solid var(--ehon-ink);color:var(--ehon-ink)}
@@ -201,9 +202,12 @@ html[data-theme="ehon"] .ledger-budget-fill{background:var(--ehon-green)}html[da
 .ledger-budget-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;font-size:11px;opacity:.92;font-variant-numeric:tabular-nums}
 
 .ehon-empty-art{display:none}html[data-theme="ehon"] .ehon-empty-art{display:block;margin:0 auto 6px;width:68px;height:68px}
-.pretrip-checklist-card{margin:12px 0;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.pretrip-checklist-card{margin:12px 0;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--card-radius,20px);box-shadow:var(--shadow)}
 html[data-theme="ehon"] .pretrip-checklist-card,html[data-theme="ehon"] .ledger-cat-card{border:3px solid var(--ehon-ink);border-radius:22px;box-shadow:none}
-.pretrip-checklist-head{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none}
+.pretrip-checklist-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;cursor:pointer;list-style:none}
+.pretrip-checklist-head-right{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}
+.pretrip-checklist-chevron{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;color:var(--ink-soft);transition:transform .2s ease}
+.pretrip-checklist-head[aria-expanded="true"] .pretrip-checklist-chevron{transform:rotate(180deg)}
 .pretrip-checklist-head h3{margin:0;font-size:14px;font-weight:900;color:var(--sea-deep)}
 .pretrip-checklist-pill{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--mint);color:var(--sea-deep)}
 .pretrip-checklist-track{height:7px;border-radius:999px;background:var(--line-soft);overflow:hidden;margin:10px 0}
@@ -977,6 +981,7 @@ html[data-theme="ehon"] .past-trip-card b{color:var(--ehon-ink)}
 .tl-open .tl-toggle{transform:rotate(180deg);background:var(--mint)}
 .tl-body{display:none}
 .tl-open .tl-body{display:block;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.tl-open .tl-body .panel{display:block}
 .tl-body .qa-row{padding:0}
 .tl-body .panel{margin:8px 0 0}
 .tl-move{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;padding:7px 0;font-size:12px;color:var(--ink-soft);min-width:0}
@@ -1338,7 +1343,7 @@ input:not([type="hidden"]),select,textarea{font-size:16px!important}
 .shopping-target-overflow{color:var(--ink-soft);font-weight:400}
 /* v187(Bar 2026-11-12 核准「大圓角套到所有主題」):卡片圓角 20、按鈕與備註框 14。放在樣式表最後,只覆寫圓角;
    繪本主題自己的圓角由 html[data-theme="ehon"] 規則(權重較高)決定。 */
-.item,.nx-ticket,.shop-mall,.today-hero,.ledger-summary-card,.settings-group-card{border-radius:20px}
+.item,.nx-ticket,.shop-mall,.today-hero,.ledger-summary-card,.settings-group-card,.pretrip-checklist-card{border-radius:20px}
 .qa-btn,.nx-drive-btn,.nx-decision-btn,.nx-cluster-expand,.today-jump,.btn{border-radius:14px}
 .pc-tip,.panel.open,.floor-head,.want-box{border-radius:14px}
 
@@ -1541,9 +1546,9 @@ html[data-theme="ehon"] .ledger-store-chip.on,html[data-theme="ehon"] .ledger-hi
 html[data-theme="ehon"] .shopping-choice-panel,html[data-theme="ehon"] .ledger-refund-edit,html[data-theme="ehon"] .state-dialog-overlay>.settings-panel{border:3px solid var(--ehon-ink);border-radius:22px;background:var(--card);box-shadow:none}
 html[data-theme="ehon"] textarea#personalStateBox{border:2px solid var(--ehon-ink);border-radius:14px}
 </style>
-<script src="shell/v234/app-version.js"></script>
-<script id="builtinSnapshotMarker">var BUILTIN_HTML_VERSION='v234';var BUILTIN_HTML_TS=1790861998387;</script>
-<script src="shell/v234/builtin-snapshot.js"></script>
+<script src="shell/v237/app-version.js"></script>
+<script id="builtinSnapshotMarker">var BUILTIN_HTML_VERSION='v237';var BUILTIN_HTML_TS=1790861998387;</script>
+<script src="shell/v237/builtin-snapshot.js"></script>
 <script src="navigation-intent.js"></script>
 <script src="diagnostic-impact.js"></script>
 <script src="today-view.js"></script>
@@ -3148,6 +3153,7 @@ function applyNavigationTarget(element,intent){
   }
   try{element.scrollIntoView({behavior:'instant',block:intent.align});}
   catch(ignore){element.scrollIntoView();}
+  try{var hdr=document.querySelector('.hdr'),minTop=(hdr?hdr.getBoundingClientRect().bottom:0)+12,rect=element.getBoundingClientRect();if(rect.top<minTop)window.scrollBy({top:rect.top-minTop,behavior:'instant'});}catch(ignore){}
   element.classList.add('is-navigation-target');
   navigationTargetElement=element;
   writeNavigationTargetStatus(container,intent.announce,false);
@@ -3501,9 +3507,9 @@ function renderItem(it,checks,currentItemId,dayProgress,timeline){
     qa+=renderTripNavigationLink(it,res,curDay,'qa-btn drv');
   }
   var pk=p&&(p.mapcode||p.pfee||p.pnote)?parkingPanel(p):'';
-  if(pk&&transport()==='drive') qa+='<button class="qa-btn pk'+(isTripPanelOpen(it.id,'pk')?' on':'')+'" onclick="togglePanel(\''+jsHtmlAttrString(it.id)+'\',\'pk\',this)">'+iconLabelHtml('🅿 停車')+'</button>';
+  if(!(browse&&timeline)&&pk&&transport()==='drive') qa+='<button class="qa-btn pk'+(isTripPanelOpen(it.id,'pk')?' on':'')+'" onclick="togglePanel(\''+jsHtmlAttrString(it.id)+'\',\'pk\',this)">'+iconLabelHtml('🅿 停車')+'</button>';
   var info=infoPanel(res);
-  if(info){
+  if(!(browse&&timeline)&&info){
     var lbl='ℹ️ 資訊';
     if(res.kind==='rest') lbl='🍜 資訊';
     else if(p){ lbl=({shopping:'🏬 資訊',restarea:'🍜 美食',hotel:'🏨 資訊',ferry:'⛴ 渡輪',parking:'🚗 租車',fuel:'⛽ 加油資訊'})[p.tnorm]||'ℹ️ 資訊'; }
@@ -3513,7 +3519,7 @@ function renderItem(it,checks,currentItemId,dayProgress,timeline){
     qa+='<button class="qa-btn sp" onclick="openShopPlace(\''+jsString(p.placeId)+'\')">'+iconLabelHtml('🏬 樓層')+'</button>';
   }
   var hasMore=it.move||it.note;
-  if(hasMore) qa+='<button class="qa-btn mo'+(isTripPanelOpen(it.id,'mo')?' on':'')+'" onclick="togglePanel(\''+jsHtmlAttrString(it.id)+'\',\'mo\',this)">'+iconLabelHtml('📝 更多')+'</button>';
+  if(!(browse&&timeline)&&hasMore) qa+='<button class="qa-btn mo'+(isTripPanelOpen(it.id,'mo')?' on':'')+'" onclick="togglePanel(\''+jsHtmlAttrString(it.id)+'\',\'mo\',this)">'+iconLabelHtml('📝 更多')+'</button>';
 
   var panels='',pnCls=function(kind){ return 'panel'+(isTripPanelOpen(it.id,kind)?' open':''); };
   if(pk) panels+='<div class="'+pnCls('pk')+'" id="pn_pk_'+it.id+'">'+pk+'</div>';
@@ -3840,6 +3846,12 @@ function prepChecklistModel(){
   function sheetRow(item){return {key:item.key,title:item.title,note:item.note||'',due:item.due||'',done:!!state.checks[item.key],custom:false};}
   var todos=items.filter(function(item){return item.type==='todo';}).map(sheetRow);
   var packs=items.filter(function(item){return item.type==='pack';}).map(sheetRow);
+  if(!items.length&&typeof PRETRIP_CHECKLIST_DEFAULTS!=='undefined'){
+    PRETRIP_CHECKLIST_DEFAULTS.forEach(function(d){
+      var row={key:d.id,title:d.label,note:'',due:'',done:!!state.checks[d.id],custom:false};
+      if(d.id==='battery')packs.push(row);else todos.push(row);
+    });
+  }
   var customAll=state.custom.filter(function(item){return item&&typeof item.id==='string'&&item.title;}).map(function(item){return {key:item.id,title:item.title,note:'',due:'',done:!!state.checks[item.id],custom:true,kind:item.kind==='pack'?'pack':'todo'};});
   var custom=customAll.filter(function(item){return item.kind==='todo';}),customPacks=customAll.filter(function(item){return item.kind==='pack';});
   var notes=items.filter(function(item){return item.type==='note';});
@@ -3872,16 +3884,17 @@ function togglePrepItem(key,checked){
   if(checked)state.checks[key]=true;else delete state.checks[key];
   if(writePrepState(state))refreshPrepChecklistViews();
 }
-function addPrepCustom(){
-  var input=document.getElementById('prepAddInput'),title=String(input&&input.value||'').trim().slice(0,80);
+function addPrepCustom(kindId,inputId){
+  var kId=kindId||'prepAddKind',iId=inputId||'prepAddInput';
+  var input=document.getElementById(iId),title=String(input&&input.value||'').trim().slice(0,80);
   if(!title){if(input)input.focus();return;}
   var state=readPrepState();
-  var kindEl=document.getElementById('prepAddKind'),kind=kindEl&&kindEl.value==='pack'?'pack':'todo';
+  var kindEl=document.getElementById(kId),kind=kindEl&&kindEl.value==='pack'?'pack':'todo';
   if(state.custom.length>=PREP_CUSTOM_MAX){toast('自己新增的項目最多 '+PREP_CUSTOM_MAX+' 項');return;}
   var entry={id:'c_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6),title:title,createdAt:appNow().toISOString()};
   if(kind==='pack')entry.kind='pack';
   state.custom.push(entry);
-  if(writePrepState(state)){refreshPrepChecklistViews();var nextKind=document.getElementById('prepAddKind');if(nextKind)nextKind.value=kind;var next=document.getElementById('prepAddInput');if(next)next.focus();}
+  if(writePrepState(state)){refreshPrepChecklistViews();var nextKind=document.getElementById(kId);if(nextKind)nextKind.value=kind;var next=document.getElementById(iId);if(next)next.focus();}
 }
 function removePrepCustom(id){
   var state=readPrepState();
@@ -4749,18 +4762,23 @@ function togglePreTripChecklistOpen(){
   renderToday();
 }
 function renderPreTripChecklistCard(){
-  var items=loadPreTripChecklist(),done=items.filter(function(i){return i.done;}).length,total=items.length;
+  var model=prepChecklistModel(),done=model.done,total=model.total;
   var pct=total?Math.round(done/total*100):0,open=lsGet(PRETRIP_CHECKLIST_OPEN_KEY,true)!==false;
-  var rows=items.map(function(it,idx){
-    return '<label class="pretrip-checklist-row'+(it.done?' is-done':'')+'"><input type="checkbox" '+(it.done?'checked':'')+' onchange="togglePreTripChecklistItem('+idx+')"><span>'+escapeHtml(it.label)+'</span>'+(it.custom?'<button type="button" class="pretrip-checklist-del" aria-label="刪除" onclick="event.preventDefault();removePreTripChecklistItem('+idx+')">×</button>':'')+'</label>';
-  }).join('');
+  function cardRow(it){
+    var k=jsHtmlAttrString(it.key);
+    return '<label class="pretrip-checklist-row'+(it.done?' is-done':'')+'"><input type="checkbox" '+(it.done?'checked':'')+' onchange="togglePrepItem(\''+k+'\',this.checked)"><span>'+escapeHtml(it.title)+(it.due?' <small style="opacity:.72">('+escapeHtml(it.due)+' 前)</small>':'')+'</span>'+(it.custom?'<button type="button" class="pretrip-checklist-del" aria-label="刪除" onclick="event.preventDefault();removePrepCustom(\''+k+'\')">×</button>':'')+'</label>';
+  }
+  var todoRows=model.todos.concat(model.custom).map(cardRow).join('');
+  var packRows=model.packs.concat(model.customPacks).map(cardRow).join('');
+  var notesHtml=model.notes.length?'<div style="margin-top:9px;padding:8px 10px;border-radius:10px;background:var(--line-soft);font-size:12px;color:var(--ink-soft)">'+model.notes.map(function(n){return '<div><b>'+escapeHtml(n.title)+'</b>'+(n.note?'：'+escapeHtml(n.note):'')+'</div>';}).join('')+'</div>':'';
   return '<section class="pretrip-checklist-card" aria-label="行前準備檢查">'+
     '<div class="pretrip-checklist-head" role="button" tabindex="0" aria-expanded="'+(open?'true':'false')+'" onclick="togglePreTripChecklistOpen()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();togglePreTripChecklistOpen();}">'+
-      '<h3><svg class="inline-svg-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="7" width="12" height="14" rx="2"/><path d="M9 7V4h6v3M6 12h12"/></svg>行前準備檢查</h3><span class="pretrip-checklist-pill">已完成 '+done+' / '+total+'</span>'+
+      '<h3><svg class="inline-svg-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="7" width="12" height="14" rx="2"/><path d="M9 7V4h6v3M6 12h12"/></svg>行前準備</h3><span class="pretrip-checklist-head-right"><span class="pretrip-checklist-pill">已完成 '+done+' / '+total+'</span><span class="pretrip-checklist-chevron" aria-hidden="true"><svg class="inline-svg-ic" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></span>'+
     '</div>'+
     (open?'<div class="pretrip-checklist-track"><div class="pretrip-checklist-fill" style="width:'+pct+'%"></div></div>'+
-      '<div class="pretrip-checklist-items">'+rows+'</div>'+
-      '<div class="pretrip-checklist-add"><input id="pretripChecklistInput" type="text" maxlength="40" placeholder="新增行前待辦（例如：常備藥）" onkeydown="if(event.key===\'Enter\'){event.preventDefault();addPreTripChecklistItem();}"><button type="button" class="btn ghost" onclick="addPreTripChecklistItem()">新增</button></div>':'')+
+      (todoRows?'<div class="pretrip-checklist-items">'+todoRows+'</div>':'')+
+      (packRows?'<div style="margin:9px 0 5px;font-size:11.5px;font-weight:900;color:var(--ink-soft);display:flex;justify-content:space-between"><span>行李</span><span>'+model.packDone+' / '+model.packTotal+'</span></div><div class="pretrip-checklist-items">'+packRows+'</div>':'')+
+      '<div class="pretrip-checklist-add"><select id="pretripCardAddKind" aria-label="分類" style="padding:7px 8px;border:1px solid var(--line);border-radius:10px;background:var(--field-bg);color:var(--ink);font:inherit;font-size:12px"><option value="todo">待辦</option><option value="pack">行李</option></select><input id="pretripCardAddInput" type="text" maxlength="40" placeholder="新增待辦或行李…" onkeydown="if(event.key===\'Enter\'){event.preventDefault();addPrepCustom(\'pretripCardAddKind\',\'pretripCardAddInput\');}"><button type="button" class="btn ghost" onclick="addPrepCustom(\'pretripCardAddKind\',\'pretripCardAddInput\')">新增</button></div>'+notesHtml:'')+
   '</section>';
 }
 function ehonArtOffStampHtml(){
@@ -5185,7 +5203,7 @@ function renderToday(){
     var days=DB.trip?DB.trip.days:[];
     view.innerHTML='<div class="today-hero'+(!ehonArtEnabled()?' ehon-art-off':'')+'">'+renderEhonArt()+ehonArtOffStampHtml()+'<div class="lbl">今天 · '+todayMD()+'</div>'+
       '<div class="today-pretrip-title-row"><div class="date">還沒到出發日</div>'+renderPreTripCountdown()+'</div>'+
-      renderPreTripFirstStop(days)+renderPrepTodayEntry()+
+      renderPreTripFirstStop(days)+
       '<div class="today-hero-actions">'+renderShoppingTodayEntry(null,'')+
       '<button class="today-jump today-hero-action" onclick="switchView(\'trip\')">查看完整行程 →</button></div></div>'+
       renderHomeFlights('pretrip')+
@@ -7045,18 +7063,6 @@ function renderShopResults(){
         return '<button class="shop-filter-btn '+(shopPlaceFilter===key?'on':'')+'" data-place-key="'+escapeHtmlAttr(key)+'" onclick="setShopPlaceFilter(\''+jsHtmlAttrString(key)+'\')">'+escapeHtml(label)+'<small>'+m.stores.length+'</small></button>';
       }).join('')+
       '</div><div id="shopCardsHost">';
-  }
-  if(hasAnyMust||hasAnyTaxFree||tagFilterActive){
-    h+='<div class="shop-tag-filter" id="shopTagFilterBar" role="group" aria-label="店家標籤篩選">'+
-      (hasAnyMust||shopMustFilter?'<button type="button" class="shop-tag-btn" aria-pressed="'+(shopMustFilter?'true':'false')+'" onclick="toggleShopMustFilter()">⭐ 只看必逛</button>':'')+
-      (hasAnyTaxFree||shopTaxFreeFilter?'<button type="button" class="shop-tag-btn" aria-pressed="'+(shopTaxFreeFilter?'true':'false')+'" onclick="toggleShopTaxFreeFilter()">🏷 只看免稅</button>':'')+
-      (tagFilterActive?'<button type="button" class="shop-tag-reset" onclick="clearShopTagFilters()">重設</button>':'')+
-      '</div>';
-  }
-  /* 只在想逛模式且真的有資料時出現:破壞性操作不該常駐在探索用的「全部」頁籤上 */
-  /* v199:還沒勾任何想逛店家時,只在這裡提示一次(原本每個商場各寫一次「想逛店家：0 家」) */
-  if(shopPlaceFilter!=='wants'&&!wantTotal&&!_shopQ&&!tagFilterActive){
-    h+='<div class="shop-wants-hint">⭐ 在樓層裡勾選店家，就會加入「想逛」</div>';
   }
   /* v201(Bar 2026-11-18):「清除全部想逛」一次清掉全部,移到清單最下面避免誤按 */
   var clearWantsHtml=shopPlaceFilter==='wants'&&wantTotal?'<div class="shop-wants-actions shop-wants-actions-bottom"><button type="button" class="btn ghost" onclick="clearAllShopWants()">清除全部想逛</button></div>':'';
@@ -11968,7 +11974,7 @@ function renderSettingsHealthPage(){
   return header+renderSettingsDataHealth()+'<h3 class="settings-subheading">照片附件</h3>'+renderSettingsStorageBody();
 }
 var APP_RELEASE_NOTES=[
-  {version:'v234',date:'2026-12-16',title:'分帳預算進度條、圖示線條化與夜航深色完整適配',items:[
+  {version:'v237',date:'2026-12-16',title:'分帳預算進度條、圖示線條化與夜航深色完整適配',items:[
     '分帳總覽新增「預算進度條」，可為個人與公費各自設定日幣上限，即時顯示已花百分比、剩餘天數日均可用金額與超支提醒。',
     '補齊「夜航深色」主題在分帳頁、表單、採買、診斷與成員彈窗的深底覆寫與對比度，消除淺色區塊刺眼或白字看不清的問題。',
     '將繪本關閉插圖小郵票、行前準備檢查、花費分布與待買徽章改為統一的單色向量線條圖示。'
@@ -16506,7 +16512,7 @@ function renderLedgerBudgetBox(shared,spentJpy){
   var cap=ledgerBudgetCap(shared),label=shared?'公費預算進度':'個人預算進度';
   var body='';
   if(!cap){
-    body='<div class="ledger-budget-meta"><span>尚未設定預算（可至設定 → 帳務設定上限）</span></div>';
+    body='';
   }else{
     var spent=Math.max(0,Math.round(Number(spentJpy||0))),pct=Math.round(spent/cap*100),barW=Math.min(100,pct);
     var cls=pct>=100?' is-over':pct>=80?' is-warn':'',diff=cap-spent,remDays=remainingTripDaysCount();
@@ -16515,7 +16521,7 @@ function renderLedgerBudgetBox(shared,spentJpy){
     body='<div class="ledger-budget-track"><div class="ledger-budget-fill'+cls+'" style="width:'+barW+'%"></div></div>'+
       '<div class="ledger-budget-meta"><span>已花 <strong>'+pct+'%</strong>（預算 '+escapeHtml(formatLedgerCurrencyAmount('JPY',cap))+'）</span>'+right+'</div>';
   }
-  return '<div class="ledger-budget-box"><div class="ledger-budget-head"><span class="ledger-budget-title"><svg class="inline-svg-ic" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'+label+'</span><button type="button" class="ledger-budget-edit" onclick="openSettings(\'ledger\')">'+(cap?'調整預算':'設定預算')+'</button></div>'+body+'</div>';
+  return '<div class="ledger-budget-box'+(cap?'':' is-empty')+'"><div class="ledger-budget-head"><span class="ledger-budget-title"><svg class="inline-svg-ic" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'+label+'</span><button type="button" class="ledger-budget-edit" onclick="openSettings(\'ledger\')">'+(cap?'調整預算':'設定預算')+'</button></div>'+body+'</div>';
 }
 function renderSplit(){
   // 徽章不需先開啟結算面板即可看到,因此每次分帳畫面重繪都重新計算。
@@ -16823,8 +16829,30 @@ function snapshotSimulationState(){
   lsSet('trip_time_simulation_snapshot',data);
 }
 function isSimulationSnapshotKey(k){ return !!(k&&k.indexOf('trip_')===0&&k!=='trip_time_simulation'&&k!=='trip_time_simulation_snapshot'&&k.indexOf('trip_weather_')!==0&&k!=='trip_expenses'&&k!=='trip_people'); }
-function setTimeSimulation(){ var input=document.getElementById('diagTime'); if(!input||!input.value) return; var targetMs=Date.parse(input.value); if(isNaN(targetMs)) return; snapshotSimulationState(); lsSet('trip_time_simulation',{mode:'offset',offsetMs:targetMs-Date.now()}); updateSimulationMarker(); renderAll(); closeDiagnostics(); }
-function setTimeSimulationDay(dayIndex){ var day=DB.trip&&DB.trip.days&&DB.trip.days[dayIndex]; if(!day) return; var y=(DB.cfg&&DB.cfg.startdate||'').slice(0,4); var input=document.getElementById('diagTime'); if(input) input.value=y+'-'+day.date.replace('/','-')+'T08:00'; }
+function resolveSimulationDateInput(dayDate,startDate){
+  var m=String(dayDate||'').trim().match(/^(\d{1,2})[\/-](\d{1,2})$/);
+  if(!m)return '';
+  var mm=Number(m[1]),dd=Number(m[2]);
+  var sm=String(startDate||'').trim().match(/^(\d{4})[\/-](\d{1,2})/);
+  var y=sm?Number(sm[1]):appNow().getFullYear(),startMonth=sm?Number(sm[2]):1;
+  if(mm<startMonth&&startMonth>=10)y++;
+  return y+'-'+String(mm).padStart(2,'0')+'-'+String(dd).padStart(2,'0')+'T08:00';
+}
+function applySimulationValue(val){
+  if(!val)return;
+  var targetMs=Date.parse(val);
+  if(isNaN(targetMs))return;
+  snapshotSimulationState();
+  lsSet('trip_time_simulation',{mode:'offset',offsetMs:targetMs-Date.now()});
+  updateSimulationMarker();
+  renderAll();
+  closeDiagnostics();
+  var cfg=DB&&DB.cfg||{},ymd=String(val).slice(0,10);
+  if(cfg.enddate&&ymd>String(cfg.enddate).slice(0,10))toast('模擬日期 '+ymd+' 晚於結束日 '+cfg.enddate);
+  else if(cfg.startdate&&ymd<String(cfg.startdate).slice(0,10))toast('模擬日期 '+ymd+' 早於開始日 '+cfg.startdate);
+}
+function setTimeSimulation(){ var input=document.getElementById('diagTime'); if(input&&input.value)applySimulationValue(input.value); }
+function setTimeSimulationDay(dayIndex){ var day=DB.trip&&DB.trip.days&&DB.trip.days[dayIndex]; if(!day) return; var val=resolveSimulationDateInput(day.date,DB.cfg&&DB.cfg.startdate); if(!val) return; var input=document.getElementById('diagTime'); if(input) input.value=val; applySimulationValue(val); }
 function resetTripProgress(){ if(!confirm('確定重置所有打卡與略過進度？')) return; if(!confirm('再次確認：此動作無法復原。')) return; localStorage.removeItem('trip_checks'); localStorage.removeItem('trip_next_stop_progress'); renderAll(); closeDiagnostics(); toast('已重置行程進度'); }
 function endTimeSimulation(restore){
   var snap=lsGet('trip_time_simulation_snapshot',null);
