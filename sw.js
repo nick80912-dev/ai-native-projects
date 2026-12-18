@@ -24,15 +24,15 @@
      非外殼同源 fetch 用 no-cache —— 允許 304,兼顧流量與更新
    已安裝外殼不再逐次打網路,避免舊 worker 把新部署的 runtime module 寫入舊世代快取。
 */
-var SW_VERSION='v243';
+var SW_VERSION='v244';
 var CACHE_NAME='okayama-trip-'+SW_VERSION;
-var CURRENT_DOCUMENT='./shell/v243/index.html';
-var CURRENT_APP_VERSION='./shell/v243/app-version.js';
-var CURRENT_BUILTIN='./shell/v243/builtin-snapshot.js';
+var CURRENT_DOCUMENT='./shell/v244/index.html';
+var CURRENT_APP_VERSION='./shell/v244/app-version.js';
+var CURRENT_BUILTIN='./shell/v244/builtin-snapshot.js';
 var SHELL = [
-  './shell/v243/index.html',
-  './shell/v243/app-version.js',
-  './shell/v243/builtin-snapshot.js',
+  './shell/v244/index.html',
+  './shell/v244/app-version.js',
+  './shell/v244/builtin-snapshot.js',
   './navigation-intent.js',
   './diagnostic-impact.js',
   './today-view.js',

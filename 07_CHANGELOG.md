@@ -1,6 +1,11 @@
 # 07 版本紀錄
 
-## 2026-12-18 — v243 「更新試算表設定」徹底清除讀回暫存、CSV 防快取與除錯報告分帳來源欄位
+## 2026-12-18 — v244 修復「選擇你的成員身分」輸入框游標在 iOS 上下錯位
+- **成員身分彈窗改為頂端對齊**：`.member-panel` 移除 `min-height: calc(100dvh - 48px)` 與 `justify-content: center`，改為 `justify-content: flex-start; padding-top: 24px`，避免 iOS 鍵盤彈出縮小 `100dvh` 時把 `#memberNameInput` 往上推、造成原生藍色游標與自動填入氣泡停在輸入框上方錯位。
+- **避免切換分頁時主動搶焦點**：只有使用者主動點「＋／新成員」時才對 `#memberNameInput` 執行 `focus({preventScroll:true})`，切換分帳頁自動開啟身分選擇器時不再未點先彈鍵盤。
+- **整理**：刪除 `shell/v241`，保留 `shell/v242–v244`，更新 `tests/trip-lifecycle-wiring.test.js` 不可變雜湊。
+
+## 2026-12-18 — v243 「更新試算表設定」徹底清除讀回暫存、CSV 防快取與除錯報告分帳來源欄位（已上線 main）
 - **強制清讀回暫存**：[`refreshTripSourceConfig`](shell/v243/index.html) 無論 `Ledger Endpoint` 字串是否改變，皆清空 `ledgerFastPullReadback`／`ledgerFastPullReadAt` 並重設 `ledgerFastPullState` 後再同步，避免本機舊讀回殘留。
 - **試算表 CSV 防快取**：[`fetchSheet`](shell/v243/index.html) 加上 `_ts` 時間戳避免瀏覽器回傳舊版 `pub?output=csv` 快取。
 - **除錯報告分帳來源診斷**：[`diagnosticReportContext`](shell/v243/index.html) 於複製出的除錯報告「目前旅程」加入「分帳來源」行（顯示 CSV 筆數、讀回暫存筆數、DB 筆數、Endpoint 與發布連結尾碼），方便直接定位殘留來源。
