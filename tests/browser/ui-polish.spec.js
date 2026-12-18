@@ -643,6 +643,49 @@ test('v232 topbar polish and weather status bar upgrades', async ({ page }) => {
   await expect(page.locator('#syncBtn')).toHaveClass(/unlinked/);
 });
 
+test('v233 UX polish: trip search clear & highlight, toast wrap, totop split clearance, sticky shopping actions', async ({ page }) => {
+  await installOfflineAppNetwork(page);
+  await installFixedDate(page, '2026-10-19T09:30:00+09:00');
+  await page.addInitScript(() => { localStorage.setItem('trip_member', 'Bar'); });
+  await openApp(page);
+  await waitForSyncToSettle(page);
+  await page.evaluate(() => { closeMemberSelector(); switchView('trip'); });
+
+  const searchInput = page.locator('#tripSearchInput');
+  const clearBtn = page.locator('#tripSearchClear');
+  await expect(clearBtn).toBeHidden();
+  await searchInput.fill('廣島');
+  await expect(clearBtn).toBeVisible();
+  await expect(page.locator('#view-trip .trip-search-hit mark.search-mark').first()).toBeVisible();
+
+  await searchInput.fill('__NO_SUCH_STOP__');
+  await expect(page.locator('#view-trip .trip-search-empty-action button')).toBeVisible();
+  await page.locator('#view-trip .trip-search-empty-action button').click();
+  await expect(searchInput).toHaveValue('');
+  await expect(clearBtn).toBeHidden();
+
+  await page.evaluate(() => { switchView('split'); });
+  const splitMetrics = await page.evaluate(() => {
+    const toastStyle = getComputedStyle(document.getElementById('toast'));
+    const totopBottom = parseFloat(getComputedStyle(document.getElementById('totop')).bottom);
+    openShoppingList();
+    openShoppingForm('add');
+    const shopActionsPos = getComputedStyle(document.querySelector('.shopping-form-actions')).position;
+    closeShoppingList();
+    return {
+      hasViewSplit: document.body.classList.contains('view-split'),
+      toastWhiteSpace: toastStyle.whiteSpace,
+      totopBottom,
+      shopActionsPos,
+    };
+  });
+  expect(splitMetrics.hasViewSplit).toBe(true);
+  expect(splitMetrics.toastWhiteSpace).toBe('normal');
+  expect(splitMetrics.totopBottom).toBeGreaterThanOrEqual(138);
+  expect(splitMetrics.shopActionsPos).toBe('sticky');
+});
+
+
 
 
 
