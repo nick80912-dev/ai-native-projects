@@ -563,10 +563,14 @@ test('v229: night dark ledger-dashboard, SVG art-off stamp, and ledger budget pr
   expect(dashBg).toBe('rgb(17, 24, 34)');
 
   await page.locator('.ledger-budget-edit').click();
-  await page.locator('#ledgerBudgetInput').fill('100000');
-  await page.locator('.ledger-budget-form button').click();
+  await expect(page.locator('#ledgerBudgetSettingsSection')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.locator('#ledgerBudgetPersonalInput').fill('100000');
+  await page.locator('#ledgerBudgetSaveBtn').click();
+  await page.evaluate(() => closeSettings());
   await expect(page.locator('.ledger-budget-box')).toContainText('已花');
   await expect(page.locator('.ledger-budget-box')).toContainText('¥100,000');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
   // v230: Night theme Plan A recessed inputs (#0f1620) stay distinct from modal/card surface (#192330)
   const nightHierarchy = await page.evaluate(() => {

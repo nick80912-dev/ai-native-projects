@@ -1,6 +1,11 @@
 # 07 版本紀錄
 
-## 2026-12-18 — v233 跨頁操作細節、行程搜尋與浮動元件拋光（#2、#4、#5、#6、#7、#8）
+## 2026-12-18 — v234 預算設定移至「設定 → 帳務」修復窄螢幕版面溢出
+- **預算設定搬移至設定頁面**：移除分帳總覽卡片內的行內輸入表單（`.ledger-budget-form`），解決 16px 輸入框在窄螢幕撐寬 `.ledger-summary-card` 導致水平溢出的問題。
+- **設定 → 帳務預算專區**：`renderSettingsLedgerPage()` 新增「預算上限（只存這支手機）」區塊（`#ledgerBudgetPersonalInput` 個人預算、`#ledgerBudgetSharedInput` 公費預算）；分帳頁「設定預算／調整預算」按鈕改為直接開啟「設定 → 帳務」。
+- **整理**：刪除 `shell/v231`，保留 `shell/v232–v234`；更新 `tests/browser/ui-polish.spec.js` 與 `tests/trip-lifecycle-wiring.test.js`。
+
+## 2026-12-18 — v233 跨頁操作細節、行程搜尋與浮動元件拋光（#2、#4、#5、#6、#7、#8）（已上線 main）
 - **行程搜尋體驗升級（#2、#6）**：`#tripSearchInput` 新增右側 `40×40` 一鍵清除按鈕（`#tripSearchClear`），查無結果的空狀態補上「清除搜尋」按鈕；跨天搜尋結果卡片以 `<mark class="search-mark">` 高亮命中關鍵字並適配全 7 主題。
 - **一致觸控回饋與浮動鈕避讓（#4）**：主要按鈕／分頁列／日期膠囊補齊 `:active` 微縮放回饋（配合 `prefers-reduced-motion`）；分帳頁（`body.view-split`）將 `.totop` 上移避開 `.ledger-fab`。
 - **Toast 防裁切、表單吸底與日期列自動置中（#5、#7、#8）**：`.toast` 統一支援 `max-width:calc(100vw - 24px)` 與自動換行；`.shopping-form-actions` 改為吸底操作列並為 `.ledger-sheet-actions` 補上頂部分隔線；`renderDaybar()` 切換天數時自動水平置中 `.day-chip.active`。
