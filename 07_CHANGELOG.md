@@ -1,6 +1,10 @@
 # 07 版本紀錄
 
-## 2026-12-18 — v239 「設定 → 資料與版本」新增更新試算表設定按鈕
+## 2026-12-18 — v240 修復「更新試算表設定」呼叫不存在函式導致失敗
+- **修復「更新試算表設定」失敗**：[`refreshTripSourceConfig`](shell/v240/index.html) 誤呼叫不存在的 `refreshOptionalSheetTabs(src.pubId)` 導致點擊後直接進入失敗分支，已改為呼叫正確的 `refreshSheetTabs()`；並移除 `tests/browser/ui-polish.spec.js` 中的假 mock 以確保真實路徑被覆蓋。
+- **整理**：刪除 `shell/v237`，保留 `shell/v238–v240`，更新 `tests/trip-lifecycle-wiring.test.js` 不可變雜湊。
+
+## 2026-12-18 — v239 「設定 → 資料與版本」新增更新試算表設定按鈕（已上線 main）
 - **免清除更新試算表設定**：於「設定 → 資料與版本」的「目前旅程」區塊新增「更新試算表設定」按鈕（`#refreshTripSourceBtn`／`refreshTripSourceConfig()`），可直接重新讀取 `TripConfig`（含 `Ledger Endpoint`、旅程名稱與日期）與選填分頁 GID 並觸發同步，不清除手機既有打卡、個人記帳與採買紀錄（若 `Trip ID` 變更則提示先清除並打包再重連）。
 - **整理**：刪除 `shell/v236`，保留 `shell/v237–v239`；擴充 `tests/browser/ui-polish.spec.js` 與更新 `tests/trip-lifecycle-wiring.test.js`。
 

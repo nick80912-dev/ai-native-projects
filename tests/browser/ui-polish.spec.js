@@ -729,7 +729,6 @@ test('v239 refreshTripSourceConfig updates Ledger Endpoint from TripConfig witho
       return origFetch(url, opts);
     };
     syncAll = () => Promise.resolve({ ok: true });
-    refreshOptionalSheetTabs = () => Promise.resolve();
     openSettings('data');
   }, { pubId, oldEndpoint, nextEndpoint: newEndpoint });
 
