@@ -726,8 +726,12 @@ test('v239 refreshTripSourceConfig updates Ledger Endpoint from TripConfig witho
       if (String(url).includes('gid=' + SCHEMA.sheets.cfg.gid)) {
         return Promise.resolve(new Response(newCsv, { status: 200, headers: { 'Content-Type': 'text/csv' } }));
       }
+      if (String(url).includes('gid=' + SCHEMA.sheets.ledger.gid)) {
+        return Promise.resolve(new Response('', { status: 200, headers: { 'Content-Type': 'text/csv' } }));
+      }
       return origFetch(url, opts);
     };
+    ledgerFastPullReadback = [{ id: 'old-1', title: '神座拉麵', amount: 1225 }];
     syncAll = () => Promise.resolve({ ok: true });
     openSettings('data');
   }, { pubId, oldEndpoint, nextEndpoint: newEndpoint });
@@ -736,14 +740,21 @@ test('v239 refreshTripSourceConfig updates Ledger Endpoint from TripConfig witho
   await page.locator('#refreshTripSourceBtn').click();
   await expect(page.locator('#tripEndStatus')).toContainText('已更新試算表設定');
 
-  const after = await page.evaluate(() => ({
-    endpoint: currentLedgerEndpoint(),
-    tripName: CURRENT_TRIP_SOURCE.tripName,
-    checks: JSON.parse(localStorage.getItem('trip_checks') || '{}'),
-  }));
+  const after = await page.evaluate(async () => {
+    const emptyLedgerResult = await fetchSheet({ key: 'ledger', gid: SCHEMA.sheets.ledger.gid });
+    return {
+      endpoint: currentLedgerEndpoint(),
+      tripName: CURRENT_TRIP_SOURCE.tripName,
+      checks: JSON.parse(localStorage.getItem('trip_checks') || '{}'),
+      readbackLen: ledgerFastPullReadback.length,
+      emptyLedgerHeaderOk: emptyLedgerResult.trim().length >= 5 && parseLedgerSheetCsv(emptyLedgerResult).length === 0,
+    };
+  });
   expect(after.endpoint).toBe(newEndpoint);
   expect(after.tripName).toBe('仙台五日');
   expect(after.checks.qa1).toBe(true);
+  expect(after.readbackLen).toBe(0);
+  expect(after.emptyLedgerHeaderOk).toBe(true);
 });
 
 

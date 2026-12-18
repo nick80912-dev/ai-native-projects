@@ -1,6 +1,12 @@
 # 07 版本紀錄
 
-## 2026-12-18 — v240 修復「更新試算表設定」呼叫不存在函式導致失敗
+## 2026-12-18 — v241 清空「分帳紀錄」分頁與更換 Ledger Endpoint 時正確清除舊分帳殘留
+- **清空分帳紀錄分頁不再回退舊資料**：[`fetchSheet`](shell/v241/index.html) 針對 `ledger` 分頁遇到 HTTP 200 空 CSV 時改為回傳僅含表頭的空分帳 CSV（而非拋出「CSV為空」導致沿用舊快照或岡山內建 26 筆分帳）。
+- **隔絕岡山內建分帳**：`downloadAllSheets` 與 `hydrateSnapshotLedger` 於非岡山旅程（`sheet`）不再回退至 `BUILTIN.ledger`。
+- **更換 Endpoint 清除暫存讀回**：[`refreshTripSourceConfig`](shell/v241/index.html) 偵測 `Ledger Endpoint` 變更時會同步清空 `ledgerFastPullReadback` 與重設 `ledgerFastPullState`。
+- **整理**：刪除 `shell/v238`，保留 `shell/v239–v241`，更新 `tests/trip-lifecycle-wiring.test.js` 與 `tests/browser/ui-polish.spec.js`。
+
+## 2026-12-18 — v240 修復「更新試算表設定」呼叫不存在函式導致失敗（已上線 main）
 - **修復「更新試算表設定」失敗**：[`refreshTripSourceConfig`](shell/v240/index.html) 誤呼叫不存在的 `refreshOptionalSheetTabs(src.pubId)` 導致點擊後直接進入失敗分支，已改為呼叫正確的 `refreshSheetTabs()`；並移除 `tests/browser/ui-polish.spec.js` 中的假 mock 以確保真實路徑被覆蓋。
 - **整理**：刪除 `shell/v237`，保留 `shell/v238–v240`，更新 `tests/trip-lifecycle-wiring.test.js` 不可變雜湊。
 
