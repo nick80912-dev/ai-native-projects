@@ -571,6 +571,8 @@ test('v229: night dark ledger-dashboard, SVG art-off stamp, and ledger budget pr
   const dashBg = await page.evaluate(() => getComputedStyle(document.querySelector('#view-split .ledger-dashboard')).backgroundColor);
   expect(dashBg).toBe('rgb(17, 24, 34)');
 
+  await expect(page.locator('.ledger-budget-box')).toHaveClass(/is-empty/);
+  await expect(page.locator('.ledger-budget-box')).not.toContainText('尚未設定預算');
   await page.locator('.ledger-budget-edit').click();
   await expect(page.locator('#ledgerBudgetSettingsSection')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

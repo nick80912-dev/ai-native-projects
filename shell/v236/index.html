@@ -190,6 +190,7 @@ html[data-theme="ehon"] .ehon-art-stamp span{font-size:9px;font-weight:900;lette
 .ledger-budget-box{margin-top:10px;padding:10px 11px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
 html[data-theme="ehon"] .ledger-budget-box{background:#fff;border:2px solid var(--ehon-ink)}
 .ledger-budget-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:11.5px;font-weight:800}
+.ledger-budget-box.is-empty .ledger-budget-head{margin-bottom:0}
 .ledger-budget-title{display:inline-flex;align-items:center;gap:5px}
 .ledger-budget-edit{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:2px 9px;font:inherit;font-size:10.5px;font-weight:800;cursor:pointer}
 html[data-theme="ehon"] .ledger-budget-edit{background:var(--ehon-cream);border:1.5px solid var(--ehon-ink);color:var(--ehon-ink)}
@@ -199,13 +200,14 @@ html[data-theme="ehon"] .ledger-budget-track{background:var(--ehon-cream);border
 .ledger-budget-fill.is-warn{background:#fbbf24}.ledger-budget-fill.is-over{background:#f87171}
 html[data-theme="ehon"] .ledger-budget-fill{background:var(--ehon-green)}html[data-theme="ehon"] .ledger-budget-fill.is-warn{background:var(--ehon-yellow)}html[data-theme="ehon"] .ledger-budget-fill.is-over{background:#c84333}
 .ledger-budget-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;font-size:11px;opacity:.92;font-variant-numeric:tabular-nums}
-.ledger-budget-form{display:flex;gap:6px;margin-top:8px}
-.ledger-budget-form input{flex:1;min-width:0;padding:6px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.94);color:#1e2d3d;font:inherit;font-size:12px}
-.ledger-budget-form button{border:0;border-radius:9px;padding:6px 11px;background:var(--raised-bg);color:var(--sea-ink);font:inherit;font-size:11.5px;font-weight:900;cursor:pointer}
+
 .ehon-empty-art{display:none}html[data-theme="ehon"] .ehon-empty-art{display:block;margin:0 auto 6px;width:68px;height:68px}
-.pretrip-checklist-card{margin:12px 0;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.pretrip-checklist-card{margin:12px 0;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--card-radius,20px);box-shadow:var(--shadow)}
 html[data-theme="ehon"] .pretrip-checklist-card,html[data-theme="ehon"] .ledger-cat-card{border:3px solid var(--ehon-ink);border-radius:22px;box-shadow:none}
-.pretrip-checklist-head{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none}
+.pretrip-checklist-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;cursor:pointer;list-style:none}
+.pretrip-checklist-head-right{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}
+.pretrip-checklist-chevron{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;color:var(--ink-soft);transition:transform .2s ease}
+.pretrip-checklist-head[aria-expanded="true"] .pretrip-checklist-chevron{transform:rotate(180deg)}
 .pretrip-checklist-head h3{margin:0;font-size:14px;font-weight:900;color:var(--sea-deep)}
 .pretrip-checklist-pill{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--mint);color:var(--sea-deep)}
 .pretrip-checklist-track{height:7px;border-radius:999px;background:var(--line-soft);overflow:hidden;margin:10px 0}
@@ -1318,7 +1320,7 @@ html[data-theme="night"] .past-trip-tag.is-pos{background:rgba(54,112,85,.24);co
 html[data-theme="night"] :is(.diag-quick-btn,.diag-actions button:not(.primary)){background:#223144;color:#8fd3e6;border-color:#344860}
 html[data-theme="night"] :is(.diag-copy,.diag-actions .primary,.diag-tool-btn.primary){color:#111822}
 html[data-theme="night"] :is(.ledger-item-editor,.ledger-action-popover,.ledger-correction-history-item,.ledger-correction-archive button,.member-confirm){background:var(--card);color:var(--ink);border-color:var(--line)}
-html[data-theme="night"] :is(.shopping-chip,.shopping-target-add button,.shopping-item-primary,.shopping-selection-toolbar button,.ledger-calculator-key,.ledger-budget-form button,.ledger-rate-set,.ledger-option-row button,.ledger-receipt-remove,.ledger-receipt-apply,.ledger-proxy-add-row button,.ledger-selection-toolbar button,.ledger-item-category-face,.shopping-detail-allocation-actions button){background:#223144;color:var(--ink);border-color:#344860}
+html[data-theme="night"] :is(.shopping-chip,.shopping-target-add button,.shopping-item-primary,.shopping-selection-toolbar button,.ledger-calculator-key,.ledger-rate-set,.ledger-option-row button,.ledger-receipt-remove,.ledger-receipt-apply,.ledger-proxy-add-row button,.ledger-selection-toolbar button,.ledger-item-category-face,.shopping-detail-allocation-actions button){background:#223144;color:var(--ink);border-color:#344860}
 html[data-theme="night"] :is(.shopping-chip.on,.shopping-item-primary.on){background:var(--t-select-bg);color:#111822;border-color:var(--t-action)}
 html[data-theme="night"] :is(.shopping-form-head h3,.shopping-list-head h2,.shopping-photo-storage-repair b,.ledger-compact-card strong,.ledger-section-head h3,.ledger-spend-heading,.ledger-correction-archive h3,.settings-health-row>strong,.ledger-correction-history-total,.settings-theme-card[aria-pressed="true"]){color:var(--ink)}
 html[data-theme="night"] :is(.shopping-icon-button,.shopping-photo-manage-storage,.shopping-photo-indicator,.ledger-calculator-trigger,.ledger-history-back,.settings-info-button,.shopping-split-remainder,.shopping-link-partial,.settings-theme-check){color:#8fd3e6}
@@ -1340,7 +1342,7 @@ input:not([type="hidden"]),select,textarea{font-size:16px!important}
 .shopping-target-overflow{color:var(--ink-soft);font-weight:400}
 /* v187(Bar 2026-11-12 核准「大圓角套到所有主題」):卡片圓角 20、按鈕與備註框 14。放在樣式表最後,只覆寫圓角;
    繪本主題自己的圓角由 html[data-theme="ehon"] 規則(權重較高)決定。 */
-.item,.nx-ticket,.shop-mall,.today-hero,.ledger-summary-card,.settings-group-card{border-radius:20px}
+.item,.nx-ticket,.shop-mall,.today-hero,.ledger-summary-card,.settings-group-card,.pretrip-checklist-card{border-radius:20px}
 .qa-btn,.nx-drive-btn,.nx-decision-btn,.nx-cluster-expand,.today-jump,.btn{border-radius:14px}
 .pc-tip,.panel.open,.floor-head,.want-box{border-radius:14px}
 
@@ -1543,9 +1545,9 @@ html[data-theme="ehon"] .ledger-store-chip.on,html[data-theme="ehon"] .ledger-hi
 html[data-theme="ehon"] .shopping-choice-panel,html[data-theme="ehon"] .ledger-refund-edit,html[data-theme="ehon"] .state-dialog-overlay>.settings-panel{border:3px solid var(--ehon-ink);border-radius:22px;background:var(--card);box-shadow:none}
 html[data-theme="ehon"] textarea#personalStateBox{border:2px solid var(--ehon-ink);border-radius:14px}
 </style>
-<script src="shell/v233/app-version.js"></script>
-<script id="builtinSnapshotMarker">var BUILTIN_HTML_VERSION='v233';var BUILTIN_HTML_TS=1790861998387;</script>
-<script src="shell/v233/builtin-snapshot.js"></script>
+<script src="shell/v236/app-version.js"></script>
+<script id="builtinSnapshotMarker">var BUILTIN_HTML_VERSION='v236';var BUILTIN_HTML_TS=1790861998387;</script>
+<script src="shell/v236/builtin-snapshot.js"></script>
 <script src="navigation-intent.js"></script>
 <script src="diagnostic-impact.js"></script>
 <script src="today-view.js"></script>
@@ -4758,7 +4760,7 @@ function renderPreTripChecklistCard(){
   }).join('');
   return '<section class="pretrip-checklist-card" aria-label="行前準備檢查">'+
     '<div class="pretrip-checklist-head" role="button" tabindex="0" aria-expanded="'+(open?'true':'false')+'" onclick="togglePreTripChecklistOpen()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();togglePreTripChecklistOpen();}">'+
-      '<h3><svg class="inline-svg-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="7" width="12" height="14" rx="2"/><path d="M9 7V4h6v3M6 12h12"/></svg>行前準備檢查</h3><span class="pretrip-checklist-pill">已完成 '+done+' / '+total+'</span>'+
+      '<h3><svg class="inline-svg-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="7" width="12" height="14" rx="2"/><path d="M9 7V4h6v3M6 12h12"/></svg>行前準備檢查</h3><span class="pretrip-checklist-head-right"><span class="pretrip-checklist-pill">已完成 '+done+' / '+total+'</span><span class="pretrip-checklist-chevron" aria-hidden="true"><svg class="inline-svg-ic" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></span>'+
     '</div>'+
     (open?'<div class="pretrip-checklist-track"><div class="pretrip-checklist-fill" style="width:'+pct+'%"></div></div>'+
       '<div class="pretrip-checklist-items">'+rows+'</div>'+
@@ -11816,9 +11818,17 @@ function ledgerSettingsBridgeNotice(){
   if(!bridge||bridge.status!=='unconfirmed')return '';
   return '<p class="settings-help settings-warning-note">上次修改沒有確認送達雲端。連上網路後請再按一次儲存；10 分鐘內沒有同步，會改用雲端的設定。</p>';
 }
+function renderLedgerBudgetSettingsSection(){
+  var pCap=ledgerBudgetCap(false),sCap=ledgerBudgetCap(true);
+  return '<div class="settings-section" id="ledgerBudgetSettingsSection"><h3>預算上限（只存這支手機）</h3>'+
+    '<div class="settings-help">設定後會在分帳頁顯示已花百分比與每日可用金額；填 0 或留空為關閉。</div>'+
+    '<div class="settings-rate-row" style="margin-top:8px"><label class="settings-help" for="ledgerBudgetPersonalInput"><b>個人預算上限（'+escapeHtml(tripLocalCurrencyCode())+'）</b></label><input id="ledgerBudgetPersonalInput" type="number" inputmode="numeric" min="0" step="1000" value="'+(pCap||'')+'" placeholder="例：100000（0 為關閉）"></div>'+
+    '<div class="settings-rate-row" style="margin-top:10px"><label class="settings-help" for="ledgerBudgetSharedInput"><b>公費預算上限（'+escapeHtml(tripLocalCurrencyCode())+'）</b></label><input id="ledgerBudgetSharedInput" type="number" inputmode="numeric" min="0" step="1000" value="'+(sCap||'')+'" placeholder="例：200000（0 為關閉）"></div>'+
+    '<button type="button" class="btn block" id="ledgerBudgetSaveBtn" style="margin-top:12px" onclick="saveLedgerBudgetSettingsFromForm()">儲存預算設定</button></div>';
+}
 function renderSettingsLedgerPage(ledgerSettings,settingsError){
   var currencyLocked=ledgerSettlementCurrencyLocked();
-  return renderSettingsHeader('帳務',false)+'<div class="settings-section"><h3>匯率與結算幣別</h3><div class="settings-current">目前匯率：<b>'+(ledgerSettings.exchangeRate?'1 '+escapeHtml(tripLocalCurrencyCode())+' ≈ NT$'+escapeHtml(ledgerSettings.exchangeRate):'未設定（請在下面填寫，存下後全團共用）')+'</b></div>'+ledgerSettingsBridgeNotice()+'<div class="settings-rate-row"><label class="settings-help" for="ledgerExchangeRate"><b>匯率</b><br>1 '+escapeHtml(ledgerCurrencyInfo('JPY').name)+'可換算多少台幣</label><input id="ledgerExchangeRate" type="number" inputmode="decimal" min="0.000001" step="any" value="'+escapeHtml(ledgerSettings.exchangeRate)+'"></div><div class="settings-help"><b>結算幣別</b><br>全團共用：團體帳以這個幣別結算，也是新增記帳時預先選好的幣別。</div><div class="ledger-currency-grid" style="margin-top:8px"><button class="ledger-choice settings-currency-option '+(ledgerSettings.defaultCurrency==='JPY'?'on':'')+'" data-currency="JPY"'+(currencyLocked&&ledgerSettings.defaultCurrency!=='JPY'?' disabled':'')+' aria-pressed="'+(ledgerSettings.defaultCurrency==='JPY'?'true':'false')+'" onclick="selectLedgerDefaultCurrency(\'JPY\')">'+escapeHtml(tripLocalCurrencyCode()+' '+ledgerCurrencyInfo('JPY').name)+'</button><button class="ledger-choice settings-currency-option '+(ledgerSettings.defaultCurrency==='TWD'?'on':'')+'" data-currency="TWD"'+(currencyLocked&&ledgerSettings.defaultCurrency!=='TWD'?' disabled':'')+' aria-pressed="'+(ledgerSettings.defaultCurrency==='TWD'?'true':'false')+'" onclick="selectLedgerDefaultCurrency(\'TWD\')">TWD 台幣</button></div>'+(currencyLocked?'<div class="settings-help settings-currency-locked">已有還款紀錄。為了不讓已還的款在另一種幣別下不算數，結算幣別已鎖定。</div>':'')+(settingsError?'<div class="settings-help" style="color:var(--coral-ink)">'+escapeHtml(settingsError)+'</div>':'')+'<div class="settings-help">儲存後全團共用；其他手機約幾分鐘內會看到。</div><button class="btn block" style="margin-top:10px" onclick="saveLedgerSettingsFromForm(this)">儲存共用設定</button></div>'+renderReceiptRecognitionSetting();
+  return renderSettingsHeader('帳務',false)+'<div class="settings-section"><h3>匯率與結算幣別</h3><div class="settings-current">目前匯率：<b>'+(ledgerSettings.exchangeRate?'1 '+escapeHtml(tripLocalCurrencyCode())+' ≈ NT$'+escapeHtml(ledgerSettings.exchangeRate):'未設定（請在下面填寫，存下後全團共用）')+'</b></div>'+ledgerSettingsBridgeNotice()+'<div class="settings-rate-row"><label class="settings-help" for="ledgerExchangeRate"><b>匯率</b><br>1 '+escapeHtml(ledgerCurrencyInfo('JPY').name)+'可換算多少台幣</label><input id="ledgerExchangeRate" type="number" inputmode="decimal" min="0.000001" step="any" value="'+escapeHtml(ledgerSettings.exchangeRate)+'"></div><div class="settings-help"><b>結算幣別</b><br>全團共用：團體帳以這個幣別結算，也是新增記帳時預先選好的幣別。</div><div class="ledger-currency-grid" style="margin-top:8px"><button class="ledger-choice settings-currency-option '+(ledgerSettings.defaultCurrency==='JPY'?'on':'')+'" data-currency="JPY"'+(currencyLocked&&ledgerSettings.defaultCurrency!=='JPY'?' disabled':'')+' aria-pressed="'+(ledgerSettings.defaultCurrency==='JPY'?'true':'false')+'" onclick="selectLedgerDefaultCurrency(\'JPY\')">'+escapeHtml(tripLocalCurrencyCode()+' '+ledgerCurrencyInfo('JPY').name)+'</button><button class="ledger-choice settings-currency-option '+(ledgerSettings.defaultCurrency==='TWD'?'on':'')+'" data-currency="TWD"'+(currencyLocked&&ledgerSettings.defaultCurrency!=='TWD'?' disabled':'')+' aria-pressed="'+(ledgerSettings.defaultCurrency==='TWD'?'true':'false')+'" onclick="selectLedgerDefaultCurrency(\'TWD\')">TWD 台幣</button></div>'+(currencyLocked?'<div class="settings-help settings-currency-locked">已有還款紀錄。為了不讓已還的款在另一種幣別下不算數，結算幣別已鎖定。</div>':'')+(settingsError?'<div class="settings-help" style="color:var(--coral-ink)">'+escapeHtml(settingsError)+'</div>':'')+'<div class="settings-help">儲存後全團共用；其他手機約幾分鐘內會看到。</div><button class="btn block" style="margin-top:10px" onclick="saveLedgerSettingsFromForm(this)">儲存共用設定</button></div>'+renderLedgerBudgetSettingsSection()+renderReceiptRecognitionSetting();
 }
 function renderSettingsOptionsPage(){
   var rows=settingsNavRow('options-category','options','記帳類別',ledgerCategoryStore.all().length+' 項')+
@@ -11962,7 +11972,7 @@ function renderSettingsHealthPage(){
   return header+renderSettingsDataHealth()+'<h3 class="settings-subheading">照片附件</h3>'+renderSettingsStorageBody();
 }
 var APP_RELEASE_NOTES=[
-  {version:'v233',date:'2026-12-16',title:'分帳預算進度條、圖示線條化與夜航深色完整適配',items:[
+  {version:'v236',date:'2026-12-16',title:'分帳預算進度條、圖示線條化與夜航深色完整適配',items:[
     '分帳總覽新增「預算進度條」，可為個人與公費各自設定日幣上限，即時顯示已花百分比、剩餘天數日均可用金額與超支提醒。',
     '補齊「夜航深色」主題在分帳頁、表單、採買、診斷與成員彈窗的深底覆寫與對比度，消除淺色區塊刺眼或白字看不清的問題。',
     '將繪本關閉插圖小郵票、行前準備檢查、花費分布與待買徽章改為統一的單色向量線條圖示。'
@@ -16474,22 +16484,20 @@ function renderLedgerCategoryBreakdown(records,currency){
 }
 var LEDGER_BUDGET_PERSONAL_KEY='trip_ledger_budget_personal';
 var LEDGER_BUDGET_SHARED_KEY='trip_ledger_budget_shared';
-var ledgerBudgetEditing=false;
 function ledgerBudgetCap(shared){
   var val=Number(lsGet(shared?LEDGER_BUDGET_SHARED_KEY:LEDGER_BUDGET_PERSONAL_KEY,0)||0);
   return val>0?Math.round(val):0;
 }
-function toggleLedgerBudgetEdit(){
-  ledgerBudgetEditing=!ledgerBudgetEditing;
+function saveLedgerBudgetSettingsFromForm(){
+  var pInp=document.getElementById('ledgerBudgetPersonalInput');
+  var sInp=document.getElementById('ledgerBudgetSharedInput');
+  var pVal=Math.max(0,Math.round(Number(pInp&&pInp.value||0)||0));
+  var sVal=Math.max(0,Math.round(Number(sInp&&sInp.value||0)||0));
+  lsSet(LEDGER_BUDGET_PERSONAL_KEY,pVal);
+  lsSet(LEDGER_BUDGET_SHARED_KEY,sVal);
   renderSplit();
-  if(ledgerBudgetEditing){var inp=document.getElementById('ledgerBudgetInput');if(inp){inp.focus();inp.select();}}
-}
-function saveLedgerBudgetCap(shared){
-  var inp=document.getElementById('ledgerBudgetInput');
-  var val=Math.max(0,Math.round(Number(inp&&inp.value||0)||0));
-  lsSet(shared?LEDGER_BUDGET_SHARED_KEY:LEDGER_BUDGET_PERSONAL_KEY,val);
-  ledgerBudgetEditing=false;
-  renderSplit();
+  rerenderOpenSettingsPage();
+  toast('已更新預算設定');
 }
 function remainingTripDaysCount(){
   var days=DB&&DB.trip&&Array.isArray(DB.trip.days)?DB.trip.days:[];
@@ -16500,10 +16508,9 @@ function remainingTripDaysCount(){
 }
 function renderLedgerBudgetBox(shared,spentJpy){
   var cap=ledgerBudgetCap(shared),label=shared?'公費預算進度':'個人預算進度';
-  var editForm=ledgerBudgetEditing?'<div class="ledger-budget-form"><input id="ledgerBudgetInput" type="number" min="0" step="1000" value="'+(cap||'')+'" placeholder="輸入日幣預算（0 為關閉）" onkeydown="if(event.key===\'Enter\'){event.preventDefault();saveLedgerBudgetCap('+(shared?'true':'false')+');}"><button type="button" onclick="saveLedgerBudgetCap('+(shared?'true':'false')+')">套用</button></div>':'';
   var body='';
   if(!cap){
-    body='<div class="ledger-budget-meta"><span>尚未設定預算（可點右上設定上限）</span></div>';
+    body='';
   }else{
     var spent=Math.max(0,Math.round(Number(spentJpy||0))),pct=Math.round(spent/cap*100),barW=Math.min(100,pct);
     var cls=pct>=100?' is-over':pct>=80?' is-warn':'',diff=cap-spent,remDays=remainingTripDaysCount();
@@ -16512,7 +16519,7 @@ function renderLedgerBudgetBox(shared,spentJpy){
     body='<div class="ledger-budget-track"><div class="ledger-budget-fill'+cls+'" style="width:'+barW+'%"></div></div>'+
       '<div class="ledger-budget-meta"><span>已花 <strong>'+pct+'%</strong>（預算 '+escapeHtml(formatLedgerCurrencyAmount('JPY',cap))+'）</span>'+right+'</div>';
   }
-  return '<div class="ledger-budget-box"><div class="ledger-budget-head"><span class="ledger-budget-title"><svg class="inline-svg-ic" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'+label+'</span><button type="button" class="ledger-budget-edit" onclick="toggleLedgerBudgetEdit()">'+(cap?'調整預算':'設定預算')+'</button></div>'+body+editForm+'</div>';
+  return '<div class="ledger-budget-box'+(cap?'':' is-empty')+'"><div class="ledger-budget-head"><span class="ledger-budget-title"><svg class="inline-svg-ic" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'+label+'</span><button type="button" class="ledger-budget-edit" onclick="openSettings(\'ledger\')">'+(cap?'調整預算':'設定預算')+'</button></div>'+body+'</div>';
 }
 function renderSplit(){
   // 徽章不需先開啟結算面板即可看到,因此每次分帳畫面重繪都重新計算。
