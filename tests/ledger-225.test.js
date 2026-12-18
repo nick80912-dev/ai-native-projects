@@ -113,7 +113,7 @@ const rendererSandbox={
   ledgerUiState:{selectionMode:true,selectedRecordIds:{a:true},expandedBatches:{}},
   ledgerRecordMetadata(record){return {isProxy:!!record.isProxy,proxyTarget:record.proxyTarget||'',isTaxFree:!!record.isTaxFree};},isTestLedgerRecord(record){return !!record.isTest;},ledgerRecordParticipantLabel(){return '1 人分攤';},
   ledgerSharedRecordParticipantLabel(){return '我付 · 全員';},getCurrentMember(){return 'Bar';},registeredMembersForCurrentMode(){return [{name:'Bar'}];},
-  ledgerCategoryEmoji(){return '🍜';},escapeHtml(value){return String(value||'');},jsHtmlAttrString(value){return String(value||'');},
+  ledgerCategoryEmoji(){return '🍜';},iconLabelHtml(label){return String(label||'');},escapeHtml(value){return String(value||'');},jsHtmlAttrString(value){return String(value||'');},
   formatLedgerDualAmounts(){return '<span>amount</span>';},renderLedgerSelectionControl(){return '<input type="checkbox">';},
   renderLedgerRecentRecord(record){return '<article data-child="'+record.id+'"></article>';}
 };
@@ -230,7 +230,7 @@ assert(html.includes('function clearLedgerHistoryFilters('),'history exposes one
 assert(html.includes('id="ledgerHistoryClearFilters"'),'filter panel renders the clear action');
 assert(html.includes('historyQuery'),'history search remains separate from filter state');
 assert(html.includes('ledger-history-compact-options'),'category and payment filters use scoped compact controls');
-assert(/\.ledger-history-compact-options \.ledger-sheet-choice\{[^}]*min-height:3[2-6]px[^}]*border-radius:8px/.test(html),'history open-set controls are compact rounded rectangles');
+assert(/\.ledger-history-compact-options \.ledger-sheet-choice\{[^}]*min-height:3[2-6]px[^}]*border-radius:10px/.test(html),'history open-set controls are compact rounded rectangles');
 assert(!/\.ledger-history-compact-options \.ledger-sheet-choice\{[^}]*border-radius:999px/.test(html),'history compact controls are not pills');
 assert(html.includes('ledger-history-filter-group ledger-entry-divider'),'category and payment groups reuse the existing divider class');
 

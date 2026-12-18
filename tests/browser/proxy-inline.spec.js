@@ -118,7 +118,7 @@ test('消費與採買卡同行顯示共用代購標記，消費卡窄螢幕維�
     const geometry=await shoppingGeometry(page);
     expect(geometry,`shopping @${viewport.width}`).toEqual({
       documentOverflow:false,panelOverflow:false,rowOverflow:false,summaryInside:true,actionClear:true,
-      affixSize:'9.5px',badgeSize:'10.5px'
+      affixSize:'11px',badgeSize:'12px'   // v242:最小 11px,對象名稱維持大 1px
     });
     await page.evaluate(()=>closeShoppingList());
   }

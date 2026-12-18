@@ -74,7 +74,7 @@ test.describe('v152 診斷面板',()=>{
     /* v153：最上方摘要直接說出要注意什麼 */
     const summary=page.locator('#diagSummary');
     await expect(summary).toHaveClass(/diag-summary warn/);
-    await expect(summary).toContainText('⚠️ 1 項需注意');
+    await expect(summary).toContainText('1 項需注意');   // v242:⚠️ 改線條圖示
     await expect(summary).toContainText('團體帳 2 筆還沒送出，連上網路後會自動補送');
     await expect(summary).toContainText('資料檢查正常');
     const log=page.locator('#diagAppLogList');
@@ -132,7 +132,8 @@ test.describe('v153 診斷面板重新整理',()=>{
     const overlay=page.locator('#diagnosticOverlay');
     await expect(overlay.getByRole('dialog',{name:'診斷面板'})).toBeVisible();
     await expect(page.locator('#diagSummary')).toHaveClass(/diag-summary ok/);
-    await expect(page.locator('#diagSummary')).toContainText('✅ 一切正常');
+    await expect(page.locator('#diagSummary')).toContainText('一切正常');
+    await expect(page.locator('#diagSummary .diag-summary-title svg.ln-ico')).toHaveCount(1);   // v242:✅ 改線條圖示
     await expect(page.locator('#diagShellVersion')).not.toHaveText('讀取中…');
     await expect(page.locator('#diagShellVersion')).not.toContainText('okayama-trip-');
     await expect(overlay.getByRole('dialog',{name:'診斷面板'})).toBeFocused();

@@ -23,6 +23,8 @@ const sandbox={
   appNow(){return new TestDate();},
   timestampDate(value){return new TestDate(Number(value));},
   diagnosticReportContext(){return {version:'v152',trip:[{label:'連接的旅程',value:'岡山舊旅程（內建）'},{label:'團體帳',value:'2 筆待送出'}]};},
+  /* v242:摘要標題的 emoji 改由 iconLabelHtml 換成線條圖示;測試沿用文字,只驗內容 */
+  iconLabelHtml(label,escapeRest){return escapeRest?String(label).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'):String(label);},
   escapeHtml(value){return String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');},
   currentHealthFindings(){return ['懸空引用'];},
   TripDiagnosticImpact:{

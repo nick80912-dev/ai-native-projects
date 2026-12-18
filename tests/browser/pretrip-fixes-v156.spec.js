@@ -149,7 +149,7 @@ for(const width of [320,390]){
       const style=getComputedStyle(element),row=element.closest('.ledger-entry-heading-row');
       return {size:style.fontSize,weight:style.fontWeight,display:style.display,fits:row.scrollWidth<=row.clientWidth};
     });
-    expect(note).toEqual({size:'10px',weight:'400',display:'block',fits:true});
+    expect(note).toEqual({size:'11px',weight:'400',display:'block',fits:true});   // v242:小字最小 11px
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
     await page.locator('#ledgerEntrySheet .ledger-sheet-choice',{hasText:'個人'}).click();
     await expect(member).toHaveText('目前記帳身分：Bar');

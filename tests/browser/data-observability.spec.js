@@ -86,7 +86,8 @@ test('個人與團體摘要以今日為主、旅程累計為次，三種手機�
   await expect(personal.locator('.ledger-recent-primary-line')).toContainText(/早餐超長品項名稱用來驗證手機省略號.*幫.*Amy 長名稱.*買/);
   await expect(personal.locator('.ledger-recent-payment')).toHaveCount(0);
   await expect(personal).not.toContainText('現金');
-  await expect(personal.locator('.ledger-recent-secondary-line')).toHaveText(/🍜 餐飲.*早餐店超長分店名稱用來驗證手機省略號/);
+  await expect(personal.locator('.ledger-recent-secondary-line')).toHaveText(/餐飲.*早餐店超長分店名稱用來驗證手機省略號/);
+  await expect(personal.locator('.ledger-recent-location svg.ln-ico')).toHaveCount(1);   // v242:類別改線條圖示
   await expect(personal.locator('.ledger-recent-badges')).toHaveCount(0);
   await personal.locator('.ledger-recent-body').click();
   const detail=page.getByRole('dialog',{name:'消費明細'});
@@ -122,7 +123,7 @@ test('個人與團體摘要以今日為主、旅程累計為次，三種手機�
   await expect(shared).not.toContainText('現金');
   await expect(shared.locator('.ledger-shared-participant-summary')).toContainText(/Amy付 · 2 人/);
   await expect(shared.locator('.ledger-recent-badges')).toHaveCount(0);
-  await expect(shared.locator('.ledger-recent-secondary-line')).toContainText(/🍜 餐飲.*團體早餐店超長分店名稱用來驗證手機省略號.*可退稅.*待同步/);   // v206:分類在前、不標已鎖帳
+  await expect(shared.locator('.ledger-recent-secondary-line')).toContainText(/餐飲.*團體早餐店超長分店名稱用來驗證手機省略號.*可退稅.*待同步/);   // v206:分類在前、不標已鎖帳
   await expect(shared.locator('.ledger-recent-secondary-line')).not.toContainText('已鎖帳');   // v178:「免稅品」改叫「可退稅」
   const neutralColors=await shared.evaluate(row=>{
     const context=row.querySelector('.ledger-shared-participant-summary .ledger-recent-badge');

@@ -159,15 +159,15 @@ assert(html.includes('ledger-item-flag-check'),'multi-item proxy uses the refine
 assert(!html.includes('ledger-proxy-switch'),'the large single-item proxy switch and its styles are gone');
 assert(html.includes('ledger-single-proxy'),'single-item proxy is a compact tick in the amount row');
 assert(html.includes('ledger-proxy-heading'),'proxy title and helper copy share one compact heading row');
-assert(/[{},]\s*\.ledger-proxy-help,[^{}]*\{font-size:10px;font-weight:400/.test(html),'v155: proxy helper copy uses the shared 10px note style (help-note-style.test.js)');
-assert(/\.ledger-item-proxy \.ledger-sheet-choice\{[^}]*min-height:28px[^}]*border-radius:7px[^}]*font-size:10px/.test(html),'proxy target choices use the refined compact size');
+assert(/[{},]\s*\.ledger-proxy-help,[^{}]*\{font-size:11px;font-weight:400/.test(html),'v155: proxy helper copy uses the shared note style (v242: 11px floor) (help-note-style.test.js)');
+assert(/\.ledger-item-proxy \.ledger-sheet-choice\{[^}]*min-height:28px[^}]*border-radius:6px[^}]*font-size:11px/.test(html),'proxy target choices use the refined compact size');
 assert(/\.ledger-item-proxy \.ledger-sheet-choice-grid\{[^}]*align-items:center/.test(html),'proxy target choices are vertically centered');
 assert(/\.ledger-proxy-add-row\{[^}]*grid-template-columns:minmax\(0,1fr\) 30px[^}]*gap:5px[^}]*margin-top:6px/.test(html)&&/\.ledger-proxy-add-row\{[^}]*flex:1 0 100%[^}]*width:100%/.test(html),'proxy add-target input and plus button move to their own full-width row');
 assert(/\.ledger-proxy-add-row \.ledger-sheet-input\{[^}]*min-height:30px/.test(html),'proxy add-target input is reduced to 30px');
-assert(/\.ledger-proxy-add-row button\{[^}]*min-height:30px[^}]*border-radius:7px[^}]*font-size:14px/.test(html),'proxy add button is reduced to a 30px rounded rectangle');
+assert(/\.ledger-proxy-add-row button\{[^}]*min-height:30px[^}]*border-radius:6px[^}]*font-size:14px/.test(html),'proxy add button is reduced to a 30px rounded rectangle');
 assert(html.includes('function renderLedgerParticipantGroup('),'bill and item participant controls share one renderer');
 assert(html.includes('ledger-participant-group')&&html.includes('ledger-participant-choice'),'shared participant controls use scoped group classes');
-assert(/\.ledger-participant-group\{[^}]*padding:7px[^}]*border-radius:9px/.test(html),'participant group matches the compact proxy container geometry');
-assert(/\.ledger-participant-choice\{[^}]*min-height:28px[^}]*border-radius:7px[^}]*font-size:10px/.test(html),'participant choices match the compact proxy choice size');
+assert(/\.ledger-participant-group\{[^}]*padding:7px[^}]*border-radius:10px/.test(html),'participant group matches the compact proxy container geometry');
+assert(/\.ledger-participant-choice\{[^}]*min-height:28px[^}]*border-radius:6px[^}]*font-size:11px/.test(html),'participant choices match the compact proxy choice size');
 
 console.log('ledger form 2.2.3 tests passed');

@@ -29,7 +29,7 @@ assert(/\.ledger-item-category-face\{[^}]*max-width:120px[^}]*height:32px/.test(
 assert(/\.ledger-item-category-toggle\{[^}]*min-height:44px/.test(source),
   'the category touch target remains at least 44px');
 
-assert(/\.ledger-multi-entry \.ledger-multi-open-choice\{[^}]*border-radius:8px/.test(source),
+assert(/\.ledger-multi-entry \.ledger-multi-open-choice\{[^}]*border-radius:10px/.test(source),
   'multi-item open-set choices use scoped rounded rectangles');
 assert(!/\.ledger-multi-entry \.ledger-sheet-choice\{/.test(source),
   'the multi-item style does not broadly override account, currency, or tax segments');

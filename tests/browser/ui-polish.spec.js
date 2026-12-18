@@ -67,9 +67,10 @@ test('v219 U1, U2, U3 & U5: backdrop close, state-dialog paper bg, ehon 3px/22px
       copyBorderTop: copyStyle.borderTopWidth,
     };
   });
-  expect(u2u3State.overlayBg).toBe(u2u3State.paperBg);
+  /* v242(Bar 2026-12-18 W):確認類視窗改為置中小視窗,後方以統一遮罩變暗(不再是整頁紙色) */
+  expect(u2u3State.overlayBg).toBe('rgba(10, 30, 36, 0.45)');
   expect(u2u3State.panelBorderTop).toBe('3px');
-  expect(u2u3State.panelRadius).toBe('22px');
+  expect(u2u3State.panelRadius).toBe('20px');
   expect(u2u3State.copyBorderTop).toBe('2px');
 
   // U1: Backdrop click closes #personalStateDialog
@@ -86,7 +87,7 @@ test('v219 U1, U2, U3 & U5: backdrop close, state-dialog paper bg, ehon 3px/22px
     return { borderTopWidth: cs.borderTopWidth, borderRadius: cs.borderRadius };
   });
   expect(choicePanelStyle.borderTopWidth).toBe('3px');
-  expect(choicePanelStyle.borderRadius).toBe('22px');
+  expect(choicePanelStyle.borderRadius).toBe('20px');   // v242 圓角級距
   await completedEditOverlay.click({ position: { x: 8, y: 8 } });
   await expect(completedEditOverlay).toHaveCount(0);
 
@@ -285,7 +286,7 @@ test('v222 S1-S4, S6 & 10px helper text: settings scroll lock, alert pill, theme
   // Check 10px helper text size inside settings info dialog
   await page.locator('.settings-info-button').first().click();
   const helpSize = await page.evaluate(() => getComputedStyle(document.getElementById('settingsInfoText')).fontSize);
-  expect(helpSize).toBe('10px');
+  expect(helpSize).toBe('11px');   // v242:小字最小 11px
   await page.locator('#settingsInfoDialog .settings-close').click();
 
   // S2: close settings unlocks body scroll
