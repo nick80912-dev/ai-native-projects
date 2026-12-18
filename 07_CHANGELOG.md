@@ -1,6 +1,10 @@
 # 07 版本紀錄
 
-## 2026-12-18 — v235 行前準備檢查卡片圓角與收合視覺提示
+## 2026-12-18 — v236 分帳未設定預算精簡為單行顯示
+- **未設定預算精簡單行**：移除分帳總覽卡片未設定預算時的「尚未設定預算（可至設定 → 帳務設定上限）」副行文字，並為 `.ledger-budget-box.is-empty .ledger-budget-head` 移除底部留白，未設定時僅保留標題與右側「設定預算」按鈕單行呈現。
+- **整理**：刪除 `shell/v233`，保留 `shell/v234–v236`；更新 `tests/browser/ui-polish.spec.js` 與 `tests/trip-lifecycle-wiring.test.js`。
+
+## 2026-12-18 — v235 行前準備檢查卡片圓角與收合視覺提示（已上線 main）
 - **修正圓角一致**：將 `.pretrip-checklist-card` 無效變數 `var(--r)` 修正為 `var(--card-radius, 20px)` 並納入全站卡片 `20px` 圓角群組（`ehon` 維持 `22px`）。
 - **明確收合提示**：`.pretrip-checklist-head` 右側於進度膠囊旁新增收合箭頭（`.pretrip-checklist-chevron`，展開／收合旋轉 180°），點擊標題列即可收合或展開行前準備清單。
 - **整理**：刪除 `shell/v232`，保留 `shell/v233–v235`；擴充 `tests/browser/ui-polish.spec.js` 與更新 `tests/trip-lifecycle-wiring.test.js`。
