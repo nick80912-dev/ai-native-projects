@@ -23,7 +23,7 @@
      因為新手機第一次經過 root v110 過渡頁時也會寫出這些。 */
   var LEGACY_DATA_KEYS=[
     'trip_checks','trip_next_stop_progress','trip_shop_wants','trip_shopping_list','trip_personal_ledger',
-    'trip_travel_notes','trip_ledger_queue','trip_ledger_delivery_bridge','trip_ledger_deletion_bridge',
+    'trip_travel_notes','trip_ledger_queue','trip_ledger_delivery_bridge','trip_ledger_deletion_bridge','trip_ledger_delivery_bridge_owner',
     'trip_ledger_settings_bridge'
   ];
   /* 岡山保護期（Bar 2026-10-11 核准）：v150 在岡山旅程前上線，旅伴手機大多還沒有紀錄。

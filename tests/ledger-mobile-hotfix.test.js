@@ -32,7 +32,7 @@ assert(!html.includes('更多細節（店家、備註，皆為選填）'),'store
 assert(html.includes('.ledger-item-control-row{display:grid;grid-template-columns:minmax(0,120px) auto auto'),'multi-item category, tax-free and proxy controls share one compact row');
 assert(html.includes("'衣物':'👕'")&&html.includes("'美妝':'💄'"),'clothing and cosmetics use specific emoji');
 assert(html.includes("var DEFAULT_LEDGER_CATEGORIES=['餐飲','交通','票券','購物','衣物','美妝','其他']"),'new entries use the renamed clothing category');
-assert(html.includes('.ledger-dual-amounts span{font-size:10px'),'secondary TWD amount is compact but remains at the 10px floor');
+assert(html.includes('.ledger-dual-amounts span{font-size:11px'),'secondary TWD amount is compact but remains at the 11px floor (v242)');
 assert(/\.ledger-dual-amounts\{[^}]*align-content:center/.test(html),'dual-currency amounts are vertically centered in every record card');
 assert(/\.ledger-dual-amounts\{[^}]*align-self:center/.test(html),'personal and shared record amounts use the same self-centering rule');
 assert(/\.ledger-recent-body \.ledger-recent-main,\.ledger-batch-body \.ledger-recent-main\{[^}]*display:grid[^}]*grid-template-rows:repeat\(2,minmax\(0,auto\)\)[^}]*overflow:hidden/.test(html),'recent and batch card main content each own exactly two bounded rows');
@@ -43,7 +43,7 @@ assert(html.includes('ledger-recent-primary-line')&&html.includes('ledger-recent
 assert(!html.includes("ledger-recent-body '+(badges.length?'has-badges':'')"),'the retired third-row layout state is absent');
 assert(/\.ledger-record-menu-button\{[^}]*align-self:center/.test(html),'ellipsis action is vertically centered beside the card amount');
 assert(/\.ledger-date-summary\{[^}]*grid-template-columns:minmax\(0,1fr\) auto[^}]*font-size:11px/.test(html),'date summary uses a compact two-column mobile layout');
-assert(/\.ledger-date-total\{[^}]*font-size:9px[^}]*white-space:nowrap/.test(html),'daily total alone is reduced to 9px and stays on one line');
+assert(/\.ledger-date-total\{[^}]*font-size:11px[^}]*white-space:nowrap/.test(html),'daily total stays compact (v242: 11px floor) and on one line');
 assert(/\.ledger-history-summary\{[^}]*font-size:11px/.test(html),'history result summary is reduced to the approved 11px');
 
 assert.strictEqual(swVersion(),appVersion(),'sw.js 頂層版本標記與 app-version.js 一致');

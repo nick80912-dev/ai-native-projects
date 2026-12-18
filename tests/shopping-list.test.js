@@ -918,8 +918,8 @@ assert(escapedTargetMarkup.includes('aria-label="幫Bar &amp; &lt;Aaron&gt;等�
 assert(escapedTargetMarkup.includes('>Bar &amp; &lt;Aaron&gt;</span>'),'shared target renderer escapes visible target names');
 assert(escapedTargetMarkup.includes('class="shopping-target-overflow" aria-hidden="true">+1</span>'),'multi-target overflow remains a distinct unchanged fragment');
 assert.strictEqual((escapedTargetMarkup.match(/aria-hidden="true"/g)||[]).length,4,'all split visual fragments stay hidden from assistive technology');
-assert(/\.shopping-target-badge\{[^}]*font-size:10\.5px/.test(ui),'target name badge remains 10.5px');
-assert(/\.shopping-target-affix\{[^}]*font-size:9\.5px[^}]*line-height:1\.3/.test(ui),'幫／買 affixes are exactly one pixel smaller');
+assert(/\.shopping-target-badge\{[^}]*font-size:12px/.test(ui),'target name badge is 12px so the 11px affix stays one pixel smaller (v242)');
+assert(/\.shopping-target-affix\{[^}]*font-size:11px[^}]*line-height:1\.3/.test(ui),'幫／買 affixes are exactly one pixel smaller');
 assert(itemRenderer.includes('shoppingPhotoStatus(item)'),'card rendering consumes the audited photo status');
 assert(itemRenderer.includes('aria-label="附件已遺失"'),'invalid attachment has an accessible name');
 assert(itemRenderer.includes('shopping-photo-indicator-invalid'),'invalid attachment has a dedicated component class');
