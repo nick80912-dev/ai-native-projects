@@ -47,7 +47,7 @@ test('settings button renders a compact currentColor sliders icon', async ({ pag
     caps:Array.from(svg.querySelectorAll('.settings-slider-rail'),path=>getComputedStyle(path).strokeLinecap),
   }));
   expect(sliders.size).toEqual([22,22]);
-  expect(parseFloat(sliders.strokeWidth)).toBe(1.75);
+  expect(parseFloat(sliders.strokeWidth)).toBe(2);   // v242:線條圖示粗細統一 2
   expect(sliders.button).toEqual([44,44]);
   expect(sliders.buttonRadius).toBe('50%');
   expect(sliders.viewBox).toBe('0 0 24 24');
@@ -163,14 +163,14 @@ test('presentation tokens preserve touched component geometry across all six the
     expect(theme.tokens,theme.id+' token scale').toEqual(expectedTokens);
     /* v187:所有主題卡片圓角 20、按鈕 14;繪本主題(ehon)自己是 24 與膠囊。 */
     const ehon=theme.id==='ehon';
-    expect(theme.hero.radius,theme.id+' Today Hero radius').toBe(ehon?'24px':'20px');
+    expect(theme.hero.radius,theme.id+' Today Hero radius').toBe('20px');   // v242:圓角級距 6／10／14／20／999,繪本也收成 20
     expect(theme.heroDate.fontSize,theme.id+' Today display size').toBe('24px');
     expect(theme.navigation.fontSize,theme.id+' navigation meta size').toBe('12px');
-    expect(theme.navigation.radius,theme.id+' navigation status radius').toBe('8px');
-    expect(theme.diagnostic.radius,theme.id+' diagnostic radius').toBe('7px');
+    expect(theme.navigation.radius,theme.id+' navigation status radius').toBe('10px');   // v242:圓角收成 6／10／14／20／999
+    expect(theme.diagnostic.radius,theme.id+' diagnostic radius').toBe('6px');
     /* v153：診斷紀錄標題改用 --font-body(14px),仍在既有字級 token 內 */
     expect(theme.diagnosticTitle.fontSize,theme.id+' diagnostic title size').toBe('14px');
-    expect(theme.primary.fontSize,theme.id+' primary action size').toBe('13.5px');
+    expect(theme.primary.fontSize,theme.id+' primary action size').toBe('14px');   // v242 字級表
     expect(theme.primary.radius,theme.id+' primary action radius').toBe(ehon?'999px':'14px');
     expect(theme.quiet.fontSize,theme.id+' quiet action size').toBe('14px');
     expect(theme.quiet.radius,theme.id+' quiet action radius').toBe('999px');

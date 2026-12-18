@@ -174,7 +174,7 @@ assert.strictEqual(mod.canDeleteLedgerRecord({id:'k5',member:'Mark  Lee',recordT
 /* ---------- UI 與 handler 雙層守門 ---------- */
 const actionSource=html.slice(html.indexOf('function openLedgerRecordActions('),html.indexOf('document.addEventListener(\'click\'',html.indexOf('function openLedgerRecordActions(')));
 function renderActionMenu(record,track,member,records,isBatch){
-  let appended=null;
+  let appended=null;const toasted=[];
   const sandbox={
     ledgerUiState:{track},
     ledgerTrackRecords(){return records||[record];},
@@ -195,7 +195,7 @@ function renderActionMenu(record,track,member,records,isBatch){
     canonicalMemberName:mod.canonicalMemberName,
     LEDGER_OWNER_UNKNOWN_MESSAGE:mod.LEDGER_OWNER_UNKNOWN_MESSAGE,
     closeLedgerRecordActions(){},
-    toast(){},
+    toast(message){toasted.push(message);},
     jsHtmlAttrString(value){return String(value);},
     escapeHtml(value){return String(value);},
     document:{
@@ -207,7 +207,8 @@ function renderActionMenu(record,track,member,records,isBatch){
   };
   vm.createContext(sandbox);vm.runInContext(actionSource,sandbox);
   sandbox.openLedgerRecordActions(record.id,{stopPropagation(){},currentTarget:{getBoundingClientRect(){return {left:12,right:56,top:80,bottom:124};}}},!!isBatch);
-  return appended&&appended.innerHTML||'';
+  /* v242:沒有操作時改用 toast,不再插入唯讀小框 */
+  return appended&&appended.innerHTML||toasted.join('\n');
 }
 const payerMenu=renderActionMenu(payerOnly,'shared',ME);
 assert(payerMenu.includes('編輯')&&payerMenu.includes('刪除'),'付款人的團體紀錄顯示編輯與刪除操作');

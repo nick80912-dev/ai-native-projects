@@ -50,6 +50,7 @@ function loadIdentityModule(){
     timestampDate(value){return new Date(Number(value));},
     lsGet(key,fallback){const value=storage.getItem(key);return value===null?fallback:JSON.parse(value);},
     lsSet(key,value){storage.setItem(key,JSON.stringify(value));},
+    lineIcon(){return '';},
     escapeHtml(value){return String(value);},
     jsString(value){return String(value).replace(/'/g,"\\'");},
     toast(){},

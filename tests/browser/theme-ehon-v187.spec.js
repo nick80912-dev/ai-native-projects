@@ -28,7 +28,7 @@ test('the seventh theme can be picked, restyles cards, and shows the home illust
   await page.evaluate(()=>{closeSettings();switchView('today');});
   await expect(page.locator('#view-today .ehon-art').first()).toBeVisible();
   const card=await page.evaluate(()=>{const s=getComputedStyle(document.querySelector('#view-today .nx-ticket'));return {w:s.borderTopWidth,c:s.borderTopColor,r:s.borderRadius,overflow:document.documentElement.scrollWidth>window.innerWidth};});
-  expect(card).toEqual({w:'3px',c:'rgb(62, 58, 57)',r:'22px',overflow:false});
+  expect(card).toEqual({w:'3px',c:'rgb(62, 58, 57)',r:'20px',overflow:false});   // v242:圓角收成 6／10／14／20／999
   expect(await page.evaluate(()=>document.querySelector('meta[name="theme-color"]').getAttribute('content'))).toBe('#FFFCF6');
   expect(await page.evaluate(()=>localStorage.getItem('trip_theme'))).toBe('ehon');
   expect(errors).toEqual([]);

@@ -181,7 +181,7 @@ assert.match(html,/\.ledger-section-head\{[^}]*min-width:0[^}]*flex-wrap:wrap/,'
 assert.match(html,/\.ledger-section-head-actions\{[^}]*flex:0 0 auto[^}]*white-space:nowrap/,'recent actions stay readable without horizontal overflow');
 assert.strictEqual(html.includes('.ledger-today-hint{'),false,'obsolete zero-Today hint CSS is removed');
 const homeSummaryCss=(html.match(/\.ledger-home-summary-card\{([^}]*)\}/)||[])[1]||'';
-assert(homeSummaryCss.includes('width:100%')&&homeSummaryCss.includes('min-height:')&&homeSummaryCss.includes('padding:')&&homeSummaryCss.includes('border-radius:8px'),'both cards share one complete size contract');
+assert(homeSummaryCss.includes('width:100%')&&homeSummaryCss.includes('min-height:')&&homeSummaryCss.includes('padding:')&&homeSummaryCss.includes('border-radius:10px'),'both cards share one complete size contract');
 assert(homeSummaryCss.includes('display:grid')&&homeSummaryCss.includes('grid-template-rows:'),'both cards align heading, primary information, and footer through one three-row layout');
 assert(homeSummaryCss.includes('grid-template-columns:minmax(0,1fr)'),'the shared grid stretches every summary row and chevron to the full card width');
 assert(!/(^|;)height:\s*\d/.test(homeSummaryCss),'shared size contract does not use a clipping fixed height');
@@ -197,7 +197,7 @@ assert(!/(padding|min-height|height|gap):/.test(settlementCardCss),'settlement c
 assert(!/(^|;)height:\s*\d/.test(settlementCardCss),'settlement card has no clipping fixed height');
 assert.match(html,/\.ledger-home-summary-head\{[^}]*display:flex[^}]*min-width:0/,'375px and 390px keep the shared heading row overflow-safe');
 assert.match(html,/\.ledger-card-head-action\{[^}]*display:inline-flex[^}]*align-items:center[^}]*gap:10px/,'proxy target count has a clear shared action gap before the chevron');
-assert.match(html,/\.ledger-card-chevron\{[^}]*display:inline-flex[^}]*align-items:center[^}]*justify-content:center[^}]*font-family:inherit[^}]*font-size:18px[^}]*font-weight:700[^}]*line-height:1/,'both cards use one complete chevron typography and alignment rule');
+assert.match(html,/\.ledger-card-chevron\{[^}]*display:inline-flex[^}]*align-items:center[^}]*justify-content:center[^}]*font-family:inherit[^}]*font-size:17px[^}]*font-weight:700[^}]*line-height:1/,'both cards use one complete chevron typography and alignment rule');
 assert.match(html,/\.ledger-shared-settlement-progress\{[^}]*overflow-wrap:anywhere/,'long settlement summaries wrap without horizontal overflow');
 
 console.log('ledger dashboard tests passed');
