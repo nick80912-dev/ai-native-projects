@@ -37,6 +37,7 @@ async function installBaseLocalState(page){
         {key:'hiroshima',label:'廣島',lat:34.3853,lon:132.4553,words:['廣島','宮島','嚴島','本通','原爆']},
         {key:'kurashiki',label:'倉敷',lat:34.585,lon:133.772,words:['倉敷','美觀','兒島','鷲羽山']},
         {key:'takamatsu',label:'高松',lat:34.3428,lon:134.0466,words:['高松','栗林','屋島','金刀比羅','琴平','佛生山','小豆島']},
+        {key:'iya',label:'祖谷',lat:33.87513,lon:133.8251,words:['祖谷','葛藤橋','大步危','小步危','劍山']},
         {key:'naoshima',label:'直島',lat:34.46,lon:133.996,words:['直島','宇野','豐島','瀨戶']},
         {key:'onomichi',label:'尾道',lat:34.409,lon:133.205,words:['尾道','千光寺','しまなみ','生口島','大三島']}
       ]

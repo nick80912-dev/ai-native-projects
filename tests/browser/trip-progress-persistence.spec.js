@@ -1,17 +1,17 @@
 const {test,expect}=require('./support/test');
-const {installFixedDate,openApp,waitForSyncToSettle}=require('./support/qa-fixture');
+const {installFixedDate,openApp,waitForSyncToSettle,QA_SHEETS,QA_SOURCE}=require('./support/qa-fixture');
 // These itinerary fixtures use Japan local dates/times, not the runner's timezone.
 test.use({timezoneId:'Asia/Tokyo'});
 
 async function setup(page){
   await installFixedDate(page,'2026-10-18T08:00:00+09:00');
-  await page.addInitScript(()=>{
+  await page.addInitScript(({source,sheets})=>{
     Object.defineProperty(navigator,'onLine',{configurable:true,get:()=>false});
     window.fetch=()=>Promise.reject(new TypeError('QA_OFFLINE'));
     if(!sessionStorage.getItem('qa-progress-started')){
-      localStorage.clear();localStorage.setItem('trip_member','Bar');localStorage.setItem('trip_today_mode','"card"');/* v192: these cases cover the time-based card */localStorage.setItem('trip_source','{"version":1,"kind":"legacy","migratedAt":0}');sessionStorage.setItem('qa-progress-started','1');
+      localStorage.clear();localStorage.setItem('trip_member','Bar');localStorage.setItem('trip_today_mode','"card"');/* v192: these cases cover the time-based card */localStorage.setItem('trip_source',JSON.stringify(source));localStorage.setItem('trip_data_snapshot_state',JSON.stringify({formatVersion:1,active:{formatVersion:1,generationId:'qa-seed',createdAt:1790861998387,source:'online',sourceKey:'sheet:'+source.tripId,sheets:sheets,sheetMeta:{},validation:{warnings:[]}},previous:null}));sessionStorage.setItem('qa-progress-started','1');
     }
-  });
+  },{source:QA_SOURCE,sheets:QA_SHEETS});
   await openApp(page);await waitForSyncToSettle(page);
   await page.evaluate(()=>{
     DB.trip.days[0].items=[{id:'qa-a',time:'09:00',act:'早餐',place:'早餐'},
