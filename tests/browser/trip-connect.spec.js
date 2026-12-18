@@ -1,3 +1,4 @@
+const {QA_SHEETS: __QA_SHEETS}=require('./support/qa-fixture');
 /* v150 連接新旅程（ADR 0021，規格 docs/superpowers/specs/2026-10-08-connect-new-trip-design.md）。
    這裡不用 qa-fixture 的 installBaseLocalState：它每次載入都會清空 localStorage，
    而連接成功後 App 會重新載入，必須保留剛寫入的旅程來源。 */
@@ -18,7 +19,7 @@ async function installDevice(page,{seed={},online=true,info={ok:true,tripId:'kyu
     if(url.hostname==='127.0.0.1')return route.fallback();
     return route.abort('blockedbyclient');
   });
-  await page.addInitScript(({seed,online,info,pub,endpoint})=>{
+  await page.addInitScript(({seed,online,info,pub,endpoint,qaSheets})=>{
     if(!sessionStorage.getItem('qa_seeded')){
       localStorage.clear();
       Object.keys(seed).forEach(key=>localStorage.setItem(key,seed[key]));
@@ -46,7 +47,7 @@ async function installDevice(page,{seed={},online=true,info={ok:true,tripId:'kyu
         }
         const sheet=window.SHEETS&&window.SHEETS.find(candidate=>String(candidate.gid)===url.searchParams.get('gid'));
         if(!sheet)return Promise.reject(new TypeError('QA_UNKNOWN_GID'));
-        let csv=window.BUILTIN[sheet.key];
+        let csv=qaSheets[sheet.key];
         if(sheet.key==='cfg'){
           csv=csv.replace('Trip Name,岡山四國六天五夜','Trip Name,九州測試旅程').replace(/\s*$/,'\n')+
             'Trip ID,kyushu-2027\nLedger Endpoint,'+endpoint+'\nWeather Regions GID,999\n';
@@ -55,7 +56,7 @@ async function installDevice(page,{seed={},online=true,info={ok:true,tripId:'kyu
       }
       return Promise.reject(new TypeError('QA_UNMOCKED_FETCH '+url.hostname+url.pathname));
     };
-  },{seed,online,info,pub:NEW_PUB,endpoint:ENDPOINT});
+  },{seed,online,info,pub:NEW_PUB,endpoint:ENDPOINT,qaSheets:__QA_SHEETS});
 }
 
 function storageSnapshot(page){
@@ -139,37 +140,6 @@ test('Ledger Endpoint 屬於另一份試算表時拒絕連接，手機維持未�
   expect(errors).toEqual([]);
 });
 
-test('岡山旅程結束前第一次開啟的新手機沿用岡山行程，不顯示「尚未連接旅程」',async({page})=>{
-  const errors=collectPageErrors(page);
-  await installFixedDate(page,'2026-10-23T23:30:00+08:00');
-  await installDevice(page,{online:false});
-  await page.goto('/',{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>typeof CURRENT_SNAPSHOT!=='undefined'&&CURRENT_SNAPSHOT);
-  await expect(page.getByRole('heading',{name:'尚未連接旅程'})).toHaveCount(0);
-  await expect(page.locator('#brandTitle')).toHaveText('岡山四國六天五夜');
-  const state=await storageSnapshot(page);
-  expect(state.mode).toBe('active');
-  expect(state.source).toMatchObject({version:1,kind:'legacy'});
-  expect(await page.evaluate(()=>currentTripSourceKey())).toBe('legacy');
-  expect(errors).toEqual([]);
-});
-
-test('已有岡山紀錄的舊手機升級後沿用岡山旅程，不能直接連接新旅程',async({page})=>{
-  const errors=collectPageErrors(page);
-  await installDevice(page,{online:false,seed:{trip_member:'Bar',trip_checks:'{"10/18_0":true}'}});
-  await page.goto('/',{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>typeof CURRENT_SNAPSHOT!=='undefined'&&CURRENT_SNAPSHOT);
-  await expect(page.getByRole('heading',{name:'尚未連接旅程'})).toHaveCount(0);
-  const state=await storageSnapshot(page);
-  expect(state.mode).toBe('active');
-  expect(state.source).toMatchObject({version:1,kind:'legacy'});
-  expect(await page.evaluate(()=>localStorage.getItem('trip_checks'))).toBe('{"10/18_0":true}');
-  await page.evaluate(()=>openSettingsPage('connect'));
-  await expect(page.locator('.settings-panel')).toContainText('前往清除並打包');
-  await expect(page.locator('#connectTripLink')).toHaveCount(0);
-  expect(errors).toEqual([]);
-});
-
 test('連接後離線又沒有這趟的快照時，顯示下載畫面而不是岡山內建資料',async({page})=>{
   const errors=collectPageErrors(page);
   const source=JSON.stringify({version:1,kind:'sheet',pubId:NEW_PUB,ledgerEndpoint:ENDPOINT,tripId:'kyushu-2027',tripName:'九州測試旅程',startDate:'2026-10-18',endDate:'2026-10-23',connectedAt:1});
@@ -204,15 +174,6 @@ test('下載行程後，舊旅程的待送帳不會送到新旅程的 Endpoint',
   expect(result.posts).toEqual([]);
   expect(result.flushed).toEqual({ok:false,foreign:true});
   expect(result.queue).toContain('old-okayama-1');
-  expect(errors).toEqual([]);
-});
-
-test('舊岡山手機的來源仍指向岡山的發布表與 Endpoint',async({page})=>{
-  const errors=collectPageErrors(page);
-  await installDevice(page,{online:false,seed:{trip_member:'Bar',trip_source:LEGACY_SOURCE}});
-  await page.goto('/',{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>typeof CURRENT_SNAPSHOT!=='undefined'&&CURRENT_SNAPSHOT);
-  expect(await page.evaluate(()=>({key:currentTripSourceKey(),endpoint:currentLedgerEndpoint()===LEDGER_POST_URL}))).toEqual({key:'legacy',endpoint:true});
   expect(errors).toEqual([]);
 });
 

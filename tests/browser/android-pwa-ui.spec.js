@@ -1,3 +1,4 @@
+const {QA_SHEETS: __QA_SHEETS, QA_SOURCE: __QA_SOURCE}=require('./support/qa-fixture');
 const {test,expect}=require('./support/test');
 const {installFixedDate,openApp,waitForSyncToSettle}=require('./support/qa-fixture');
 const {swVersion,shellPath}=require('../support/version');
@@ -11,12 +12,12 @@ test.use({
 
 test.beforeEach(async({page})=>{
   await installFixedDate(page,'2026-09-07T10:00:00+08:00');
-  await page.addInitScript(()=>{
+  await page.addInitScript(({source,sheets})=>{
     localStorage.clear();
-    localStorage.setItem('trip_source','{"version":1,"kind":"legacy","migratedAt":0}'); /* v150: an existing Okayama device */
+    localStorage.setItem('trip_source',JSON.stringify(source));localStorage.setItem('trip_data_snapshot_state',JSON.stringify({formatVersion:1,active:{formatVersion:1,generationId:'qa-seed',createdAt:1790861998387,source:'online',sourceKey:'sheet:'+source.tripId,sheets:sheets,sheetMeta:{},validation:{warnings:[]}},previous:null})); /* v150: an existing Okayama device */
     try{Object.defineProperty(window.navigator,'onLine',{configurable:true,get:()=>false});}catch(ignore){}
     window.fetch=()=>Promise.reject(new TypeError('QA_ANDROID_OFFLINE'));
-  });
+  },{source:__QA_SOURCE,sheets:__QA_SHEETS});
   await openApp(page);
   await waitForSyncToSettle(page);
 });
@@ -41,7 +42,7 @@ test('Android Chromium receives the complete PWA installability inputs',async({p
   await page.waitForFunction(()=>navigator.serviceWorker.controller&&typeof CURRENT_SNAPSHOT!=='undefined'&&CURRENT_SNAPSHOT);
   expect(await page.evaluate(()=>(
     {supported:'serviceWorker' in navigator,controlled:!!navigator.serviceWorker.controller,source:CURRENT_SNAPSHOT.source,standaloneCapable:document.querySelector('meta[name="mobile-web-app-capable"]').content}
-  ))).toEqual({supported:true,controlled:true,source:'builtin',standaloneCapable:'yes'});
+  ))).toEqual({supported:true,controlled:true,source:'online',standaloneCapable:'yes'});
 });
 
 test('first browse is unblocked, itinerary is destination-first, and navigation matches each stop',async({page})=>{

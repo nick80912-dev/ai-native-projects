@@ -13,7 +13,7 @@ async function setup(page,theme){
     applyTheme(theme,{persist:false});
     Object.defineProperty(navigator,'onLine',{configurable:true,get:()=>true});
     window.google={accounts:{oauth2:{initTokenClient(config){return {requestAccessToken(){config.callback({access_token:'qa',expires_in:3600});}};}}}};
-    const sheets={};SHEETS.forEach(item=>{sheets[item.key]={csv:BUILTIN[item.key],sourceTime:'2026-10-01T00:00:00.000Z'};});
+    const sheets={};SHEETS.forEach(item=>{sheets[item.key]={csv:CURRENT_SNAPSHOT.sheets[item.key],sourceTime:'2026-10-01T00:00:00.000Z'};});
     const head='紀錄ID,時間,成員,類別,明細,日幣,台幣,備註,分攤成員,支付方式,紀錄類型,目標紀錄ID,刪除原因,批次ID,店名,取代紀錄ID,輸入幣別,免稅品,價格方式,稅率,優惠券金額';
     const P=JSON.stringify(JSON.stringify(['Bar','Jane','媽媽'])).slice(1,-1);
     const row=(id,t,m,c,d,j,tw)=>[id,t,m,c,d,j,tw,'','"'+JSON.stringify(['Bar','Jane','媽媽']).replace(/"/g,'""')+'"','現金','expense','','','','','','JPY','','','',''].join(',');

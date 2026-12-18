@@ -38,7 +38,7 @@ mode='drive';
 /* 真實岡山資料:每一種交通說明都有歸類,只有 P000 的航班被判成飛機 */
 (function(){
   const sandbox={};
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'..','shell',swVersion(),'builtin-snapshot.js'),'utf8'),sandbox);
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'fixtures','builtin-snapshot-v136-approved.js'),'utf8'),sandbox);
   const csv=sandbox.BUILTIN.places;
   const rows=[];let row=[],field='',quoted=false;
   for(let i=0;i<csv.length;i++){const ch=csv[i];

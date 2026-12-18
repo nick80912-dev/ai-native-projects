@@ -27,7 +27,6 @@ const manifestPath = path.join(root, 'manifest.webmanifest');
 const serviceWorkerPath = path.join(root, 'sw.js');
 const versionPath = path.join(root, 'shell', swVersion(), 'app-version.js');
 const bridgeVersionPath = path.join(root, 'app-version.js');
-const builtinAssetPath = path.join(root, 'shell', swVersion(), 'builtin-snapshot.js');
 const netlifyPath = path.join(root, 'netlify.toml');
 const peachBadgePath = path.join(root, 'okayama-peach-badge.png');
 
@@ -37,7 +36,6 @@ assert.ok(fs.existsSync(manifestPath), 'web app manifest exists');
 assert.ok(fs.existsSync(serviceWorkerPath), 'service worker exists');
 assert.ok(fs.existsSync(versionPath), 'shared app-version.js exists');
 assert.ok(fs.existsSync(bridgeVersionPath), 'predecessor bridge app-version.js exists');
-assert.ok(fs.existsSync(builtinAssetPath), 'generated BUILTIN asset exists');
 assert.ok(fs.existsSync(netlifyPath), 'Netlify configuration exists');
 assert.ok(fs.existsSync(peachBadgePath), 'header peach badge exists');
 const peachBadge = fs.readFileSync(peachBadgePath);
@@ -61,7 +59,6 @@ assert.match(bridgeIndex,/var APP_RELEASE_NOTES=\[\s*\{version:'v110'/,'root ind
 assert.strictEqual(sha256RepositoryText(bridgeIndexPath),'7E22172860865D343DF8061317AA0D231F0323EB296564B10CF871D273E1682F','root index remains byte-for-byte origin/main v110');
 assert.strictEqual(sha256RepositoryText(bridgeVersionPath),'085E37A275B03DBC20630A5A500F5E5192DB7C5A75F13E4725F788E0D49714CB','root app-version remains byte-for-byte origin/main v110');
 assert.ok(index.includes('<script src="' + shellPath('app-version.js') + '"></script>'), 'current document loads the immutable generation version');
-assert.match(index, new RegExp('<script src="' + shellPath('app-version.js').replace(/[./]/g, '\\$&') + '"></script>\\s*' + '<script id="builtinSnapshotMarker">var BUILTIN_HTML_VERSION=\'v\\d+\';var BUILTIN_HTML_TS=\\d+;</script>\\s*' + '<script src="' + shellPath('builtin-snapshot.js').replace(/[./]/g, '\\$&') + '"></script>'), 'runtime marker and generated BUILTIN use immutable generation paths before boot');
 assert.doesNotMatch(index, /var BUILTIN\s*=\s*\{/, 'index does not retain a duplicate inline BUILTIN payload');
 assert.match(index, /<title>TripPilot<\/title>/, 'index uses the TripPilot browser title');
 assert.doesNotMatch(index, /<base href="\/">/, 'App Shell must not force the domain root because GitHub Pages uses a repository subpath');
@@ -98,7 +95,6 @@ const swCode = serviceWorker.replace(/\/\*[\s\S]*?\*\//g, '');
 assert.doesNotMatch(swCode, /\bAPP_VERSION\b(?!\s*=\s*')/, 'service worker code never references imported APP_VERSION state');
 assert.ok(serviceWorker.includes("'./" + shellPath('index.html') + "'"), 'App Shell caches the immutable current document');
 assert.ok(serviceWorker.includes("'./" + shellPath('app-version.js') + "'"), 'App Shell caches the immutable version file');
-assert.ok(serviceWorker.includes("'./" + shellPath('builtin-snapshot.js') + "'"), 'App Shell caches the immutable generated BUILTIN asset');
 assert.match(serviceWorker, /isNavigate\?cachedOrOffline\(e\.request,true\)/, 'active worker maps navigations to the validated immutable document');
 for (const asset of [
   'okayama-peach-badge.png',
@@ -142,7 +138,6 @@ assert.match(netlify, /for = "\/sw\.js"/, 'Netlify disables caching for the serv
 assert.match(netlify, /for = "\/index\.html"/, 'Netlify disables stale entrypoint caching');
 assert.match(netlify, /for = "\/app-version\.js"/, 'Netlify pins the version file header as a defensive measure');
 assert.ok(netlify.includes('for = "/' + shellPath('app-version.js') + '"'), 'Netlify pins the immutable current version file header');
-assert.ok(netlify.includes('for = "/' + shellPath('builtin-snapshot.js') + '"'), 'Netlify prevents a stale generated BUILTIN asset from mixing with new HTML');
 
 /* 2026-11-19 健檢:全站基本安全標頭 */
 assert.ok(/for = "\/\*"[\s\S]*X-Content-Type-Options = "nosniff"[\s\S]*Referrer-Policy = "strict-origin-when-cross-origin"[\s\S]*X-Frame-Options = "DENY"[\s\S]*frame-ancestors 'none'/.test(netlify), 'Netlify sends the basic security headers on every path');

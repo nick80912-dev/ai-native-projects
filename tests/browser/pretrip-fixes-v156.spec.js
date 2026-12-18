@@ -1,3 +1,4 @@
+const {QA_SHEETS: __QA_SHEETS, QA_SOURCE: __QA_SOURCE}=require('./support/qa-fixture');
 /* v156 出發前修正(Bar 2026-10-15 從出發前稽核報告選的五項)
    ============================================================
    B1  剛記的團體帳被 fast pull 讀回後,交付橋接就清掉了;下一次 syncAll 用延遲 1–5 分鐘的
@@ -15,10 +16,10 @@ test.use({timezoneId:'Asia/Tokyo'});
 /* 線上 App:八張公開 CSV 都回 BUILTIN(分帳紀錄只有標題列 = 還沒追上的 CSV),
    Apps Script 的 POST 收進 serverRows,doGet 依 after 回傳 serverRows。 */
 async function installLedgerServer(page){
-  await page.addInitScript(()=>{
+  await page.addInitScript(({qaSheets,qaSource})=>{
     localStorage.clear();
     localStorage.setItem('trip_member','Bar');
-    localStorage.setItem('trip_source','{"version":1,"kind":"legacy","migratedAt":0}');
+    localStorage.setItem('trip_source',JSON.stringify(qaSource));localStorage.setItem('trip_data_snapshot_state',JSON.stringify({formatVersion:1,active:{formatVersion:1,generationId:'qa-seed',createdAt:1790861998387,source:'cache',sourceKey:'sheet:'+qaSource.tripId,sheets:qaSheets,sheetMeta:{},validation:{warnings:[]}},previous:null}));
     const HEAD=['id','time','member','category','detail','amountJpy','amountTwd','note','participants','payMethod','recordType','targetRecordId','deleteReason','batchId','storeName','replacesRecordId','inputCurrency','isTaxFree','priceMode','taxRate','couponAmount'];
     const delay=(ms,value)=>new Promise(resolve=>setTimeout(()=>resolve(value),ms||0));
     const json=body=>new Response(JSON.stringify(body),{status:200});
@@ -40,10 +41,10 @@ async function installLedgerServer(page){
         return Promise.reject(new TypeError('QA_UNMOCKED_SCRIPT '+url.search));
       }
       const sheet=window.SHEETS&&window.SHEETS.find(candidate=>String(candidate.gid)===String(url.searchParams.get('gid')));
-      if(!sheet||!window.BUILTIN||typeof window.BUILTIN[sheet.key]!=='string')return Promise.reject(new TypeError('QA_UNMOCKED_FETCH '+url.href));
-      return Promise.resolve(new Response(window.BUILTIN[sheet.key],{status:200,headers:{'Content-Type':'text/csv; charset=utf-8'}}));
+      if(!sheet||!qaSheets||typeof qaSheets[sheet.key]!=='string')return Promise.reject(new TypeError('QA_UNMOCKED_FETCH '+url.href));
+      return Promise.resolve(new Response(qaSheets[sheet.key],{status:200,headers:{'Content-Type':'text/csv; charset=utf-8'}}));
     };
-  });
+  },{qaSheets:__QA_SHEETS,qaSource:__QA_SOURCE});
 }
 
 test.describe('B1 a group record read back by fast pull survives a sync with a stale CSV',()=>{

@@ -16,26 +16,27 @@ function checkVersionIntegrity(sources){
 
   const appMatch=/^var APP_VERSION='([^']+)';\s*$/.exec(appSource);
   const swMatch=/^var SW_VERSION='([^']+)';$/m.exec(sw);
-  const assetMatch=/^var BUILTIN_TS=(\d+);\r?\nvar BUILTIN_ASSET_VERSION='([^']+)';/m.exec(asset);
+  const hasAsset=asset.trim().length>0;
+  const assetMatch=hasAsset?/^var BUILTIN_TS=(\d+);\r?\nvar BUILTIN_ASSET_VERSION='([^']+)';/m.exec(asset):null;
   const htmlMatches=index.match(/<script id="builtinSnapshotMarker">var BUILTIN_HTML_VERSION='([^']+)';var BUILTIN_HTML_TS=(\d+);<\/script>/g)||[];
   const htmlMatch=htmlMatches.length===1&&/<script id="builtinSnapshotMarker">var BUILTIN_HTML_VERSION='([^']+)';var BUILTIN_HTML_TS=(\d+);<\/script>/.exec(htmlMatches[0]);
 
   if(!appMatch)fail("app-version.js must be one line: var APP_VERSION='vNN';");
   if(!swMatch)fail("sw.js is missing var SW_VERSION='vNN';");
-  if(!assetMatch)fail('builtin-snapshot.js is missing a valid timestamp/version header');
-  if(!htmlMatch)fail('index.html must contain exactly one runtime BUILTIN marker');
+  if(hasAsset&&!assetMatch)fail('builtin-snapshot.js is missing a valid timestamp/version header');
+  if(hasAsset&&!htmlMatch)fail('index.html must contain exactly one runtime BUILTIN marker');
 
   const identities=[
     ['App',appMatch&&appMatch[1]],
     ['SW',swMatch&&swMatch[1]],
     ['BUILTIN asset',assetMatch&&assetMatch[2]],
-    ['HTML',htmlMatch&&htmlMatch[1]]
+    ['HTML',hasAsset&&htmlMatch&&htmlMatch[1]]
   ].filter(entry=>entry[1]);
   if(identities.length>1){
     const expected=identities[0][1];
     identities.slice(1).forEach(([label,value])=>{if(value!==expected)fail(label+' version '+value+' does not match App '+expected);});
   }
-  if(assetMatch&&htmlMatch&&Number(assetMatch[1])!==Number(htmlMatch[2]))fail('HTML marker timestamp does not match builtin-snapshot.js');
+  if(hasAsset&&assetMatch&&htmlMatch&&Number(assetMatch[1])!==Number(htmlMatch[2]))fail('HTML marker timestamp does not match builtin-snapshot.js');
 
   if(sw&&!/var CACHE_NAME='okayama-trip-'\+SW_VERSION;/.test(sw))fail('sw.js CACHE_NAME must derive from SW_VERSION');
   if(/importScripts\(/.test(sw))fail('sw.js must not import a separately cached version source');

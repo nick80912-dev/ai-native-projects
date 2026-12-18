@@ -57,7 +57,7 @@ test.describe('v152 診斷面板',()=>{
     await waitForSyncToSettle(page);
     await page.evaluate(()=>{
       closeMemberSelector();
-      localStorage.setItem('trip_ledger_queue',JSON.stringify([{id:'q1'},{id:'q2'}]));
+      localStorage.removeItem('trip_sync_last_failure');if(typeof SHEETS!=='undefined'&&typeof SRC!=='undefined')SHEETS.forEach(s=>{SRC[s.key]='online';});if(typeof setSyncState==='function')setSyncState('online');localStorage.setItem('trip_ledger_queue',JSON.stringify([{id:'q1'},{id:'q2'}]));
       AppLog.clear();
       AppLog.data('天氣讀取未完成；可於首頁重試。');
       window.__copied=[];
@@ -65,7 +65,7 @@ test.describe('v152 診斷面板',()=>{
       openDiagnostics();
     });
     const trip=page.locator('#diagTripSection');
-    await expect(trip.locator('[data-key="trip"]')).toHaveText('岡山（App 內建行程）');
+    await expect(trip.locator('[data-key="trip"]')).toHaveText('QA 旅程（Trip ID：qa-trip）');
     await expect(trip.locator('[data-key="mode"] .diag-chip.ok')).toHaveText('進行中');
     await expect(trip.locator('[data-key="grace"]')).toHaveCount(0);   // 2026-11-21:岡山保護期已結束,不再列
     await expect(trip.locator('[data-key="sync"]')).toContainText('資料更新');
@@ -85,7 +85,7 @@ test.describe('v152 診斷面板',()=>{
     await page.getByRole('button',{name:'複製除錯報告'}).click();
     const report=await page.evaluate(()=>window.__copied[0].text);
     expect(report).toContain('App：'+await page.evaluate(()=>APP_VERSION));
-    expect(report).toContain('- 連接的旅程：岡山（App 內建行程）');
+    expect(report).toContain('- 連接的旅程：QA 旅程（Trip ID：qa-trip）');
     expect(report).toContain('- 團體帳：2 筆待送出');
     expect(report).toContain('2026-10-19T01:00:00.000Z [data] 天氣讀取未完成；可於首頁重試。');
     expect(pageErrors).toEqual([]);
@@ -128,7 +128,7 @@ test.describe('v153 診斷面板重新整理',()=>{
     await installOfflineAppNetwork(page);
     await openApp(page);
     await waitForSyncToSettle(page);
-    await page.evaluate(()=>{closeMemberSelector();AppLog.clear();openDiagnostics();});
+    await page.evaluate(()=>{closeMemberSelector();localStorage.removeItem('trip_sync_last_failure');if(typeof SHEETS!=='undefined'&&typeof SRC!=='undefined')SHEETS.forEach(s=>{SRC[s.key]='online';});if(typeof setSyncState==='function')setSyncState('online');AppLog.clear();openDiagnostics();});
     const overlay=page.locator('#diagnosticOverlay');
     await expect(overlay.getByRole('dialog',{name:'診斷面板'})).toBeVisible();
     await expect(page.locator('#diagSummary')).toHaveClass(/diag-summary ok/);

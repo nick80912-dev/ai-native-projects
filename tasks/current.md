@@ -5,17 +5,17 @@
 
 ## 📌 現況
 
-- **正式站是 v244**（本 PR 合併後；在那之前線上是 v241，2026-12-18 發布，PR #286，`main` `20f0eab`）。最新正式 tag 是 `production-v241`（v157–v241 每一版都有 tag；v230–v241 的 tag 於 2026-12-18 補建）。
-- **v244 視窗、字體與圖示整理＋分帳暫存歸屬**（Bar 2026-12-18 審閱 Mockup 後核准 W／F／I＋S1／S2／S3）：視窗分整頁／底部抽屜／置中確認三種並統一遮罩、關閉鈕與標題；字重收成 400／600／700／800、字級最小 11px（16px 輸入框防縮放不動）、圓角收成 6／10／14／20／999；剩餘 emoji 改線條圖示；「已送出待確認」分帳加上所屬旅程，換旅程後不再顯示上一趟的；非付款人按「⋯」改用提示訊息。
-- **下一趟「仙台行」**：試算表與 Apps Script（`sendai-2028`）已就緒，TripConfig 已填 Trip ID、名稱與日期（2028-01-01～01-06）；**匯率（Exchange Rate）與天氣地區仍空白**。Bar 2026-12-18 回報套用仙台後分帳頁仍有岡山團體帳殘留：試算表的「分帳紀錄」與 Ledger Endpoint 都已確認是空的，待 Bar 提供邀請連結以檢查「發布到網路」的版本；v244 的 S1 已處理本機暫存那一條可能原因。
+- **正式站是 v245**（本 PR 合併後；在那之前線上是 v241，2026-12-18 發布，PR #286，`main` `20f0eab`）。最新正式 tag 是 `production-v241`（v157–v241 每一版都有 tag；v230–v241 的 tag 於 2026-12-18 補建）。
+- **v245 視窗、字體與圖示整理＋分帳暫存歸屬**（Bar 2026-12-18 審閱 Mockup 後核准 W／F／I＋S1／S2／S3）：視窗分整頁／底部抽屜／置中確認三種並統一遮罩、關閉鈕與標題；字重收成 400／600／700／800、字級最小 11px（16px 輸入框防縮放不動）、圓角收成 6／10／14／20／999；剩餘 emoji 改線條圖示；「已送出待確認」分帳加上所屬旅程，換旅程後不再顯示上一趟的；非付款人按「⋯」改用提示訊息。
+- **下一趟「仙台行」**：試算表與 Apps Script（`sendai-2028`）已就緒，TripConfig 已填 Trip ID、名稱與日期（2028-01-01～01-06）；**匯率（Exchange Rate）與天氣地區仍空白**。Bar 2026-12-18 回報套用仙台後分帳頁仍有岡山團體帳殘留：試算表的「分帳紀錄」與 Ledger Endpoint 都已確認是空的，待 Bar 提供邀請連結以檢查「發布到網路」的版本；v245 的 S1 已處理本機暫存那一條可能原因。
 - **岡山**：旅程（10/18–10/23）已結束、全員已結清；已封存手機自動脫離岡山設定，repo 內的 `builtin-snapshot.js` 與舊來源等所有手機都換到仙台後再整包移除（S4）。
 - **工作方式**（Bar 選定）：每批一版、逐版送 main 給 Bar 手機審查；改畫面先截圖或 Mockup 給 Bar 確認，確認後才跑完整測試；上線後用 production-tags workflow 建 tag。
 
 | 項目 | 值 |
 |---|---|
-| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v241**（v244 待發布） |
+| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v241**（v245 待發布） |
 | **`origin/main`** | `20f0eab`（PR [#286](https://github.com/nick80912-dev/ai-native-projects/pull/286)，merge commit） |
-| **`dev`** | 與 `main` 同為 v241（PR [#285](https://github.com/nick80912-dev/ai-native-projects/pull/285) 合併為 `c6dedc1`）；v244 在工作分支 |
+| **`dev`** | 與 `main` 同為 v241（PR [#285](https://github.com/nick80912-dev/ai-native-projects/pull/285) 合併為 `c6dedc1`）；v245 在工作分支 |
 | 個人備份格式 | **v12**（v217 起；`PERSONAL_STATE_VERSION=12`；相容策略見 `docs/personal-state-compatibility.md`） |
 | 最新正式 tag | **`production-v241`** → `20f0eab`（v157–v241 都有 tag；上一個 `production-v240` → `a43548f`） |
 | shell 世代 | repo 只保留最近三代（目前 v240 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
@@ -31,7 +31,7 @@
 
 ## 🔜 接下來
 
-1. v244 發布、線上驗證與建立 `production-v244`。
+1. v245 發布、線上驗證與建立 `production-v245`。
 2. 所有手機都換到仙台後：整包移除岡山專用程式與 `builtin-snapshot.js`（S4）。
 3. 依 `tasks/backlog.md`：只剩 #3 驗收後微調；S2 過往旅程搜尋與離線快取暫緩；#58 Logo 維持現狀。
 
