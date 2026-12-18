@@ -1,3 +1,4 @@
+const {QA_SHEETS: __QA_SHEETS, QA_SOURCE: __QA_SOURCE}=require('./support/qa-fixture');
 /* v166（出發前稽核 #57 中優先 B1 剩下的情況）
    ============================================================
    剛記的團體帳送出後，fast pull 讀回來、交付橋接就清掉；公開 CSV 要 1–5 分鐘才追上。
@@ -15,11 +16,11 @@ const X_ID='1792378800000-x166';
 /* 線上 App:公開 CSV 都回 BUILTIN(分帳紀錄只有標題列 = 還沒追上的 CSV),Apps Script 的 POST 收進
    server rows,doGet 依 after 回傳。sessionStorage 記住「已初始化」與「離線」,重新整理後狀態不會被清掉。 */
 async function installLedgerServer(page,seedReadback){
-  await page.addInitScript(seed=>{
+  await page.addInitScript(({seed,qaSheets,qaSource})=>{
     if(!sessionStorage.getItem('__qa_ready')){
       localStorage.clear();
       localStorage.setItem('trip_member','Bar');
-      localStorage.setItem('trip_source','{"version":1,"kind":"legacy","migratedAt":0}');
+      localStorage.setItem('trip_source',JSON.stringify(qaSource));localStorage.setItem('trip_data_snapshot_state',JSON.stringify({formatVersion:1,active:{formatVersion:1,generationId:'qa-seed',createdAt:1790861998387,source:'cache',sourceKey:'sheet:'+qaSource.tripId,sheets:qaSheets,sheetMeta:{},validation:{warnings:[]}},previous:null}));
       if(seed)localStorage.setItem('trip_ledger_readback',JSON.stringify(seed));
       sessionStorage.setItem('__qa_ready','1');
     }
@@ -52,8 +53,8 @@ async function installLedgerServer(page,seedReadback){
         return Promise.reject(new TypeError('QA_UNMOCKED_SCRIPT '+url.search));
       }
       const sheet=window.SHEETS&&window.SHEETS.find(candidate=>String(candidate.gid)===String(url.searchParams.get('gid')));
-      if(!sheet||!window.BUILTIN||typeof window.BUILTIN[sheet.key]!=='string')return Promise.reject(new TypeError('QA_UNMOCKED_FETCH '+url.href));
-      let body=window.BUILTIN[sheet.key];
+      if(!sheet||!qaSheets||typeof qaSheets[sheet.key]!=='string')return Promise.reject(new TypeError('QA_UNMOCKED_FETCH '+url.href));
+      let body=qaSheets[sheet.key];
       /* CSV 追上之後:分帳紀錄的公開 CSV 也有 server rows(欄位順序同 BUILTIN 的標題列) */
       if(sheet.key==='ledger'&&server.csvHasRows){
         const lines=body.replace(/\s+$/,'').split('\n');
@@ -62,7 +63,7 @@ async function installLedgerServer(page,seedReadback){
       }
       return Promise.resolve(new Response(body,{status:200,headers:{'Content-Type':'text/csv; charset=utf-8'}}));
     };
-  },seedReadback||null);
+  },{seed:seedReadback||null,qaSheets:__QA_SHEETS,qaSource:__QA_SOURCE});
 }
 
 /* 送出一筆團體帳並讓 fast pull 讀回 —— 這時 CSV 還沒有它 */
@@ -91,7 +92,7 @@ test('a group record read back online is still in the ledger and balance after r
   await installLedgerServer(page);
   await openApp(page);
   await waitForSyncToSettle(page);
-  expect(await recordAndReadBack(page)).toEqual({queue:0,bridge:0,inCsv:false,storedIds:[X_ID],storedTrip:'legacy'});
+  expect(await recordAndReadBack(page)).toEqual({queue:0,bridge:0,inCsv:false,storedIds:[X_ID],storedTrip:'sheet:qa-trip'});
   /* 離開到沒有網路的地方,重開 App */
   await page.evaluate(()=>sessionStorage.setItem('__qa_offline','1'));
   await page.reload({waitUntil:'domcontentloaded'});

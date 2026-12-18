@@ -68,9 +68,9 @@ assert(swSource.includes("'./diagnostic-impact.js'"),'the offline shell includes
 assert(realInventory.assets.includes('today-view.js'),'the runtime inventory includes today-view.js');
 assert(indexHtml.includes('<script src="today-view.js"></script>'),'index.html loads today-view.js');
 assert(swSource.includes("'./today-view.js'"),'the offline shell includes today-view.js');
-assert(realInventory.assets.includes(shellPath('builtin-snapshot.js')),'the runtime inventory includes the generated BUILTIN asset');
-assert(indexHtml.includes('<script src="'+shellPath('builtin-snapshot.js')+'"></script>'),'current document loads the generated BUILTIN asset');
-assert(swSource.includes("'./"+shellPath('builtin-snapshot.js')+"'"),'the offline shell includes the generated BUILTIN asset');
+assert(!realInventory.assets.includes(shellPath('builtin-snapshot.js')),'S4 retired the generated BUILTIN asset from runtime inventory');
+assert(!indexHtml.includes('<script src="'+shellPath('builtin-snapshot.js')+'"></script>'),'current document does not load retired BUILTIN asset');
+assert(!swSource.includes("'./"+shellPath('builtin-snapshot.js')+"'"),'the offline shell does not include retired BUILTIN asset');
 result=validateRuntimeAssets({rootDir:realRoot,inventory:realInventory});
 assert.deepStrictEqual(result.errors,[],'the repository runtime inventory is fully registered');
 

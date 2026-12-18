@@ -415,7 +415,7 @@ assert.match(html,/\.settings-member-add\{[^}]*border-radius:50%/,'the identity 
    外面的頁面底色上,所以深色「按鈕」本身不需例外;需要白環的是深色「容器」裡的按鈕。 */
 assert.match(html,/button:focus-visible,[^{]*\{outline:2px solid var\(--sea\);outline-offset:2px\}/,
   'every button gets a visible keyboard focus ring');
-assert.match(html,/\.topbar button:focus-visible[^{]*\{outline-color:#fff\}/,
+assert.match(html,/\.topbar button:focus-visible[^{]*\{outline-color:(?:#fff|var\(--on-accent\))\}/,
   'buttons on dark surfaces switch to a white focus ring');
 /* v131(backlog #47):交通 chip 保留資料原文的換行。P000 的交通時間欄本來就寫成兩行,
    折成一行後整串變成一個長 run,瀏覽器就在 CJK 任意位置斷開 —— 375px 下斷在「桃|園」。
