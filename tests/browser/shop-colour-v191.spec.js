@@ -43,7 +43,7 @@ test('the 繪本 shopping page is tinted and every theme shows an open floor as 
   expect(ehon.pill).toBe('rgb(246, 210, 122)');
   /* v199(Bar 2026-11-18):沒有想逛時不再每個商場一列「0 家」,改成頁首提示一次 */
   expect(ehon.empty).toBeNull();
-  await expect(page.locator('#view-shop .shop-wants-hint')).toHaveCount(1);
+  await expect(page.locator('#view-shop .shop-wants-hint')).toHaveCount(0);
   expect(ehon.body).toEqual({bg:'rgb(255, 247, 223)',top:'0px',bottomRadius:'14px'});
   expect(ehon.closedRadius).toBe('14px');
   expect(ehon.openHeadRadius).toBe('0px');

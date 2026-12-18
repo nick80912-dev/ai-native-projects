@@ -3153,6 +3153,7 @@ function applyNavigationTarget(element,intent){
   }
   try{element.scrollIntoView({behavior:'instant',block:intent.align});}
   catch(ignore){element.scrollIntoView();}
+  try{var hdr=document.querySelector('.hdr'),minTop=(hdr?hdr.getBoundingClientRect().bottom:0)+12,rect=element.getBoundingClientRect();if(rect.top<minTop)window.scrollBy({top:rect.top-minTop,behavior:'instant'});}catch(ignore){}
   element.classList.add('is-navigation-target');
   navigationTargetElement=element;
   writeNavigationTargetStatus(container,intent.announce,false);

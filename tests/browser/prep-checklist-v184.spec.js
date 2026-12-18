@@ -45,43 +45,35 @@ test('the pre-trip home shows a progress row that opens the checklist; ticks and
     window.fetch=input=>/output=csv&gid=555&_ts=\d+$/.test(String(input))?Promise.resolve(new Response(csv,{status:200,headers:{'Content-Type':'text/csv'}})):offline(input);
     DB.cfg.checklistGid='555';await refreshPrepChecklist();switchView('today');renderToday();
   },CSV);
-  const row=page.locator('#view-today .prep-progress-row');
-  await expect(row).toContainText('行前準備');
-  await expect(row).toContainText('0/3 ›');
-  /* 進度條在採買清單與完整行程那一列上方，兩顆按鈕同一列 */
-  const layout=await page.evaluate(()=>{const row=document.querySelector('.prep-progress-row').getBoundingClientRect(),buttons=[...document.querySelectorAll('.today-hero .today-hero-actions button')].map(b=>b.getBoundingClientRect());return {above:row.bottom<=buttons[0].top,oneRow:buttons.length===2&&Math.abs(buttons[0].top-buttons[1].top)<2};});
-  expect(layout).toEqual({above:true,oneRow:true});
-  await row.click();
-  const sheet=page.locator('#ledgerInfoSheet');
-  await expect(sheet.locator('#ledgerInfoTitle')).toHaveText('行前清單');
-  await expect(sheet.locator('.prep-row')).toHaveCount(3);
-  await expect(sheet.locator('.prep-row').first()).toContainText('10/1 前');
-  await expect(sheet.locator('.prep-notes li')).toHaveText(['退稅要帶護照出境時海關確認']);
-  await sheet.locator('.prep-row').first().locator('input').check();
-  await sheet.locator('#prepAddInput').fill('充電線');
-  await sheet.locator('#prepAddInput').press('Enter');
-  await expect(sheet.locator('.prep-summary')).toHaveText('已完成 1 / 4');
-  await expect(row).toContainText('1/4 ›');
+  await expect(page.locator('.today-hero .prep-progress-row')).toHaveCount(0);
+  const card=page.locator('#view-today .pretrip-checklist-card');
+  await expect(card).toContainText('行前準備');
+  await expect(card.locator('.pretrip-checklist-pill')).toContainText('已完成 0 / 3');
+  await expect(card.locator('.pretrip-checklist-row')).toHaveCount(3);
+  await expect(card.locator('.pretrip-checklist-row').first()).toContainText('10/1 前');
+  await expect(card).toContainText('退稅要帶護照：出境時海關確認');
+  await card.locator('.pretrip-checklist-row').first().locator('input').check();
+  await card.locator('#pretripCardAddInput').fill('充電線');
+  await card.locator('#pretripCardAddInput').press('Enter');
+  await expect(card.locator('.pretrip-checklist-pill')).toContainText('已完成 1 / 4');
   /* 自己新增的可以刪；共用的沒有刪除鈕 */
-  await expect(sheet.locator('.prep-remove')).toHaveCount(1);
-  await sheet.locator('.prep-remove').click();
-  await expect(sheet.locator('.prep-summary')).toHaveText('已完成 1 / 3');
+  await expect(card.locator('.pretrip-checklist-del')).toHaveCount(1);
+  await card.locator('.pretrip-checklist-del').click();
+  await expect(card.locator('.pretrip-checklist-pill')).toContainText('已完成 1 / 3');
   const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('trip_prep_state')));
   expect(stored.sourceKey).toBe(await page.evaluate(()=>currentTripSourceKey()));
   expect(Object.keys(stored.checks).length).toBe(1);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
 });
 
-test('without a checklist tab the row invites adding your own; it is gone once the trip starts',async({page})=>{
+test('without a checklist tab the card shows defaults and invites adding your own; it is gone once the trip starts',async({page})=>{
   await boot(page,'2026-10-10T12:00:00+09:00');
   await page.evaluate(()=>{switchView('today');renderToday();});
-  await expect(page.locator('#view-today .prep-progress-row')).toContainText('新增 ›');
-  await page.locator('#view-today .prep-progress-row').click();
-  await expect(page.locator('#ledgerInfoSheet .prep-summary')).toHaveText('還沒有待辦，可以在下面新增');
-  await page.evaluate(()=>closeLedgerInfoSheet());
+  await expect(page.locator('#view-today .pretrip-checklist-pill')).toContainText('已完成 0 / 5');
+  await expect(page.locator('#view-today #pretripCardAddInput')).toBeVisible();
   await boot(page,'2026-10-20T12:00:00+09:00');
   await page.evaluate(()=>{switchView('today');renderToday();});
-  await expect(page.locator('#view-today .prep-progress-row')).toHaveCount(0);
+  await expect(page.locator('#view-today .pretrip-checklist-card')).toHaveCount(0);
 });
 
 test('the header shows the yellow paper plane and keeps the diagnostics double tap',async({page})=>{
