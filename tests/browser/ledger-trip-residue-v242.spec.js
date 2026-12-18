@@ -6,7 +6,7 @@
    2. 「已送出待確認」橋接記下屬於哪一趟；不是目前這趟的直接丟掉（已被原本的試算表收下，不會遺失）。
    ============================================================ */
 const {test,expect}=require('./support/test');
-const {installFixedDate,openApp,waitForSyncToSettle}=require('./support/qa-fixture');
+const {installFixedDate,openApp,waitForSyncToSettle,QA_SHEETS}=require('./support/qa-fixture');
 
 test.use({timezoneId:'Asia/Tokyo'});
 
@@ -15,11 +15,12 @@ const X_ID='1792378800000-x166';
 /* 線上 App:公開 CSV 都回 BUILTIN(分帳紀錄只有標題列 = 還沒追上的 CSV),Apps Script 的 POST 收進
    server rows,doGet 依 after 回傳。sessionStorage 記住「已初始化」與「離線」,重新整理後狀態不會被清掉。 */
 async function installLedgerServer(page,seedReadback){
-  await page.addInitScript(seed=>{
+  await page.addInitScript(({seedReadback:seed,sheets})=>{
     if(!sessionStorage.getItem('__qa_ready')){
       localStorage.clear();
       localStorage.setItem('trip_member','Bar');
-      localStorage.setItem('trip_source','{"version":1,"kind":"legacy","migratedAt":0}');
+      localStorage.setItem('trip_source',JSON.stringify({version:1,kind:'sheet',pubId:'2PACX-1vT'+'a'.repeat(70),ledgerEndpoint:'https://script.google.com/macros/s/AKfycbz'+'b'.repeat(60)+'/exec',tripId:'qa-trip',tripName:'QA 旅程',startDate:'2026-10-18',endDate:'2026-10-23',connectedAt:1}));
+      localStorage.setItem('trip_data_snapshot_state',JSON.stringify({formatVersion:1,active:{formatVersion:1,generationId:'qa-seed',createdAt:1790861998387,source:'cache',sourceKey:'sheet:qa-trip',sheets:sheets,sheetMeta:{},validation:{warnings:[]}},previous:null}));
       if(seed)localStorage.setItem('trip_ledger_readback',JSON.stringify(seed));
       sessionStorage.setItem('__qa_ready','1');
     }
@@ -52,8 +53,8 @@ async function installLedgerServer(page,seedReadback){
         return Promise.reject(new TypeError('QA_UNMOCKED_SCRIPT '+url.search));
       }
       const sheet=window.SHEETS&&window.SHEETS.find(candidate=>String(candidate.gid)===String(url.searchParams.get('gid')));
-      if(!sheet||!window.BUILTIN||typeof window.BUILTIN[sheet.key]!=='string')return Promise.reject(new TypeError('QA_UNMOCKED_FETCH '+url.href));
-      let body=window.BUILTIN[sheet.key];
+      if(!sheet||!sheets||typeof sheets[sheet.key]!=='string')return Promise.reject(new TypeError('QA_UNMOCKED_FETCH '+url.href));
+      let body=sheets[sheet.key];
       /* CSV 追上之後:分帳紀錄的公開 CSV 也有 server rows(欄位順序同 BUILTIN 的標題列) */
       if(sheet.key==='ledger'&&server.csvHasRows){
         const lines=body.replace(/\s+$/,'').split('\n');
@@ -62,7 +63,7 @@ async function installLedgerServer(page,seedReadback){
       }
       return Promise.resolve(new Response(body,{status:200,headers:{'Content-Type':'text/csv; charset=utf-8'}}));
     };
-  },seedReadback||null);
+  },{seedReadback:seedReadback||null,sheets:QA_SHEETS});
 }
 
 const OLD={id:X_ID,time:'2026-10-19T03:00:00.000Z',member:'Bar',category:'餐飲',detail:'晚餐',amountJpy:3000,amountTwd:630,note:'',participants:JSON.stringify(['Bar','Amy']),payMethod:'現金',recordType:'expense'};
@@ -71,7 +72,7 @@ const view=page=>page.evaluate(id=>({visible:mergedLedgerRecords().filter(record
 test('a read-back row that the freshly downloaded CSV still lacks after an hour is dropped',async({page})=>{
   await installFixedDate(page,'2026-10-19T12:00:00+09:00');
   /* v241 以前存下的讀回沒有時間 → 視為已過期 */
-  await installLedgerServer(page,{version:1,sourceKey:'legacy',records:[OLD]});
+  await installLedgerServer(page,{version:1,sourceKey:'sheet:qa-trip',records:[OLD]});
   await openApp(page);
   await waitForSyncToSettle(page);
   await page.evaluate(()=>syncAll(true));
@@ -80,7 +81,7 @@ test('a read-back row that the freshly downloaded CSV still lacks after an hour 
 
 test('a fresh read-back row survives an online sync until the CSV catches up',async({page})=>{
   await installFixedDate(page,'2026-10-19T12:00:00+09:00');
-  await installLedgerServer(page,{version:1,sourceKey:'legacy',records:[OLD],readAt:{[X_ID]:Date.parse('2026-10-19T11:40:00+09:00')}});
+  await installLedgerServer(page,{version:1,sourceKey:'sheet:qa-trip',records:[OLD],readAt:{[X_ID]:Date.parse('2026-10-19T11:40:00+09:00')}});
   await openApp(page);
   await waitForSyncToSettle(page);
   await page.evaluate(()=>syncAll(true));
@@ -90,7 +91,7 @@ test('a fresh read-back row survives an online sync until the CSV catches up',as
 test('an old read-back row is kept while the app opens offline',async({page})=>{
   await installFixedDate(page,'2026-10-19T12:00:00+09:00');
   await page.addInitScript(()=>sessionStorage.setItem('__qa_offline','1'));
-  await installLedgerServer(page,{version:1,sourceKey:'legacy',records:[OLD]});
+  await installLedgerServer(page,{version:1,sourceKey:'sheet:qa-trip',records:[OLD]});
   await openApp(page);
   await page.waitForFunction(()=>typeof CURRENT_SNAPSHOT!=='undefined'&&CURRENT_SNAPSHOT&&typeof mergedLedgerRecords==='function');
   expect(await view(page)).toEqual({visible:1,stored:true});
@@ -113,5 +114,5 @@ test('a delivery bridge left by another trip is dropped; one owned by this trip 
     const legacyUnmarked=ledgerDeliveryBridgeRecords().length;   // 目前是岡山(legacy):沒有標記的舊橋接沿用
     return {foreign,cleared,own,legacyUnmarked};
   },OLD);
-  expect(result).toEqual({foreign:0,cleared:true,own:1,legacyUnmarked:1});
+  expect(result).toEqual({foreign:0,cleared:true,own:1,legacyUnmarked:0});
 });

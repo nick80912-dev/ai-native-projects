@@ -1,6 +1,11 @@
 # 07 版本紀錄
 
-## 2026-12-18 — v244 修復「選擇你的成員身分」輸入框游標在 iOS 上下錯位
+## 2026-12-18 — v245 CSS 語意 Token 清理（第 3 項）＋ 移除岡山專用碼與 builtin-snapshot.js（第 5 項 S4）
+- **CSS 寫死顏色清理（第 3 項）**：將元件樣式中的 `#fff`／`#ffffff` 底色改為 `var(--card)`、文字 `#fff` 改為 `var(--on-accent)`、`#f3f8f6` 改為 `var(--chip-bg,var(--paper))`、`#3e3a39` 改為 `var(--ehon-ink,var(--ink))`，並修正 `night` 主題 `.ledger-summary-card .ledger-track-btn.on` 文字對比為 `var(--sea-ink,var(--sea-deep))`；通過全 7 主題 WCAG AA 測試。
+- **S4 移除岡山專用碼與 `builtin-snapshot.js`（第 5 項）**：移除 `shell/v245/builtin-snapshot.js`、`builtinSnapshotMarker`、`PUB`、`LEDGER_POST_URL` 與 `isLegacyTripSource()`／`WEATHER_CITIES` 岡山後備（未連接裝置一律顯示「尚未連接旅程」）。
+- **工具與測試同步**：更新 `tools/check-app-version.js`、`sw.js`、`runtime-assets.json`、Node 單元測試與 `tests/browser/support/qa-fixture.js`／相關 Playwright 測試改用 `sheet:qa-trip` 測試夾具；刪除 `shell/v242`，保留 `shell/v243–v245`。
+
+## 2026-12-18 — v244 修復「選擇你的成員身分」輸入框游標在 iOS 上下錯位（已上線 main）
 - **成員身分彈窗改為頂端對齊**：`.member-panel` 移除 `min-height: calc(100dvh - 48px)` 與 `justify-content: center`，改為 `justify-content: flex-start; padding-top: 24px`，避免 iOS 鍵盤彈出縮小 `100dvh` 時把 `#memberNameInput` 往上推、造成原生藍色游標與自動填入氣泡停在輸入框上方錯位。
 - **避免切換分頁時主動搶焦點**：只有使用者主動點「＋／新成員」時才對 `#memberNameInput` 執行 `focus({preventScroll:true})`，切換分帳頁自動開啟身分選擇器時不再未點先彈鍵盤。
 - **整理**：刪除 `shell/v241`，保留 `shell/v242–v244`，更新 `tests/trip-lifecycle-wiring.test.js` 不可變雜湊。

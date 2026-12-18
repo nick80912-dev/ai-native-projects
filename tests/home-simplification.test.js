@@ -96,7 +96,7 @@ for (const file of [shellPath('index.html')]) {
   assert.doesNotMatch(html, /\.weather-chip\{/, `${file} removes legacy weather pill CSS`);
   assert.doesNotMatch(html, /function renderWeatherChip\(/, `${file} removes the dead legacy weather renderer`);
   assert.doesNotMatch(html, /\.today-shopping-card\{/, `${file} removes legacy Shopping card CSS`);
-  assert.match(html, /\.today-hero-action\{[^}]*width:auto[^}]*color:#fff/, `${file} keeps the non-trip launcher compact inside the dark Today card`);
+  assert.match(html, /\.today-hero-action\{[^}]*width:auto[^}]*color:(?:#fff|var\(--on-accent\))/, `${file} keeps the non-trip launcher compact inside the dark Today card`);
   assert.match(
     html,
     /\.today-hero-action\{[^}]*display:inline-flex[^}]*min-height:44px[^}]*background:rgba\(255,255,255,\.16\)[^}]*border:none[^}]*border-radius:var\(--radius-control\)/,

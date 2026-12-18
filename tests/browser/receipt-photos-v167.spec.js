@@ -5,23 +5,24 @@
    測試用的照片是頁面上用 canvas 畫出來的 JPEG，再插入一段 EXIF（拍攝時間）。
    ============================================================ */
 const {test,expect}=require('./support/test');
-const {installFixedDate,openApp,waitForSyncToSettle}=require('./support/qa-fixture');
+const {installFixedDate,openApp,waitForSyncToSettle,QA_SHEETS}=require('./support/qa-fixture');
 
 test.use({timezoneId:'Asia/Tokyo'});
 const identity=name=>({id:'qa-member-'+name,time:'2026-10-01T00:00:00.000Z',member:name,category:'其他',detail:'[身分註冊]',amountJpy:0,amountTwd:0,note:'',participants:'',payMethod:'',recordType:'identity_registration'});
 
 /* 跟 installOfflineAppNetwork 一樣離線，但只在第一次載入時清空本機資料，重新整理就等於重開 App */
 async function installOfflineKeepingStorage(page){
-  await page.addInitScript(()=>{
+  await page.addInitScript(sheets=>{
     if(!sessionStorage.getItem('__qa_ready')){
       localStorage.clear();
       localStorage.setItem('trip_member','Bar');
-      localStorage.setItem('trip_source','{"version":1,"kind":"legacy","migratedAt":0}');
+      localStorage.setItem('trip_source',JSON.stringify({version:1,kind:'sheet',pubId:'2PACX-1vT'+'a'.repeat(70),ledgerEndpoint:'https://script.google.com/macros/s/AKfycbz'+'b'.repeat(60)+'/exec',tripId:'qa-trip',tripName:'QA 旅程',startDate:'2026-10-18',endDate:'2026-10-23',connectedAt:1}));
+      localStorage.setItem('trip_data_snapshot_state',JSON.stringify({formatVersion:1,active:{formatVersion:1,generationId:'qa-seed',createdAt:1790861998387,source:'cache',sourceKey:'sheet:qa-trip',sheets:sheets,sheetMeta:{},validation:{warnings:[]}},previous:null}));
       sessionStorage.setItem('__qa_ready','1');
     }
     try{Object.defineProperty(window.navigator,'onLine',{configurable:true,get:()=>false});}catch(ignore){}
     window.fetch=()=>Promise.reject(new TypeError('QA_OFFLINE'));
-  });
+  },QA_SHEETS);
 }
 
 async function boot(page){

@@ -24,15 +24,13 @@
      非外殼同源 fetch 用 no-cache —— 允許 304,兼顧流量與更新
    已安裝外殼不再逐次打網路,避免舊 worker 把新部署的 runtime module 寫入舊世代快取。
 */
-var SW_VERSION='v244';
+var SW_VERSION='v245';
 var CACHE_NAME='okayama-trip-'+SW_VERSION;
-var CURRENT_DOCUMENT='./shell/v244/index.html';
-var CURRENT_APP_VERSION='./shell/v244/app-version.js';
-var CURRENT_BUILTIN='./shell/v244/builtin-snapshot.js';
+var CURRENT_DOCUMENT='./shell/v245/index.html';
+var CURRENT_APP_VERSION='./shell/v245/app-version.js';
 var SHELL = [
-  './shell/v244/index.html',
-  './shell/v244/app-version.js',
-  './shell/v244/builtin-snapshot.js',
+  './shell/v245/index.html',
+  './shell/v245/app-version.js',
   './navigation-intent.js',
   './diagnostic-impact.js',
   './today-view.js',
@@ -85,7 +83,6 @@ function versionedShellKind(url,isNavigate){
   var shellPath=function(entry){return String(entry).replace(/^\.\//,'');};
   if(isNavigate||relative===shellPath(CURRENT_DOCUMENT))return 'html';
   if(relative===shellPath(CURRENT_APP_VERSION))return 'app';
-  if(relative===shellPath(CURRENT_BUILTIN))return 'builtin';
   return '';
 }
 
@@ -97,7 +94,11 @@ function isKnownShellRequest(url,isNavigate){
 }
 
 function responseShellVersion(kind,source){
-  var patterns={html:/BUILTIN_HTML_VERSION='([^']+)'/,app:/APP_VERSION='([^']+)'/,builtin:/BUILTIN_ASSET_VERSION='([^']+)'/};
+  if(kind==='html'){
+    var m=/BUILTIN_HTML_VERSION='([^']+)'/.exec(String(source||''))||/var APP_RELEASE_NOTES=\[\s*\{version:'([^']+)'/.exec(String(source||''));
+    return m&&m[1]||'';
+  }
+  var patterns={app:/APP_VERSION='([^']+)'/};
   var match=patterns[kind]&&patterns[kind].exec(String(source||''));
   return match&&match[1]||'';
 }

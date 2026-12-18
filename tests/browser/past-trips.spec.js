@@ -21,7 +21,7 @@ async function setupRichPastTrips(page,{theme='ocean',failLazyOnce=false}={}){
     applyTheme(theme,{persist:false});
     Object.defineProperty(navigator,'onLine',{configurable:true,get:()=>true});
     window.google={accounts:{oauth2:{initTokenClient(config){return {requestAccessToken(){config.callback({access_token:'qa',expires_in:3600});}};}}}};
-    const sheets={};SHEETS.forEach(item=>{sheets[item.key]={csv:BUILTIN[item.key],sourceTime:'2026-10-01T00:00:00.000Z'};});
+    const sheets={};SHEETS.forEach(item=>{sheets[item.key]={csv:CURRENT_SNAPSHOT.sheets[item.key],sourceTime:'2026-10-01T00:00:00.000Z'};});
     const head='紀錄ID,時間,成員,類別,明細,日幣,台幣,備註,分攤成員,支付方式,紀錄類型,目標紀錄ID,刪除原因,批次ID,店名,取代紀錄ID,輸入幣別,免稅品,價格方式,稅率,優惠券金額';
     const members='"'+JSON.stringify(['Bar','Jane']).replace(/"/g,'""')+'"';
     const row=(id,t,m,c,d,j,tw,type='expense',target='',reason='')=>[id,t,m,c,d,j,tw,'',type==='deletion'?'':members,type==='deletion'?'':'現金',type,target,reason,'','','','JPY','','','',''].join(',');
@@ -212,7 +212,7 @@ async function setupV214PastTrip(page,{theme='ocean'}={}){
     applyTheme(theme,{persist:false});
     Object.defineProperty(navigator,'onLine',{configurable:true,get:()=>true});
     window.google={accounts:{oauth2:{initTokenClient(config){return {requestAccessToken(){config.callback({access_token:'qa',expires_in:3600});}};}}}};
-    const sheets={};SHEETS.forEach(item=>{sheets[item.key]={csv:BUILTIN[item.key],sourceTime:'2026-10-01T00:00:00.000Z'};});
+    const sheets={};SHEETS.forEach(item=>{sheets[item.key]={csv:CURRENT_SNAPSHOT.sheets[item.key],sourceTime:'2026-10-01T00:00:00.000Z'};});
     const head='紀錄ID,時間,成員,類別,明細,日幣,台幣,備註,分攤成員,支付方式,紀錄類型,目標紀錄ID,刪除原因,批次ID,店名,取代紀錄ID,輸入幣別,免稅品,價格方式,稅率,優惠券金額';
     const row=(id,t,m,c,d,j,tw,note,parts,store)=>[id,t,m,c,d,j,tw,note,'"'+JSON.stringify(parts).replace(/"/g,'""')+'"','現金','expense','','','',store,'','JPY','','','',''].join(',');
     sheets.ledger.csv=[
@@ -409,7 +409,7 @@ test('v215: archived Past Trips stays open across minute ticks and pageshow',asy
   await page.evaluate(async()=>{
     Object.defineProperty(navigator,'onLine',{configurable:true,get:()=>true});
     window.google={accounts:{oauth2:{initTokenClient(config){return {requestAccessToken(){config.callback({access_token:'qa',expires_in:3600});}};}}}};
-    const sheets={};SHEETS.forEach(item=>{sheets[item.key]={csv:BUILTIN[item.key],sourceTime:'2026-10-01T00:00:00.000Z'};});
+    const sheets={};SHEETS.forEach(item=>{sheets[item.key]={csv:CURRENT_SNAPSHOT.sheets[item.key],sourceTime:'2026-10-01T00:00:00.000Z'};});
     const archiveText=await TripArchive.serialize({
       archiveId:'qa-stay-open',sourceSheetId:'qa-sheet',
       trip:{name:'岡山回憶錄',startDate:'2026-10-18',endDate:'2026-10-23'},

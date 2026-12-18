@@ -1,3 +1,4 @@
+const {QA_SHEETS: __QA_SHEETS, QA_SOURCE: __QA_SOURCE}=require('./support/qa-fixture');
 /* v205 連接新旅程優化(Bar 2026-11-19 選 1、2、3、5、6、7)。裝置模擬沿用 trip-connect.spec.js。
    這裡不用 qa-fixture 的 installBaseLocalState：它每次載入都會清空 localStorage，
    而連接成功後 App 會重新載入，必須保留剛寫入的旅程來源。 */
@@ -10,7 +11,7 @@ const AFTER_GRACE='2026-10-24T09:00:00+08:00';
 const NEW_PUB='2PACX-1vQ'+'k'.repeat(70);
 const NEW_LINK='https://docs.google.com/spreadsheets/d/e/'+NEW_PUB+'/pubhtml';
 const ENDPOINT='https://script.google.com/macros/s/AKfycbx'+'q'.repeat(60)+'/exec';
-const LEGACY_SOURCE='{"version":1,"kind":"legacy","migratedAt":0}';
+const LEGACY_SOURCE=JSON.stringify(__QA_SOURCE);
 
 async function installDevice(page,{seed={},online=true,info={ok:true,tripId:'kyushu-2027',ledgerHeaderOk:true},cfgTail=null}={}){
   await page.route('**/*',route=>{
@@ -18,7 +19,7 @@ async function installDevice(page,{seed={},online=true,info={ok:true,tripId:'kyu
     if(url.hostname==='127.0.0.1')return route.fallback();
     return route.abort('blockedbyclient');
   });
-  await page.addInitScript(({seed,online,info,pub,endpoint,cfgTail})=>{
+  await page.addInitScript(({seed,online,info,pub,endpoint,cfgTail,qaSheets})=>{
     if(!sessionStorage.getItem('qa_seeded')){
       localStorage.clear();
       Object.keys(seed).forEach(key=>localStorage.setItem(key,seed[key]));
@@ -50,7 +51,7 @@ async function installDevice(page,{seed={},online=true,info={ok:true,tripId:'kyu
         }
         const sheet=window.SHEETS&&window.SHEETS.find(candidate=>String(candidate.gid)===url.searchParams.get('gid'));
         if(!sheet)return Promise.reject(new TypeError('QA_UNKNOWN_GID'));
-        let csv=window.BUILTIN[sheet.key];
+        let csv=qaSheets[sheet.key];
         if(sheet.key==='cfg'){
           csv=csv.replace('Trip Name,岡山四國六天五夜','Trip Name,九州測試旅程').replace(/\s*$/,'\n')+
             (cfgTail||('Trip ID,kyushu-2027\nLedger Endpoint,'+endpoint+'\nWeather Regions GID,999\n'));
@@ -59,7 +60,7 @@ async function installDevice(page,{seed={},online=true,info={ok:true,tripId:'kyu
       }
       return Promise.reject(new TypeError('QA_UNMOCKED_FETCH '+url.hostname+url.pathname));
     };
-  },{seed,online,info,pub:NEW_PUB,endpoint:ENDPOINT,cfgTail});
+  },{seed,online,info,pub:NEW_PUB,endpoint:ENDPOINT,cfgTail,qaSheets:__QA_SHEETS});
 }
 
 
@@ -90,7 +91,7 @@ test('邀請連結:尚未連接的手機點開就自動檢查,預覽列出幣別
 test('還在上一趟時點邀請連結:先看到清除按鈕,連結記著等清除後帶入',async({page})=>{
   const errors=collectPageErrors(page);
   await installFixedDate(page,AFTER_GRACE);
-  await installDevice(page,{online:false,seed:{trip_member:'Bar',trip_source:LEGACY_SOURCE,trip_checks:'{"x":true}'}});
+  await installDevice(page,{online:false,seed:{trip_member:'Bar',trip_source:LEGACY_SOURCE,trip_checks:'{"x":true}',trip_data_snapshot_state:JSON.stringify({formatVersion:1,active:{formatVersion:1,generationId:'qa-seed',createdAt:1790861998387,source:'cache',sourceKey:'sheet:qa-trip',sheets:__QA_SHEETS,sheetMeta:{},validation:{warnings:[]}},previous:null})}});
   await page.goto('/?join='+NEW_PUB,{waitUntil:'domcontentloaded'});
   await expect(page.locator('#settingsTitle')).toHaveText('連接新旅程');
   await expect(page.locator('.connect-trip-joined')).toContainText('已收到旅伴的邀請連結');

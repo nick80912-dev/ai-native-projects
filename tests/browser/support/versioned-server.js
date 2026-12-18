@@ -59,6 +59,7 @@ function createVersionedServer(options) {
     if (/(^|\/)index\.html$/.test(relativePath)) {
       return Buffer.from(String(buffer)
         .replace(/var BUILTIN_HTML_VERSION='([^']+)'/, (_, current) => "var BUILTIN_HTML_VERSION='" + (effectiveVersion || current) + '-' + tag + "'")
+        .replace(/(var APP_RELEASE_NOTES=\[\s*\{version:')([^']+)(')/, (_, p1, current, p3) => p1 + (effectiveVersion || current) + '-' + tag + p3)
         .replace('</body>', "<script>var QA_INDEX_GEN='" + tag + "';</script>\n</body>"));
     }
     if (relativePath === 'schema.js') {

@@ -23,7 +23,7 @@ function loadRuntime(){
 }
 function plain(value){return JSON.parse(JSON.stringify(value));}
 function readBuiltin(){
-  const source=fs.readFileSync(path.join(path.dirname(require.resolve('./support/source')),'..','..','shell',require('./support/version').swVersion(),'builtin-snapshot.js'),'utf8');
+  const source=fs.readFileSync(path.join(__dirname,'fixtures','builtin-snapshot-v136-approved.js'),'utf8');
   const sandbox={};
   vm.runInNewContext(source,sandbox);
   return plain(sandbox.BUILTIN);

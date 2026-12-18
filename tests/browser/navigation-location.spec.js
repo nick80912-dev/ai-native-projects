@@ -1,12 +1,13 @@
+const {QA_SHEETS: __QA_SHEETS, QA_SOURCE: __QA_SOURCE}=require('./support/qa-fixture');
 const {test,expect}=require('./support/test');
 const {collectPageErrors,waitForSyncToSettle}=require('./support/qa-fixture');
 
 async function openNavigationQaApp(page){
-  await page.addInitScript(()=>{
-    if(!localStorage.getItem('trip_source'))localStorage.setItem('trip_source','{"version":1,"kind":"legacy","migratedAt":0}'); /* v150: an existing Okayama device */
+  await page.addInitScript(({source,sheets})=>{
+    if(!localStorage.getItem('trip_source'))localStorage.setItem('trip_source',JSON.stringify(source));localStorage.setItem('trip_data_snapshot_state',JSON.stringify({formatVersion:1,active:{formatVersion:1,generationId:'qa-seed',createdAt:1790861998387,source:'cache',sourceKey:'sheet:'+source.tripId,sheets:sheets,sheetMeta:{},validation:{warnings:[]}},previous:null})); /* v150: an existing Okayama device */
     try{Object.defineProperty(window.navigator,'onLine',{configurable:true,get:()=>false});}catch(ignore){}
     window.fetch=()=>Promise.reject(new TypeError('QA_OFFLINE'));
-  });
+  },{source:__QA_SOURCE,sheets:__QA_SHEETS});
   await page.route('**/*',route=>{
     const url=new URL(route.request().url());
     if(url.hostname==='127.0.0.1')return route.continue();

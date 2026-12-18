@@ -45,15 +45,6 @@ function load(sourceKey){
   assert.strictEqual(parsed.skipped,3,'impossible, duplicate and blank coordinates are skipped');
 }
 
-/* 岡山：固定清單，不讀試算表清單 */
-{
-  const ctx=load('legacy');
-  ctx.localStorage.setItem('trip_weather_regions',JSON.stringify({version:1,sourceKey:'legacy',regions:[{key:'r_1',label:'福岡',lat:33.59,lon:130.4,words:['福岡']}]}));
-  assert.strictEqual(ctx.weatherCities(),ctx.WEATHER_CITIES);
-  assert.strictEqual(ctx.weatherCityFromText('岡山駅').key,'okayama');
-  assert.strictEqual(ctx.weatherCityFromText('福岡'),null);
-}
-
 /* 新旅程：沒有地區清單就不顯示天氣，不用岡山的城市猜 */
 {
   const ctx=load('sheet:kyushu-2027');

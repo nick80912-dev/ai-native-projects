@@ -14,9 +14,6 @@ const hash = (file) => crypto.createHash('sha256').update(read(file).replace(/\r
 const immutable = {
   'index.html': '7e22172860865d343df8061317aa0d231f0323eb296564b10cf871d273e1682f',
   'app-version.js': '085e37a275b03dbc20630a5a500f5e5192db7c5a75f13e4725f788e0d49714cb',
-  'shell/v242/index.html': 'a20f42d71d26335025deaf5b59b929420a137df171dea48807691484a32c7d46',
-  'shell/v242/app-version.js': 'bb5433fd0fab309fcb35777b10aa2ac145470b51695c628027333eb378970a18',
-  'shell/v242/builtin-snapshot.js': '4562ffcf72004f5699d299269c024c1aa2aece34b9e10cee3cf07bb9eaa5207e',
   'shell/v243/index.html': '97fb37babd37bf509c056d861d86229e35ec5e4d0e8e674cf8dd992f85c39613',
   'shell/v243/app-version.js': '19edc58b49e47fc6c9f33761ddfa8ee56deb2b161165cc7f47fc5c46b2ad0308',
   'shell/v243/builtin-snapshot.js': '9111b3a56f5a3fc347496918e4d752c8288efd0c23afc90e911f7505aec21a80',
@@ -38,14 +35,8 @@ const assets = JSON.parse(read('runtime-assets.json')).assets;
 assert.strictEqual(appVersion.trim(),"var APP_VERSION='"+version+"';");
 assert.ok(sw.includes("var CURRENT_DOCUMENT='./"+shellPath('index.html')+"';"));
 assert.ok(html.includes('<script src="'+shellPath('app-version.js')+'"></script>'));
-assert.strictEqual(snapshotTool.readBuiltinMarker(html).appVersion,version);
-assert.ok(html.includes('<script src="'+shellPath('builtin-snapshot.js')+'"></script>'));
 assert.ok(html.includes("{version:'"+version+"'"));
 assert.ok(assets.includes(shellPath('app-version.js')));
-assert.ok(assets.includes(shellPath('builtin-snapshot.js')));
-const approvedSnapshot = snapshotTool.readBuiltinAsset(read(APPROVED_SNAPSHOT_FIXTURE)).snapshot;
-const candidateSnapshot = snapshotTool.readBuiltinAsset(read(shellPath('builtin-snapshot.js'))).snapshot;
-assert.deepStrictEqual(candidateSnapshot, approvedSnapshot, 'current BUILTIN keeps the approved v136 CSV content');
 
 const modules = ['trip-lifecycle.js', 'trip-archive.js', 'trip-drive.js', 'trip-lifecycle-flow.js'];
 let previous = html.indexOf('<script src="trip-progression.js"></script>');
@@ -56,7 +47,7 @@ modules.forEach((file) => {
   assert.ok(assets.includes(file), file + ' is in runtime assets');
   assert.ok(sw.includes("'./" + file + "'"), file + ' is in the atomic shell cache');
 });
-['index.html', 'app-version.js', 'builtin-snapshot.js'].map(shellPath).forEach((file) => {
+['index.html', 'app-version.js'].map(shellPath).forEach((file) => {
   assert.ok(sw.includes("'./" + file + "'"), file + ' is in the atomic shell cache');
 });
 console.log('trip lifecycle '+version+' wiring passed');

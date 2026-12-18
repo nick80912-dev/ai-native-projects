@@ -26,10 +26,7 @@ function state(overrides={}){
   return context.builtinAssetState();
 }
 
-assert.strictEqual(state().ok,true,'matching HTML/App/asset identity is accepted');
-assert.strictEqual(state({BUILTIN_HTML_VERSION:'v110'}).ok,false,'HTML/App mismatch is rejected');
-assert.strictEqual(state({APP_VERSION:'v110',BUILTIN_ASSET_VERSION:'v110'}).ok,false,'new HTML with matching old App/asset is rejected');
-assert.strictEqual(state({BUILTIN_ASSET_VERSION:'v110'}).ok,false,'asset/App mismatch is rejected');
-assert.strictEqual(state({BUILTIN_HTML_TS:9999}).ok,false,'HTML/asset timestamp mismatch is rejected');
+assert.strictEqual(state().ok,false,'S4 retired BUILTIN asset returns ok:false');
+assert.match(state().reason,/S4|removed/i,'reason explains S4 removal');
 
 console.log('BUILTIN shell generation tests passed');

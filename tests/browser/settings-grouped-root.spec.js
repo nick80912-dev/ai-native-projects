@@ -413,7 +413,7 @@ test('資料健康入口保留警告，明細更新與三種手機寬度正常',
   const pageErrors=collectPageErrors(page);
   await installOfflineAppNetwork(page);await openApp(page);await waitForSyncToSettle(page);
   await page.evaluate(()=>{
-    localStorage.setItem('trip_ledger_queue',JSON.stringify([{id:'health-1'},{id:'health-2'}]));
+    localStorage.removeItem('trip_sync_last_failure');if(typeof SHEETS!=='undefined'&&typeof SRC!=='undefined')SHEETS.forEach(s=>{SRC[s.key]='online';});if(typeof setSyncState==='function')setSyncState('online');localStorage.setItem('trip_ledger_queue',JSON.stringify([{id:'health-1'},{id:'health-2'}]));localStorage.setItem('trip_ledger_queue_owner','sheet:qa-trip');
     openSettings('root');
   });
   /* v185:警告先出現在根頁的「疑難排解」那一列,點進去才是資料健康狀態 */

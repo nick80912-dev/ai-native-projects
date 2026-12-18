@@ -73,7 +73,7 @@ async function waitForShellCached(page,expectedKey,expectedAssets) {
     const cache = await caches.open(expected||keys[0]);
     const cached = (await cache.keys()).map((request) => new URL(request.url).pathname);
     return !!navigator.serviceWorker.controller&&assets.every((asset) => cached.some(pathname=>pathname.endsWith('/'+asset)));
-  }, {expected:expectedKey||'',assets:expectedAssets||['index.html','app-version.js','builtin-snapshot.js','shopping-photo-store.js','buy-to-ledger.js','schema.js']}),{timeout:20000}).toBe(true);
+  }, {expected:expectedKey||'',assets:expectedAssets||['index.html','app-version.js','shopping-photo-store.js','buy-to-ledger.js','schema.js']}),{timeout:20000}).toBe(true);
   await page.waitForTimeout(200);
 }
 
@@ -179,17 +179,15 @@ test('SW 更新後新快取實際裝入新版資源,且 index／版本檔／sche
     const found = /QAGEN\d+/.exec(schema);
     return {
       appVersion: typeof APP_VERSION === 'undefined' ? null : APP_VERSION,
-      builtinVersion: typeof BUILTIN_ASSET_VERSION === 'undefined' ? null : BUILTIN_ASSET_VERSION,
-      indexGen: typeof QA_INDEX_GEN === 'undefined' ? null : QA_INDEX_GEN,
+            indexGen: typeof QA_INDEX_GEN === 'undefined' ? null : QA_INDEX_GEN,
       schemaGen: found ? found[0] : null,
     };
   });
   expect(runtime.appVersion).toBe(VERSION+'-QAGEN2');
-  expect(runtime.builtinVersion).toBe(VERSION+'-QAGEN2');
   expect(runtime.indexGen).toBe('QAGEN2');
   expect(runtime.schemaGen).toBe('QAGEN1');
   /* schema 是與 production predecessor byte-identical 的 reused module；三個 version-bearing 資產必須是 gen2。 */
-  expect(new Set([runtime.appVersion,runtime.builtinVersion]).size).toBe(1);
+  expect(runtime.appVersion).toBe(VERSION+'-QAGEN2');
 });
 
 test('斷網後仍可完整離線載入,且未快取的子資源不得收到 index.html', async ({ page, context }) => {
@@ -220,8 +218,7 @@ test('斷網後仍可完整離線載入,且未快取的子資源不得收到 ind
     const found = /QAGEN\d+/.exec(schema);
     return {
       appVersion: typeof APP_VERSION === 'undefined' ? null : APP_VERSION,
-      builtinVersion: typeof BUILTIN_ASSET_VERSION === 'undefined' ? null : BUILTIN_ASSET_VERSION,
-      indexGen: typeof QA_INDEX_GEN === 'undefined' ? null : QA_INDEX_GEN,
+            indexGen: typeof QA_INDEX_GEN === 'undefined' ? null : QA_INDEX_GEN,
       schemaGen: found ? found[0] : null,
       schemaCached: !!schemaResponse,
       schemaLength: schema.length,
@@ -232,7 +229,6 @@ test('斷網後仍可完整離線載入,且未快取的子資源不得收到 ind
     };
   });
   expect(offline.appVersion).toBe(VERSION+'-QAGEN2');
-  expect(offline.builtinVersion).toBe(VERSION+'-QAGEN2');
   expect(offline.indexGen).toBe('QAGEN2');
   expect(offline.schemaGen,JSON.stringify(offline)).toBe('QAGEN2');
   expect(offline.hasApp).toBe(true);
@@ -271,7 +267,7 @@ test('a mixed-generation App Shell makes the new SW install fail and preserves t
   server=createVersionedServer({
     generation:1,bridgeGeneration:1,versions:{1:PREVIOUS_VERSION,2:VERSION},
     workerSources:{1:V110_WORKER},stablePaths:STABLE_V110_MODULES,
-    resourceVersions:{2:{[shellPath('builtin-snapshot.js')]:PREVIOUS_VERSION}}
+    resourceVersions:{2:{[shellPath('app-version.js')]:PREVIOUS_VERSION}}
   });
   ORIGIN='http://127.0.0.1:'+await server.listen(0);
   await page.goto(ORIGIN+'/index.html');
@@ -329,8 +325,8 @@ test('version-bound App Shell updates and offline deep links work under the GitH
   await page.evaluate(async()=>{const registration=await navigator.serviceWorker.getRegistration();await registration.update();});
   await expect.poll(()=>page.evaluate(()=>caches.keys())).toEqual(['okayama-trip-'+VERSION+'-QAGEN2']);
   await page.reload();
-  expect(await page.evaluate(()=>[BUILTIN_HTML_VERSION,APP_VERSION,BUILTIN_ASSET_VERSION])).toEqual([
-    VERSION+'-QAGEN2',VERSION+'-QAGEN2',VERSION+'-QAGEN2'
+  expect(await page.evaluate(()=>[APP_RELEASE_NOTES[0].version,APP_VERSION])).toEqual([
+    VERSION+'-QAGEN2',VERSION+'-QAGEN2'
   ]);
   await context.setOffline(true);
   await page.goto(ORIGIN+basePath+'deep/link');

@@ -5,16 +5,17 @@
    這裡攔截送往 Apps Script 的 POST，用固定的回覆代替 Google。
    ============================================================ */
 const {test,expect}=require('./support/test');
-const {installFixedDate,openApp,waitForSyncToSettle}=require('./support/qa-fixture');
+const {installFixedDate,openApp,waitForSyncToSettle,QA_SHEETS}=require('./support/qa-fixture');
 
 test.use({timezoneId:'Asia/Tokyo'});
 const identity=name=>({id:'qa-member-'+name,time:'2026-10-01T00:00:00.000Z',member:name,category:'其他',detail:'[身分註冊]',amountJpy:0,amountTwd:0,note:'',participants:'',payMethod:'',recordType:'identity_registration'});
 
 async function boot(page,cfg){
-  await page.addInitScript(()=>{
+  await page.addInitScript(sheets=>{
     localStorage.clear();
     localStorage.setItem('trip_member','Bar');
-    localStorage.setItem('trip_source','{"version":1,"kind":"legacy","migratedAt":0}');
+    localStorage.setItem('trip_source',JSON.stringify({version:1,kind:'sheet',pubId:'2PACX-1vT'+'a'.repeat(70),ledgerEndpoint:'https://script.google.com/macros/s/AKfycbz'+'b'.repeat(60)+'/exec',tripId:'qa-trip',tripName:'QA 旅程',startDate:'2026-10-18',endDate:'2026-10-23',connectedAt:1}));
+    localStorage.setItem('trip_data_snapshot_state',JSON.stringify({formatVersion:1,active:{formatVersion:1,generationId:'qa-seed',createdAt:1790861998387,source:'cache',sourceKey:'sheet:qa-trip',sheets:sheets,sheetMeta:{},validation:{warnings:[]}},previous:null}));
     window.__online=false;
     try{Object.defineProperty(window.navigator,'onLine',{configurable:true,get:()=>window.__online});}catch(ignore){}
     window.__aiRequests=[];window.__aiReply={ok:true,receipt:{}};
@@ -25,7 +26,7 @@ async function boot(page,cfg){
       }
       return Promise.reject(new TypeError('QA_OFFLINE'));
     };
-  });
+  },QA_SHEETS);
   await installFixedDate(page,'2026-10-21T18:00:00+09:00');
   await openApp(page);
   await waitForSyncToSettle(page);

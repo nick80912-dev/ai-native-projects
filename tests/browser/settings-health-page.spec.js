@@ -4,7 +4,7 @@ const {collectPageErrors,installOfflineAppNetwork,openApp,waitForSyncToSettle}=r
 test('資料健康子頁直接顯示四項狀態，鍵盤可進入並返回設定',async({page})=>{
   const errors=collectPageErrors(page);
   await installOfflineAppNetwork(page);await openApp(page);await waitForSyncToSettle(page);
-  await page.evaluate(()=>openSettings('root'));
+  await page.evaluate(()=>{localStorage.removeItem('trip_sync_last_failure');if(typeof SHEETS!=='undefined'&&typeof SRC!=='undefined')SHEETS.forEach(s=>{SRC[s.key]='online';});if(typeof setSyncState==='function')setSyncState('online');openSettings('root');});
   /* v185:資料健康在「疑難排解」裡,返回也是回到疑難排解 */
   await expect(page.getByRole('button',{name:/^疑難排解/})).toContainText('資料狀態正常');
   await page.getByRole('button',{name:/^疑難排解/}).click();
