@@ -1,6 +1,12 @@
 # 07 版本紀錄
 
-## 2026-12-18 — v242 視窗、字體與圖示整理＋換旅程分帳殘留修正
+## 2026-12-18 — v243 「更新試算表設定」徹底清除讀回暫存、CSV 防快取與除錯報告分帳來源欄位
+- **強制清讀回暫存**：[`refreshTripSourceConfig`](shell/v243/index.html) 無論 `Ledger Endpoint` 字串是否改變，皆清空 `ledgerFastPullReadback`／`ledgerFastPullReadAt` 並重設 `ledgerFastPullState` 後再同步，避免本機舊讀回殘留。
+- **試算表 CSV 防快取**：[`fetchSheet`](shell/v243/index.html) 加上 `_ts` 時間戳避免瀏覽器回傳舊版 `pub?output=csv` 快取。
+- **除錯報告分帳來源診斷**：[`diagnosticReportContext`](shell/v243/index.html) 於複製出的除錯報告「目前旅程」加入「分帳來源」行（顯示 CSV 筆數、讀回暫存筆數、DB 筆數、Endpoint 與發布連結尾碼），方便直接定位殘留來源。
+- **整理**：刪除 `shell/v240`，保留 `shell/v241–v243`，更新 `tests/trip-lifecycle-wiring.test.js` 不可變雜湊。
+
+## 2026-12-18 — v242 視窗、字體與圖示整理＋換旅程分帳殘留修正（已上線 main）
 
 - **來源**：Bar 2026-12-18 要求檢視全專案的字重、圖示、視窗；看過 Mockup 後核准 W／F／I，並加入 S1／S2／S3。同日回報套用「仙台行」後分帳頁仍有岡山團體帳殘留。
 - **W 視窗**：整頁（設定、新增消費、採買清單）維持；底部抽屜（說明、結算、代購）上方 20px 圓角加拉把；確認類 6 個（結清、刪除、退回、重複提醒、關閉確認、還原）由整頁改為置中小視窗（`.state-dialog-overlay` 置中、遮罩、卡片 358px）；遮罩統一 `--win-scrim`；關閉鈕統一 36px 灰底圓形、點擊範圍維持 44px（繪本保留自己的粗墨線）；視窗標題統一 18px／700，設定頁標題 17px／700。
