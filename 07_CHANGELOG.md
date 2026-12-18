@@ -1,6 +1,10 @@
 # 07 版本紀錄
 
-## 2026-12-18 — v238 夜航深色行程卡片地圖鈕與展開資訊面板對比修復
+## 2026-12-18 — v239 「設定 → 資料與版本」新增更新試算表設定按鈕
+- **免清除更新試算表設定**：於「設定 → 資料與版本」的「目前旅程」區塊新增「更新試算表設定」按鈕（`#refreshTripSourceBtn`／`refreshTripSourceConfig()`），可直接重新讀取 `TripConfig`（含 `Ledger Endpoint`、旅程名稱與日期）與選填分頁 GID 並觸發同步，不清除手機既有打卡、個人記帳與採買紀錄（若 `Trip ID` 變更則提示先清除並打包再重連）。
+- **整理**：刪除 `shell/v236`，保留 `shell/v237–v239`；擴充 `tests/browser/ui-polish.spec.js` 與更新 `tests/trip-lifecycle-wiring.test.js`。
+
+## 2026-12-18 — v238 夜航深色行程卡片地圖鈕與展開資訊面板對比修復（已上線 main）
 - **行程卡片地圖鈕對比修復**：`.tl-map` 與 `.today-next-map` 改用語意 token `var(--sea-ink)`（`night` 主題為 `#8fd3e6`），修復圓形地圖圖示在深底上幾乎隱形的問題。
 - **展開資訊面板文字對比修復**：`.pc-v` 由寫死 `#3f4a50` 改為 `var(--ink)`、`.pc-k` 由 `var(--ink-faint)` 提升為 `var(--ink-soft)`，確保入住／退房／地址／停車等資訊在 `night` 主題清晰可讀。
 - **測試與整理**：`tests/browser/theme-contrast-v209.spec.js` 於行程頁稽核展開前 4 張站卡以覆蓋 `.panel`／`.pc-k`／`.pc-v`；刪除 `shell/v235`，保留 `shell/v236–v238`。
