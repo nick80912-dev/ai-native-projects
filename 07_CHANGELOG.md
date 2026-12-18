@@ -1,6 +1,12 @@
 # 07 版本紀錄
 
-## 2026-12-18 — v232 主頁上方狀態欄、天氣狀態欄升級與 CSS 結構整理
+## 2026-12-18 — v233 跨頁操作細節、行程搜尋與浮動元件拋光（#2、#4、#5、#6、#7、#8）
+- **行程搜尋體驗升級（#2、#6）**：`#tripSearchInput` 新增右側 `40×40` 一鍵清除按鈕（`#tripSearchClear`），查無結果的空狀態補上「清除搜尋」按鈕；跨天搜尋結果卡片以 `<mark class="search-mark">` 高亮命中關鍵字並適配全 7 主題。
+- **一致觸控回饋與浮動鈕避讓（#4）**：主要按鈕／分頁列／日期膠囊補齊 `:active` 微縮放回饋（配合 `prefers-reduced-motion`）；分帳頁（`body.view-split`）將 `.totop` 上移避開 `.ledger-fab`。
+- **Toast 防裁切、表單吸底與日期列自動置中（#5、#7、#8）**：`.toast` 統一支援 `max-width:calc(100vw - 24px)` 與自動換行；`.shopping-form-actions` 改為吸底操作列並為 `.ledger-sheet-actions` 補上頂部分隔線；`renderDaybar()` 切換天數時自動水平置中 `.day-chip.active`。
+- **整理**：刪除 `shell/v230`，保留 `shell/v231–v233`；擴充 `tests/browser/ui-polish.spec.js`。
+
+## 2026-12-18 — v232 主頁上方狀態欄、天氣狀態欄升級與 CSS 結構整理（已上線 main）
 - **主頁上方狀態欄微調**：`.brand` 改為對稱 `padding:0 0 8px`；`.brand .sync` 調高文字對比至 `rgba(255,255,255,.94)` 並於 `#syncTxt` 加上 `max-width:132px` 省略；`night` 主題 `.hdr` 改以 `border-bottom:1px solid var(--line)` 取代陰影；`.sim-marker.on` 改為半透明金黃膠囊標籤；無進行中旅程（`trip-inactive`）時同步膠囊顯示「未連接」與灰點。
 - **天氣狀態欄升級**：副標改為可點擊手動更新膠囊按鈕，含「降雨 N% · 更新於 HH:MM ↻」（15 秒節流，保留無降雨資料時不顯示 `0%`）；溫度字級提升、無法取得資料精簡為「暫無資料」搭配 `40px` 圓角膠囊「重試」按鈕。
 - **CSS 結構整理與測試覆蓋延伸**：新增語意 token `--raised-bg`、`--field-bg`、`--sea-ink` 取代 15 處基礎 `#fff` 寫死規則並折疊 4 組重複選擇器；於 `tests/browser/theme-contrast-v209.spec.js` 補入 `calculator`、`shoppingList`、`pastTrips` 全 7 主題 WCAG AA 稽核並修復 `night` 採買清單頁首／按鈕對比；刪除 `shell/v229`，保留 `shell/v230–v232`。
