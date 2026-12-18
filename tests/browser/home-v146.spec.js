@@ -163,7 +163,7 @@ test('unknown regions explicitly show unavailable weather instead of a guessed c
     DB.trip.days[findToday()].items=[{id:'qa-unknown-region',act:'散步',place:'未辨識站',time:'9:00',ref:''}];
     renderToday();
   });
-  await expect(page.locator('.today-hero-summary')).toContainText('暫無天氣資料');
+  await expect(page.locator('.today-hero-summary')).toContainText('暫無資料');
   await expect(page.locator('.today-hero-summary')).not.toContainText('岡山');
 });
 
