@@ -1546,9 +1546,9 @@ html[data-theme="ehon"] .ledger-store-chip.on,html[data-theme="ehon"] .ledger-hi
 html[data-theme="ehon"] .shopping-choice-panel,html[data-theme="ehon"] .ledger-refund-edit,html[data-theme="ehon"] .state-dialog-overlay>.settings-panel{border:3px solid var(--ehon-ink);border-radius:22px;background:var(--card);box-shadow:none}
 html[data-theme="ehon"] textarea#personalStateBox{border:2px solid var(--ehon-ink);border-radius:14px}
 </style>
-<script src="shell/v238/app-version.js"></script>
-<script id="builtinSnapshotMarker">var BUILTIN_HTML_VERSION='v238';var BUILTIN_HTML_TS=1790861998387;</script>
-<script src="shell/v238/builtin-snapshot.js"></script>
+<script src="shell/v241/app-version.js"></script>
+<script id="builtinSnapshotMarker">var BUILTIN_HTML_VERSION='v241';var BUILTIN_HTML_TS=1790861998387;</script>
+<script src="shell/v241/builtin-snapshot.js"></script>
 <script src="navigation-intent.js"></script>
 <script src="diagnostic-impact.js"></script>
 <script src="today-view.js"></script>
@@ -1954,7 +1954,7 @@ function fetchSheet(s,base){
       if(!res.ok) throw new Error('HTTP '+res.status);
       return res.text();
     }).then(function(text){
-      if(!text||text.trim().length<5) throw new Error('CSV為空');
+      if(!text||text.trim().length<5){ if(s.key==='ledger'&&typeof ledgerSheetHeaders==='function') return ledgerSheetHeaders().join(',')+'\n'; throw new Error('CSV為空'); }
       return text;
     });
   };
@@ -2004,6 +2004,7 @@ function createDataSnapshot(raw,source,createdAt,generationId,validation,sourceK
 }
 function hydrateSnapshotLedger(snapshot){
   if(!snapshot||!snapshot.sheets||!SCHEMA.sheets.ledger||typeof snapshot.sheets.ledger==='string') return snapshot;
+  if(snapshot.sourceKey&&snapshot.sourceKey!=='legacy') return snapshot;
   var builtinState=builtinAssetState();
   if(!builtinState.ok)return snapshot;
   var hydrated=JSON.parse(JSON.stringify(snapshot));
@@ -2185,8 +2186,8 @@ function downloadAllSheets(base){
       meta[sheet.key]={fetchedAt:Date.now()};
     },function(error){
       if(sheet.key==='ledger'){
-        var builtinState=builtinAssetState();
-        raw.ledger=CURRENT_SNAPSHOT&&CURRENT_SNAPSHOT.sheets&&CURRENT_SNAPSHOT.sheets.ledger||RAW.ledger||builtinState.snapshot&&builtinState.snapshot.ledger||'';
+        var builtinState=builtinAssetState(),sameLegacy=typeof isLegacyTripSource==='function'?isLegacyTripSource():true;
+        raw.ledger=CURRENT_SNAPSHOT&&CURRENT_SNAPSHOT.sheets&&CURRENT_SNAPSHOT.sheets.ledger||RAW.ledger||(sameLegacy&&builtinState.snapshot&&builtinState.snapshot.ledger)||(typeof ledgerSheetHeaders==='function'?ledgerSheetHeaders().join(',')+'\n':'');
         var priorLedgerMeta=CURRENT_SNAPSHOT&&CURRENT_SNAPSHOT.sheetMeta&&CURRENT_SNAPSHOT.sheetMeta.ledger||{};
         meta.ledger={fetchedAt:Date.now(),failed:true,source:CURRENT_SNAPSHOT&&CURRENT_SNAPSHOT.sheets&&CURRENT_SNAPSHOT.sheets.ledger?'current-snapshot':'builtin',sourceCreatedAt:priorLedgerMeta.failed&&priorLedgerMeta.sourceCreatedAt||CURRENT_SNAPSHOT&&CURRENT_SNAPSHOT.createdAt||builtinState.timestamp,reason:String(error&&error.message||error||'下載失敗').slice(0,160)};
         partialSheets.push('ledger');
@@ -11974,7 +11975,7 @@ function renderSettingsHealthPage(){
   return header+renderSettingsDataHealth()+'<h3 class="settings-subheading">照片附件</h3>'+renderSettingsStorageBody();
 }
 var APP_RELEASE_NOTES=[
-  {version:'v238',date:'2026-12-16',title:'分帳預算進度條、圖示線條化與夜航深色完整適配',items:[
+  {version:'v241',date:'2026-12-16',title:'分帳預算進度條、圖示線條化與夜航深色完整適配',items:[
     '分帳總覽新增「預算進度條」，可為個人與公費各自設定日幣上限，即時顯示已花百分比、剩餘天數日均可用金額與超支提醒。',
     '補齊「夜航深色」主題在分帳頁、表單、採買、診斷與成員彈窗的深底覆寫與對比度，消除淺色區塊刺眼或白字看不清的問題。',
     '將繪本關閉插圖小郵票、行前準備檢查、花費分布與待買徽章改為統一的單色向量線條圖示。'
@@ -13216,12 +13217,65 @@ function tripEndLocalBlockerSummary(){
   }catch(ignore){}
   return reasons.join('；');
 }
+function refreshTripSourceConfig(button){
+  var src=typeof CURRENT_TRIP_SOURCE!=='undefined'&&CURRENT_TRIP_SOURCE&&CURRENT_TRIP_SOURCE.kind==='sheet'?CURRENT_TRIP_SOURCE:null;
+  if(!src||!src.pubId){toast('目前旅程不支援更新試算表設定');return Promise.resolve(false);}
+  var statusEl=document.getElementById('tripEndStatus');
+  if(button){button.disabled=true;button.textContent='更新中…';}
+  if(statusEl)statusEl.textContent='正在重新讀取試算表 TripConfig…';
+  var url=TripSource.pubBaseFor(src.pubId)+SCHEMA.sheets.cfg.gid+'&_ts='+Date.now();
+  return fetchWithTimeout(url,FETCH_TIMEOUT).then(function(res){
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    return res.text();
+  }).then(function(text){
+    var cfg=parseKeyValue(text,'cfg')||{};
+    var nextTripId=String(cfg.tripId||'').trim();
+    if(nextTripId&&src.tripId&&nextTripId!==src.tripId){
+      throw new Error('試算表的 Trip ID 已變更，請先「清除並打包旅程」再重新連接');
+    }
+    var nextEndpoint=String(cfg.ledgerEndpoint||'').trim();
+    if(nextEndpoint&&!TripSource.validEndpoint(nextEndpoint)){
+      throw new Error('TripConfig 的 Ledger Endpoint 格式不正確（需為 Apps Script /exec 網址）');
+    }
+    var next=Object.assign({},src,{
+      tripName:String(cfg.tripname||src.tripName||'').trim(),
+      startDate:String(cfg.startdate||src.startDate||'').trim(),
+      endDate:String(cfg.enddate||src.endDate||'').trim(),
+      ledgerEndpoint:nextEndpoint||src.ledgerEndpoint
+    });
+    var endpointChanged=!!(next.ledgerEndpoint&&next.ledgerEndpoint!==src.ledgerEndpoint);
+    TripSource.writeSource(localStorage,next);
+    CURRENT_TRIP_SOURCE=next;
+    if(endpointChanged){
+      if(Array.isArray(ledgerFastPullReadback)){ledgerFastPullReadback=[];if(typeof persistLedgerFastPullReadback==='function')persistLedgerFastPullReadback();}
+      if(typeof ledgerFastPullState!=='undefined'&&ledgerFastPullState){ledgerFastPullState.after=0;ledgerFastPullState.total=0;}
+    }
+    return Promise.resolve((typeof refreshSheetTabs==='function'?refreshSheetTabs():Promise.resolve())).then(function(){
+      return syncAll(false);
+    }).then(function(){
+      if(typeof renderAll==='function')renderAll();
+      if(statusEl)statusEl.textContent='已更新試算表設定（含分帳程式位址與分頁）';
+      toast('已更新試算表設定');
+      return true;
+    });
+  }).catch(function(err){
+    var msg=String(err&&err.message||err||'更新失敗');
+    if(statusEl)statusEl.textContent='更新失敗：'+msg;
+    toast('更新試算表設定失敗');
+    return false;
+  }).then(function(ok){
+    if(button){button.disabled=false;button.textContent='更新試算表設定';}
+    return ok;
+  });
+}
 function renderSettingsDataPage(){
   var active=TripLifecycle.readState(localStorage).mode==='active';
   var version='<div class="settings-section"><div class="settings-version-row"><b>版本</b><span>目前版本 '+escapeHtml(appVersionLabel())+'</span></div>';
   var blocker=(active&&typeof tripEndLocalBlockerSummary==='function')?tripEndLocalBlockerSummary():'';
   var blockerHtml=blocker?'<div class="trip-lifecycle-precheck" role="status">⚠ '+escapeHtml(blocker)+'，需先處理才能打包清除</div>':'';
-  var lifecycle=active?'<div class="settings-section"><div class="settings-section-heading"><h3>目前旅程</h3>'+settingsInfoButton('trip','目前旅程說明')+'</div>'+blockerHtml+'<div class="trip-lifecycle-actions"><button type="button" class="btn danger-outline" onclick="resetTripRecords()">重置紀錄</button><button type="button" class="btn danger-outline" onclick="beginTripEnd()">清除並打包旅程</button></div><div id="tripEndStatus" class="trip-lifecycle-status" role="status" aria-live="polite"></div><div id="tripEndChoices" class="trip-lifecycle-actions"></div></div>':'';
+  var isSheetSource=!!(typeof CURRENT_TRIP_SOURCE!=='undefined'&&CURRENT_TRIP_SOURCE&&CURRENT_TRIP_SOURCE.kind==='sheet'&&CURRENT_TRIP_SOURCE.pubId);
+  var refreshSourceBtn=isSheetSource?'<button type="button" class="btn" id="refreshTripSourceBtn" onclick="refreshTripSourceConfig(this)">更新試算表設定</button>':'';
+  var lifecycle=active?'<div class="settings-section"><div class="settings-section-heading"><h3>目前旅程</h3>'+settingsInfoButton('trip','目前旅程說明')+'</div>'+blockerHtml+'<div class="trip-lifecycle-actions">'+refreshSourceBtn+'<button type="button" class="btn danger-outline" onclick="resetTripRecords()">重置紀錄</button><button type="button" class="btn danger-outline" onclick="beginTripEnd()">清除並打包旅程</button></div><div id="tripEndStatus" class="trip-lifecycle-status" role="status" aria-live="polite"></div><div id="tripEndChoices" class="trip-lifecycle-actions"></div></div>':'';
   if(!active)return renderSettingsHeader('資料與版本',false)+version+'<h3>最近更新</h3>'+renderAppReleaseNotes(true)+'</div>';
   var personal='<div class="settings-section"><div class="settings-section-heading"><h3>個人帳匯出</h3>'+settingsInfoButton('personal','個人帳匯出說明')+'</div><div class="trip-lifecycle-actions"><button type="button" class="btn ghost" onclick="exportTripPersonalLedger()">匯出本趟個人帳</button></div><div id="personalLedgerExportStatus" class="trip-lifecycle-status" role="status" aria-live="polite"></div></div>';
   /* v198(Bar 2026-11-17):備份與匯出在上、版本只顯示最新一版、危險的「重置／清除旅程」移到最底並改成紅框按鈕 */
