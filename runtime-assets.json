@@ -1,7 +1,7 @@
 {
   "assets": [
-    "shell/v232/app-version.js",
-    "shell/v232/builtin-snapshot.js",
+    "shell/v233/app-version.js",
+    "shell/v233/builtin-snapshot.js",
     "navigation-intent.js",
     "diagnostic-impact.js",
     "today-view.js",
