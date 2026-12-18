@@ -57,7 +57,10 @@ test('every theme keeps text contrast at WCAG AA on the main screens',async({pag
     await go('split',()=>{switchView('split');setLedgerTrack('shared');window.scrollTo(0,0);});
     await go('personal',()=>{setLedgerTrack('personal');window.scrollTo(0,0);});
     await go('entry',()=>{setLedgerTrack('shared');openLedgerEntrySheet();});
-    await go('settings',()=>{closeLedgerEntrySheet();openSettings('root');});
+    await go('calculator',()=>{openLedgerCalculator({type:'amount'});});
+    await go('shoppingList',()=>{closeLedgerCalculator(true);closeLedgerEntrySheet();openShoppingList();});
+    await go('settings',()=>{closeShoppingList();openSettings('root');});
+    await go('pastTrips',()=>{openSettings('past');});
     await go('diagnostics',()=>{closeSettings();openDiagnostics();});
     await page.evaluate(()=>closeDiagnostics());
   }

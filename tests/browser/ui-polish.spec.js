@@ -588,6 +588,62 @@ test('v229: night dark ledger-dashboard, SVG art-off stamp, and ledger budget pr
   expect(errors).toEqual([]);
 });
 
+test('v232 topbar polish and weather status bar upgrades', async ({ page }) => {
+  await installOfflineAppNetwork(page);
+  await installFixedDate(page, '2026-10-19T09:30:00+09:00');
+  await page.addInitScript(() => {
+    localStorage.setItem('trip_member', 'Bar');
+    localStorage.setItem('trip_weather_hiroshima', JSON.stringify({
+      t: Date.parse('2026-10-19T09:15:00+09:00'),
+      data: { city: '廣島', temp: 22, rain: 10, code: 1 }
+    }));
+  });
+  await openApp(page);
+  await waitForSyncToSettle(page);
+  await page.evaluate(() => { closeMemberSelector(); switchView('today'); });
+
+  const topbarMetrics = await page.evaluate(() => {
+    const brand = document.querySelector('.brand');
+    const syncTxt = document.getElementById('syncTxt');
+    const sim = document.getElementById('simMarker');
+    sim.classList.add('on');
+    applyTheme('night', { persist: false });
+    const hdr = document.querySelector('.hdr');
+    return {
+      brandPadLeft: getComputedStyle(brand).paddingLeft,
+      syncMaxWidth: getComputedStyle(syncTxt).maxWidth,
+      simRadius: getComputedStyle(sim).borderRadius,
+      nightHdrShadow: getComputedStyle(hdr).boxShadow,
+      nightHdrBorderBottom: getComputedStyle(hdr).borderBottomWidth,
+    };
+  });
+  expect(topbarMetrics.brandPadLeft).toBe('0px');
+  expect(topbarMetrics.syncMaxWidth).toBe('132px');
+  expect(topbarMetrics.simRadius).toBe('999px');
+  expect(topbarMetrics.nightHdrShadow).toBe('none');
+  expect(topbarMetrics.nightHdrBorderBottom).toBe('1px');
+
+  const metaBtn = page.locator('.today-hero-weather-summary button.today-weather-meta');
+  await expect(metaBtn).toContainText('降雨 10%');
+  await expect(metaBtn).toContainText('更新於');
+  expect(await page.locator('.today-hero-weather-summary .today-hero-summary-label').evaluate(el => getComputedStyle(el).fontSize)).toBe('11px');
+
+  await page.evaluate(() => {
+    localStorage.removeItem('trip_weather_hiroshima');
+    homeWeatherState = {};
+    renderToday();
+  });
+  const retryBtn = page.locator('.today-weather-retry');
+  await expect(retryBtn).toBeVisible();
+  expect(await retryBtn.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(40);
+  await expect(page.locator('.today-weather-message')).toHaveText('暫無資料');
+
+  await page.evaluate(() => { renderInactiveHome(); });
+  await expect(page.locator('#syncTxt')).toHaveText('未連接');
+  await expect(page.locator('#syncBtn')).toHaveClass(/unlinked/);
+});
+
+
 
 
 
