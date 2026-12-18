@@ -1,6 +1,13 @@
 # 07 版本紀錄
 
-## 2026-12-18 — v236 分帳未設定預算精簡為單行顯示
+## 2026-12-18 — v237 行前準備二合一、時間模擬修復、行程卡一點展開與購物頁精簡
+- **行前準備二合一**：移除出發前 Hero 內重複的 `行前準備` 按鈕，統一由首頁單一可收合「行前準備」卡片承載 `prepChecklistModel()`（支援 Google 試算表 `checklist` 分頁、待辦／行李分類、注意事項與手機自訂，無試算表設定時自動帶入 5 項預設）。
+- **診斷面板時間模擬修復**：[`resolveSimulationDateInput`](shell/v237/index.html) 自動補零 `MM-DD` 並推算跨年年份，點「第 N 天」直接套用時間模擬，若超出 `TripConfig` 開始／結束日會提示原因。
+- **行程卡片一點即展開資訊**：時間軸行程卡（`.tl-card`）移除純切換用的「資訊／停車／更多」按鈕，點一下標題列即直接展開完整資訊面板（僅保留導航／樓層動作鈕）。
+- **購物頁精簡**：移除「只看必逛／只看免稅」標籤膠囊列與「在樓層裡勾選店家，就會加入『想逛』」提示列。
+- **整理**：刪除 `shell/v234`，保留 `shell/v235–v237`；更新 `tests/browser/ui-polish.spec.js`、`tests/browser/shopping-ux-v217.spec.js`、`tests/browser/view-context.spec.js`、`tests/browser/overlay-and-retap.spec.js` 與 `tests/trip-lifecycle-wiring.test.js`。
+
+## 2026-12-18 — v236 分帳未設定預算精簡為單行顯示（已上線 main）
 - **未設定預算精簡單行**：移除分帳總覽卡片未設定預算時的「尚未設定預算（可至設定 → 帳務設定上限）」副行文字，並為 `.ledger-budget-box.is-empty .ledger-budget-head` 移除底部留白，未設定時僅保留標題與右側「設定預算」按鈕單行呈現。
 - **整理**：刪除 `shell/v233`，保留 `shell/v234–v236`；更新 `tests/browser/ui-polish.spec.js` 與 `tests/trip-lifecycle-wiring.test.js`。
 
