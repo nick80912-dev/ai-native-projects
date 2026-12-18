@@ -695,6 +695,59 @@ test('v233 UX polish: trip search clear & highlight, toast wrap, totop split cle
   expect(splitMetrics.shopActionsPos).toBe('sticky');
 });
 
+test('v239 refreshTripSourceConfig updates Ledger Endpoint from TripConfig without clearing local progress', async ({ page }) => {
+  const pubId = '2PACX-1vT' + 'a'.repeat(70);
+  const oldEndpoint = 'https://script.google.com/macros/s/AKfycbz' + 'b'.repeat(60) + '/exec';
+  const newEndpoint = 'https://script.google.com/macros/s/AKfycbz' + 'c'.repeat(60) + '/exec';
+  await installOfflineAppNetwork(page);
+  await installFixedDate(page, '2026-10-19T09:30:00+09:00');
+  await openApp(page);
+  await waitForSyncToSettle(page);
+
+  await page.evaluate(({ pubId, oldEndpoint, nextEndpoint }) => {
+    closeMemberSelector();
+    localStorage.setItem('trip_checks', JSON.stringify({ qa1: true }));
+    const sheetSrc = {
+      version: 1,
+      kind: 'sheet',
+      pubId,
+      ledgerEndpoint: oldEndpoint,
+      tripId: 'sendai-2027',
+      tripName: '仙台行',
+      startDate: '2027-01-05',
+      endDate: '2027-01-09',
+      connectedAt: 1
+    };
+    TripSource.writeSource(localStorage, sheetSrc);
+    CURRENT_TRIP_SOURCE = TripSource.readSource(localStorage).record;
+    const newCsv = 'Key,Value\nTrip ID,sendai-2027\nTrip Name,仙台五日\nStart Date,2027-01-05\nEnd Date,2027-01-09\nLedger Endpoint,' + nextEndpoint;
+    const origFetch = window.fetch;
+    window.fetch = (url, opts) => {
+      if (String(url).includes('gid=' + SCHEMA.sheets.cfg.gid)) {
+        return Promise.resolve(new Response(newCsv, { status: 200, headers: { 'Content-Type': 'text/csv' } }));
+      }
+      return origFetch(url, opts);
+    };
+    syncAll = () => Promise.resolve({ ok: true });
+    refreshOptionalSheetTabs = () => Promise.resolve();
+    openSettings('data');
+  }, { pubId, oldEndpoint, nextEndpoint: newEndpoint });
+
+  await expect(page.locator('#refreshTripSourceBtn')).toBeVisible();
+  await page.locator('#refreshTripSourceBtn').click();
+  await expect(page.locator('#tripEndStatus')).toContainText('已更新試算表設定');
+
+  const after = await page.evaluate(() => ({
+    endpoint: currentLedgerEndpoint(),
+    tripName: CURRENT_TRIP_SOURCE.tripName,
+    checks: JSON.parse(localStorage.getItem('trip_checks') || '{}'),
+  }));
+  expect(after.endpoint).toBe(newEndpoint);
+  expect(after.tripName).toBe('仙台五日');
+  expect(after.checks.qa1).toBe(true);
+});
+
+
 
 
 
