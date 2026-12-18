@@ -52,7 +52,7 @@ test('every theme keeps text contrast at WCAG AA on the main screens',async({pag
     const go=async(name,fn)=>{await page.evaluate(fn);await page.waitForTimeout(250);res[t][name]=await audit();};
     await page.evaluate(t=>applyTheme(t,{persist:false}),t);
     await go('today',()=>{switchView('today');window.scrollTo(0,0);});
-    await go('trip',()=>{switchView('trip');window.scrollTo(0,0);});
+    await go('trip',()=>{switchView('trip');document.querySelectorAll('#view-trip .tl-toggle').forEach((b,i)=>{if(i<4)b.click();});window.scrollTo(0,0);});
     await go('shop',()=>{switchView('shop');window.scrollTo(0,0);});
     await go('split',()=>{switchView('split');setLedgerTrack('shared');window.scrollTo(0,0);});
     await go('personal',()=>{setLedgerTrack('personal');window.scrollTo(0,0);});
