@@ -1,6 +1,11 @@
 # 07 版本紀錄
 
-## 2026-12-17 — v231 夜航深色過往旅程／封存頁與診斷面板對比修復
+## 2026-12-18 — v232 主頁上方狀態欄、天氣狀態欄升級與 CSS 結構整理
+- **主頁上方狀態欄微調**：`.brand` 改為對稱 `padding:0 0 8px`；`.brand .sync` 調高文字對比至 `rgba(255,255,255,.94)` 並於 `#syncTxt` 加上 `max-width:132px` 省略；`night` 主題 `.hdr` 改以 `border-bottom:1px solid var(--line)` 取代陰影；`.sim-marker.on` 改為半透明金黃膠囊標籤；無進行中旅程（`trip-inactive`）時同步膠囊顯示「未連接」與灰點。
+- **天氣狀態欄升級**：副標改為可點擊手動更新膠囊按鈕，含「降雨 N% · 更新於 HH:MM ↻」（15 秒節流，保留無降雨資料時不顯示 `0%`）；溫度字級提升、無法取得資料精簡為「暫無資料」搭配 `40px` 圓角膠囊「重試」按鈕。
+- **CSS 結構整理與測試覆蓋延伸**：新增語意 token `--raised-bg`、`--field-bg`、`--sea-ink` 取代 15 處基礎 `#fff` 寫死規則並折疊 4 組重複選擇器；於 `tests/browser/theme-contrast-v209.spec.js` 補入 `calculator`、`shoppingList`、`pastTrips` 全 7 主題 WCAG AA 稽核並修復 `night` 採買清單頁首／按鈕對比；刪除 `shell/v229`，保留 `shell/v230–v232`。
+
+## 2026-12-17 — v231 夜航深色過往旅程／封存頁與診斷面板對比修復（已上線 main）
 - **過往旅程／封存頁（`past-trip-*`）夜航深色對比修復**：修正 `.past-trip-card b`、`.past-trip-donut-center b`、`.past-trip-shop-sum .amt b`（`var(--ink)`）、`.past-trip-time`／`.past-trip-back`／`.past-trip-map`／`.past-trip-dayspend-toggle`（`#8fd3e6`）、`.past-trip-summary` 深海藍漸層底、`aria-selected="true"`／`aria-pressed="true"` 選中按鈕（`var(--t-action)` 配 `#111822`）與 `.past-trip-row.past-trip-member-me` 半透明青藍高亮。
 - **診斷面板（`diag-*`）夜航深色對比修復**：修正 `.diag-findings summary`（「查看全部問題」）、`.diag-quick-btn`（「檢查 App 更新」）、`.diag-actions button`、`.diag-text-btn`／`.diag-more`／`.diag-tools-toggle` 與 `.diag-copy`（「複製除錯報告」`#111822` 深字）。
 - **測試與整理**：將 `diagnostics` 畫面納入 `tests/browser/theme-contrast-v209.spec.js` 全 7 主題 WCAG AA 稽核；刪除 `shell/v228`，保留 `shell/v229–v231`。
