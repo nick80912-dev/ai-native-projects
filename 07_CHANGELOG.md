@@ -1,6 +1,11 @@
 # 07 版本紀錄
 
-## 2026-12-18 — v234 預算設定移至「設定 → 帳務」修復窄螢幕版面溢出
+## 2026-12-18 — v235 行前準備檢查卡片圓角與收合視覺提示
+- **修正圓角一致**：將 `.pretrip-checklist-card` 無效變數 `var(--r)` 修正為 `var(--card-radius, 20px)` 並納入全站卡片 `20px` 圓角群組（`ehon` 維持 `22px`）。
+- **明確收合提示**：`.pretrip-checklist-head` 右側於進度膠囊旁新增收合箭頭（`.pretrip-checklist-chevron`，展開／收合旋轉 180°），點擊標題列即可收合或展開行前準備清單。
+- **整理**：刪除 `shell/v232`，保留 `shell/v233–v235`；擴充 `tests/browser/ui-polish.spec.js` 與更新 `tests/trip-lifecycle-wiring.test.js`。
+
+## 2026-12-18 — v234 預算設定移至「設定 → 帳務」修復窄螢幕版面溢出（已上線 main）
 - **預算設定搬移至設定頁面**：移除分帳總覽卡片內的行內輸入表單（`.ledger-budget-form`），解決 16px 輸入框在窄螢幕撐寬 `.ledger-summary-card` 導致水平溢出的問題。
 - **設定 → 帳務預算專區**：`renderSettingsLedgerPage()` 新增「預算上限（只存這支手機）」區塊（`#ledgerBudgetPersonalInput` 個人預算、`#ledgerBudgetSharedInput` 公費預算）；分帳頁「設定預算／調整預算」按鈕改為直接開啟「設定 → 帳務」。
 - **整理**：刪除 `shell/v231`，保留 `shell/v232–v234`；更新 `tests/browser/ui-polish.spec.js` 與 `tests/trip-lifecycle-wiring.test.js`。

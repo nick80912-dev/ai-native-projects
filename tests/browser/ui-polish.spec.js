@@ -446,6 +446,15 @@ test('v226 Ehon 1-4, E1, F1 & F2: ehon danger btn, empty-state art, pretrip chec
   await page.locator('#pretripChecklistInput').fill('常備藥');
   await page.locator('.pretrip-checklist-add .btn').click();
   await expect(page.locator('.pretrip-checklist-pill')).toContainText('已完成 1 / 6');
+  const pretripRadius = await page.locator('.pretrip-checklist-card').evaluate(el => parseFloat(getComputedStyle(el).borderTopLeftRadius));
+  expect(pretripRadius).toBeGreaterThanOrEqual(20);
+  await expect(page.locator('.pretrip-checklist-chevron')).toBeVisible();
+  await page.locator('.pretrip-checklist-head').click();
+  await expect(page.locator('.pretrip-checklist-head')).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('.pretrip-checklist-items')).toHaveCount(0);
+  await page.locator('.pretrip-checklist-head').click();
+  await expect(page.locator('.pretrip-checklist-head')).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.pretrip-checklist-items')).toBeVisible();
 
   // Ehon 1 & E1: Ehon theme shows empty-state art and brick-red .btn.danger
   await page.evaluate(() => {
