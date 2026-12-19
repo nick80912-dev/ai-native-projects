@@ -79,7 +79,7 @@ test('個人與團體摘要以今日為主、旅程累計為次，三種手機�
   await expect(page.locator('.ledger-summary-count')).toHaveText('今天花費');
   await expect(page.locator('.ledger-summary-amount strong')).toHaveText('¥0');
   await expect(page.locator('.ledger-summary-proxy strong')).toHaveText('¥700');
-  await expect(page.locator('.ledger-summary-total strong')).toHaveText('¥1,100');
+  await expect(page.locator('.ledger-plan-total strong')).toHaveText('¥1,100');
   await expect(page.locator('.ledger-today-hint')).toHaveCount(0);
 
   const personal=page.locator('.ledger-recent-row').filter({hasText:'早餐超長品項'}).first();
@@ -112,7 +112,7 @@ test('個人與團體摘要以今日為主、旅程累計為次，三種手機�
   /* v200(Bar 2026-11-18):標題寫清楚是有你參與的團體支出總額;Bar 不要另加「你分攤」 */
   await expect(page.locator('.ledger-summary-count')).toHaveText('今天團體花費 · 1 筆');
   await expect(page.locator('.ledger-summary-card')).not.toContainText('你分攤');
-  await expect(page.locator('.ledger-summary-trip')).toContainText('與我有關累計 · 2 筆');
+  await expect(page.locator('.ledger-plan .ledger-cat-head')).toContainText('與我有關 · 2 筆');
   await expect(page.locator('.ledger-summary-card')).not.toContainText('我的支出');
 
   const shared=page.locator('.ledger-recent-row').filter({hasText:'團體早餐超長品項'}).first();
@@ -138,7 +138,7 @@ test('個人與團體摘要以今日為主、旅程累計為次，三種手機�
   for(const size of WIDTHS){
     await page.setViewportSize(size);
     const layout=await page.evaluate(()=>{
-      const root=document.documentElement,card=document.querySelector('.ledger-summary-card'),trip=document.querySelector('.ledger-summary-trip');
+      const root=document.documentElement,card=document.querySelector('.ledger-summary-card'),trip=document.querySelector('.ledger-plan');
       return {
         documentOverflow:root.scrollWidth>root.clientWidth,
         cardOverflow:card.scrollWidth>card.clientWidth,

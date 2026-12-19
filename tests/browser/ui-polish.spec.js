@@ -567,16 +567,18 @@ test('v229: night dark ledger-dashboard, SVG art-off stamp, and ledger budget pr
   const dashBg = await page.evaluate(() => getComputedStyle(document.querySelector('#view-split .ledger-dashboard')).backgroundColor);
   expect(dashBg).toBe('rgb(17, 24, 34)');
 
-  await expect(page.locator('.ledger-budget-box')).toHaveClass(/is-empty/);
-  await expect(page.locator('.ledger-budget-box')).not.toContainText('尚未設定預算');
-  await page.locator('.ledger-budget-edit').click();
+  /* v248:預算併進「整趟花費」卡;沒設預算時只有「＋ 設定預算」鈕,沒有百分比 */
+  await expect(page.locator('.ledger-plan-edit')).toHaveText('＋ 設定預算');
+  await expect(page.locator('.ledger-plan-pct')).toHaveCount(0);
+  await page.locator('.ledger-plan-edit').click();
   await expect(page.locator('#ledgerBudgetSettingsSection')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.locator('#ledgerBudgetPersonalInput').fill('100000');
   await page.locator('#ledgerBudgetSaveBtn').click();
   await page.evaluate(() => closeSettings());
-  await expect(page.locator('.ledger-budget-box')).toContainText('已花');
-  await expect(page.locator('.ledger-budget-box')).toContainText('¥100,000');
+  await expect(page.locator('.ledger-plan-budget')).toHaveText('/ 預算 ¥100,000');
+  await expect(page.locator('.ledger-plan-pct')).toHaveText(/^\d+%$/);
+  await expect(page.locator('.ledger-plan-meta')).toContainText('還剩');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
   // v230: Night theme Plan A recessed inputs (#0f1620) stay distinct from modal/card surface (#192330)
