@@ -11,7 +11,7 @@ Netlify 靜態託管(HTTPS)+ Service Worker(PWA 離線)
 無自架後端、無額外資料庫伺服器、零前端相依套件。
 ```
 
-root `index.html`／`app-version.js` 保留 v110 bridge；成功啟用的 current Service Worker 才把 root 導覽映射到 `shell/v247/index.html`。該 generation document 是 App 與 DOM effect adapter；依 ADR 0018，`navigation-intent.js` 只管理 session-only 明確目的地 intent，`diagnostic-impact.js` 只把原始 AppLog entry 投影為顯示用影響說明，`today-view.js` 只建立與渲染 Today Hero 採買摘要。裝置照片儲存邊界獨立在 `shopping-photo-store.js`，採買轉記帳的純資料與 workflow 邊界獨立在 `buy-to-ledger.js`，Ledger 歷史瀏覽與 create／edit entry session 的 UI state／effect 邊界獨立在 `ledger-ui-state.js`。
+root `index.html`／`app-version.js` 保留 v110 bridge；成功啟用的 current Service Worker 才把 root 導覽映射到 `shell/v248/index.html`。該 generation document 是 App 與 DOM effect adapter；依 ADR 0018，`navigation-intent.js` 只管理 session-only 明確目的地 intent，`diagnostic-impact.js` 只把原始 AppLog entry 投影為顯示用影響說明，`today-view.js` 只建立與渲染 Today Hero 採買摘要。裝置照片儲存邊界獨立在 `shopping-photo-store.js`，採買轉記帳的純資料與 workflow 邊界獨立在 `buy-to-ledger.js`，Ledger 歷史瀏覽與 create／edit entry session 的 UI state／effect 邊界獨立在 `ledger-ui-state.js`。
 
 ## 資料流:三層防線(絕不空白頁)
 2. **localStorage 快取**(上次成功同步版,較新則覆蓋)
@@ -40,11 +40,11 @@ AppLog 與 `healthCheck()` 的原始 entry／finding 保持權威且不變；`di
 ## 快取(sw.js)
 - 新 worker install 以 `cache:'reload'` 下載並驗證整組 immutable generation shell；成功啟用後，所有已登錄 SHELL 與導覽皆 cache-first，直到下一個完整 generation 啟用。
 - 只有非 SHELL 的同源 GET 維持 network-first／`cache:'no-cache'`；跨世代過渡不把新部署 bytes 寫進舊 generation cache。
-- root v110 bridge 持續保留 v110 HTML／App version；current generation 的 document／version／snapshot 使用 `shell/v247/` 唯一路徑，新 generation 安裝失敗時舊 worker 與舊 cache 可原樣續命。
+- root v110 bridge 持續保留 v110 HTML／App version；current generation 的 document／version／snapshot 使用 `shell/v248/` 唯一路徑，新 generation 安裝失敗時舊 worker 與舊 cache 可原樣續命。
 - 跨域 CSV 不由 SW 攔截；App 資料層維持 BUILTIN／localStorage／背景同步三層防線。
 - 改版同步 forward-bump `sw.js` 的 `SW_VERSION` 與 current generation `shell/<version>/app-version.js`；root `app-version.js` 維持 byte-locked v110 bridge，版本一致性由 `tools/check-app-version.js` 守住。
 
-## 應用結構(`shell/v247/index.html` UI／adapter + 外部純 module)
+## 應用結構(`shell/v248/index.html` UI／adapter + 外部純 module)
 ```
 SCHEMA(pubBase + sheets.*.gid + 欄位/型別規格)→ 唯一資料設定點
 utils(storage/toast/CSV parser/copyText)

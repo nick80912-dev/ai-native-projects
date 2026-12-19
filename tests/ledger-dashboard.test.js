@@ -135,9 +135,11 @@ assert(splitSource.includes('ledger-status-pill'),'dashboard renders the sync/ra
 assert(splitSource.includes('ledger-summary-card'),'dashboard renders the primary summary card');
 assert(splitSource.includes("presentation=shared?ledgerSummaryPresentation(period,currency):personalSummaryPresentation(myTripSpendSnapshot(),proxy,currency)"),'each track renders through its tested presentation model');
 assert(!splitSource.includes('團體總支出'),'shared primary card no longer implies a whole-group total');
-assert(splitSource.includes('ledger-summary-trip'),'the shared summary card keeps the trip cumulative footer');
+assert(!splitSource.includes('ledger-summary-trip'),'v248: the shared trip cumulative moved from the summary card into the plan card');
+assert(splitSource.includes('renderLedgerPlanCard(shared,'),'v248: both tracks render the merged spending + budget card');
+assert(!splitSource.includes('tripJpy'),'v248: budget progress no longer reads the non-existent tripJpy field');
 assert(splitSource.includes('<button class="ledger-summary-row ledger-summary-proxy" onclick="openLedgerProxyPanel()">'),'v155: the personal proxy row opens the proxy panel');
-assert(splitSource.includes('<button class="ledger-summary-row ledger-summary-total" onclick="openMyTripSpendPanel()">'),'v155: the personal trip row opens the trip spend panel');
+assert(!splitSource.includes('ledger-summary-total'),'v248: the personal trip row moved into the plan card (its main button opens the trip spend panel)');
 assert(splitSource.includes('presentation.proxyAmount?'),'v155: the proxy row is hidden without proxy records');
 assert(!splitSource.includes('ledger-today-card'),'neither ledger track renders a standalone Today card');
 assert(!splitSource.includes('ledger-proxy-summary-card')&&!splitSource.includes('ledger-total-spend-card'),'v155: the standalone proxy and trip-total cards are folded into the summary card');

@@ -51,23 +51,25 @@ test.describe('v155 個人大卡：今天花費、代購、整趟旅程',()=>{
     /* 代購只顯示金額，對象名單要點開才看得到 */
     await expect(card.locator('.ledger-summary-proxy')).toHaveText(/^代購¥2,400〉$/);
     /* 整趟：個人 680+5800（白桃果醬是代購，不算）；團體 燒肉 6000＋民宿 12000（車票我只先墊、居酒屋沒有我、門票已刪、測試與還款不算） */
-    await expect(card.locator('.ledger-summary-total')).toHaveText(/^整趟旅程不含代購¥24,480〉$/);
+    /* v248:整趟累計移到下方「整趟花費」卡(含團體分攤、不含代購) */
+    await expect(page.locator('.ledger-plan .ledger-cat-head')).toContainText('整趟花費不含代購');
+    await expect(page.locator('.ledger-plan-total strong')).toHaveText('¥24,480');
     await expect(page.locator('.ledger-total-spend-card, .ledger-proxy-summary-card')).toHaveCount(0);
     const rows=await card.locator('.ledger-summary-row').evaluateAll(list=>list.map(el=>Math.round(el.getBoundingClientRect().height)));
-    expect(rows.length).toBe(2);
+    expect(rows.length).toBe(1);
     rows.forEach(height=>expect(height).toBeGreaterThanOrEqual(44));
     const order=await page.evaluate(()=>Array.from(document.querySelectorAll('#view-split .ledger-dashboard > *'),el=>el.className));
-    expect(order).toEqual(['ledger-summary-card','ledger-cat-card','ledger-recent-section']);
+    expect(order).toEqual(['ledger-summary-card','ledger-cat-card ledger-plan','ledger-recent-section']);
     await page.evaluate(()=>setLedgerTrack('shared'));
     await expect(page.locator('.ledger-summary-row')).toHaveCount(0);
-    await expect(page.locator('.ledger-summary-trip')).toContainText('與我有關累計');
+    await expect(page.locator('.ledger-plan .ledger-cat-head')).toContainText('團體累計與我有關');
     expect(pageErrors).toEqual([]);
   });
 
   test('點整趟旅程看類別與逐筆團體份額；點代購看對象',async({page})=>{
     const pageErrors=collectPageErrors(page);
     await setup(page);
-    await page.locator('.ledger-summary-total').click();
+    await page.locator('.ledger-plan-main').click();
     const sheet=page.getByRole('dialog',{name:'我的總花費'});
     await expect(sheet).toBeVisible();
     await expect(sheet.locator('.ledger-spend-hero strong')).toHaveText('¥24,480');
@@ -97,10 +99,10 @@ test.describe('v155 個人大卡：今天花費、代購、整趟旅程',()=>{
     const card=page.locator('.ledger-summary-card');
     await expect(card.locator('.ledger-summary-amount strong')).toHaveText('NT$0');
     await expect(card.locator('.ledger-summary-proxy strong')).toHaveText('NT$504');
-    await expect(card.locator('.ledger-summary-total strong')).toHaveText('NT$5,141');
+    await expect(page.locator('.ledger-plan-total strong')).toHaveText('NT$5,141');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
     expect(await card.evaluate(el=>[el,...el.querySelectorAll('.ledger-summary-row,.ledger-summary-count')].every(node=>node.scrollWidth<=node.clientWidth))).toBe(true);
-    await card.locator('.ledger-summary-total').click();
+    await page.locator('.ledger-plan-main').click();
     await expect(page.locator('#myTripSpendGroupItems .ledger-spend-row').first()).toContainText('NT$2,520');
     expect(await page.locator('#ledgerInfoSheet .ledger-sheet').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
     expect(pageErrors).toEqual([]);
@@ -111,10 +113,10 @@ test.describe('v155 個人大卡：今天花費、代購、整趟旅程',()=>{
     await setup(page);
     await page.evaluate(()=>{localStorage.setItem('trip_personal_ledger','[]');renderSplit();});
     await expect(page.locator('.ledger-summary-proxy')).toHaveCount(0);
-    await expect(page.locator('.ledger-summary-total strong')).toHaveText('¥18,000');
+    await expect(page.locator('.ledger-plan-total strong')).toHaveText('¥18,000');
     await page.evaluate(()=>{DB.ledger=DB.ledger.filter(r=>r.recordType==='identity_registration');renderSplit();});
     await expect(page.locator('.ledger-summary-amount strong')).toHaveText('¥0');
-    await expect(page.locator('.ledger-summary-total strong')).toHaveText('¥0');
+    await expect(page.locator('.ledger-plan-total strong')).toHaveText('¥0');
     expect(pageErrors).toEqual([]);
   });
 
@@ -133,7 +135,7 @@ test.describe('v155 個人大卡：今天花費、代購、整趟旅程',()=>{
     await expect(card.locator('.ledger-summary-amount strong')).toHaveText('¥2,900');
     await expect(card.locator('.ledger-summary-count')).toHaveText('今天花費個人 ¥900 ＋ 團體份額 ¥2,000');
     await expect(card.locator('.ledger-summary-proxy strong')).toHaveText('¥3,900');
-    await expect(card.locator('.ledger-summary-total strong')).toHaveText('¥27,380');
+    await expect(page.locator('.ledger-plan-total strong')).toHaveText('¥27,380');
     expect(pageErrors).toEqual([]);
   });
 
@@ -141,8 +143,8 @@ test.describe('v155 個人大卡：今天花費、代購、整趟旅程',()=>{
     const pageErrors=collectPageErrors(page);
     await setup(page);
     await page.evaluate(()=>{localStorage.setItem('trip_ledger_test_mode','true');renderSplit();});
-    await expect(page.locator('.ledger-summary-total strong')).toHaveText('¥24,480');
-    await page.locator('.ledger-summary-total').click();
+    await expect(page.locator('.ledger-plan-total strong')).toHaveText('¥24,480');
+    await page.locator('.ledger-plan-main').click();
     await expect(page.getByRole('dialog',{name:'我的總花費'})).toContainText('測試帳本的紀錄不算在內');
     expect(pageErrors).toEqual([]);
   });
