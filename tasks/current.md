@@ -5,20 +5,20 @@
 
 ## 📌 現況
 
-- **正式站是 v248**（本 PR 合併後；在那之前線上是 v247，2026-12-19 發布，PR #298，`main` `fa68771`）。最新正式 tag 是 `production-v247`（v157–v247 每一版都有 tag；v230–v241 於 2026-12-18、v243–v245 於 2026-12-19 補建）。
-- **v248 整趟花費與預算合併**（Bar 2026-12-19 看過 Mockup 選 B 後核准）：分帳頁「花費分布」與「預算進度」合成一張卡（色票＋百分比，最多 8 個，點卡片看金額，圓角 20px）；修正預算一直 0%（v229 起讀不存在的欄位）；自訂類別有自己的顏色。之前：v247 夜航深色對比修正，v246 夜航主卡與行程搜尋列，v242–v245 見 `07_CHANGELOG.md`。
+- **正式站是 v249**（本 PR 合併後；在那之前線上是 v248，2026-12-19 發布，PR #300，`main` `af8f462`）。最新正式 tag 是 `production-v248`（v157–v248 每一版都有 tag；v230–v241 於 2026-12-18、v243–v245 於 2026-12-19 補建）。
+- **v249 夜航選取狀態修正**（Bar 2026-12-19 看過修正前後對照圖後核准）：記帳表單「帳本／幣別」切換鈕拿掉白色外圈、改亮藍底深色字；夜航深色按鈕底規則權重過高（`.qa-btn:not()` 串）蓋掉所有 `.on` 樣式，改用 `:where()` 並補回結算幣別、購物篩選、紀錄篩選、分攤成員、代購勾選、想逛勾勾等選中樣式。之前：v248 整趟花費與預算合併，v247 夜航深色對比修正，v246 夜航主卡與行程搜尋列，v242–v245 見 `07_CHANGELOG.md`。
 - **下一趟「仙台行」**：試算表與 Apps Script（`sendai-2028`）已就緒，TripConfig 已填 Trip ID、名稱與日期（2028-01-01～01-06）；**匯率（Exchange Rate）與天氣地區仍空白**。Bar 2026-12-18 回報套用仙台後分帳頁仍有岡山團體帳殘留：試算表的「分帳紀錄」與 Ledger Endpoint 都已確認是空的，待 Bar 提供邀請連結以檢查「發布到網路」的版本；v242 的 S1 已處理本機暫存那一條可能原因。
 - **岡山**：旅程（10/18–10/23）已結束、全員已結清；岡山專用程式與 `builtin-snapshot.js` 已於 v245 移除（S4）。
 - **工作方式**（Bar 選定）：每批一版、逐版送 main 給 Bar 手機審查；改畫面先截圖或 Mockup 給 Bar 確認，確認後才跑完整測試；上線後用 production-tags workflow 建 tag。
 
 | 項目 | 值 |
 |---|---|
-| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v247**（v248 待發布） |
-| **`origin/main`** | `fa68771`（PR [#298](https://github.com/nick80912-dev/ai-native-projects/pull/298)，merge commit） |
-| **`dev`** | 與 `main` 同為 v247（PR [#297](https://github.com/nick80912-dev/ai-native-projects/pull/297) 合併為 `4c35e0d`）；v248 在工作分支 |
+| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v248**（v249 待發布） |
+| **`origin/main`** | `af8f462`（PR [#300](https://github.com/nick80912-dev/ai-native-projects/pull/300)，merge commit） |
+| **`dev`** | 與 `main` 同為 v248（PR [#299](https://github.com/nick80912-dev/ai-native-projects/pull/299) 合併為 `39eab0e`）；v249 在工作分支 |
 | 個人備份格式 | **v12**（v217 起；`PERSONAL_STATE_VERSION=12`；相容策略見 `docs/personal-state-compatibility.md`） |
-| 最新正式 tag | **`production-v247`** → `fa68771`（v157–v247 都有 tag；上一個 `production-v246` → `8798d55`） |
-| shell 世代 | repo 只保留最近三代（目前 v246 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
+| 最新正式 tag | **`production-v248`** → `af8f462`（v157–v248 都有 tag；上一個 `production-v247` → `fa68771`） |
+| shell 世代 | repo 只保留最近三代（目前 v247 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
 | CI | `sanity`／`browser-qa`（3-shard 並行）跑 `ubuntu-latest`、Node 22、Playwright 1.65.1；觸發：PR 與 main push（2026-11-21 起不再跑 dev push）；每 shard 時限 20 分鐘 |
 
 ## ⏳ 還掛著的事（只有 Bar 能做）
@@ -31,7 +31,7 @@
 
 ## 🔜 接下來
 
-1. v248 發布、線上驗證與建立 `production-v248`。
+1. v249 發布、線上驗證與建立 `production-v249`。
 2. 依 `tasks/backlog.md`：只剩 #3 驗收後微調；S2 過往旅程搜尋與離線快取暫緩；#58 Logo 維持現狀。
 
 > 正式發布仍遵守 §E：PR 與 Actions 通過後才 merge；Netlify 線上驗證通過後才建立 production tag。tag 用 GitHub Actions 的 **production-tags**（`16_OPS_PLAYBOOK.md` §A5）。
