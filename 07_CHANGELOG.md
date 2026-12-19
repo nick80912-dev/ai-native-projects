@@ -1,5 +1,17 @@
 # 07 版本紀錄
 
+## 2026-12-19 — v246 夜航主卡對比與行程搜尋列合併
+
+- **來源**：Bar 2026-12-19 傳兩張夜航主題 iPhone 截圖：「第一張對比色需微調」「第二張搜尋框與共N站 可以併成一欄嗎？」；看過 Mockup 後核准（「Merge it」）。
+- **夜航行前主卡**：主卡漸層由 `#132638`→`#58b4cb` 改為 `#132638`→`#1d4f63`，白字在右下角也有足夠對比；標題列原本被夜航規則塗上 `var(--line-soft)`，造成一條深色帶，改為透明。
+- **行程頁搜尋列**：搜尋框移進當天標題列（`.day-head.day-head-search`），左邊搜尋、右邊「共 N 站」，一列取代原本兩列；提示字改為「搜尋全部天數（站名、備註）…」。這一列仍是日期切換與「回到現在」的定位點（`id=tripday_N`）。三個主題（海洋、夜航、繪本）都已截圖確認。
+- **版本工具**：`tools/bump-version.js` 不再假設上一版一定有雜湊、也不再假設有 `builtin-snapshot.js`：會刪掉被丟棄版本的所有雜湊行、補齊保留兩版缺的雜湊，發布說明測試的版本視窗改從原始碼的前 4 筆發布說明取得。
+- **整理**：刪除 `shell/v243`，保留 `shell/v244–v246`；發布說明保留 v227、v228、v241、v245、v246。
+
+## 2026-12-19 — v242–v245 production tag
+
+- v242 發布時建立 `production-v242`（→ `a9da373`）；v243–v245 於 2026-12-19 以 production-tags workflow 補建，每個 tag 指向該版的發布 merge commit，到 `production-v245`（→ `93b7338`）為止都已齊全。
+
 ## 2026-12-18 — v245 CSS 語意 Token 清理（第 3 項）＋ 移除岡山專用碼與 builtin-snapshot.js（第 5 項 S4）
 - **CSS 寫死顏色清理（第 3 項）**：將元件樣式中的 `#fff`／`#ffffff` 底色改為 `var(--card)`、文字 `#fff` 改為 `var(--on-accent)`、`#f3f8f6` 改為 `var(--chip-bg,var(--paper))`、`#3e3a39` 改為 `var(--ehon-ink,var(--ink))`，並修正 `night` 主題 `.ledger-summary-card .ledger-track-btn.on` 文字對比為 `var(--sea-ink,var(--sea-deep))`；通過全 7 主題 WCAG AA 測試。
 - **S4 移除岡山專用碼與 `builtin-snapshot.js`（第 5 項）**：移除 `shell/v245/builtin-snapshot.js`、`builtinSnapshotMarker`、`PUB`、`LEDGER_POST_URL` 與 `isLegacyTripSource()`／`WEATHER_CITIES` 岡山後備（未連接裝置一律顯示「尚未連接旅程」）。

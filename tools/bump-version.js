@@ -42,7 +42,6 @@ function plan(a){
   /* 保留範圍的文字不比對舊值,直接改寫成正確範圍(2026-11-21 發現舊腳本從 v203 起漏改,文件停在 v200) */
   KEEP_FILES.forEach(rel=>need(/目前 v\d+ 起/.test(read(rel)),rel+' 沒有「目前 vN 起」'));
   need(/目前為 v\d+–v\d+/.test(read(ADR)),ADR+' 沒有「目前為 vA–vC」');
-  need(new RegExp("'shell/v"+drop+"/index\\.html': '[0-9a-f]+'").test(read(WIRING)),WIRING+' 沒有 shell/v'+drop+' 的雜湊');
   need(/\['v\d+','v\d+','v\d+','v\d+'\]/.test(read(THEME)),THEME+' 找不到發布說明視窗');
   return {a,b,keep,drop,problems};
 }
@@ -54,24 +53,33 @@ function bump(p){
   PATH_FILES.forEach(rel=>write(rel,read(rel).split('shell/v'+a+'/').join('shell/v'+b+'/').split("SW_VERSION='v"+a+"'").join("SW_VERSION='v"+b+"'")));
   KEEP_FILES.forEach(rel=>write(rel,read(rel).replace(/目前 v\d+ 起/g,'目前 v'+keep+' 起')));
   write(ADR,read(ADR).replace(/目前為 v\d+–v\d+/g,'目前為 v'+keep+'–v'+b));
+  /* 2026-12-19:v245 拿掉岡山內建資料(builtin-snapshot.js),也曾有一版沒把雜湊補進 wiring 測試;
+     這裡改成:刪掉最舊一代的所有雜湊,再把保留世代(vN-1、vN)實際存在的檔案中缺的雜湊補上 */
   let wiring=read(WIRING);
-  wiring=wiring.replace(new RegExp("  'shell/v"+drop+"/index\\.html': '[0-9a-f]+',\\n  'shell/v"+drop+"/app-version\\.js': '[0-9a-f]+',\\n  'shell/v"+drop+"/builtin-snapshot\\.js': '[0-9a-f]+',\\n"),'');
-  const anchor=new RegExp("  'shell/v"+keep+"/builtin-snapshot\\.js': '[0-9a-f]+',\\n").exec(wiring);
-  if(!anchor)throw new Error(WIRING+' 找不到 shell/v'+keep+' 的雜湊');
-  const added=['index.html','app-version.js','builtin-snapshot.js'].map(file=>"  '"+src+"/"+file+"': '"+sha(src+'/'+file)+"',\n").join('');
-  write(WIRING,wiring.slice(0,anchor.index+anchor[0].length)+added+wiring.slice(anchor.index+anchor[0].length));
+  wiring=wiring.replace(new RegExp("  'shell/v"+drop+"/[^']+': '[0-9a-f]+',\\n","g"),'');
+  const shellFiles=v=>['index.html','app-version.js','builtin-snapshot.js'].filter(file=>fs.existsSync(path.join(root,'shell/v'+v+'/'+file))).map(file=>'shell/v'+v+'/'+file);
+  const missing=[keep,a].reduce((list,v)=>list.concat(shellFiles(v)),[]).filter(rel=>wiring.indexOf("'"+rel+"'")<0);
+  const close=wiring.indexOf('\n};',wiring.indexOf('const immutable'));
+  if(close<0)throw new Error(WIRING+' 找不到 immutable 清單');
+  wiring=wiring.slice(0,close+1)+missing.map(rel=>"  '"+rel+"': '"+sha(rel)+"',\n").join('')+wiring.slice(close+1);
+  write(WIRING,wiring);
+  /* 發布說明視窗:新版之外保留的就是 vN 目前最上面四筆(最舊一筆在寫新版說明時刪掉) */
   let theme=read(THEME);
-  const m=/\['v(\d+)','v\d+','v\d+','v\d+'\]/.exec(theme),top=Number(m[1])+1;
-  write(THEME,theme.replace(m[0],'['+[0,1,2,3].map(i=>"'v"+(top-i)+"'").join(',')+']'));
+  const m=/\['v\d+','v\d+','v\d+','v\d+'\]/.exec(theme);
+  const notesBlock=/var APP_RELEASE_NOTES=\[[\s\S]*?\n\];/.exec(read(src+'/index.html'));
+  const top4=notesBlock?(notesBlock[0].match(/\{version:'v\d+'/g)||[]).slice(0,4).map(x=>x.slice(10,-1)):[];
+  if(top4.length===4)write(THEME,theme.replace(m[0],'['+top4.map(v=>"'"+v+"'").join(',')+']'));
   cp.execFileSync('git',['rm','-r','-q','shell/v'+drop],{cwd:root});
-  /* BUILTIN:沿用 vN 的離線種子,只換版本標記 */
-  const prev=T.readBuiltinAsset(read(src+'/builtin-snapshot.js'));
-  const index=T.replaceBuiltinMarker(T.stripEmbeddedBuiltin(read(dst+'/index.html')),'v'+b,prev.timestamp);
-  const asset=T.serializeBuiltinAsset({timestamp:prev.timestamp,snapshot:prev.snapshot},'v'+b);
-  const check=T.readBuiltinAsset(asset);
-  const changed=T.SNAPSHOT_KEYS.filter(key=>check.snapshot[key]!==prev.snapshot[key]);
-  if(changed.length)throw new Error('BUILTIN 內容不該改變：'+changed.join(','));
-  write(dst+'/index.html',index);write(dst+'/builtin-snapshot.js',asset);
+  /* BUILTIN:vN 還有離線種子才沿用,只換版本標記(v245 起已移除) */
+  if(fs.existsSync(path.join(root,src+'/builtin-snapshot.js'))){
+    const prev=T.readBuiltinAsset(read(src+'/builtin-snapshot.js'));
+    const index=T.replaceBuiltinMarker(T.stripEmbeddedBuiltin(read(dst+'/index.html')),'v'+b,prev.timestamp);
+    const asset=T.serializeBuiltinAsset({timestamp:prev.timestamp,snapshot:prev.snapshot},'v'+b);
+    const check=T.readBuiltinAsset(asset);
+    const changed=T.SNAPSHOT_KEYS.filter(key=>check.snapshot[key]!==prev.snapshot[key]);
+    if(changed.length)throw new Error('BUILTIN 內容不該改變：'+changed.join(','));
+    write(dst+'/index.html',index);write(dst+'/builtin-snapshot.js',asset);
+  }
 }
 function main(){
   const args=process.argv.slice(2),a=currentVersion(),p=plan(a);
