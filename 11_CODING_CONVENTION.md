@@ -5,7 +5,7 @@
 > 衝突時:`schema.js` > `09_SCHEMA_MAPPING.md` > 本檔。
 
 ## 技術基線
-- App 本體是 vanilla JS 單一 HTML(current generation `shell/v250/index.html`)加少數獨立 runtime module(清單以 `runtime-assets.json` 為準);**無框架、無打包、執行期零相依**。`package.json` 只放測試工具(Playwright),不進 App。
+- App 本體是 vanilla JS 單一 HTML(current generation `shell/v251/index.html`)加少數獨立 runtime module(清單以 `runtime-assets.json` 為準);**無框架、無打包、執行期零相依**。`package.json` 只放測試工具(Playwright),不進 App。
 - ES5 風格(function/var),相容老舊 WebView。
 - 保留 console polyfill 與 fetch 相容模式(`fetchWithTimeout`),勿「優化」掉。
 
@@ -26,6 +26,7 @@
 - localStorage key:前綴 `trip_`(個人狀態與依旅程分開的 Sheet 快取,例如 `trip_prep_items`、`trip_flight_items`)/ `v2_cache_`(同步快取)。換旅程時要清的 key 以 `trip-lifecycle.js` 的 key policy 為準。
 - CSS class:沿用既有縮寫體系 `qa-btn` `pc-row` `nx-` `st-` `fl-` `mc-` `prep-` `flight-`;禁自創平行體系。
 - CSS 顏色:一律用 `:root`／主題 token(`--sea`、`--coral`…),禁硬編碼色碼;例外是跨主題固定的語意色(見 `04_UI_GUIDELINES.md`)與繪本主題外觀層(ADR 0008 增補)。
+- 主題覆寫規則(v249／v251 起):夜航色碼集中在 `[data-theme="night"]` 變數段(`--raised-bg`、`--raised-line`、`--select-soft-bg`、`--night-gold`…),覆寫規則用變數,不另寫色碼。`:is()` 取最高權重,**一長串 `:not()` 會把整條規則權重拉高、蓋掉後面的 `.on` 樣式**(v249 的問題),需要排除時用 `:where(:not(...))`。新增會切換 `.on` 的按鈕時,把它加進 `tests/browser/theme-matrix-v251.spec.js` 的選中狀態清單;七個主題的對比由同一支測試把關(共用 `tests/browser/support/contrast-audit.js`)。
 
 ## Component 規則(元件函式)
 - 一個元件函式只產出一種 UI 片段,回傳 HTML 字串。
