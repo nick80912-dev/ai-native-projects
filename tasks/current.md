@@ -1,24 +1,24 @@
 # CURRENT(現在正在做的)
 
-> 現況更新於 2026-12-18。本檔只回答三件事：**現在線上是什麼、還掛著什麼、接下來做什麼**。
+> 現況更新於 2026-12-19。本檔只回答三件事：**現在線上是什麼、還掛著什麼、接下來做什麼**。
 > 逐版交付紀錄看 `07_CHANGELOG.md`（2026-11-14 以前的已封存到 `docs/archive/`），正式待辦看 `tasks/backlog.md`，回滾步驟看 `16_OPS_PLAYBOOK.md`。2026-10-16 以前累積在本檔的歷史段落已原文移到 `tasks/done.md` 檔尾「封存」一節。
 
 ## 📌 現況
 
-- **正式站是 v245**（本 PR 合併後；在那之前線上是 v241，2026-12-18 發布，PR #286，`main` `20f0eab`）。最新正式 tag 是 `production-v241`（v157–v241 每一版都有 tag；v230–v241 的 tag 於 2026-12-18 補建）。
-- **v245 視窗、字體與圖示整理＋分帳暫存歸屬**（Bar 2026-12-18 審閱 Mockup 後核准 W／F／I＋S1／S2／S3）：視窗分整頁／底部抽屜／置中確認三種並統一遮罩、關閉鈕與標題；字重收成 400／600／700／800、字級最小 11px（16px 輸入框防縮放不動）、圓角收成 6／10／14／20／999；剩餘 emoji 改線條圖示；「已送出待確認」分帳加上所屬旅程，換旅程後不再顯示上一趟的；非付款人按「⋯」改用提示訊息。
+- **正式站是 v246**（本 PR 合併後；在那之前線上是 v245，2026-12-18 發布，PR #294，`main` `93b7338`）。最新正式 tag 是 `production-v245`（v157–v245 每一版都有 tag；v230–v241 於 2026-12-18、v243–v245 於 2026-12-19 補建）。
+- **v246 夜航主卡與行程搜尋列**（Bar 2026-12-19 看過 Mockup 後核准）：夜航出發前主卡拿掉標題後的深色色條、漸層改深；行程頁搜尋框與「共 N 站」併成一列。之前：v242 視窗／字體／圖示整理與換旅程分帳殘留修正，v243 更新試算表設定徹底清除讀回暫存，v244 選身分輸入框 iOS 游標修正，v245 CSS 語意 token 清理與移除岡山專用碼（S4）。
 - **下一趟「仙台行」**：試算表與 Apps Script（`sendai-2028`）已就緒，TripConfig 已填 Trip ID、名稱與日期（2028-01-01～01-06）；**匯率（Exchange Rate）與天氣地區仍空白**。Bar 2026-12-18 回報套用仙台後分帳頁仍有岡山團體帳殘留：試算表的「分帳紀錄」與 Ledger Endpoint 都已確認是空的，待 Bar 提供邀請連結以檢查「發布到網路」的版本；v245 的 S1 已處理本機暫存那一條可能原因。
-- **岡山**：旅程（10/18–10/23）已結束、全員已結清；已封存手機自動脫離岡山設定，repo 內的 `builtin-snapshot.js` 與舊來源等所有手機都換到仙台後再整包移除（S4）。
+- **岡山**：旅程（10/18–10/23）已結束、全員已結清；岡山專用程式與 `builtin-snapshot.js` 已於 v245 移除（S4）。
 - **工作方式**（Bar 選定）：每批一版、逐版送 main 給 Bar 手機審查；改畫面先截圖或 Mockup 給 Bar 確認，確認後才跑完整測試；上線後用 production-tags workflow 建 tag。
 
 | 項目 | 值 |
 |---|---|
-| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v241**（v245 待發布） |
-| **`origin/main`** | `20f0eab`（PR [#286](https://github.com/nick80912-dev/ai-native-projects/pull/286)，merge commit） |
-| **`dev`** | 與 `main` 同為 v241（PR [#285](https://github.com/nick80912-dev/ai-native-projects/pull/285) 合併為 `c6dedc1`）；v245 在工作分支 |
+| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v245**（v246 待發布） |
+| **`origin/main`** | `93b7338`（PR [#294](https://github.com/nick80912-dev/ai-native-projects/pull/294)，merge commit） |
+| **`dev`** | 與 `main` 同為 v245（PR [#293](https://github.com/nick80912-dev/ai-native-projects/pull/293) 合併為 `418822e`）；v246 在工作分支 |
 | 個人備份格式 | **v12**（v217 起；`PERSONAL_STATE_VERSION=12`；相容策略見 `docs/personal-state-compatibility.md`） |
-| 最新正式 tag | **`production-v241`** → `20f0eab`（v157–v241 都有 tag；上一個 `production-v240` → `a43548f`） |
-| shell 世代 | repo 只保留最近三代（目前 v240 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
+| 最新正式 tag | **`production-v245`** → `93b7338`（v157–v245 都有 tag；上一個 `production-v244` → `245abcb`） |
+| shell 世代 | repo 只保留最近三代（目前 v244 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
 | CI | `sanity`／`browser-qa`（3-shard 並行）跑 `ubuntu-latest`、Node 22、Playwright 1.65.1；觸發：PR 與 main push（2026-11-21 起不再跑 dev push）；每 shard 時限 20 分鐘 |
 
 ## ⏳ 還掛著的事（只有 Bar 能做）
@@ -31,7 +31,7 @@
 
 ## 🔜 接下來
 
-1. v245 發布、線上驗證與建立 `production-v245`。
+1. v246 發布、線上驗證與建立 `production-v246`。
 2. 所有手機都換到仙台後：整包移除岡山專用程式與 `builtin-snapshot.js`（S4）。
 3. 依 `tasks/backlog.md`：只剩 #3 驗收後微調；S2 過往旅程搜尋與離線快取暫緩；#58 Logo 維持現狀。
 
