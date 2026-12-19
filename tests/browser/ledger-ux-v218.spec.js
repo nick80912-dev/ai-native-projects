@@ -78,7 +78,7 @@ test('v218 F1, F2, F4, F6 & F7: detail backdrop+duplicate, proxy expand+copy, sp
   await expect(infoSheet).toHaveCount(0);
 
   // F4: My Trip Spend daily avg + category bars + click category drilldown
-  await page.locator('.ledger-summary-total').click();
+  await page.locator('.ledger-plan-main').click();
   await expect(page.locator('#ledgerInfoSheet .ledger-spend-avg')).toContainText('日均');
   await expect(page.locator('#ledgerInfoSheet .ledger-spend-cat-btn').first()).toBeVisible();
   await page.locator('#ledgerInfoSheet .ledger-spend-cat-btn', { hasText: '餐飲' }).click();
