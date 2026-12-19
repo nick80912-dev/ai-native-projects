@@ -5,7 +5,8 @@
 
 ## 📌 現況
 
-- **正式站是 v250**（本 PR 合併後；在那之前線上是 v249，2026-12-19 發布，PR #302，`main` `5b1fe9b`）。最新正式 tag 是 `production-v249`（v157–v249 每一版都有 tag；v230–v241 於 2026-12-18、v243–v245 於 2026-12-19 補建）。
+- **正式站是 v251**（本 PR 合併後；在那之前線上是 v250，2026-12-19 發布，PR #304，`main` `3e951d9`）。最新正式 tag 是 `production-v250`（v157–v250 每一版都有 tag；v230–v241 於 2026-12-18、v243–v245 於 2026-12-19 補建）。
+- **v251 主題配色整理與七主題對比檢查**（畫面不變；Bar 2026-12-19 核准）：夜航覆寫的重複色碼改用變數；新增 `theme-matrix-v251` 檢查七個主題的文字／提示字／輸入框外框與選中狀態；淺色主題 29 項差一點點（3.7–4.49）記為已知、待 Bar 決定是否處理。
 - **v250 輸入框外框與按鈕點擊範圍**（Bar 2026-12-19 看過兩批對照截圖後核准）：五個淺色主題輸入框外框加深到 ≥3:1（`--field-border`）；繪本串點鈕選中改黃底；小按鈕外觀不變、用透明 `::after` 把可點範圍擴到 44×44，今天頁行程列整列可點；退稅小視窗圓角 20px。
 - **v249 夜航選取狀態修正**（Bar 2026-12-19 看過修正前後對照圖後核准）：記帳表單「帳本／幣別」切換鈕拿掉白色外圈、改亮藍底深色字；夜航深色按鈕底規則權重過高（`.qa-btn:not()` 串）蓋掉所有 `.on` 樣式，改用 `:where()` 並補回結算幣別、購物篩選、紀錄篩選、分攤成員、代購勾選、想逛勾勾等選中樣式。之前：v248 整趟花費與預算合併，v247 夜航深色對比修正，v246 夜航主卡與行程搜尋列，v242–v245 見 `07_CHANGELOG.md`。
 - **下一趟「仙台行」**：試算表與 Apps Script（`sendai-2028`）已就緒，TripConfig 已填 Trip ID、名稱與日期（2028-01-01～01-06）；**匯率（Exchange Rate）與天氣地區仍空白**。Bar 2026-12-18 回報套用仙台後分帳頁仍有岡山團體帳殘留：試算表的「分帳紀錄」與 Ledger Endpoint 都已確認是空的，待 Bar 提供邀請連結以檢查「發布到網路」的版本；v242 的 S1 已處理本機暫存那一條可能原因。
@@ -14,12 +15,12 @@
 
 | 項目 | 值 |
 |---|---|
-| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v249**（v250 待發布） |
-| **`origin/main`** | `5b1fe9b`（PR [#302](https://github.com/nick80912-dev/ai-native-projects/pull/302)，merge commit） |
-| **`dev`** | 與 `main` 同為 v249（PR [#301](https://github.com/nick80912-dev/ai-native-projects/pull/301) 合併為 `ef8983d`）；v250 在工作分支 |
+| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v250**（v251 待發布） |
+| **`origin/main`** | `3e951d9`（PR [#304](https://github.com/nick80912-dev/ai-native-projects/pull/304)，merge commit） |
+| **`dev`** | 與 `main` 同為 v250（PR [#303](https://github.com/nick80912-dev/ai-native-projects/pull/303) 合併為 `1a21d10`）；v251 在工作分支 |
 | 個人備份格式 | **v12**（v217 起；`PERSONAL_STATE_VERSION=12`；相容策略見 `docs/personal-state-compatibility.md`） |
-| 最新正式 tag | **`production-v249`** → `5b1fe9b`（v157–v249 都有 tag；上一個 `production-v248` → `af8f462`） |
-| shell 世代 | repo 只保留最近三代（目前 v248 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
+| 最新正式 tag | **`production-v250`** → `3e951d9`（v157–v250 都有 tag；上一個 `production-v249` → `5b1fe9b`） |
+| shell 世代 | repo 只保留最近三代（目前 v249 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
 | CI | `sanity`／`browser-qa`（3-shard 並行）跑 `ubuntu-latest`、Node 22、Playwright 1.65.1；觸發：PR 與 main push（2026-11-21 起不再跑 dev push）；每 shard 時限 20 分鐘 |
 
 ## ⏳ 還掛著的事（只有 Bar 能做）
@@ -32,8 +33,8 @@
 
 ## 🔜 接下來
 
-1. v250 發布、線上驗證與建立 `production-v250`。
-2. v251（Bar 已看過建議，尚未核准）：各主題顏色收進共用變數（A1）＋七個主題的自動對比檢查（A2），畫面不變。
+1. v251 發布、線上驗證與建立 `production-v251`。
+2. 待 Bar 決定：淺色主題 29 項差一點點的對比（行前主卡按鈕、天氣重試、展開樓層小字、焙茶暖提示字；清單在 `tests/browser/theme-matrix-v251.spec.js` 的 `KNOWN`）。
 3. 依 `tasks/backlog.md`：只剩 #3 驗收後微調；S2 過往旅程搜尋與離線快取暫緩；#58 Logo 維持現狀。
 
 > 正式發布仍遵守 §E：PR 與 Actions 通過後才 merge；Netlify 線上驗證通過後才建立 production tag。tag 用 GitHub Actions 的 **production-tags**（`16_OPS_PLAYBOOK.md` §A5）。
