@@ -1290,7 +1290,7 @@ html[data-theme="night"] .hdr{box-shadow:none;border-bottom:1px solid var(--line
 html[data-theme="night"] .ledger-dashboard{background:var(--paper)}
 html[data-theme="night"] :is(.tl-card,.today-list-card,.state-dialog-overlay>.settings-panel,.settings-info-panel,.settings-group-card,.ledger-sheet,.shopping-form,.shopping-item,.diag-section,.member-options,.ledger-receipt-card,.ledger-history-controls,.ledger-history-filter-panel,.ledger-calendar-popover,.ledger-single-primary,.ledger-multi-bill-info,.ledger-single-basic-info,.ledger-correction-history,.ledger-delete-copy,.ledger-refund-title,.ledger-category-apply-heading,.ledger-record.pending,.ledger-test-warning,.settings-member-switch,.past-trip-note,.ledger-recent-item){background:var(--card);color:var(--ink);border-color:var(--line)}
 html[data-theme="night"] :is(.detail,.panel,.nx-ticket-low,.nx-ticket-tag,.today-pretrip-title-row,.diag-summary){background:var(--line-soft);color:var(--ink);border-color:var(--line)}
-html[data-theme="night"] :is(.qa-btn:not(.pk):not(.nf):not(.fr):not(.sp):not(.drv),.nx-cluster-expand,.shop-filter-btn,.floor-head,.st-chk,.travel-note-row,.diag-time-row,.diag-tool-btn,.member-entry,.ledger-choice,.ledger-option-group,.ledger-history-filter button,.ledger-history-filter-btn,.ledger-participant-choice,.ledger-history-compact-options .ledger-sheet-choice,.travel-note-kind button,.travel-note-filters button,.ledger-receipt-add,.ledger-multi-add,.ledger-item-category-toggle,.ledger-category-apply-all,.ledger-entry-context,.ledger-compact-check,.ledger-item-flag,.btn.ghost){background:#223144;color:var(--ink);border-color:#344860}
+html[data-theme="night"] :is(.qa-btn:where(:not(.pk,.nf,.fr,.sp,.drv)),.nx-cluster-expand,.shop-filter-btn,.floor-head,.st-chk,.travel-note-row,.diag-time-row,.diag-tool-btn,.member-entry,.ledger-choice,.ledger-option-group,.ledger-history-filter button,.ledger-history-filter-btn,.ledger-participant-choice,.ledger-history-compact-options .ledger-sheet-choice,.travel-note-kind button,.travel-note-filters button,.ledger-receipt-add,.ledger-multi-add,.ledger-item-category-toggle,.ledger-category-apply-all,.ledger-entry-context,.ledger-compact-check,.ledger-item-flag,.btn.ghost){background:#223144;color:var(--ink);border-color:#344860}
 html[data-theme="night"] :is(.ledger-participant-choice.on,.ledger-sheet-choice.on,.ledger-history-filter-btn.on,.ledger-history-filter button.on,.travel-note-kind button.on,.travel-note-filters button.on,.ledger-compact-check.on,.ledger-item-flag.on){background:var(--t-select-bg);color:#111822;border-color:var(--t-action)}
 html[data-theme="night"] :is(input:not([type=checkbox]):not([type=radio]),select,textarea,.trip-search-input,.state-dialog-copy,.state-box,.ledger-delete-reason){background:#0f1620;color:var(--ink);border-color:var(--night-field-border);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
 html[data-theme="night"] :is(input:not([type=checkbox]):not([type=radio]),textarea,.trip-search-input,.state-dialog-copy,.state-box,.ledger-delete-reason)::placeholder{color:#8ea1b5}
@@ -1576,8 +1576,65 @@ html[data-theme="night"] .nx-drive-btn{color:var(--action-primary-ink)}
 html[data-theme="night"] .st-must{color:var(--action-primary-ink)}
 html[data-theme="night"] .st-tax{color:#6cc79a;border-color:#6cc79a}
 html[data-theme="night"] #pretripCardAddKind{border-color:var(--night-field-border)!important}
+/* v248(Bar 2026-12-19):整趟花費與預算合併卡。圓角跟上方大卡一致(20px);類別只放色票 + 百分比,點卡片看金額。 */
+:root{--plan-warn-ink:#8a5a00}
+html[data-theme="night"]{--plan-warn-ink:#f3c065}
+.ledger-cat-card.ledger-plan{border-radius:20px;padding:12px 14px}
+.ledger-plan .ledger-cat-head{margin-bottom:2px}
+.ledger-plan .ledger-cat-head>span:first-child{min-width:0;flex-wrap:wrap}
+.ledger-plan-note{font-size:11px;font-weight:600;color:var(--ink-faint)}
+.ledger-plan-edit{flex:none;min-height:36px;border:1px solid var(--line);background:var(--card);color:var(--sea-ink,var(--sea-deep));border-radius:999px;padding:4px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.ledger-plan-main{display:block;width:100%;margin:0;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.ledger-plan-total{display:flex;align-items:baseline;gap:6px;min-height:40px}
+.ledger-plan-total strong{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.ledger-plan-budget{font-size:13px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.ledger-plan-pct{margin-left:auto;font-style:normal;font-size:15px;font-weight:700;color:var(--ink)}
+.ledger-plan-pct.is-warn{color:var(--plan-warn-ink)}
+.ledger-plan-pct.is-over{color:var(--action-destructive-ink-on-surface)}
+.ledger-plan-total i{margin-left:auto;font-style:normal;color:var(--ink-faint)}
+.ledger-plan-pct+i{margin-left:4px}
+.ledger-plan-bar{position:relative;display:flex;height:14px;margin:4px 0 7px;border-radius:999px;overflow:hidden;background:var(--line-soft);border:1px solid var(--line)}
+.ledger-plan-bar .ledger-cat-seg{display:block;height:100%}
+.ledger-plan-cap{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--ink);box-shadow:0 0 0 1px var(--card)}
+.ledger-plan-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;margin-bottom:8px;font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.ledger-plan-meta b{color:var(--ink)}
+.ledger-plan-meta.is-over b{color:var(--action-destructive-ink-on-surface)}
+.ledger-plan-meta.is-warn b{color:var(--plan-warn-ink)}
+.ledger-plan-chips{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;font-weight:700;color:var(--ink)}
+.ledger-plan-chip{display:inline-flex;align-items:center;gap:6px}
+.ledger-plan-chip small{font-size:11px;font-weight:600;color:var(--ink-faint);font-variant-numeric:tabular-nums}
+.ledger-plan-sheet-note{margin:0 0 10px;font-size:12px;color:var(--ink-soft)}
+/* v249 夜航選取狀態:上方深色按鈕底規則的 .qa-btn 改用 :where(),整條權重降到與 .on 規則相同,
+   以下規則寫在後面才會贏,選中的按鈕在夜間重新看得出來。 */
+html[data-theme="night"] .ledger-entry-segment .ledger-sheet-choice.on{background:transparent;border-color:transparent;color:var(--sea-ink)}
+html[data-theme="night"] .ledger-entry-segment .ledger-sheet-choice.on .ledger-segment-face{background:var(--t-action);color:var(--action-primary-ink);box-shadow:none}
+html[data-theme="night"] :is(.shop-filter-btn,.ledger-choice,.ledger-history-filter button,.travel-note-kind button,.travel-note-filters button).on{background:var(--t-action);border-color:var(--t-action);color:var(--action-primary-ink)}
+html[data-theme="night"] :is(.shop-filter-btn,.ledger-choice).on small{color:var(--action-primary-ink)}
+html[data-theme="night"] :is(.ledger-participant-choice,.ledger-history-filter-btn,.ledger-history-compact-options .ledger-sheet-choice,.ledger-item-flag,.ledger-compact-check).on{background:#1d4f63;border-color:var(--t-action);color:var(--ink)}
+html[data-theme="night"] .st-chk.on{background:#f3c065;border-color:#f3c065;color:#111822}
+html[data-theme="night"] :is(.nx-cluster-expand,.floor-head).on{border-color:var(--t-action)}
+/* v250 淺色主題輸入框外框:原本用 --line(對頁面底色 1.2–1.5:1),看不出哪裡能輸入。
+   每個淺色主題各配一個同色調、對頁面底色與卡片底色都至少 3:1 的外框色;夜航另有 --night-field-border,繪本本來就是深色粗框。
+   :not(:focus) 讓各欄位原本的聚焦外框(var(--sea))照舊。 */
+:root{--field-border:#838a8a}
+html[data-theme="ivory"]{--field-border:#888e95}
+html[data-theme="wisteria"]{--field-border:#8f8797}
+html[data-theme="cedar"]{--field-border:#7e8c80}
+html[data-theme="tea"]{--field-border:#978578}
+html:not([data-theme="night"]):not([data-theme="ehon"]) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea,.trip-search-input):not(:focus){border-color:var(--field-border)}
+html:not([data-theme="night"]):not([data-theme="ehon"]) #pretripCardAddKind:not(:focus){border-color:var(--field-border)!important}
+/* v250 繪本:串點展開鈕選中時用繪本黃底,跟購物篩選選中一致 */
+html[data-theme="ehon"] .nx-cluster-expand.on{background:var(--ehon-yellow)}
+/* v250 點擊範圍:外觀不變,用透明的 ::after 把可點範圍擴到至少 44×44(Apple 建議值)。
+   isolation＋z-index:-1 讓 ::after 墊在按鈕自己的內容下面:裡面的勾選框(可退稅、代購)仍直接點得到,只有外圍才由 ::after 接手;行程列的站名往上下延伸到整列高度 */
+:is(.ledger-summary-info,.ledger-status-pill,.today-next-map,.today-list-go,.ledger-entry-context,.ledger-compact-check,.ledger-sheet-toggle,.note-clamp-btn,.ledger-plan-edit,.today-list-main){position:relative;isolation:isolate}
+:is(.ledger-summary-info,.ledger-status-pill,.today-next-map,.today-list-go,.ledger-entry-context,.ledger-compact-check,.ledger-sheet-toggle,.note-clamp-btn,.ledger-plan-edit)::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);z-index:-1}
+.today-list-row .today-list-main{min-height:36px}
+.today-list-main::after{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px;z-index:-1}
+/* v250 退稅小視窗圓角跟其他置中小視窗一致(v245 統一為 20px) */
+.ledger-refund-edit{border-radius:20px}
 </style>
-<script src="shell/v247/app-version.js"></script>
+<script src="shell/v250/app-version.js"></script>
 <script src="navigation-intent.js"></script>
 <script src="diagnostic-impact.js"></script>
 <script src="today-view.js"></script>
@@ -12008,6 +12065,18 @@ function renderSettingsHealthPage(){
   return header+renderSettingsDataHealth()+'<h3 class="settings-subheading">照片附件</h3>'+renderSettingsStorageBody();
 }
 var APP_RELEASE_NOTES=[
+  {version:'v250',date:'2026-12-19',title:'輸入框外框與按鈕點擊範圍',items:[
+    '淺色主題（海洋藍、象牙靛、藤紫、杉林綠、焙茶暖）的輸入框外框加深，在強光下也看得出哪裡可以輸入；繪本主題的串點展開鈕選中時改黃底。',
+    '小按鈕外觀不變、可點範圍放大：今天頁行程列整列都點得到，分帳頁的匯率標籤、記帳說明、設定預算，記帳表單的帳本・幣別、可退稅、多品項也更好點；退稅小視窗圓角與其他視窗一致。'
+  ]},
+  {version:'v249',date:'2026-12-19',title:'夜航選取狀態看得清楚',items:[
+    '夜航主題：記帳表單的「帳本」「幣別」切換鈕拿掉白色外圈、改成亮藍底深色字；設定的結算幣別、購物頁篩選、紀錄篩選等選中的按鈕重新看得出來是哪一個。',
+    '夜航主題：分攤成員與代購等勾選標籤選中時加亮藍框；購物頁想逛的勾勾恢復金色，展開中的樓層加亮藍框。'
+  ]},
+  {version:'v248',date:'2026-12-19',title:'整趟花費與預算合併',items:[
+    '分帳頁：「花費分布」與「預算進度」合成一張「整趟花費與預算」卡，長條直接看出已花多少、還剩多少；類別只顯示色票與百分比，點卡片看各類別金額。',
+    '修正預算進度一直顯示 0% 的問題（個人與團體公費預算都會正確計算）；自訂類別改用各自的顏色，不再和「其他」同樣是灰色。'
+  ]},
   {version:'v247',date:'2026-12-19',title:'夜航深色對比修正',items:[
     '夜航主題：「計算明細」「結清紀錄」的返回鈕、代購對象彙總的名字與金額、收據標籤原本深藍字壓在深色底上幾乎看不見，改成淺藍字。',
     '夜航主題：圖卡模式的「步行」按鈕與店家「必逛」標籤改深色字，「免稅」標籤改亮綠；輸入框外框調亮，在暗處也看得出欄位。'
@@ -12015,19 +12084,6 @@ var APP_RELEASE_NOTES=[
   {version:'v246',date:'2026-12-19',title:'夜航主卡與行程搜尋列',items:[
     '夜航主題：出發前的主卡拿掉標題後面的深色色條，卡片漸層改深，白字與按鈕更清楚。',
     '行程頁：搜尋框與「共 N 站」併成同一列，上方少一行。'
-  ]},
-  {version:'v245',date:'2026-12-18',title:'視窗、字體與圖示整理',items:[
-    '跳出的視窗統一：說明與結算從下方拉起（圓角加拉把）、確認類（例如結清）改成畫面中間的小視窗；關閉鈕與標題大小一致，後方一律變暗。',
-    '字重與字級收斂、小字放大到至少 11px；圓角統一；剩下的彩色 emoji（分帳類別、新成員、診斷）改成線條圖示。',
-    '修正換新旅程後分帳頁殘留上一趟團體帳：試算表上已經沒有的帳不再一直顯示。不是付款人時按「⋯」改成提示訊息。'
-  ]},
-  {version:'v241',date:'2026-12-16',title:'分帳預算進度條、圖示線條化與夜航深色完整適配',items:[
-    '分帳總覽新增「預算進度條」，可為個人與公費各自設定日幣上限，即時顯示已花百分比、剩餘天數日均可用金額與超支提醒。',
-    '補齊「夜航深色」主題在分帳頁、表單、採買、診斷與成員彈窗的深底覆寫與對比度，消除淺色區塊刺眼或白字看不清的問題。',
-    '將繪本關閉插圖小郵票、行前準備檢查、花費分布與待買徽章改為統一的單色向量線條圖示。'
-  ]},
-  {version:'v228',date:'2026-12-16',title:'夜航深色設定頁無邊界融合',items:[
-    '修正「夜航深色」主題開啟設定頁時四周出現較深邊界框線的問題，讓設定頁背景與四周完全融合。'
   ]},
 ];
 function renderAppReleaseNote(note){
@@ -16560,25 +16616,62 @@ function ehonEmptyArtSvg(kind){
   return '<svg class="ehon-empty-art" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="14" width="48" height="54" rx="8" fill="#FFFDF8" stroke="#2B211A" stroke-width="2.5"/><path d="M26 28H54M26 39H50M26 50H42" stroke="#2B211A" stroke-width="2.5" stroke-linecap="round"/><circle cx="56" cy="54" r="11" fill="#F7D36A" stroke="#2B211A" stroke-width="2.5"/><path d="M56 48V60M52 52H60M52 56H60" stroke="#2B211A" stroke-width="2" stroke-linecap="round"/></svg>';
 }
 var LEDGER_CAT_COLORS={'餐飲':'#d89b3c','購物':'#4b83a6','交通':'#4a9470','住宿':'#8668a6','門票':'#c97b4b','其他':'#8a969e'};
-function renderLedgerCategoryBreakdown(records,currency){
-  var spends=spendLedgerRecords(records||[]);
-  if(!spends.length)return '';
-  var buckets={},total=0;
-  spends.forEach(function(r){
+/* v248(Bar 2026-12-19):「花費分布」與「預算進度」合成一張「整趟花費(與預算)」卡。
+   長條 = 已花的錢(依類別上色),灰色底 = 還剩的預算;下方只放「色票 + 百分比」,
+   點卡片才看各類別金額(個人 → 我的旅程花費;團體 → 團體花費分布)。
+   色票最多 LEDGER_PLAN_MAX_CHIPS 個(約兩行),超過就把最小的幾類併成「其餘 N 類」。 */
+var LEDGER_CUSTOM_CAT_COLORS=['#c45d7c','#2e9aa6','#a08a2e','#6b78c9','#7da84a','#b5548f'];
+var LEDGER_PLAN_REST_COLOR='#6b7785',LEDGER_PLAN_MAX_CHIPS=8;
+var ledgerPlanSharedCache=null;
+/* 自訂類別原本一律 #95a5a6,跟「其他」同樣是灰色;改依名稱固定挑一個顏色,同一張圖裡不重複 */
+function ledgerCategoryColorMap(names){
+  var map={},used={},list=(names||[]).map(String);
+  list.forEach(function(n){if(LEDGER_CAT_COLORS[n])map[n]=LEDGER_CAT_COLORS[n];});
+  list.filter(function(n){return !LEDGER_CAT_COLORS[n];}).sort().forEach(function(n){
+    var h=0,len=LEDGER_CUSTOM_CAT_COLORS.length;
+    for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;
+    var idx=h%len;
+    for(var k=0;k<len&&used[idx];k++)idx=(idx+1)%len;
+    used[idx]=true;map[n]=LEDGER_CUSTOM_CAT_COLORS[idx];
+  });
+  return map;
+}
+function ledgerPlanCategoryRows(items){
+  var rows=(items||[]).filter(function(it){return Number(it.amount)>0;}).map(function(it){return {name:String(it.name||'其他'),amount:Number(it.amount)};});
+  rows.sort(function(a,b){return b.amount-a.amount;});
+  var colors=ledgerCategoryColorMap(rows.map(function(r){return r.name;}));
+  rows.forEach(function(r){r.color=colors[r.name];});
+  if(rows.length>LEDGER_PLAN_MAX_CHIPS){
+    var keep=rows.slice(0,LEDGER_PLAN_MAX_CHIPS-1),rest=rows.slice(LEDGER_PLAN_MAX_CHIPS-1);
+    keep.push({name:'其餘 '+rest.length+' 類',amount:rest.reduce(function(sum,r){return sum+r.amount;},0),color:LEDGER_PLAN_REST_COLOR,rest:true});
+    rows=keep;
+  }
+  return rows;
+}
+function ledgerPlanCategoriesFromRecords(records,currency){
+  var buckets={},order=[];
+  spendLedgerRecords(records||[]).forEach(function(r){
     var amt=currency==='TWD'?Number(r.amountTwd||0):Number(r.amountJpy||0);
     if(!(amt>0))return;
     var cat=String(r.category||'其他').trim()||'其他';
-    buckets[cat]=(buckets[cat]||0)+amt;
-    total+=amt;
+    if(!(cat in buckets)){buckets[cat]=0;order.push(cat);}
+    buckets[cat]+=amt;
   });
-  if(!(total>0))return '';
-  var rows=Object.keys(buckets).map(function(cat){return {name:cat,amount:buckets[cat],color:LEDGER_CAT_COLORS[cat]||'#95a5a6'};}).sort(function(a,b){return b.amount-a.amount;});
-  var bar=rows.map(function(it){return '<div class="ledger-cat-seg" style="width:'+(it.amount/total*100).toFixed(1)+'%;background:'+it.color+'"></div>';}).join('');
-  var list=rows.map(function(it){
-    var pct=Math.round(it.amount/total*100);
+  return order.map(function(cat){return {name:cat,amount:buckets[cat]};});
+}
+function ledgerPlanCategoriesFromSpend(spend,currency){
+  return ((spend&&spend.categories)||[]).map(function(c){return {name:c.category,amount:Number(currency==='TWD'?c.totalTwd:c.totalJpy)||0};});
+}
+function ledgerCategoryRowsHtml(rows,currency,total){
+  return '<div class="ledger-cat-rows">'+rows.map(function(it){
+    var pct=total>0?Math.round(it.amount/total*100):0;
     return '<div class="ledger-cat-row"><span class="ledger-cat-name"><span class="ledger-cat-dot" style="background:'+it.color+'"></span>'+escapeHtml(it.name)+'</span><span class="ledger-cat-amt">'+escapeHtml(formatLedgerCurrencyAmount(currency,it.amount))+'<span class="ledger-cat-pct">('+pct+'%)</span></span></div>';
-  }).join('');
-  return '<section class="ledger-cat-card" aria-label="花費分布"><div class="ledger-cat-head"><span><svg class="inline-svg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></svg>花費分布</span><span>'+escapeHtml(formatLedgerCurrencyAmount(currency,total))+'</span></div><div class="ledger-cat-bar">'+bar+'</div><div class="ledger-cat-rows">'+list+'</div></section>';
+  }).join('')+'</div>';
+}
+function openLedgerSharedCategorySheet(){
+  var c=ledgerPlanSharedCache;
+  if(!c||!c.rows.length){openLedgerInfoSheet('團體花費分布','<div class="empty-state">目前沒有團體花費</div>');return;}
+  openLedgerInfoSheet('團體花費分布','<p class="ledger-plan-sheet-note">與我有關的團體帳 · 全團金額</p>'+ledgerCategoryRowsHtml(c.rows,c.currency,c.total));
 }
 var LEDGER_BUDGET_PERSONAL_KEY='trip_ledger_budget_personal';
 var LEDGER_BUDGET_SHARED_KEY='trip_ledger_budget_shared';
@@ -16604,20 +16697,39 @@ function remainingTripDaysCount(){
   if(ti===null||ti<0)return days.length;
   return Math.max(1,days.length-ti);
 }
-function renderLedgerBudgetBox(shared,spentJpy){
-  var cap=ledgerBudgetCap(shared),label=shared?'公費預算進度':'個人預算進度';
-  var body='';
-  if(!cap){
-    body='';
-  }else{
-    var spent=Math.max(0,Math.round(Number(spentJpy||0))),pct=Math.round(spent/cap*100),barW=Math.min(100,pct);
-    var cls=pct>=100?' is-over':pct>=80?' is-warn':'',diff=cap-spent,remDays=remainingTripDaysCount();
-    var right=diff<0?'<span>已超出 '+escapeHtml(formatLedgerCurrencyAmount('JPY',Math.abs(diff)))+'</span>':
-      (remDays>0?'<span>剩 '+remDays+' 天 · 日均可用 <strong>'+escapeHtml(formatLedgerCurrencyAmount('JPY',Math.round(diff/remDays)))+'</strong></span>':'<span>剩餘 '+escapeHtml(formatLedgerCurrencyAmount('JPY',diff))+'</span>');
-    body='<div class="ledger-budget-track"><div class="ledger-budget-fill'+cls+'" style="width:'+barW+'%"></div></div>'+
-      '<div class="ledger-budget-meta"><span>已花 <strong>'+pct+'%</strong>（預算 '+escapeHtml(formatLedgerCurrencyAmount('JPY',cap))+'）</span>'+right+'</div>';
+function renderLedgerPlanCard(shared,o){
+  o=o||{};
+  var cap=ledgerBudgetCap(shared),currency=o.currency==='TWD'?'TWD':'JPY';
+  var rows=ledgerPlanCategoryRows(o.categories),catTotal=rows.reduce(function(sum,r){return sum+r.amount;},0);
+  var spentJpy=Math.max(0,Math.round(Number(o.totalJpy||0))),totalShown=Math.max(0,Number(o.totalDisplay||0));
+  if(shared)ledgerPlanSharedCache={rows:rows,currency:currency,total:catTotal};
+  var pct=cap?Math.round(spentJpy/cap*100):0,over=cap&&spentJpy>cap;
+  var fill=cap?Math.min(1,spentJpy/cap):(catTotal>0?1:0);
+  var segs=catTotal>0?rows.map(function(r){return '<span class="ledger-cat-seg" style="width:'+(r.amount/catTotal*fill*100).toFixed(2)+'%;background:'+r.color+'"></span>';}).join(''):'';
+  var capMark=over?'<span class="ledger-plan-cap" style="left:'+(cap/spentJpy*100).toFixed(2)+'%"></span>':'';
+  var jpy=function(v){return escapeHtml(formatLedgerCurrencyAmount('JPY',Math.round(v)));};
+  var meta='';
+  if(cap){
+    var left=cap-spentJpy,days=remainingTripDaysCount();
+    meta=over?'<span class="ledger-plan-meta is-over"><b>已超出預算 '+jpy(-left)+'</b></span>':
+      left===0?'<span class="ledger-plan-meta is-warn"><b>預算已用完</b></span>':
+      '<span class="ledger-plan-meta"><span>還剩 <b>'+jpy(left)+'</b></span>'+(days>0?'<span>'+days+' 天，每天約 <b>'+jpy(left/days)+'</b></span>':'')+'</span>';
   }
-  return '<div class="ledger-budget-box'+(cap?'':' is-empty')+'"><div class="ledger-budget-head"><span class="ledger-budget-title"><svg class="inline-svg-ic" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'+label+'</span><button type="button" class="ledger-budget-edit" onclick="openSettings(\'ledger\')">'+(cap?'調整預算':'設定預算')+'</button></div>'+body+'</div>';
+  var chips=rows.length?'<span class="ledger-plan-chips">'+rows.map(function(r){
+    return '<span class="ledger-plan-chip'+(r.rest?' is-rest':'')+'"><span class="ledger-cat-dot" style="background:'+r.color+'"></span>'+escapeHtml(r.name)+'<small>'+Math.round(r.amount/catTotal*100)+'%</small></span>';
+  }).join('')+'</span>':'';
+  var title=shared?(cap?'團體累計與公費預算':'團體累計'):(cap?'整趟花費與預算':'整趟花費');
+  var note=shared?'與我有關 · '+Number(o.count||0)+' 筆':'不含代購';
+  var pctClass=over?' is-over':pct>=80?' is-warn':'';
+  var totalLine='<span class="ledger-plan-total"><strong>'+escapeHtml(formatLedgerCurrencyAmount(currency,totalShown))+'</strong>'+
+    (cap?'<span class="ledger-plan-budget">/ '+(shared?'公費預算':'預算')+' '+jpy(cap)+'</span><em class="ledger-plan-pct'+pctClass+'">'+pct+'%</em>':'')+
+    '<i aria-hidden="true">〉</i></span>';
+  return '<section class="ledger-cat-card ledger-plan" aria-label="'+title+'">'+
+    '<div class="ledger-cat-head"><span><svg class="inline-svg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></svg>'+title+'<small class="ledger-plan-note">'+escapeHtml(note)+'</small></span>'+
+    '<button type="button" class="ledger-plan-edit" onclick="openSettings(\'ledger\')">'+(cap?'調整預算':'＋ 設定預算')+'</button></div>'+
+    '<button type="button" class="ledger-plan-main" onclick="'+(shared?'openLedgerSharedCategorySheet()':'openMyTripSpendPanel()')+'" aria-label="'+(shared?'查看團體各類別金額':'查看整趟各類別金額')+'">'+
+      totalLine+'<span class="ledger-plan-bar">'+segs+capMark+'</span>'+meta+chips+
+    '</button></section>';
 }
 function renderSplit(){
   // 徽章不需先開啟結算面板即可看到,因此每次分帳畫面重繪都重新計算。
@@ -16639,20 +16751,22 @@ function renderSplit(){
   var recentDate=ledgerRecentDateLabel(recent,Date.now()),recentSummary=(recent.length&&win!=='3d')?renderLedgerDateSummary(recentDate,recent,true):'';
   var windowToggle=multiDayRecent?'<div class="ledger-recent-window" role="group" aria-label="最近消費範圍"><button type="button" aria-pressed="'+(win==='latest'?'true':'false')+'" onclick="setLedgerRecentWindow(\'latest\')">最新一天</button><button type="button" aria-pressed="'+(win==='3d'?'true':'false')+'" onclick="setLedgerRecentWindow(\'3d\')">近 3 天</button></div>':'';
   var testWarning=shared&&lsGet('trip_ledger_test_mode',false)?'<div class="ledger-test-warning"><strong>⚠ 目前顯示測試帳本</strong><div>不影響正式分帳</div><button class="btn ghost" onclick="openSettings(\'ledgerTestModeSection\')">前往設定關閉</button></div>':'';
-  var categoryCard=hasRecords?renderLedgerCategoryBreakdown(counted.length?counted:records,currency):'';
   var settlementCard=shared&&hasRecords?renderLedgerSettlementCard(mergedLedgerRecords(),member,currency):'';
   var chevron='<span class="ledger-card-chevron" aria-hidden="true">〉</span>';
-  var budgetSpentJpy=shared?(period?Number(period.tripJpy||0):0):Number((myTripSpendSnapshot()&&myTripSpendSnapshot().tripJpy)||0);
-  var budgetBox=renderLedgerBudgetBox(shared,budgetSpentJpy);
+  /* v248:預算原本讀一個 period 與 snapshot 都沒有的欄位,所以一直是 0%;改用各自的 total */
+  var tripSpend=shared?null:myTripSpendSnapshot();
+  var planTotal=shared?((period&&period.total)||{}):((tripSpend&&tripSpend.total)||{});
+  var planCard=renderLedgerPlanCard(shared,{currency:currency,totalJpy:planTotal.amountJpy,totalDisplay:currency==='TWD'?planTotal.amountTwd:planTotal.amountJpy,
+    categories:shared?ledgerPlanCategoriesFromRecords(counted,currency):ledgerPlanCategoriesFromSpend(tripSpend,currency),count:period?period.count:0});
   var summaryNote=presentation.todayNote?'<span class="ledger-summary-note">'+escapeHtml(presentation.todayNote)+'</span>':'';
-  var summaryFooter=shared?'<div class="ledger-summary-trip"><span>'+escapeHtml(presentation.totalLabel)+'</span><strong>'+escapeHtml(presentation.totalAmount)+'</strong></div>':
+  /* v248:整趟累計移到下方「整趟花費」卡;大卡只留今天、代購與退款 */
+  var summaryFooter=shared?'':
     (presentation.proxyAmount?'<button class="ledger-summary-row ledger-summary-proxy" onclick="openLedgerProxyPanel()"><span>代購</span><strong>'+escapeHtml(presentation.proxyAmount)+'</strong>'+chevron+'</button>':'')+
-    '<button class="ledger-summary-row ledger-summary-total" onclick="openMyTripSpendPanel()"><span>'+escapeHtml(presentation.tripLabel)+'</span><span class="ledger-summary-note">'+escapeHtml(presentation.tripNote)+'</span><strong>'+escapeHtml(presentation.tripAmount)+'</strong>'+chevron+'</button>'+
     renderLedgerRefundSummaryRow(chevron);
   var selectionButton=hasRecords?'<button class="ledger-view-all" onclick="'+(ledgerUiState.selectionMode?'cancelLedgerSelectionMode()':'enterLedgerSelectionMode()')+'">'+(ledgerUiState.selectionMode?'取消':'選取')+'</button>':'';
   view.innerHTML=testWarning+'<div class="ledger-dashboard '+(shared?'ledger-shared-dashboard':'')+'">'+
-    '<section class="ledger-summary-card"><div class="ledger-track-grid" role="group" aria-label="記帳模式"><button class="ledger-track-btn '+(!shared?'on':'')+'" aria-pressed="'+(!shared?'true':'false')+'" onclick="setLedgerTrack(\'personal\')">個人</button><button class="ledger-track-btn '+(shared?'on':'')+'" aria-pressed="'+(shared?'true':'false')+'" onclick="setLedgerTrack(\'shared\')">團體</button></div><div class="ledger-summary-meta"><button id="ledgerPendingStatus" class="ledger-status-pill ledger-summary-rate '+(pending?'pending':'')+'" aria-label="'+(pending?'查看待同步紀錄':'調整匯率設定')+'" onclick="openLedgerStatusPill()">'+escapeHtml(status)+'</button><button type="button" class="ledger-summary-info" aria-label="記帳說明" onclick="openLedgerSummaryInfo()">ⓘ</button></div><div class="ledger-summary-count"><span>'+escapeHtml(presentation.todayLabel)+'</span>'+summaryNote+'</div><button class="ledger-summary-amount" onclick="toggleLedgerDisplayCurrency()" aria-label="切換今日與旅程累計顯示幣別"><strong>'+escapeHtml(presentation.todayPrimary)+'</strong><span>≈ '+escapeHtml(presentation.todaySecondary)+'</span></button>'+summaryFooter+budgetBox+'</section>'+
-    categoryCard+
+    '<section class="ledger-summary-card"><div class="ledger-track-grid" role="group" aria-label="記帳模式"><button class="ledger-track-btn '+(!shared?'on':'')+'" aria-pressed="'+(!shared?'true':'false')+'" onclick="setLedgerTrack(\'personal\')">個人</button><button class="ledger-track-btn '+(shared?'on':'')+'" aria-pressed="'+(shared?'true':'false')+'" onclick="setLedgerTrack(\'shared\')">團體</button></div><div class="ledger-summary-meta"><button id="ledgerPendingStatus" class="ledger-status-pill ledger-summary-rate '+(pending?'pending':'')+'" aria-label="'+(pending?'查看待同步紀錄':'調整匯率設定')+'" onclick="openLedgerStatusPill()">'+escapeHtml(status)+'</button><button type="button" class="ledger-summary-info" aria-label="記帳說明" onclick="openLedgerSummaryInfo()">ⓘ</button></div><div class="ledger-summary-count"><span>'+escapeHtml(presentation.todayLabel)+'</span>'+summaryNote+'</div><button class="ledger-summary-amount" onclick="toggleLedgerDisplayCurrency()" aria-label="切換今日與旅程累計顯示幣別"><strong>'+escapeHtml(presentation.todayPrimary)+'</strong><span>≈ '+escapeHtml(presentation.todaySecondary)+'</span></button>'+summaryFooter+'</section>'+
+    planCard+
     settlementCard+
     '<section class="ledger-recent-section">'+renderLedgerRecentHeading(selectionButton,hasRecords)+windowToggle+recentSummary+'<div class="ledger-recent-list">'+recentMarkup+'</div></section></div>'+renderLedgerSelectionToolbar()+'<button class="ledger-fab" aria-label="新增消費" onclick="openLedgerQuickEntryFromFab()">＋</button>';
 }
