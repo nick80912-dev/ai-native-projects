@@ -1,6 +1,6 @@
 {
   "assets": [
-    "shell/v248/app-version.js",
+    "shell/v249/app-version.js",
     "navigation-intent.js",
     "diagnostic-impact.js",
     "today-view.js",
