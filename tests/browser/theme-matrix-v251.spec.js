@@ -39,7 +39,7 @@ async function setup(page,theme,when,mode){
     const ex=(id,t,m,c,d,j,tw)=>({id,time:t,member:m,category:c,detail:d,amountJpy:j,amountTwd:tw,note:'',participants:JSON.stringify(['Bar','Jane','媽媽']),payMethod:'現金',recordType:'expense',storeName:''});
     DB.ledger=[reg('r1','Bar'),reg('r2','Jane'),reg('r3','媽媽'),ex('g1','2026-10-18T07:00:00.000Z','Bar','交通','租車',18000,3900),ex('g2','2026-10-19T11:00:00.000Z','Jane','餐飲','晚餐 燒肉',12600,2730)];
     try{closeMemberSelector();}catch(e){}
-    window.__closeAll=()=>{['closeLedgerTaxDialog','closeLedgerEntrySheet','closeSettings','closeLedgerInfoSheet'].forEach(f=>{try{window[f]&&window[f](false);}catch(e){}});};
+    window.__closeAll=()=>{['closeLedgerTaxDialog','closeLedgerEntrySheet','closeSettings','closeLedgerInfoSheet','closeDiagnostics'].forEach(f=>{try{window[f]&&window[f](false);}catch(e){}});};
   });
   await page.addStyleTag({content:'*,*::before,*::after{animation:none!important;transition:none!important}#toast{display:none!important}'});
   await page.evaluate(t=>applyTheme(t,{persist:false}),theme);
@@ -73,8 +73,23 @@ for(const theme of THEMES){
       ['分帳個人',()=>{setLedgerTrack('personal');window.scrollTo(0,0);}],
       ['記帳表單',()=>{openLedgerEntrySheet(false,'shared');document.querySelectorAll('button,summary').forEach(b=>{if(/帳本|分攤成員/.test(b.textContent)&&b.offsetParent&&b.getAttribute('aria-expanded')==='false')b.click();});}],
       ['設定帳務',()=>{__closeAll();openLedgerRateSettings();}],
-      ['設定',()=>{__closeAll();openSettings('root');}]
+      ['設定',()=>{__closeAll();openSettings('root');}],
+      /* v253:v252 的夜航問題出在這幾個畫面,當時沒有涵蓋 */
+      ['記帳類別',()=>{__closeAll();openSettings('options-category');}],
+      ['診斷測試工具',()=>{__closeAll();openDiagnostics();if(!document.getElementById('diagTime'))toggleDiagnosticTools();}]
     ],found);
+
+    /* v253:固定在上方的標題列與日期列必須不透明,否則往下捲時內容(含「現在」時間線)會從後面透出來(v252 夜航 --chrome 未定義) */
+    const seeThrough=await page.evaluate(()=>{
+      __closeAll();switchView('trip');window.scrollTo(0,400);
+      const out=[];
+      ['.hdr .topbar','.hdr .daybar'].forEach(sel=>{
+        const el=document.querySelector(sel);if(!el||!el.offsetParent)return;
+        const cs=getComputedStyle(el),m=cs.backgroundColor.match(/[\d.]+/g)||[],alpha=m.length>3?Number(m[3]):1;
+        if(cs.backgroundImage==='none'&&alpha<0.9)out.push(sel+' 背景透明（'+cs.backgroundColor+'）');
+      });
+      return out;
+    });
 
     /* 選中與未選中:各種會切換 .on 的按鈕放一組,比較底色／框色／字色 */
     const same=await page.evaluate(()=>{
@@ -101,7 +116,7 @@ for(const theme of THEMES){
       host.querySelectorAll(':scope>div').forEach(g=>{const on=g.querySelector('.on'),off=[...g.querySelectorAll('button,label,span.st-chk')].find(e=>!e.classList.contains('on')&&!e.classList.contains('ledger-segment-face'));if(look(on)===look(off))out.push(on.className);});
       host.remove();return out;
     });
-    const problems=verdict(found).concat(same.map(c=>theme+' 選中與未選中一樣：'+c));
+    const problems=verdict(found).concat(same.map(c=>theme+' 選中與未選中一樣：'+c),seeThrough.map(t=>theme+' 行程頁上方 '+t));
     if(process.env.THEME_MATRIX_DISCOVER)console.log('FOUND '+JSON.stringify(found));
     expect(problems).toEqual([]);
   });
