@@ -11,38 +11,18 @@ test.use({timezoneId:'Asia/Tokyo',viewport:{width:390,height:844}});
 const THEMES=['ocean','ivory','wisteria','cedar','tea','ehon','night'];
 
 /* 已知項目:「主題 畫面 元素」→ 當時量到的最差對比 */
-/* v251 量到時:淺色主題的行前主卡按鈕、天氣「重試」、展開樓層的小字（3.7–4.49）、焙茶暖的提示字（4.4），都差一點點，
-   留待之後另外處理(Bar 看過再決定)。 */
+/* v251 量到時:淺色主題的行前主卡按鈕、天氣「重試」、展開樓層的小字、焙茶暖的提示字等 29 項差一點點(3.7–4.49)。
+   v252(Bar 2026-12-20):展開樓層、象牙「現在」列把手、焙茶暖時間與提示字共 21 項已修好、從這裡拿掉;
+   主卡按鈕與天氣「重試」Bar 決定維持現在樣式,下面 8 項仍記為已知。 */
 const KNOWN={
   "ocean 行前今天 button.today-shopping-launcher 「採買清單 →」":4.16,
   "ocean 行前今天 button.today-jump 「查看完整行程 →」":4.16,
   "ocean 今天 button.today-weather-retry 「重試」":4.33,
-  "ocean 購物 span.fl-f 「1F」":4.47,
-  "ocean 購物 span.fl-n 「6 家｜⭐1」":4.03,
-  "ocean 購物 span.fl-arw 「▼」":4.03,
-  "ivory 今天 span.today-list-handle 「≡」":4.32,
-  "ivory 購物 span.fl-n 「6 家｜⭐1」":3.82,
-  "ivory 購物 span.fl-arw 「▼」":3.82,
-  "wisteria 購物 span.fl-n 「6 家｜⭐1」":3.71,
-  "wisteria 購物 span.fl-arw 「▼」":3.71,
   "cedar 行前今天 button.today-shopping-launcher 「採買清單 →」":4.39,
   "cedar 行前今天 button.today-jump 「查看完整行程 →」":4.39,
-  "cedar 購物 span.fl-n 「6 家｜⭐1」":4.12,
-  "cedar 購物 span.fl-arw 「▼」":4.12,
   "tea 行前今天 button.today-shopping-launcher 「採買清單 →」":3.72,
   "tea 行前今天 button.today-jump 「查看完整行程 →」":3.72,
-  "tea 今天 button.today-weather-retry 「重試」":3.86,
-  "tea 今天 span.today-list-time 「11:00」":4.49,
-  "tea 行程 input.trip-search-input#tripSearchInput 「[提示字] 搜尋全部天數（站名、」":4.4,
-  "tea 購物 span.fl-f 「1F」":3.92,
-  "tea 購物 span.fl-n 「6 家｜⭐1」":4.01,
-  "tea 購物 span.fl-arw 「▼」":4.01,
-  "tea 購物 input#shopSearchInput 「[提示字] 🔍 搜尋店家或分類」":4.4,
-  "tea 記帳表單 input.ledger-sheet-input#ledgerDetail 「[提示字] 如：晚餐拉麵、渡輪票」":4.4,
-  "tea 設定帳務 input#ledgerBudgetPersonalInput 「[提示字] 例：100000（0」":4.4,
-  "tea 設定帳務 input#ledgerBudgetSharedInput 「[提示字] 例：200000（0」":4.4,
-  "ehon 購物 span.fl-n 「6 家｜⭐1」":4.18,
-  "ehon 購物 span.fl-arw 「▼」":4.18
+  "tea 今天 button.today-weather-retry 「重試」":3.86
 };
 
 async function setup(page,theme,when,mode){
