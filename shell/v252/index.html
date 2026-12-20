@@ -92,7 +92,7 @@
 }
 [data-theme="tea"]{
   --hero-glow:rgba(245,158,11,.28);--card-radius:18px;
-  --t-paper:#f7f0e7;--t-card:#fff9f1;--t-chrome:#49362b;--t-action:#896748;--t-select-bg:#e7e0da;
+  --t-paper:#f7f0e7;--t-card:#fff9f1;--t-chrome:#49362b;--t-action:#836244;--t-select-bg:#e7e0da;
   --t-cta-bg:#405c7a;--t-accent:#405c7a;--t-accent-ink:#405c7a;--t-accent-bg:#e5edf5;--t-ink:#33261d;--t-ink-soft:#5f4e42;
   --t-ink-faint:#7a695d;--t-line:#ddcbb9;--t-line-soft:#eadfd2;
   --t-tabbar:rgba(255,249,241,.96);--t-secondary:#9a4f30;
@@ -109,6 +109,10 @@
   --raised-bg:#223144;--field-bg:#0f1620;--sea-ink:#8fd3e6;
   /* v247:輸入框外框要在卡片與抽屜底上都達 3:1 */
   --night-field-border:#647d9b;
+  /* v251:夜航覆寫規則原本直接寫色碼,收成變數,夜航配色集中在這一段 */
+  --raised-line:#344860;--select-soft-bg:#1d4f63;--night-gold:#f3c065;
+  /* v252:行程卡片左側類別色條(與淺色主題同色) */
+  --cat-food:#e8a14b;--cat-stay:#8a7bb8;--cat-shop:#4a8fc0;
 }
 /* v187 第七個主題「繪本／和紙」(Bar 2026-11-11 核准,ADR 0008 增補):日系繪本風 —— 和紙白底、3px 墨灰粗線框、大圓角、平塗。
    與前六組不同,這組除了 13 個第一層 token,還用 html[data-theme="ehon"] 覆寫框線、圓角與陰影(外觀層,不動結構與語意角色)。
@@ -1290,49 +1294,49 @@ html[data-theme="night"] .hdr{box-shadow:none;border-bottom:1px solid var(--line
 html[data-theme="night"] .ledger-dashboard{background:var(--paper)}
 html[data-theme="night"] :is(.tl-card,.today-list-card,.state-dialog-overlay>.settings-panel,.settings-info-panel,.settings-group-card,.ledger-sheet,.shopping-form,.shopping-item,.diag-section,.member-options,.ledger-receipt-card,.ledger-history-controls,.ledger-history-filter-panel,.ledger-calendar-popover,.ledger-single-primary,.ledger-multi-bill-info,.ledger-single-basic-info,.ledger-correction-history,.ledger-delete-copy,.ledger-refund-title,.ledger-category-apply-heading,.ledger-record.pending,.ledger-test-warning,.settings-member-switch,.past-trip-note,.ledger-recent-item){background:var(--card);color:var(--ink);border-color:var(--line)}
 html[data-theme="night"] :is(.detail,.panel,.nx-ticket-low,.nx-ticket-tag,.today-pretrip-title-row,.diag-summary){background:var(--line-soft);color:var(--ink);border-color:var(--line)}
-html[data-theme="night"] :is(.qa-btn:where(:not(.pk,.nf,.fr,.sp,.drv)),.nx-cluster-expand,.shop-filter-btn,.floor-head,.st-chk,.travel-note-row,.diag-time-row,.diag-tool-btn,.member-entry,.ledger-choice,.ledger-option-group,.ledger-history-filter button,.ledger-history-filter-btn,.ledger-participant-choice,.ledger-history-compact-options .ledger-sheet-choice,.travel-note-kind button,.travel-note-filters button,.ledger-receipt-add,.ledger-multi-add,.ledger-item-category-toggle,.ledger-category-apply-all,.ledger-entry-context,.ledger-compact-check,.ledger-item-flag,.btn.ghost){background:#223144;color:var(--ink);border-color:#344860}
-html[data-theme="night"] :is(.ledger-participant-choice.on,.ledger-sheet-choice.on,.ledger-history-filter-btn.on,.ledger-history-filter button.on,.travel-note-kind button.on,.travel-note-filters button.on,.ledger-compact-check.on,.ledger-item-flag.on){background:var(--t-select-bg);color:#111822;border-color:var(--t-action)}
-html[data-theme="night"] :is(input:not([type=checkbox]):not([type=radio]),select,textarea,.trip-search-input,.state-dialog-copy,.state-box,.ledger-delete-reason){background:#0f1620;color:var(--ink);border-color:var(--night-field-border);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+html[data-theme="night"] :is(.qa-btn:where(:not(.pk,.nf,.fr,.sp,.drv)),.nx-cluster-expand,.shop-filter-btn,.floor-head,.st-chk,.travel-note-row,.diag-tool-btn:where(:not(.primary,.danger)),.member-entry,.ledger-choice,.ledger-history-filter button,.ledger-history-filter-btn,.ledger-participant-choice,.ledger-history-compact-options .ledger-sheet-choice,.travel-note-kind button,.travel-note-filters button,.ledger-receipt-add,.ledger-multi-add,.ledger-item-category-toggle,.ledger-category-apply-all,.ledger-entry-context,.ledger-compact-check,.ledger-item-flag,.btn.ghost){background:var(--raised-bg);color:var(--ink);border-color:var(--raised-line)}
+html[data-theme="night"] :is(.ledger-participant-choice.on,.ledger-sheet-choice.on,.ledger-history-filter-btn.on,.ledger-history-filter button.on,.travel-note-kind button.on,.travel-note-filters button.on,.ledger-compact-check.on,.ledger-item-flag.on){background:var(--t-select-bg);color:var(--action-primary-ink);border-color:var(--t-action)}
+html[data-theme="night"] :is(input:not([type=checkbox]):not([type=radio]),select,textarea,.trip-search-input,.state-dialog-copy,.state-box,.ledger-delete-reason){background:var(--field-bg);color:var(--ink);border-color:var(--night-field-border);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
 html[data-theme="night"] :is(input:not([type=checkbox]):not([type=radio]),textarea,.trip-search-input,.state-dialog-copy,.state-box,.ledger-delete-reason)::placeholder{color:#8ea1b5}
 html[data-theme="night"] :is(input:not([type=checkbox]):not([type=radio]),select,textarea,.trip-search-input,.state-dialog-copy,.state-box,.ledger-delete-reason):focus{border-color:var(--t-action);box-shadow:inset 0 1px 2px rgba(0,0,0,.35),0 0 0 2px rgba(88,180,203,.24);outline:none}
 html[data-theme="night"] :is(.tag.food,.tag.shop,.tag.move,.tag.stay,.tag.play,.qa-btn.pk,.qa-btn.nf,.qa-btn.fr,.qa-btn.sp,.nx-decision-btn.done,.nx-decision-btn.skip,.drive-chip){color:#22303a}
 html[data-theme="night"] :is(.settings-group-title,.settings-head h2,.settings-release-head strong,.settings-release-more>summary,.ledger-cat-head,.pretrip-checklist-head h3,.diag-head h2,.ledger-history-head h2,.ledger-settlement-status strong,.seg,.settings-row-icon,.settings-row-title,.settings-row-chev,.card h3,.day-head .date,.sm-name,.nx-cluster-summary,.nx-more-summary,.flight-top .flight-kicker,.flight-end b,.ledger-shared-settlement-amount,.ledger-recent-location,.ledger-recent-item strong,.ledger-recent-head h3,.ledger-recent-heading h3,.ledger-dual-amounts strong,.ledger-history-filter-panel-head strong,.ledger-correction-preview h3,.ledger-correction-preview h4){color:var(--ink)}
 html[data-theme="night"] .ledger-recent-window{background:#16202c;border-color:var(--line)}
 html[data-theme="night"] .ledger-recent-window button{color:var(--ink-soft)}
-html[data-theme="night"] .ledger-recent-window button[aria-pressed="true"]{background:#223144;color:var(--ink);box-shadow:none}
-html[data-theme="night"] :is(.tabbar-btn.active,.today-next-map,.today-jump.dark,.trip-back-now,.shop-list-entry,.tl-time,.ledger-amount-inline,.ledger-calendar-trigger,.ledger-calendar-head button,.ledger-calendar-today,.ledger-history-clear,.ledger-multi-add,.ledger-save-another-quiet,.shopping-form-actions .shopping-save-another,.note-clamp-btn){color:#8fd3e6}
-html[data-theme="night"] :is(.today-jump.dark,.ledger-save-another-quiet,.shopping-form-actions .shopping-save-another){border-color:#8fd3e6;background:transparent}
-html[data-theme="night"] :is(.ledger-fab,.btn:not(.ghost):not(.cta):not(.danger):not(.danger-outline):not(.ledger-save-another-quiet):not(.shopping-save-another),.ledger-calendar-day.on,.qa-btn.drv){color:#111822}
-html[data-theme="night"] .daybar{background:var(--chrome);border-bottom:1px solid var(--line)}
-html[data-theme="night"] .day-chip{background:#1f2c3c;color:var(--ink);border:1px solid #304258}
-html[data-theme="night"] .day-chip.active{background:var(--t-accent);color:#111822;border-color:var(--t-accent)}
-html[data-theme="night"] .clock-next-tag{background:var(--t-accent);color:#111822}
+html[data-theme="night"] .ledger-recent-window button[aria-pressed="true"]{background:var(--raised-bg);color:var(--ink);box-shadow:none}
+html[data-theme="night"] :is(.tabbar-btn.active,.today-next-map,.today-jump.dark,.trip-back-now,.shop-list-entry,.tl-time,.ledger-amount-inline,.ledger-calendar-trigger,.ledger-calendar-head button,.ledger-calendar-today,.ledger-history-clear,.ledger-multi-add,.ledger-save-another-quiet,.shopping-form-actions .shopping-save-another,.note-clamp-btn){color:var(--sea-ink)}
+html[data-theme="night"] :is(.today-jump.dark,.ledger-save-another-quiet,.shopping-form-actions .shopping-save-another){border-color:var(--sea-ink);background:transparent}
+html[data-theme="night"] :is(.ledger-fab,.btn:not(.ghost):not(.cta):not(.danger):not(.danger-outline):not(.ledger-save-another-quiet):not(.shopping-save-another),.ledger-calendar-day.on,.qa-btn.drv){color:var(--action-primary-ink)}
+html[data-theme="night"] .daybar{background:var(--sea-deep);border-bottom:1px solid var(--line)}
+html[data-theme="night"] .day-chip{background:var(--line-soft);color:var(--ink);border:1px solid #304258}
+html[data-theme="night"] .day-chip.active{background:var(--t-accent);color:var(--action-primary-ink);border-color:var(--t-accent)}
+html[data-theme="night"] .clock-next-tag{background:var(--t-accent);color:var(--action-primary-ink)}
 html[data-theme="night"] :is(.note-alert,.pc-tip,.want-box:not(.want-box-empty)){background:#28211b;color:#f5d8a8;border:1px solid #4d3c2e}
 html[data-theme="night"] .want-head:not(.want-head-empty){color:#f5d8a8}
 html[data-theme="night"] .travel-note-card{background:var(--card);color:var(--ink);border-color:var(--line)}
 html[data-theme="night"] .travel-note-card-head strong{color:var(--ink)}
-html[data-theme="night"] .note-marker{color:#f3a37e}
-html[data-theme="night"] .ledger-bill-preview.error{background:#351d20;color:#f28b82}
+html[data-theme="night"] .note-marker{color:var(--coral-ink)}
+html[data-theme="night"] .ledger-bill-preview.error{background:#351d20;color:var(--action-destructive-ink-on-surface)}
 html[data-theme="night"] :is(.past-trip-card b,.past-trip-donut-center b,.past-trip-shop-sum .amt b){color:var(--ink)}
-html[data-theme="night"] :is(.past-trip-time,.past-trip-note-edit,.past-trip-back,.past-trip-map,.past-trip-dayspend-more,.diag-findings summary,.diag-text-btn,.diag-more,.diag-tools-toggle){color:#8fd3e6}
-html[data-theme="night"] .past-trip-summary{background:linear-gradient(140deg,#132638,#1d3c56);color:#eef3f8;border:1px solid #2b4560}
+html[data-theme="night"] :is(.past-trip-time,.past-trip-note-edit,.past-trip-back,.past-trip-map,.past-trip-dayspend-more,.diag-findings summary,.diag-text-btn,.diag-more,.diag-tools-toggle){color:var(--sea-ink)}
+html[data-theme="night"] .past-trip-summary{background:linear-gradient(140deg,var(--sea-deep),#1d3c56);color:var(--ink);border:1px solid #2b4560}
 html[data-theme="night"] .past-trip-row.past-trip-member-me{background:rgba(88,180,203,.16);border:1px solid rgba(88,180,203,.38)}
-html[data-theme="night"] :is(.past-trip-tabs button[aria-selected="true"],.past-trip-seg button[aria-pressed="true"],.past-trip-days button[aria-pressed="true"],.past-trip-filters button[aria-pressed="true"],.past-trip-proxy-chips button[aria-pressed="true"]){background:var(--t-action);border-color:var(--t-action);color:#111822}
-html[data-theme="night"] .past-trip-dayspend-toggle{background:#223144;color:#8fd3e6;border:1px solid #344860}
+html[data-theme="night"] :is(.past-trip-tabs button[aria-selected="true"],.past-trip-seg button[aria-pressed="true"],.past-trip-days button[aria-pressed="true"],.past-trip-filters button[aria-pressed="true"],.past-trip-proxy-chips button[aria-pressed="true"]){background:var(--t-action);border-color:var(--t-action);color:var(--action-primary-ink)}
+html[data-theme="night"] .past-trip-dayspend-toggle{background:var(--raised-bg);color:var(--sea-ink);border:1px solid var(--raised-line)}
 html[data-theme="night"] .past-trip-tag.is-pos{background:rgba(54,112,85,.24);color:#7fd8a8}
-html[data-theme="night"] :is(.diag-quick-btn,.diag-actions button:not(.primary)){background:#223144;color:#8fd3e6;border-color:#344860}
-html[data-theme="night"] :is(.diag-copy,.diag-actions .primary,.diag-tool-btn.primary){color:#111822}
+html[data-theme="night"] :is(.diag-quick-btn,.diag-actions button:not(.primary)){background:var(--raised-bg);color:var(--sea-ink);border-color:var(--raised-line)}
+html[data-theme="night"] :is(.diag-copy,.diag-actions .primary,.diag-tool-btn.primary){color:var(--action-primary-ink)}
 html[data-theme="night"] :is(.ledger-item-editor,.ledger-action-popover,.ledger-correction-history-item,.ledger-correction-archive button,.member-confirm){background:var(--card);color:var(--ink);border-color:var(--line)}
-html[data-theme="night"] :is(.shopping-chip,.shopping-target-add button,.shopping-item-primary,.shopping-selection-toolbar button,.ledger-calculator-key,.ledger-rate-set,.ledger-option-row button,.ledger-receipt-remove,.ledger-receipt-apply,.ledger-proxy-add-row button,.ledger-selection-toolbar button,.ledger-item-category-face,.shopping-detail-allocation-actions button){background:#223144;color:var(--ink);border-color:#344860}
-html[data-theme="night"] :is(.shopping-chip.on,.shopping-item-primary.on){background:var(--t-select-bg);color:#111822;border-color:var(--t-action)}
+html[data-theme="night"] :is(.shopping-chip,.shopping-target-add button,.shopping-item-primary,.shopping-selection-toolbar button,.ledger-calculator-key,.ledger-rate-set,.ledger-option-row button,.ledger-receipt-remove,.ledger-receipt-apply,.ledger-proxy-add-row button,.ledger-selection-toolbar button,.ledger-item-category-face,.shopping-detail-allocation-actions button){background:var(--raised-bg);color:var(--ink);border-color:var(--raised-line)}
+html[data-theme="night"] :is(.shopping-chip.on,.shopping-item-primary.on){background:var(--t-select-bg);color:var(--action-primary-ink);border-color:var(--t-action)}
 html[data-theme="night"] :is(.shopping-form-head h3,.shopping-list-head h2,.shopping-photo-storage-repair b,.ledger-compact-card strong,.ledger-section-head h3,.ledger-spend-heading,.ledger-correction-archive h3,.settings-health-row>strong,.ledger-correction-history-total,.settings-theme-card[aria-pressed="true"]){color:var(--ink)}
-html[data-theme="night"] :is(.shopping-icon-button,.shopping-photo-manage-storage,.shopping-photo-indicator,.ledger-calculator-trigger,.ledger-history-back,.settings-info-button,.shopping-split-remainder,.shopping-link-partial,.settings-theme-check){color:#8fd3e6}
+html[data-theme="night"] :is(.shopping-icon-button,.shopping-photo-manage-storage,.shopping-photo-indicator,.ledger-calculator-trigger,.ledger-history-back,.settings-info-button,.shopping-split-remainder,.shopping-link-partial,.settings-theme-check){color:var(--sea-ink)}
 html[data-theme="night"] .pretrip-count{background:#28211b;color:#f5d8a8;border:1px solid #4d3c2e}
 html[data-theme="night"] .sync-status-summary.state-online .sync-status-icon{background:rgba(54,112,85,.24);color:#7fd8a8}
-html[data-theme="night"] .ledger-settle-awaiting-you .ledger-settle-chip{background:#2b211f;color:#f3a37e}
-html[data-theme="night"] :is(.ledger-settle-rejected,.ledger-settle-sync-error) .ledger-settle-chip{background:#351d20;color:#f28b82}
+html[data-theme="night"] .ledger-settle-awaiting-you .ledger-settle-chip{background:var(--coral-bg);color:var(--coral-ink)}
+html[data-theme="night"] :is(.ledger-settle-rejected,.ledger-settle-sync-error) .ledger-settle-chip{background:#351d20;color:var(--action-destructive-ink-on-surface)}
 html[data-theme="night"] .shopping-list-head{background:rgba(17,24,34,.96)}
-html[data-theme="night"] :is(.shopping-add-button,.shopping-list-segment button.on){color:#111822}
+html[data-theme="night"] :is(.shopping-add-button,.shopping-list-segment button.on){color:var(--action-primary-ink)}
 input:not([type="hidden"]),select,textarea{font-size:16px!important}
 .ledger-sheet #ledgerAmount{font-size:30px!important}
 
@@ -1566,7 +1570,7 @@ html:not([data-theme="ehon"]) :is(.settings-close,.sync-status-close,.diag-close
 .day-head-search .trip-search-wrap{flex:1;min-width:0;margin:0}
 .day-head-search .prog{flex:none;white-space:nowrap}
 html[data-theme="night"] .today-pretrip-title-row{background:transparent}
-html[data-theme="night"] .today-hero{background:linear-gradient(140deg,#132638,#1d4f63)}
+html[data-theme="night"] .today-hero{background:linear-gradient(140deg,var(--sea-deep),var(--select-soft-bg))}
 /* v247(Bar 2026-12-19 夜航對比檢查):海洋主題的深藍字(--sea-deep / --action-quiet-ink)到夜航會變成跟底色一樣的深藍,
    下面這些在深色底上的字改用夜航淺藍 --sea-ink;淺色按鈕上的字改用深色字;輸入框外框見 --night-field-border。 */
 html[data-theme="night"] :is(.ledger-sheet-back,.ledger-proxy-toggle strong,.ledger-proxy-copy,.ledger-proxy-item-amt b,.ledger-receipt-tag,.store-add-list-btn,.shop-tag-summary,.navigation-target-status-visible){color:var(--sea-ink)}
@@ -1610,11 +1614,49 @@ html[data-theme="night"] .ledger-entry-segment .ledger-sheet-choice.on{backgroun
 html[data-theme="night"] .ledger-entry-segment .ledger-sheet-choice.on .ledger-segment-face{background:var(--t-action);color:var(--action-primary-ink);box-shadow:none}
 html[data-theme="night"] :is(.shop-filter-btn,.ledger-choice,.ledger-history-filter button,.travel-note-kind button,.travel-note-filters button).on{background:var(--t-action);border-color:var(--t-action);color:var(--action-primary-ink)}
 html[data-theme="night"] :is(.shop-filter-btn,.ledger-choice).on small{color:var(--action-primary-ink)}
-html[data-theme="night"] :is(.ledger-participant-choice,.ledger-history-filter-btn,.ledger-history-compact-options .ledger-sheet-choice,.ledger-item-flag,.ledger-compact-check).on{background:#1d4f63;border-color:var(--t-action);color:var(--ink)}
-html[data-theme="night"] .st-chk.on{background:#f3c065;border-color:#f3c065;color:#111822}
+html[data-theme="night"] :is(.ledger-participant-choice,.ledger-history-filter-btn,.ledger-history-compact-options .ledger-sheet-choice,.ledger-item-flag,.ledger-compact-check).on{background:var(--select-soft-bg);border-color:var(--t-action);color:var(--ink)}
+html[data-theme="night"] .st-chk.on{background:var(--night-gold);border-color:var(--night-gold);color:var(--action-primary-ink)}
 html[data-theme="night"] :is(.nx-cluster-expand,.floor-head).on{border-color:var(--t-action)}
+/* v250 淺色主題輸入框外框:原本用 --line(對頁面底色 1.2–1.5:1),看不出哪裡能輸入。
+   每個淺色主題各配一個同色調、對頁面底色與卡片底色都至少 3:1 的外框色;夜航另有 --night-field-border,繪本本來就是深色粗框。
+   :not(:focus) 讓各欄位原本的聚焦外框(var(--sea))照舊。 */
+:root{--field-border:#838a8a}
+html[data-theme="ivory"]{--field-border:#888e95}
+html[data-theme="wisteria"]{--field-border:#8f8797}
+html[data-theme="cedar"]{--field-border:#7e8c80}
+html[data-theme="tea"]{--field-border:#978578}
+html:not([data-theme="night"]):not([data-theme="ehon"]) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea,.trip-search-input):not(:focus){border-color:var(--field-border)}
+html:not([data-theme="night"]):not([data-theme="ehon"]) #pretripCardAddKind:not(:focus){border-color:var(--field-border)!important}
+/* v250 繪本:串點展開鈕選中時用繪本黃底,跟購物篩選選中一致 */
+html[data-theme="ehon"] .nx-cluster-expand.on{background:var(--ehon-yellow)}
+/* v250 點擊範圍:外觀不變,用透明的 ::after 把可點範圍擴到至少 44×44(Apple 建議值)。
+   isolation＋z-index:-1 讓 ::after 墊在按鈕自己的內容下面:裡面的勾選框(可退稅、代購)仍直接點得到,只有外圍才由 ::after 接手;行程列的站名往上下延伸到整列高度 */
+:is(.ledger-summary-info,.ledger-status-pill,.today-next-map,.today-list-go,.ledger-entry-context,.ledger-compact-check,.ledger-sheet-toggle,.note-clamp-btn,.ledger-plan-edit,.today-list-main){position:relative;isolation:isolate}
+:is(.ledger-summary-info,.ledger-status-pill,.today-next-map,.today-list-go,.ledger-entry-context,.ledger-compact-check,.ledger-sheet-toggle,.note-clamp-btn,.ledger-plan-edit)::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);z-index:-1}
+.today-list-row .today-list-main{min-height:36px}
+.today-list-main::after{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px;z-index:-1}
+/* v250 退稅小視窗圓角跟其他置中小視窗一致(v245 統一為 20px) */
+.ledger-refund-edit{border-radius:20px}
+/* v252 夜航:卡片統一框線色會連左側類別色條一起蓋掉,這裡補回(預設用主色,美食／景點／住宿／購物各自上色) */
+html[data-theme="night"] .tl-item .tl-card{border-left-color:var(--sea-ink)}
+html[data-theme="night"] .tl-item.cat-food .tl-card{border-left-color:var(--cat-food)}
+html[data-theme="night"] .tl-item.cat-play .tl-card{border-left-color:var(--coral)}
+html[data-theme="night"] .tl-item.cat-stay .tl-card{border-left-color:var(--cat-stay)}
+html[data-theme="night"] .tl-item.cat-shop .tl-card{border-left-color:var(--cat-shop)}
+/* v252 夜航:自訂項目(記帳類別等)的刪除鍵維持紅色,跟淺色主題一樣看得出是刪除 */
+html[data-theme="night"] .ledger-option-row button.remove{color:var(--action-destructive-ink-on-surface)}
+/* v252 診斷面板「測試工具」被點過後的焦點框改圓角 */
+.diag-tools-toggle{border-radius:10px}
+/* v252 購物:展開的樓層底色變淺,樓層名、家數、箭頭改主題深色才夠清楚(夜航另有樣式) */
+html:not([data-theme="night"]):not([data-theme="ehon"]) .floor-head.on .fl-f{color:var(--sea-deep)}
+html:not([data-theme="night"]):not([data-theme="ehon"]) .floor-head.on :is(.fl-n,.fl-arw){color:var(--sea-deep)}
+html[data-theme="ehon"] .floor-head.on :is(.fl-n,.fl-arw){color:var(--ehon-ink)}
+/* v252 今天清單「現在」那一列底色略深,拖曳把手改用次要字色 */
+html:not([data-theme="night"]) .today-list-row.clock-current .today-list-handle{color:var(--ink-soft)}
+/* v252 焙茶暖:輸入框提示字用主題自己的淡字色(瀏覽器預設灰在米色底上不夠深) */
+html[data-theme="tea"] :is(input,textarea)::placeholder{color:var(--ink-faint)}
 </style>
-<script src="shell/v249/app-version.js"></script>
+<script src="shell/v252/app-version.js"></script>
 <script src="navigation-intent.js"></script>
 <script src="diagnostic-impact.js"></script>
 <script src="today-view.js"></script>
@@ -12045,6 +12087,18 @@ function renderSettingsHealthPage(){
   return header+renderSettingsDataHealth()+'<h3 class="settings-subheading">照片附件</h3>'+renderSettingsStorageBody();
 }
 var APP_RELEASE_NOTES=[
+  {version:'v252',date:'2026-12-20',title:'夜航修正與淺色主題對比',items:[
+    '夜航主題：行程頁上方日期列補回底色，往下捲時內容不再透出、「現在」時間線不會被擋；行程卡片左側的類別色條補回；記帳類別等自訂項目的清單不再多一塊方形底，刪除鍵維持紅色。',
+    '診斷面板的時間模擬：時間欄位預先填好目前時間，點進去改就好；夜航下「套用」「重置」按鈕看得清楚。',
+    '淺色主題：購物頁展開的樓層、今天清單「現在」那列的拖曳把手字色加深；焙茶暖主色加深一點點、輸入框提示字更清楚。'
+  ]},
+  {version:'v251',date:'2026-12-19',title:'主題配色整理（畫面不變）',items:[
+    '內部整理：夜航主題的配色集中管理，七個主題都加上自動對比檢查，之後改畫面時較不容易再出現看不清楚或選中狀態被蓋掉的問題。畫面與操作都沒有改變。'
+  ]},
+  {version:'v250',date:'2026-12-19',title:'輸入框外框與按鈕點擊範圍',items:[
+    '淺色主題（海洋藍、象牙靛、藤紫、杉林綠、焙茶暖）的輸入框外框加深，在強光下也看得出哪裡可以輸入；繪本主題的串點展開鈕選中時改黃底。',
+    '小按鈕外觀不變、可點範圍放大：今天頁行程列整列都點得到，分帳頁的匯率標籤、記帳說明、設定預算，記帳表單的帳本・幣別、可退稅、多品項也更好點；退稅小視窗圓角與其他視窗一致。'
+  ]},
   {version:'v249',date:'2026-12-19',title:'夜航選取狀態看得清楚',items:[
     '夜航主題：記帳表單的「帳本」「幣別」切換鈕拿掉白色外圈、改成亮藍底深色字；設定的結算幣別、購物頁篩選、紀錄篩選等選中的按鈕重新看得出來是哪一個。',
     '夜航主題：分攤成員與代購等勾選標籤選中時加亮藍框；購物頁想逛的勾勾恢復金色，展開中的樓層加亮藍框。'
@@ -12052,19 +12106,6 @@ var APP_RELEASE_NOTES=[
   {version:'v248',date:'2026-12-19',title:'整趟花費與預算合併',items:[
     '分帳頁：「花費分布」與「預算進度」合成一張「整趟花費與預算」卡，長條直接看出已花多少、還剩多少；類別只顯示色票與百分比，點卡片看各類別金額。',
     '修正預算進度一直顯示 0% 的問題（個人與團體公費預算都會正確計算）；自訂類別改用各自的顏色，不再和「其他」同樣是灰色。'
-  ]},
-  {version:'v247',date:'2026-12-19',title:'夜航深色對比修正',items:[
-    '夜航主題：「計算明細」「結清紀錄」的返回鈕、代購對象彙總的名字與金額、收據標籤原本深藍字壓在深色底上幾乎看不見，改成淺藍字。',
-    '夜航主題：圖卡模式的「步行」按鈕與店家「必逛」標籤改深色字，「免稅」標籤改亮綠；輸入框外框調亮，在暗處也看得出欄位。'
-  ]},
-  {version:'v246',date:'2026-12-19',title:'夜航主卡與行程搜尋列',items:[
-    '夜航主題：出發前的主卡拿掉標題後面的深色色條，卡片漸層改深，白字與按鈕更清楚。',
-    '行程頁：搜尋框與「共 N 站」併成同一列，上方少一行。'
-  ]},
-  {version:'v245',date:'2026-12-18',title:'視窗、字體與圖示整理',items:[
-    '跳出的視窗統一：說明與結算從下方拉起（圓角加拉把）、確認類（例如結清）改成畫面中間的小視窗；關閉鈕與標題大小一致，後方一律變暗。',
-    '字重與字級收斂、小字放大到至少 11px；圓角統一；剩下的彩色 emoji（分帳類別、新成員、診斷）改成線條圖示。',
-    '修正換新旅程後分帳頁殘留上一趟團體帳：試算表上已經沒有的帳不再一直顯示。不是付款人時按「⋯」改成提示訊息。'
   ]},
 ];
 function renderAppReleaseNote(note){
@@ -17333,7 +17374,9 @@ function renderDiagnosticToolsSection(){
   var open=diagUiState.toolsOpen,active=isTimeSimulationActive();
   var head='<button class="diag-tools-toggle" aria-expanded="'+(open?'true':'false')+'" onclick="toggleDiagnosticTools()"><span>測試工具'+(active?'<em class="diag-chip warn">模擬中</em>':'')+'</span><span aria-hidden="true">'+(open?'▴':'▾')+'</span></button>';
   if(!open)return '<div class="diag-section diag-tools" id="diagToolsSection">'+head+'</div>';
-  var sim=lsGet('trip_time_simulation',null),simValue=sim&&sim.mode==='custom'?sim.value:'';
+  /* v252:時間欄位預先填入目前時間(模擬中就是模擬時間),iPhone 上不會是一格空白,點進去改就好 */
+  var nowAt=appNow(),pad2=function(n){return (n<10?'0':'')+n;};
+  var simValue=nowAt.getFullYear()+'-'+pad2(nowAt.getMonth()+1)+'-'+pad2(nowAt.getDate())+'T'+pad2(nowAt.getHours())+':'+pad2(nowAt.getMinutes());
   var days=(DB.trip&&DB.trip.days||[]).map(function(_,i){
     return '<button class="diag-tool-btn" onclick="setTimeSimulationDay('+i+')">第 '+(i+1)+' 天</button>';
   }).join('');
