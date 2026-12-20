@@ -126,7 +126,7 @@ test('all six themes preserve sliders currentColor and compact header chrome',as
     expect(theme.syncChrome,theme.id+' sync chrome').not.toBe('rgba(0, 0, 0, 0)');
   }
   expect(themes.find(theme=>theme.id==='cedar').action).toBe('#2f6b4f');
-  expect(themes.find(theme=>theme.id==='tea').action).toBe('#896748');
+  expect(themes.find(theme=>theme.id==='tea').action).toBe('#836244');
   expect(themes.find(theme=>theme.id==='cedar')).toMatchObject({paper:'#edf3ec',accent:'#bd4e24',secondary:'#6f6532'});
   expect(themes.find(theme=>theme.id==='tea')).toMatchObject({paper:'#f7f0e7',accent:'#405c7a',secondary:'#9a4f30'});
 });
