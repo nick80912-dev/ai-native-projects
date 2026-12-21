@@ -22,6 +22,12 @@ async function openDataSettings(page,width){
   await page.locator('#settingsOverlay').getByRole('button',{name:/資料與版本/}).click();
 }
 /* 對話框按鈕的中心點真的落在對話框上(不是被設定頁蓋住) */
+/* v254:設定頁只留「還原…」,先在小視窗選「貼上備份文字」才開還原視窗 */
+async function openPasteRestore(page){
+  await page.locator('#settingsOverlay').getByRole('button',{name:'還原…',exact:true}).click();
+  await page.locator('#personalStateRestoreChooser').getByRole('button',{name:/^貼上備份文字/}).click();
+  await expect(page.locator('#personalStateRestoreChooser')).toHaveCount(0);
+}
 async function hitsDialog(locator){
   return locator.evaluate(element=>{const box=element.getBoundingClientRect(),hit=document.elementFromPoint(box.left+box.width/2,box.top+box.height/2);return !!hit&&!!hit.closest('#personalStateDialog');});
 }
@@ -29,7 +35,7 @@ async function hitsDialog(locator){
 for(const width of [320,390]){
   test('L1 the restore dialog opened from Settings is on top and usable at '+width+'px',async({page})=>{
     await openDataSettings(page,width);
-    await page.locator('#settingsOverlay').getByRole('button',{name:'從 JSON 還原',exact:true}).click();
+    await openPasteRestore(page);
     const dialog=page.locator('#personalStateDialog');
     await expect(dialog).toBeVisible();
     expect(await hitsDialog(dialog.getByRole('button',{name:'驗證並還原'}))).toBe(true);
@@ -41,7 +47,7 @@ for(const width of [320,390]){
 test('L1 the manual-copy fallback is on top when the clipboard is denied',async({page})=>{
   await openDataSettings(page);
   await page.evaluate(()=>{Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(new Error('denied'))}});});
-  await page.locator('#settingsOverlay').getByRole('button',{name:'複製備份 JSON',exact:true}).click();
+  await page.locator('#settingsOverlay').getByRole('button',{name:'其他方式：複製備份 JSON ›',exact:true}).click();
   const dialog=page.locator('#personalStateDialog[data-dialog-kind="copy-fallback"]');
   await expect(dialog).toBeVisible();
   expect(await hitsDialog(dialog.locator('#personalStateBox'))).toBe(true);
@@ -55,7 +61,7 @@ test('L2 restoring asks first, lists what disappears, and cancelling keeps every
   await openDataSettings(page);
   const backup=await backupNow(page);
   await page.evaluate(()=>personalLedgerRepository.add({member:'Bar',category:'餐飲',detail:'拉麵',amountJpy:7777,amountTwd:1633,note:'',payMethod:'現金',inputCurrency:'JPY'}));
-  await page.locator('#settingsOverlay').getByRole('button',{name:'從 JSON 還原',exact:true}).click();
+  await openPasteRestore(page);
   await page.locator('#personalStateBox').fill(backup);
   const dialogs=[];let answer=false;
   page.on('dialog',dialog=>{dialogs.push(dialog.message());answer?dialog.accept():dialog.dismiss();});
@@ -76,7 +82,7 @@ test('L2 a backup that would drop unsent group records is refused',async({page})
   /* 離線記一筆團體帳,留在待送佇列 */
   await page.evaluate(()=>ledgerRepository.enqueueBatch([{member:'Bar',category:'餐飲',detail:'晚餐',amountJpy:8888,amountTwd:1866,note:'',participants:JSON.stringify(['Bar','Amy']),payMethod:'現金',recordType:'expense',inputCurrency:'JPY'}]));
   await expect.poll(()=>page.evaluate(()=>ledgerRepository.pendingCount())).toBe(1);
-  await page.locator('#settingsOverlay').getByRole('button',{name:'從 JSON 還原',exact:true}).click();
+  await openPasteRestore(page);
   await page.locator('#personalStateBox').fill(backup);
   const dialogs=[];page.on('dialog',dialog=>{dialogs.push(dialog.type()+': '+dialog.message());dialog.accept();});
   await page.getByRole('button',{name:'驗證並還原'}).click();

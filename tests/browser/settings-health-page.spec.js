@@ -23,7 +23,7 @@ test('資料健康子頁直接顯示四項狀態，鍵盤可進入並返回設�
   await page.getByRole('button',{name:'返回設定',exact:true}).click();
   await page.getByRole('button',{name:/資料與版本/}).click();
   await expect(page.locator('.settings-data-health')).toHaveCount(0);
-  for(const name of ['重置紀錄','清除並打包旅程','複製備份 JSON','從 JSON 還原'])await expect(page.locator('#settingsOverlay').getByRole('button',{name,exact:true})).toBeVisible();
+  for(const name of ['重置紀錄','清除並打包旅程','其他方式：複製備份 JSON ›','還原…'])await expect(page.locator('#settingsOverlay').getByRole('button',{name,exact:true})).toBeVisible();
   /* v198(Bar 2026-11-17):匯出與備份在上,危險的重置／清除在最底且是紅框按鈕;更新說明只顯示最新一版 */
   const order=await page.evaluate(()=>{const p=document.querySelector('#settingsOverlay .settings-panel').innerHTML;return [p.indexOf('匯出本趟個人帳'),p.indexOf('複製備份 JSON'),p.indexOf('settings-version-row'),p.indexOf('清除並打包旅程')];});
   expect(order.every((v,i)=>v>=0&&(i===0||v>order[i-1]))).toBe(true);
