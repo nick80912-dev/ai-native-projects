@@ -279,7 +279,7 @@ test('v222 S1-S4, S6 & 10px helper text: settings scroll lock, alert pill, theme
   // S1, S6 & 10px helper text on Data & Version subpage
   await page.evaluate(() => openSettingsPage('data'));
   await expect(page.getByRole('button', { name: '下載備份 (.json)' })).toBeVisible();
-  await expect(page.getByRole('button', { name: '從檔案匯入' })).toBeVisible();
+  await expect(page.getByRole('button', { name: '還原…' })).toBeVisible();
   await expect(page.locator('#personalStateFileInput')).toHaveCount(1);
   await expect(page.locator('.trip-lifecycle-precheck')).toBeVisible();
 

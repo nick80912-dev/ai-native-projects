@@ -72,7 +72,7 @@ let markup;
 assert.doesNotThrow(() => { markup = dataPage.renderSettingsDataPage(); },
   'the data-and-version page opens even when app-version.js never loaded');
 assert.ok(markup.includes('目前版本 未知'), 'a missing version degrades to 目前版本 未知 instead of throwing');
-assert.ok(markup.includes('複製備份 JSON') && markup.includes('從 JSON 還原'),
+assert.ok(markup.includes('複製備份 JSON') && markup.includes('openPersonalStateRestoreChooser()'),
   'backup and restore stay reachable without the version file');
 assert.ok(!markup.includes('資料健康狀態'),'backup/version no longer duplicates health details');
 
