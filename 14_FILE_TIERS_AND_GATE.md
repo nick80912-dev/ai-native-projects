@@ -18,7 +18,7 @@
 | 檔案 | 說明 |
 |---|---|
 | root `index.html`／`app-version.js` | byte-locked v110 bridge 正式入口；只供 predecessor 安裝前／失敗續命，禁止當 current App 編輯 |
-| `shell/v253/index.html`／`app-version.js` | current App 候選版原始碼與版本 identity；改壞直接影響成功升級的線上使用者 |
+| `shell/v254/index.html`／`app-version.js` | current App 候選版原始碼與版本 identity；改壞直接影響成功升級的線上使用者 |
 | `sw.js` | Service Worker;改壞會造成使用者快取災難 |
 | `manifest.webmanifest`、`icon-*.png` | PWA 安裝行為 |
 | `netlify.toml`(含 `sw.js`／`index.html`／版本檔的 `Cache-Control` header) | 上線與快取行為;header 改錯會讓「改版必到」失效 |
