@@ -67,3 +67,35 @@ test('點搜尋結果會跳到那一天並清掉搜尋字',async({page})=>{
   expect(await page.evaluate(()=>curDay)).toBe(day);
   await expect(page.locator('#view-trip .tl')).toBeVisible();
 });
+
+/* v255(Bar 2026-12-22 看過對照圖核准「Add to v255」):搜尋也比對卡片上的標籤與大類 */
+const tagCounts=page=>page.evaluate(()=>{const c={};DB.trip.days.forEach(d=>d.items.forEach(it=>{const t=tripItemTag(it,resolveRef(it));if(t){c[t.cls]=(c[t.cls]||0)+1;const n=t.label.replace(/^\S+\s/,'');c['label:'+n]=(c['label:'+n]||0)+1;}}));return c;});
+
+test('搜「景點」「美食」找得到同一大類，搜「拉麵」只找標成拉麵的店',async({page})=>{
+  await setup(page);
+  const c=await tagCounts(page);
+  expect(c.play).toBeGreaterThan(0);expect(c.food).toBeGreaterThan(0);expect(c['label:拉麵']).toBeGreaterThan(0);
+  for(const [q,min] of [['景點',c.play],['美食',c.food],['拉麵',c['label:拉麵']]]){
+    await page.evaluate(q=>setTripSearchQuery(q),q);
+    const n=await page.locator('.trip-search-hit').count();
+    expect(n).toBeGreaterThanOrEqual(min);
+    await expect(page.locator('.trip-search-count')).toHaveText('找到 '+n+' 站');
+  }
+  /* 「拉麵」的每一筆不是標籤是拉麵，就是站名或備註裡有拉麵 */
+  await page.evaluate(()=>setTripSearchQuery('拉麵'));
+  const rows=await page.locator('.trip-search-hit').evaluateAll(els=>els.map(e=>e.textContent));
+  for(const r of rows)expect(r).toContain('拉麵');
+});
+
+test('每筆結果顯示和行程卡片一樣的標籤，沒有備註時時間後面不多一個「·」',async({page})=>{
+  await setup(page);
+  await page.evaluate(()=>setTripSearchQuery('景點'));
+  const first=page.locator('.trip-search-hit').first();
+  await expect(first.locator('.tag.play')).toContainText('景點');
+  const smalls=await page.locator('.trip-search-hit small').allTextContents();
+  for(const t of smalls)expect(t.trim()).not.toMatch(/·$/);
+  /* 站名搜尋照舊 */
+  const title=await page.evaluate(()=>{const it=DB.trip.days[0].items.find(x=>tripItemPresentation(x,resolveRef(x)).title);return tripItemPresentation(it,resolveRef(it)).title;});
+  await page.evaluate(q=>setTripSearchQuery(q),title);
+  await expect(page.locator('.trip-search-hit').first()).toContainText(title);
+});

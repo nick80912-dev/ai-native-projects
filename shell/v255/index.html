@@ -1667,6 +1667,9 @@ html .state-dialog-panel .settings-actions>.btn.dialog-text-cancel{min-height:44
 html[data-theme="night"] .settings-text-link.backup-copy-link{color:var(--sea-ink)}
 .member-option,.diag-copy,.diag-quick-btn{border-radius:14px}
 .shopping-target-add button{border-style:solid;border-radius:14px;font-weight:600}
+/* v255 行程搜尋結果顯示標籤與筆數 */
+.trip-search-count{margin:0 2px 8px;font-size:12px;font-weight:700;color:var(--ink-soft)}
+.trip-search-hit .tag{margin-top:4px}
 #personalStateRestoreChooser>.state-dialog-panel:focus{outline:none}
 </style>
 <script src="shell/v255/app-version.js"></script>
@@ -3597,14 +3600,7 @@ function renderItem(it,checks,currentItemId,dayProgress,timeline){
   var status=tripStatusPresentation(it.id,checks,dayProgress);
   var res=resolveRef(it);
   var presentation=tripItemPresentation(it,res);
-  var cat=typeTag(res);
-  if(!cat){
-    var s=it.act+(it.place||'');
-    if(/早餐|午餐|晚餐|吃/.test(s)) cat={cls:'food',label:'🍜 美食'};
-    else if(/機場|航班|起飛|降落/.test(it.act)) cat={cls:'move',label:'🛫 移動'};
-    else if(/前往|出發|抵達|回|>>|搭/.test(it.act)) cat={cls:'move',label:'🚗 移動'};
-    else cat=null;
-  }
+  var cat=tripItemTag(it,res);
   var hasPlaceTxt=it.place&&it.place.trim();
   var p=res&&res.kind==='place'?res.p:null;
   /* 交通 chip:行程「交通」欄優先;空值時退回資料庫的「交通/交通時間」欄 */
@@ -3753,20 +3749,37 @@ function highlightSearchMatch(text,query){
   }
   return out+escapeHtml(str.slice(pos));
 }
+/* 行程卡片上的標籤(景點、拉麵、住宿…);行程頁卡片與搜尋結果共用 */
+function tripItemTag(it,res){
+  var cat=typeTag(res);
+  if(cat)return cat;
+  var s=(it.act||'')+(it.place||'');
+  if(/早餐|午餐|晚餐|吃/.test(s))return {cls:'food',label:'🍜 美食'};
+  if(/機場|航班|起飛|降落/.test(it.act||''))return {cls:'move',label:'🛫 移動'};
+  if(/前往|出發|抵達|回|>>|搭/.test(it.act||''))return {cls:'move',label:'🚗 移動'};
+  return null;
+}
+/* v255(Bar 2026-12-21 看過對照圖核准):搜尋也比對標籤;打大類名稱(美食、景點、購物、住宿、移動)可一次找出同一類 */
+var TRIP_TAG_SEARCH_GROUPS={food:['美食','吃','餐廳'],play:['景點'],shop:['購物'],stay:['住宿','飯店'],move:['移動','交通']};
+function tripTagMatchesQuery(tag,q){
+  if(!tag||!q)return false;
+  if(tag.label.replace(/^\S+\s/,'').toLowerCase().indexOf(q)>=0)return true;
+  return (TRIP_TAG_SEARCH_GROUPS[tag.cls]||[]).some(function(word){return q.length>=2?word.indexOf(q)>=0:word===q;});
+}
 function renderTripCrossDaySearchResults(t,query){
   var q=String(query||'').trim().toLowerCase();
   if(!q||!t||!t.days)return '';
   var hits=[];
   t.days.forEach(function(d,di){
     (d.items||[]).forEach(function(it){
-      var res=resolveRef(it),p=tripItemPresentation(it,res);
+      var res=resolveRef(it),p=tripItemPresentation(it,res),tag=tripItemTag(it,res);
       var hay=(String(p.title||'')+' '+String(it.note||'')+' '+String(it.time||'')).toLowerCase();
-      if(hay.indexOf(q)>=0)hits.push({dayIdx:di,date:d.date,time:it.time||'',title:p.title||'',note:it.note||''});
+      if(hay.indexOf(q)>=0||tripTagMatchesQuery(tag,q))hits.push({dayIdx:di,date:d.date,time:it.time||'',title:p.title||'',note:it.note||'',tag:tag});
     });
   });
   if(!hits.length)return '<div class="empty-state">找不到符合「'+escapeHtml(query)+'」的行程站點<div class="trip-search-empty-action"><button type="button" class="btn ghost" onclick="setTripSearchQuery(\'\')">清除搜尋</button></div></div>';
-  return '<div class="trip-search-hits">'+hits.map(function(h){
-    return '<button type="button" class="trip-search-hit" onclick="tripSearchQuery=\'\';gotoDay('+h.dayIdx+')"><div><strong>'+highlightSearchMatch(h.title,query)+'</strong><small>'+highlightSearchMatch((h.time?h.time+' · ':'')+(h.note||''),query)+'</small></div><span class="trip-search-day">第 '+(h.dayIdx+1)+' 天 ('+escapeHtml(h.date)+')</span></button>';
+  return '<div class="trip-search-count">找到 '+hits.length+' 站</div><div class="trip-search-hits">'+hits.map(function(h){
+    return '<button type="button" class="trip-search-hit" onclick="tripSearchQuery=\'\';gotoDay('+h.dayIdx+')"><div><strong>'+highlightSearchMatch(h.title,query)+'</strong><small>'+highlightSearchMatch([h.time,h.note].filter(Boolean).join(' · '),query)+'</small>'+(h.tag?'<span class="tag '+h.tag.cls+'">'+iconLabelHtml(h.tag.label,true)+'</span>':'')+'</div><span class="trip-search-day">第 '+(h.dayIdx+1)+' 天 ('+escapeHtml(h.date)+')</span></button>';
   }).join('')+'</div>';
 }
 function renderTrip(){
@@ -12158,8 +12171,9 @@ function renderSettingsHealthPage(){
   return header+renderSettingsDataHealth()+'<h3 class="settings-subheading">照片附件</h3>'+renderSettingsStorageBody();
 }
 var APP_RELEASE_NOTES=[
-  {version:'v255',date:'2026-12-21',title:'行程搜尋可以用注音',items:[
-    '行程頁搜尋框用注音（或其他中文輸入法）打字時，不會再變成「ㄍㄍㄨ」這種注音符號；選好字才開始搜尋。'
+  {version:'v255',date:'2026-12-22',title:'行程搜尋：注音與標籤',items:[
+    '行程頁搜尋框用注音（或其他中文輸入法）打字時，不會再變成「ㄍㄍㄨ」這種注音符號；選好字才開始搜尋。',
+    '搜尋也找得到卡片上的標籤：打「拉麵」找出標成拉麵的店，打「美食」「景點」「購物」「住宿」「移動」一次找出同一類；每筆結果顯示標籤，上方顯示找到幾站。'
   ]},
   {version:'v254',date:'2026-12-21',title:'按鈕與視窗統一',items:[
     '新增採買項目改成和新增消費同一種視窗：用右上角 × 關閉，「儲存」整排在下面。',
