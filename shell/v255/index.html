@@ -1655,8 +1655,21 @@ html[data-theme="ehon"] .floor-head.on :is(.fl-n,.fl-arw){color:var(--ehon-ink)}
 html:not([data-theme="night"]) .today-list-row.clock-current .today-list-handle{color:var(--ink-soft)}
 /* v252 焙茶暖:輸入框提示字用主題自己的淡字色(瀏覽器預設灰在米色底上不夠深) */
 html[data-theme="tea"] :is(input,textarea)::placeholder{color:var(--ink-faint)}
+/* v253 夜航圖卡「跳過」:原本固定米白底,是夜航裡唯一的淺色按鈕;改成和其他夜航按鈕一樣的深色加外框 */
+html[data-theme="night"] .nx-decision-btn.skip{background:var(--raised-bg);color:var(--ink);border-color:var(--raised-line)}
+
+/* v254 按鈕與視窗統一 */
+.ledger-sheet.shopping-form-sheet{max-height:calc(100dvh - env(safe-area-inset-top) - 56px)}
+.ledger-sheet.shopping-form-sheet>.shopping-form{background:transparent;padding:0}
+.shopping-form-actions.shopping-form-main-actions{grid-template-columns:1fr;background:var(--paper)}
+html .state-dialog-panel .settings-actions>.btn.dialog-text-cancel{min-height:44px;border-color:transparent;background:transparent;box-shadow:none;color:var(--ink-soft);font-weight:600}
+.settings-text-link.backup-copy-link{display:block;min-height:44px;margin:4px auto 0;padding:0 8px;border:0;background:none;color:var(--sea);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+html[data-theme="night"] .settings-text-link.backup-copy-link{color:var(--sea-ink)}
+.member-option,.diag-copy,.diag-quick-btn{border-radius:14px}
+.shopping-target-add button{border-style:solid;border-radius:14px;font-weight:600}
+#personalStateRestoreChooser>.state-dialog-panel:focus{outline:none}
 </style>
-<script src="shell/v252/app-version.js"></script>
+<script src="shell/v255/app-version.js"></script>
 <script src="navigation-intent.js"></script>
 <script src="diagnostic-impact.js"></script>
 <script src="today-view.js"></script>
@@ -3686,11 +3699,47 @@ function selectCurrentTripItem(day,dayIndex,checks){
   return current&&current.id?current.id:null;
 }
 var tripSearchQuery='';
+/* v255(Bar 2026-12-21 回報用注音搜尋變成「ㄍㄍㄨ」):以前每打一個注音就重建整頁連同搜尋框,
+   輸入法的選字被打斷,注音符號直接變成文字。現在選字中(isComposing)先不搜尋,選好字才搜;
+   搜尋框正在使用時 renderTrip 只換掉下面的結果,搜尋框本身留在原處(見 applyTripViewHtml)。 */
+var tripSearchComposing=false;
+function handleTripSearchInput(event,input){
+  if((event&&event.isComposing)||tripSearchComposing)return;
+  setTripSearchQuery(input.value);
+}
+function handleTripSearchCompositionEnd(input){
+  tripSearchComposing=false;
+  setTripSearchQuery(input.value);
+}
+/* composition 事件沒有 oncompositionstart 這種 HTML 屬性可用,只能用 addEventListener;搜尋框每次重繪都會換,所以掛在 document 上 */
+document.addEventListener('compositionstart',function(event){if(event.target&&event.target.id==='tripSearchInput')tripSearchComposing=true;},true);
+document.addEventListener('compositionend',function(event){if(event.target&&event.target.id==='tripSearchInput')handleTripSearchCompositionEnd(event.target);},true);
 function setTripSearchQuery(val){
-  tripSearchQuery=String(val||'');
-  renderTrip();
+  var next=String(val||'');
   var inp=document.getElementById('tripSearchInput');
-  if(inp){inp.focus();try{var len=inp.value.length;inp.setSelectionRange(len,len);}catch(ignore){}}
+  if(next===tripSearchQuery&&inp&&inp.value===next)return;
+  tripSearchQuery=next;
+  renderTrip();
+  var after=document.getElementById('tripSearchInput');
+  if(after&&after!==inp&&inp){after.focus();try{var len=after.value.length;after.setSelectionRange(len,len);}catch(ignore){}}
+}
+function applyTripViewHtml(view,html){
+  var live=document.getElementById('tripSearchInput');
+  var head=live&&document.activeElement===live?live.closest('.day-head-search'):null;
+  if(!head||head.parentNode!==view){view.innerHTML=html;return;}
+  var holder=document.createElement('div');holder.innerHTML=html;
+  var next=holder.firstElementChild;
+  if(!next||!next.classList.contains('day-head-search')){view.innerHTML=html;return;}
+  head.id=next.id;head.setAttribute('aria-label',next.getAttribute('aria-label')||'');
+  if(!tripSearchComposing&&live.value!==tripSearchQuery)live.value=tripSearchQuery;
+  var clear=head.querySelector('#tripSearchClear'),nextClear=next.querySelector('#tripSearchClear');
+  if(clear&&nextClear)clear.hidden=nextClear.hidden;
+  var prog=head.querySelector('.prog'),nextProg=next.querySelector('.prog');
+  if(prog&&nextProg)prog.innerHTML=nextProg.innerHTML;
+  while(head.previousSibling)view.removeChild(head.previousSibling);
+  while(head.nextSibling)view.removeChild(head.nextSibling);
+  var node=next.nextSibling;
+  while(node){var following=node.nextSibling;view.appendChild(node);node=following;}
 }
 function highlightSearchMatch(text,query){
   var str=String(text||''),q=String(query||'').trim();
@@ -3748,8 +3797,8 @@ function renderTrip(){
     clockStops.forEach(function(it,i){if(i<state.current)clock.past[it.id]=true;});}
   /* v208 R2:上排日期鈕已寫「第 N 天 日期」,這裡只留站數。
      v246(Bar 2026-12-19):站數與「搜尋全部天數」併成一列 —— 左邊搜尋框、右邊站數;這一列仍是日期與「回到現在」的定位點(id=tripday_N) */
-  view.innerHTML='<div class="day-head day-head-search" id="tripday_'+curDay+'" aria-label="'+escapeHtmlAttr('第 '+(curDay+1)+' 天 '+day.date)+'">'+
-    '<div class="trip-search-wrap"><input id="tripSearchInput" class="trip-search-input" type="search" value="'+escapeHtmlAttr(tripSearchQuery)+'" placeholder="搜尋全部天數（站名、備註）…" oninput="setTripSearchQuery(this.value)"><button type="button" class="trip-search-clear" id="tripSearchClear" aria-label="清除行程搜尋"'+(tripSearchQuery?'':' hidden')+' onclick="setTripSearchQuery(\'\')">×</button></div>'+
+  applyTripViewHtml(view,'<div class="day-head day-head-search" id="tripday_'+curDay+'" aria-label="'+escapeHtmlAttr('第 '+(curDay+1)+' 天 '+day.date)+'">'+
+    '<div class="trip-search-wrap"><input id="tripSearchInput" class="trip-search-input" type="search" value="'+escapeHtmlAttr(tripSearchQuery)+'" placeholder="搜尋全部天數（站名、備註）…" oninput="handleTripSearchInput(event,this)"><button type="button" class="trip-search-clear" id="tripSearchClear" aria-label="清除行程搜尋"'+(tripSearchQuery?'':' hidden')+' onclick="setTripSearchQuery(\'\')">×</button></div>'+
     '<span class="prog">'+(browse?(pastDay&&pastDoneN?'完成 '+pastDoneN+' / 共 '+acts.length:'共 '+acts.length+' 站'):'完成 '+doneN+' · 略過 '+skipN+' / 共 '+acts.length)+'</span></div>'+
     (clockDay&&actual.adjusted?'<div class="trip-past-note trip-order-note"><span>已依今天頁調整順序（只在這支手機）</span><button type="button" onclick="resetTodayOrder('+curDay+')">恢復原順序</button></div>':'')+
     (pastDay&&(actual.adjusted||pastDoneN)?'<div class="trip-past-note">這天已結束：'+(actual.adjusted?'依當天實際順序與完成紀錄顯示':'依當天完成紀錄顯示')+'</div>':'')+
@@ -3768,7 +3817,7 @@ function renderTrip(){
     (findToday()!==null&&findToday()!==curDay
       ?'<button type="button" class="trip-back-now" onclick="backToNow()">⏱ 回到現在</button>':'')+
     '</div>'+
-    (visibleActs.length?'<div class="tl">'+renderTripTimeline(visibleItems,checks,currentItemId,progress,clock)+'</div>':'<div class="empty-state">今天的行程都已完成 ✓</div>'));
+    (visibleActs.length?'<div class="tl">'+renderTripTimeline(visibleItems,checks,currentItemId,progress,clock)+'</div>':'<div class="empty-state">今天的行程都已完成 ✓</div>')));
 }
 
 /* ================= 今天模式 ================= */
@@ -5783,7 +5832,7 @@ function renderShoppingForm(){
     '<div class="shopping-field"><span class="shopping-field-label">幫誰買（可多選）</span>'+(targets?'<div class="shopping-chip-grid">'+targets+'</div>':'')+(selectedTargets.length?'<span class="shopping-target-summary">已選 '+selectedTargets.length+' 位'+(quantityPreview?' · '+escapeHtml(quantityPreview):'')+'</span>':'')+'<div class="shopping-target-add"><input class="shopping-input" id="shoppingBuyForNew" maxlength="12" placeholder="新增對象"><button type="button" onclick="addShoppingBuyFor()">新增</button></div></div>'+
     '<div class="shopping-field"><label for="shoppingStopRef">選擇行程站點（選填）</label><select class="shopping-select" id="shoppingStopRef" onchange="updateShoppingFormField(\'stopRef\',this.value,true)">'+options+'</select>'+stopNotice+'</div>'+
     renderShoppingPhotoField(form,pending)+
-    '<div class="shopping-form-actions"><button type="button" class="btn ghost" onclick="cancelShoppingForm()"'+disabled+'>取消</button><button type="submit" class="btn cta"'+disabled+'>儲存</button>'+(!form.id?'<button type="button" class="btn shopping-save-another" onclick="saveShoppingForm(true)"'+disabled+'>儲存並新增</button>':'')+'</div></form>';
+    '<div class="shopping-form-actions shopping-form-main-actions"><button type="submit" class="btn cta"'+disabled+'>儲存</button>'+(!form.id?'<button type="button" class="btn shopping-save-another" onclick="saveShoppingForm(true)"'+disabled+'>儲存並新增</button>':'')+'</div></form>';
 }
 function renderShoppingPhotoField(form,pending){
   var photoId=String(form&&form.photoId||'').trim(),hasPhoto=!!photoId,unavailable=shoppingPhotoAuditState.ready&&shoppingPhotoAuditState.unavailable,disabled=pending||unavailable?' disabled':'';
@@ -11527,6 +11576,28 @@ function downloadPersonalStateFile(){
     toast('已下載個人備份檔，請妥善保存');return true;
   }catch(error){if(link&&link.parentNode)link.remove();if(url)URL.revokeObjectURL(url);return exportPersonalState();}
 }
+/* v254:備份還原只留一顆「還原…」,按下去再選來源(檔案或貼上文字) */
+function closePersonalStateRestoreChooser(){var overlay=document.getElementById('personalStateRestoreChooser');if(overlay)overlay.remove();}
+function openPersonalStateRestoreChooser(){
+  closePersonalStateRestoreChooser();
+  var overlay=document.createElement('div');overlay.id='personalStateRestoreChooser';overlay.className='settings-overlay state-dialog-overlay over-settings';
+  overlay.innerHTML='<section class="settings-panel state-dialog-panel" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="personalStateRestoreChooserTitle"><div class="settings-head"><h2 id="personalStateRestoreChooserTitle">從哪裡還原？</h2><button class="settings-close" aria-label="關閉" onclick="closePersonalStateRestoreChooser()">×</button></div>'+
+    '<p class="ledger-delete-copy">還原會覆蓋這支手機目前的資料和待同步記帳，照片不包含在備份裡。</p>'+
+    '<div class="ledger-receiver-settle-options">'+
+    '<button type="button" class="btn ghost ledger-receiver-settle-option" onclick="choosePersonalStateRestore(\'file\')"><b>選擇備份檔</b><small>之前「下載備份」存下的 .json 檔</small></button>'+
+    '<button type="button" class="btn ghost ledger-receiver-settle-option" onclick="choosePersonalStateRestore(\'text\')"><b>貼上備份文字</b><small>之前「複製備份 JSON」的內容</small></button></div>'+
+    '<div class="settings-actions"><button type="button" class="btn ghost dialog-text-cancel" onclick="closePersonalStateRestoreChooser()">取消</button></div></section>';
+  overlay.addEventListener('click',function(event){if(event.target===overlay)closePersonalStateRestoreChooser();});
+  overlay.addEventListener('keydown',function(event){if(event.key==='Escape'||event.key==='Esc'){event.preventDefault();event.stopPropagation();closePersonalStateRestoreChooser();}});
+  document.body.appendChild(overlay);
+  /* 焦點放在視窗本身(不放在按鈕上),iPhone 才不會一打開就畫出焦點框;Esc 也有作用 */
+  var panel=overlay.querySelector('.state-dialog-panel');if(panel&&panel.focus)panel.focus({preventScroll:true});
+}
+function choosePersonalStateRestore(kind){
+  /* 檔案選擇要在同一次點擊裡觸發,iPhone 才會打開檔案視窗 */
+  if(kind==='file')triggerPersonalStateFileImport();else openPersonalStateRestore();
+  closePersonalStateRestoreChooser();
+}
 function triggerPersonalStateFileImport(){
   var input=document.getElementById('personalStateFileInput');
   if(input){input.value='';input.click();}
@@ -12087,6 +12158,18 @@ function renderSettingsHealthPage(){
   return header+renderSettingsDataHealth()+'<h3 class="settings-subheading">照片附件</h3>'+renderSettingsStorageBody();
 }
 var APP_RELEASE_NOTES=[
+  {version:'v255',date:'2026-12-21',title:'行程搜尋可以用注音',items:[
+    '行程頁搜尋框用注音（或其他中文輸入法）打字時，不會再變成「ㄍㄍㄨ」這種注音符號；選好字才開始搜尋。'
+  ]},
+  {version:'v254',date:'2026-12-21',title:'按鈕與視窗統一',items:[
+    '新增採買項目改成和新增消費同一種視窗：用右上角 × 關閉，「儲存」整排在下面。',
+    '結清確認的「取消」改成灰字，不會和「不用付了」看起來一樣；資料備份只留「下載備份」和「還原…」，按「還原…」再選要用備份檔或貼上文字。',
+    '選成員、診斷面板的按鈕圓角和其他按鈕一致；採買「幫誰買」的「新增」改成實線框。'
+  ]},
+  {version:'v253',date:'2026-12-20',title:'時間模擬與夜航跳過鈕',items:[
+    '時間模擬套用後，行程頁直接切到模擬的那一天；結束模擬時切回今天。點「測試工具」展開或收合，不再出現藍色大框。',
+    '夜航主題：圖卡模式的「跳過」改成和其他按鈕一樣的深色，不再是一顆米白色按鈕。'
+  ]},
   {version:'v252',date:'2026-12-20',title:'夜航修正與淺色主題對比',items:[
     '夜航主題：行程頁上方日期列補回底色，往下捲時內容不再透出、「現在」時間線不會被擋；行程卡片左側的類別色條補回；記帳類別等自訂項目的清單不再多一塊方形底，刪除鍵維持紅色。',
     '診斷面板的時間模擬：時間欄位預先填好目前時間，點進去改就好；夜航下「套用」「重置」按鈕看得清楚。',
@@ -12094,18 +12177,6 @@ var APP_RELEASE_NOTES=[
   ]},
   {version:'v251',date:'2026-12-19',title:'主題配色整理（畫面不變）',items:[
     '內部整理：夜航主題的配色集中管理，七個主題都加上自動對比檢查，之後改畫面時較不容易再出現看不清楚或選中狀態被蓋掉的問題。畫面與操作都沒有改變。'
-  ]},
-  {version:'v250',date:'2026-12-19',title:'輸入框外框與按鈕點擊範圍',items:[
-    '淺色主題（海洋藍、象牙靛、藤紫、杉林綠、焙茶暖）的輸入框外框加深，在強光下也看得出哪裡可以輸入；繪本主題的串點展開鈕選中時改黃底。',
-    '小按鈕外觀不變、可點範圍放大：今天頁行程列整列都點得到，分帳頁的匯率標籤、記帳說明、設定預算，記帳表單的帳本・幣別、可退稅、多品項也更好點；退稅小視窗圓角與其他視窗一致。'
-  ]},
-  {version:'v249',date:'2026-12-19',title:'夜航選取狀態看得清楚',items:[
-    '夜航主題：記帳表單的「帳本」「幣別」切換鈕拿掉白色外圈、改成亮藍底深色字；設定的結算幣別、購物頁篩選、紀錄篩選等選中的按鈕重新看得出來是哪一個。',
-    '夜航主題：分攤成員與代購等勾選標籤選中時加亮藍框；購物頁想逛的勾勾恢復金色，展開中的樓層加亮藍框。'
-  ]},
-  {version:'v248',date:'2026-12-19',title:'整趟花費與預算合併',items:[
-    '分帳頁：「花費分布」與「預算進度」合成一張「整趟花費與預算」卡，長條直接看出已花多少、還剩多少；類別只顯示色票與百分比，點卡片看各類別金額。',
-    '修正預算進度一直顯示 0% 的問題（個人與團體公費預算都會正確計算）；自訂類別改用各自的顏色，不再和「其他」同樣是灰色。'
   ]},
 ];
 function renderAppReleaseNote(note){
@@ -13387,7 +13458,7 @@ function renderSettingsDataPage(){
   if(!active)return renderSettingsHeader('資料與版本',false)+version+'<h3>最近更新</h3>'+renderAppReleaseNotes(true)+'</div>';
   var personal='<div class="settings-section"><div class="settings-section-heading"><h3>個人帳匯出</h3>'+settingsInfoButton('personal','個人帳匯出說明')+'</div><div class="trip-lifecycle-actions"><button type="button" class="btn ghost" onclick="exportTripPersonalLedger()">匯出本趟個人帳</button></div><div id="personalLedgerExportStatus" class="trip-lifecycle-status" role="status" aria-live="polite"></div></div>';
   /* v198(Bar 2026-11-17):備份與匯出在上、版本只顯示最新一版、危險的「重置／清除旅程」移到最底並改成紅框按鈕 */
-  return renderSettingsHeader('資料與版本',false)+personal+'<div class="settings-section"><div class="settings-section-heading"><h3>本機資料備份／還原</h3>'+settingsInfoButton('backup','備份／還原說明')+'</div><p class="settings-help">還原會覆蓋目前資料及待同步記帳。照片不包含於備份。</p><input type="file" id="personalStateFileInput" accept=".json,application/json" hidden onchange="importPersonalStateFile(this)"><div class="trip-lifecycle-actions"><button type="button" class="btn" onclick="downloadPersonalStateFile()">下載備份 (.json)</button><button type="button" class="btn ghost" onclick="triggerPersonalStateFileImport()">從檔案匯入</button></div><div class="trip-lifecycle-actions" style="margin-top:8px"><button type="button" class="btn ghost" onclick="exportPersonalState()">複製備份 JSON</button><button type="button" class="btn ghost" onclick="openPersonalStateRestore()">從 JSON 還原</button></div></div>'+version+'<h3>最近更新</h3>'+renderAppReleaseNotes(true)+'</div>'+lifecycle;
+  return renderSettingsHeader('資料與版本',false)+personal+'<div class="settings-section"><div class="settings-section-heading"><h3>本機資料備份／還原</h3>'+settingsInfoButton('backup','備份／還原說明')+'</div><p class="settings-help">還原會覆蓋目前資料及待同步記帳。照片不包含於備份。</p><input type="file" id="personalStateFileInput" accept=".json,application/json" hidden onchange="importPersonalStateFile(this)"><div class="trip-lifecycle-actions"><button type="button" class="btn" onclick="downloadPersonalStateFile()">下載備份 (.json)</button><button type="button" class="btn ghost" aria-haspopup="dialog" onclick="openPersonalStateRestoreChooser()">還原…</button></div><button type="button" class="settings-text-link backup-copy-link" onclick="exportPersonalState()">其他方式：複製備份 JSON ›</button></div>'+version+'<h3>最近更新</h3>'+renderAppReleaseNotes(true)+'</div>'+lifecycle;
 }
 function renderSettingsPage(page,ledgerSettings,settingsError){
   if(page==='theme')return renderSettingsThemePage();
@@ -16044,7 +16115,7 @@ function openReceiverSettleDialog(from,amount,currency){
     '<div class="ledger-receiver-settle-options">'+
     '<button class="btn ledger-receiver-settle-option" onclick="submitReceiverSettle('+args+',\'received\')"><b>已收到</b><small>對方已用現金或其他方式付給你</small></button>'+
     '<button class="btn ghost ledger-receiver-settle-option" onclick="submitReceiverSettle('+args+',\'waived\')"><b>不用付了</b><small>免收，這筆不用再付</small></button></div>'+
-    '<div class="settings-actions"><button class="btn ghost" onclick="closeReceiverSettleDialog()">取消</button></div></section>';
+    '<div class="settings-actions"><button class="btn ghost dialog-text-cancel" onclick="closeReceiverSettleDialog()">取消</button></div></section>';
   overlay.addEventListener('click',function(event){if(event.target===overlay)closeReceiverSettleDialog();});
   document.body.appendChild(overlay);
 }
@@ -17076,6 +17147,8 @@ function applySimulationValue(val){
   if(isNaN(targetMs))return;
   snapshotSimulationState();
   lsSet('trip_time_simulation',{mode:'offset',offsetMs:targetMs-Date.now()});
+  /* v253:行程頁直接切到模擬的那一天,不用再按「回到現在」 */
+  var simDay=findToday();if(simDay!==null)curDay=simDay;
   updateSimulationMarker();
   renderAll();
   closeDiagnostics();
@@ -17089,7 +17162,9 @@ function resetTripProgress(){ if(!confirm('確定重置所有打卡與略過進�
 function endTimeSimulation(restore){
   var snap=lsGet('trip_time_simulation_snapshot',null);
   if(restore&&snap){ for(var i=localStorage.length-1;i>=0;i--){ var k=localStorage.key(i); if(isSimulationSnapshotKey(k)) localStorage.removeItem(k); } Object.keys(snap).forEach(function(k){ localStorage.setItem(k,snap[k]); }); }
-  localStorage.removeItem('trip_time_simulation'); localStorage.removeItem('trip_time_simulation_snapshot'); updateSimulationMarker(); renderAll(); closeDiagnostics(); toast(restore?'已回復模擬前狀態':'已回復手機時間');
+  localStorage.removeItem('trip_time_simulation'); localStorage.removeItem('trip_time_simulation_snapshot');
+  var realDay=findToday();if(realDay!==null)curDay=realDay;
+  updateSimulationMarker(); renderAll(); closeDiagnostics(); toast(restore?'已回復模擬前狀態':'已回復手機時間');
 }
 function closeDiagnostics(restoreFocus){
   var el=document.getElementById('diagnosticOverlay'),target=diagUiState.returnFocus;
@@ -17389,12 +17464,20 @@ function renderDiagnosticToolsSection(){
     (active?'<div class="diag-end-row"><button class="diag-tool-btn" onclick="endTimeSimulation(true)">結束並還原</button><button class="diag-tool-btn" onclick="endTimeSimulation(false)">結束並保留</button></div><p class="diag-help">還原：回到模擬前的打卡；保留：留下模擬期間的打卡。</p>':'')+
     '<div class="diag-reset-row"><div><b>行程進度</b><span>只清除打卡與略過，需確認兩次</span></div><button class="diag-tool-btn danger" onclick="resetTripProgress()">重置…</button></div></div>';
 }
+/* v253:展開／收合只換按鈕下面的內容,按鈕本身留在原處、焦點不動。
+   原本整區重畫再用程式把焦點移到新按鈕,iPhone 會把它當成鍵盤操作而畫出焦點框。 */
 function toggleDiagnosticTools(){
   diagUiState.toolsOpen=!diagUiState.toolsOpen;
   var section=document.getElementById('diagToolsSection');
-  if(section)section.outerHTML=renderDiagnosticToolsSection();
-  var toggle=document.querySelector('#diagToolsSection .diag-tools-toggle');
-  if(toggle)toggle.focus();
+  if(!section)return;
+  var holder=document.createElement('div');holder.innerHTML=renderDiagnosticToolsSection();
+  var next=holder.firstElementChild,oldToggle=section.querySelector('.diag-tools-toggle'),newToggle=next&&next.querySelector('.diag-tools-toggle');
+  if(!oldToggle||!newToggle||oldToggle.parentNode!==section||newToggle.parentNode!==next){section.outerHTML=holder.innerHTML;return;}
+  while(oldToggle.nextSibling)section.removeChild(oldToggle.nextSibling);
+  oldToggle.setAttribute('aria-expanded',newToggle.getAttribute('aria-expanded'));
+  oldToggle.innerHTML=newToggle.innerHTML;
+  var node=newToggle.nextSibling;
+  while(node){var after=node.nextSibling;section.appendChild(node);node=after;}
 }
 /* v153（Bar 2026-10-13 核准）：最上方摘要 → 目前旅程 → 紀錄 → 收合的測試工具；
    「複製除錯報告」固定在底部。沒有進行中的旅程時，只留摘要、目前旅程與紀錄。
