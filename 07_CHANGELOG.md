@@ -1,5 +1,22 @@
 # 07 版本紀錄
 
+## 2026-12-22 — v256 天氣自動判斷地區
+
+- **來源**：Bar 2026-12-22 問「天氣卡可以透過行程名稱判斷嗎？或 GPS」。我試過 Open-Meteo 地名查詢：漢字常查不到（京都、札幌在日文查詢下沒有結果），日文查「岡山」第一筆是大阪府的小地名；所以提議三段依序判斷，Bar 看過改前／改後對照圖後核准「Build v256」。
+- **依序判斷**（`weatherCityForHome`，取代首頁天氣原本直接呼叫的 `inferWeatherCityForDay`）：
+  1. **GPS**：旅程啟用、沒有模擬時間、手機有定位功能時才用。低精度、10 分鐘內的舊位置可用；位置四捨五入到 0.05 度（約 5 公里）才存（`trip_weather_gps`）與拿去查天氣，15 分鐘後過期。卡片顯示「📍 目前位置」。拒絕定位（code 1）記 `trip_weather_gps_denied`，本趟不再自動詢問；按卡片上的「更新於…↻」會再試。其他錯誤 5 分鐘內不重試。
+  2. **天氣地區分頁**：原本的關鍵字比對，不變。
+  3. **行程名稱**：TripConfig 的 Trip Name 去掉年份、「N天N夜」、「之旅／自由行／行／trip」等字後取第一段（例：「Sendaitrip」→「Sendai」、「仙台六天五夜」→「仙台」），用 Open-Meteo 地名查詢日文、中文各一次，漢字名稱再加「市」各一次；只收人口 ≥1000 或首都／縣市層級的結果，取人口最多的一筆。卡片顯示「仙台（推測）」。結果存 `trip_weather_name_city`（查不到記 `null`，換名稱才重查；網路失敗不存）。
+- 拿到位置或查到城市後重畫天氣卡（`repaintVisibleHomeWeather`）。
+- **測試**：新增 `tests/weather-auto-region.test.js`（名稱整理、只收真的城市、GPS 優先與過期、拒絕後不再問但手動會再試、模擬時間不用 GPS、行程名稱查詢與快取、網路失敗不快取、分頁有符合時不查名稱）；`weather-freshness.test.js` 的 harness 補上新函式。新增瀏覽器測試 `weather-auto-region-v256`。
+- **文件**：`03_DATABASE.md` 補三個新的 `trip_` key。
+- **整理**：刪除 `shell/v253`，保留 `shell/v254–v256`；發布說明保留 v252–v256。
+
+## 2026-12-22 — v255 發布紀錄
+
+- PR [#313](https://github.com/nick80912-dev/ai-native-projects/pull/313) 併入 `dev`（`7123c0d`），發布 PR [#314](https://github.com/nick80912-dev/ai-native-projects/pull/314) 併入 `main`（`1c84116`）；線上 SW v255、`shell/v255/index.html` 與 main 一致、v252 已 404、更新說明「行程搜尋：注音與標籤」；`production-v255` → `1c84116`。
+- 本機完整測試 550/550；兩個 PR 的 CI 全部通過。Bar 在 iPhone 確認注音搜尋與搜「美食」都正常。
+
 ## 2026-12-22 — v255 行程搜尋：注音與標籤
 
 - **來源**：Bar 2026-12-21 傳 iPhone 截圖（仙台行第 2 天），行程頁搜尋框打注音變成「ㄍㄍㄨ」，顯示「找不到符合「ㄍㄍㄨ」的行程站點」。
