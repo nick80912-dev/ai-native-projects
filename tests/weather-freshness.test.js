@@ -94,9 +94,12 @@ function requestFixture(){
   context.lsGet=key=>{try{return JSON.parse(context.localStorage.getItem(key));}catch(ignore){return null;}};
   context.lsSet=(key,value)=>{try{context.localStorage.setItem(key,JSON.stringify(value));}catch(ignore){}};
   vm.createContext(context);
+  vm.runInContext("var WEATHER_GPS_KEY='trip_weather_gps',WEATHER_GPS_DENIED_KEY='trip_weather_gps_denied',WEATHER_GPS_MAX_AGE=900000,WEATHER_NAME_CITY_KEY='trip_weather_name_city',weatherGpsInFlight=false,weatherGpsLastAttempt=0,weatherNameInFlight=null;",context);
   for(const name of ['weatherCacheKey','weatherIcon','rainChanceFromNow','weatherPresentation','readWeatherEnvelope','getCachedWeather',
     'setCachedWeather','fetchWeather','loadWeatherEnvelope','loadWeatherForCity','requestHomeWeather','homeWeatherFor',
-    'refreshHomeWeather','cancelHomeWeatherExpiry','scheduleHomeWeatherExpiry','revalidateHomeWeather','weatherDiagnostic','weatherTripActive']){
+    'refreshHomeWeather','cancelHomeWeatherExpiry','scheduleHomeWeatherExpiry','revalidateHomeWeather','weatherDiagnostic','weatherTripActive',
+    /* v256 天氣地區依序判斷:這裡沒有 navigator 與行程名稱,所以一律落到 inferWeatherCityForDay */
+    'weatherGridValue','weatherGpsEligible','weatherGpsCity','requestWeatherGps','weatherNameQuery','weatherNameCity','weatherCityForHome']){
     if(html.includes('function '+name+'('))vm.runInContext(extractFunction(html,name),context);
   }
   const item={city},other={city:{key:'okayama',label:'岡山',lat:34,lon:133}};
