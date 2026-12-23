@@ -304,7 +304,7 @@ test('v223 H2 & P3: pretrip hotel pill and itinerary stop pending buy badge', as
   await openApp(page);
   await waitForSyncToSettle(page);
 
-  // H2: Pre-trip today view shows .today-pretrip-hotel pill on day cards & high-opacity first-stop
+  // H2: Pre-trip today view shows .today-pretrip-hotel on day cards (v259: its own line under the stops) & high-opacity first-stop
   const pretrip = await page.evaluate(() => {
     const first = document.querySelector('.pretrip-first-stop');
     const hotel = document.querySelector('.today-pretrip-hotel');
