@@ -54,6 +54,7 @@ const back=page=>page.evaluate(()=>closePastTrip());
 /* 第一次:登入、打開岡山,等封存與筆記都存進手機 */
 async function saveOkayama(page){
   await boot(page);
+  await page.getByRole('button',{name:'連接 Google Drive',exact:true}).click();
   await expect(card(page,'岡山')).toBeVisible();
   await expect(page.locator('.past-trip-saved')).toHaveCount(0);
   await open(page,'岡山');

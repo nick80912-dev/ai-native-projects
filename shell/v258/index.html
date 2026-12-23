@@ -966,6 +966,11 @@ html[data-theme="ehon"] .past-trip-map{border:1.5px solid var(--ehon-ink);backgr
 .past-trip-card b{display:block;font-size:15px;font-weight:700;color:var(--sea-deep)}
 .past-trip-card .past-trip-range{display:block;margin-top:1px;font-size:13px;font-weight:700;color:var(--ink)}
 .past-trip-card small{display:block;margin-top:3px;font-size:12px;color:var(--ink-soft)}
+.past-trip-card .past-trip-saved{display:block;margin-top:4px;font-size:12px;font-weight:600;color:var(--sea)}
+html[data-theme="night"] .past-trip-card .past-trip-saved{color:var(--sea-ink)}
+.past-trip-connect{margin-top:12px}
+.past-trip-local{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);text-align:center}
+.past-trip-local p{margin:0}
 html[data-theme="ehon"] .past-trip-card{border:var(--ehon-line);border-radius:20px;box-shadow:var(--ehon-drop)}
 html[data-theme="ehon"] .past-trip-card b{color:var(--ehon-ink)}
 /* v194 行程頁時間軸 */
@@ -1672,7 +1677,7 @@ html[data-theme="night"] .settings-text-link.backup-copy-link{color:var(--sea-in
 .trip-search-hit .tag{margin-top:4px}
 #personalStateRestoreChooser>.state-dialog-panel:focus{outline:none}
 </style>
-<script src="shell/v255/app-version.js"></script>
+<script src="shell/v258/app-version.js"></script>
 <script src="navigation-intent.js"></script>
 <script src="diagnostic-impact.js"></script>
 <script src="today-view.js"></script>
@@ -1686,6 +1691,7 @@ html[data-theme="night"] .settings-text-link.backup-copy-link{color:var(--sea-in
 <script src="trip-lifecycle.js"></script>
 <script src="trip-archive.js"></script>
 <script src="trip-drive.js"></script>
+<script src="past-trip-store.js"></script>
 <script src="trip-source.js"></script>
 <script src="trip-lifecycle-flow.js"></script>
 <script>
@@ -4358,6 +4364,104 @@ function weatherDiagnostic(kind){
     AppLog.data(kind==='cache'?'天氣快取未能保存；目前資料僅在本次開啟期間可用。':'天氣讀取未完成；可於首頁重試。');
   }
 }
+/* v256(Bar 2026-12-22 看過對照圖核准「Build v256」):天氣地區依序判斷
+   ① 旅途中用 GPS(目前位置;模擬時間時不用,因為人不在當地)
+   ② 「天氣地區」分頁(原本的關鍵字比對)
+   ③ 都沒有時,用 TripConfig 的行程名稱查城市(Open-Meteo 地名查詢),卡片標「(推測)」
+   座標四捨五入到 0.05 度(約 5 公里)才拿去查天氣,也當快取 key;只存在這支手機的 trip_ key。 */
+var WEATHER_GPS_KEY='trip_weather_gps',WEATHER_GPS_DENIED_KEY='trip_weather_gps_denied',WEATHER_GPS_MAX_AGE=15*60*1000;
+var WEATHER_NAME_CITY_KEY='trip_weather_name_city';
+var weatherGpsInFlight=false,weatherGpsLastAttempt=0,weatherNameInFlight=null;
+function weatherGridValue(value){return Math.round(value*20)/20;}
+function weatherGpsEligible(){
+  return weatherTripActive()&&!(typeof isTimeSimulationActive==='function'&&isTimeSimulationActive())&&
+    typeof navigator!=='undefined'&&!!navigator.geolocation&&typeof navigator.geolocation.getCurrentPosition==='function';
+}
+function weatherGpsCity(){
+  if(!weatherGpsEligible())return null;
+  var stored=lsGet(WEATHER_GPS_KEY,null);
+  if(!stored||typeof stored.lat!=='number'||typeof stored.lon!=='number'||typeof stored.t!=='number')return null;
+  if(Date.now()-stored.t>WEATHER_GPS_MAX_AGE||stored.t>Date.now()+60000)return null;
+  var lat=weatherGridValue(stored.lat),lon=weatherGridValue(stored.lon);
+  return {key:'gps_'+lat.toFixed(2)+'_'+lon.toFixed(2),label:'📍 目前位置',lat:lat,lon:lon,words:[],source:'gps'};
+}
+function repaintVisibleHomeWeather(){
+  if(curView!=='today'||!weatherTripActive()||!homeWeatherVisibleKey)return;
+  var visible=homeWeatherVisibleKey;
+  requestHomeWeather(visible.dayIndex,visible.item);
+  paintHomeWeather(homeWeatherFor(visible.dayIndex,visible.item));
+}
+function requestWeatherGps(force){
+  if(!weatherGpsEligible()||weatherGpsInFlight)return;
+  if(!force&&lsGet(WEATHER_GPS_DENIED_KEY,false))return;
+  if(!force&&weatherGpsCity())return;
+  if(!force&&Date.now()-weatherGpsLastAttempt<5*60*1000)return;
+  weatherGpsInFlight=true;weatherGpsLastAttempt=Date.now();
+  var sourceKey=currentTripSourceKey();
+  try{
+    navigator.geolocation.getCurrentPosition(function(position){
+      weatherGpsInFlight=false;
+      var c=position&&position.coords;
+      if(!c||!isFinite(c.latitude)||!isFinite(c.longitude)||currentTripSourceKey()!==sourceKey)return;
+      try{localStorage.removeItem(WEATHER_GPS_DENIED_KEY);}catch(ignore){}
+      lsSet(WEATHER_GPS_KEY,{lat:weatherGridValue(c.latitude),lon:weatherGridValue(c.longitude),t:Date.now()});
+      repaintVisibleHomeWeather();
+    },function(error){
+      weatherGpsInFlight=false;
+      if(error&&error.code===1)lsSet(WEATHER_GPS_DENIED_KEY,true);
+    },{enableHighAccuracy:false,timeout:8000,maximumAge:10*60*1000});
+  }catch(ignore){weatherGpsInFlight=false;}
+}
+/* 行程名稱 → 查詢用地名:去掉年份、「N天N夜」、「之旅／行／trip」等字,取第一段 */
+function weatherNameQuery(name){
+  var text=String(name||'').normalize?String(name||'').normalize('NFKC'):String(name||'');
+  text=text.replace(/(19|20)\d{2}/g,' ').replace(/[一二三四五六七八九十兩\d]+\s*天\s*([一二三四五六七八九十兩\d]+\s*夜)?/g,' ');
+  var before;
+  do{before=text;text=text.trim().replace(/(自由行|之旅|旅行|旅遊|行|遊|trip|travel|tour|journey|holiday|vacation)$/i,'');}while(text!==before);
+  text=text.split(/[\s、，,・\/|+&()（）【】\[\]「」-]+/).filter(Boolean)[0]||'';
+  return text.length>=2&&text.length<=30?text:'';
+}
+function weatherNameCityResult(results){
+  var best=null;
+  (results||[]).forEach(function(r){
+    if(!r||typeof r.latitude!=='number'||typeof r.longitude!=='number'||!r.name)return;
+    var pop=typeof r.population==='number'?r.population:0;
+    if(pop<1000&&!/^(PPLC|PPLA|PPLA2|ADM1)$/.test(String(r.feature_code||'')))return;
+    if(!best||pop>best.pop)best={pop:pop,name:String(r.name),lat:r.latitude,lon:r.longitude};
+  });
+  return best;
+}
+function weatherNameCity(){
+  var query=weatherNameQuery(typeof tripName==='function'?tripName():'');
+  if(!query)return null;
+  var stored=lsGet(WEATHER_NAME_CITY_KEY,null),sourceKey=currentTripSourceKey();
+  if(stored&&stored.version===1&&stored.sourceKey===sourceKey&&stored.query===query){
+    var c=stored.city;
+    if(!c||typeof c.lat!=='number'||typeof c.lon!=='number')return null;
+    var lat=weatherGridValue(c.lat),lon=weatherGridValue(c.lon);
+    return {key:'name_'+lat.toFixed(2)+'_'+lon.toFixed(2),label:String(c.name)+'（推測）',lat:lat,lon:lon,words:[],source:'name'};
+  }
+  if(!weatherNameInFlight&&weatherTripActive()){
+    var names=[query];if(/[\u3400-\u9fff]$/.test(query)&&!/市$/.test(query))names.push(query+'市');
+    var urls=[];names.forEach(function(n){['ja','zh'].forEach(function(lang){
+      urls.push('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(n)+'&count=10&language='+lang+'&format=json');});});
+    weatherNameInFlight=Promise.all(urls.map(function(url){
+      return fetchWithTimeout(url,6500).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(j){return j&&j.results||[];});
+    })).then(function(lists){
+      if(currentTripSourceKey()!==sourceKey)return;
+      var best=weatherNameCityResult([].concat.apply([],lists));
+      lsSet(WEATHER_NAME_CITY_KEY,{version:1,sourceKey:sourceKey,query:query,city:best?{name:best.name,lat:best.lat,lon:best.lon}:null});
+      if(best)repaintVisibleHomeWeather();
+    }).catch(function(error){
+      AppLog.data('用行程名稱查天氣地區失敗：'+String(error&&error.message||error));
+    }).then(function(){weatherNameInFlight=null;});
+  }
+  return null;
+}
+function weatherCityForHome(day,item){
+  requestWeatherGps(false);
+  return weatherGpsCity()||inferWeatherCityForDay(day,item)||weatherNameCity();
+}
 function weatherTripActive(){
   try{return TripLifecycle.readState(localStorage).mode==='active';}catch(ignore){return false;}
 }
@@ -4791,7 +4895,7 @@ function scheduleHomeWeatherExpiry(weather){
 function requestHomeWeather(dayIndex,item,force){
   if(!item||!weatherTripActive()) return;
   var day=DB.trip&&DB.trip.days?DB.trip.days[dayIndex]:null;
-  var city=inferWeatherCityForDay(day,item);
+  var city=weatherCityForHome(day,item);
   if(!city) return;
   var key='day_'+dayIndex+'_'+city.key;
   var state=homeWeatherState[key];
@@ -4816,8 +4920,9 @@ function homeWeatherFor(dayIndex,item){
   homeWeatherVisibleKey=null;
   if(!item) return null;
   var day=DB.trip&&DB.trip.days?DB.trip.days[dayIndex]:null;
-  var city=inferWeatherCityForDay(day,item);
-  if(!city) return weatherPresentation(null,null,Date.now());
+  var city=weatherCityForHome(day,item);
+  /* v256:還沒有地區時也記住目前顯示的是哪一天哪一站,GPS 或行程名稱查到後才能重畫 */
+  if(!city){homeWeatherVisibleKey={key:'none_'+dayIndex,dayIndex:dayIndex,item:item};return weatherPresentation(null,null,Date.now());}
   var key='day_'+dayIndex+'_'+city.key;
   homeWeatherVisibleKey={key:key,dayIndex:dayIndex,item:item};
   var state=homeWeatherState[key];
@@ -4864,6 +4969,7 @@ function retryHomeWeather(button){
     if(now-last<15000)return;
     homeWeatherManualRefreshAt[visible.key]=now;
   }
+  requestWeatherGps(true);
   requestHomeWeather(visible.dayIndex,visible.item,true);
   refreshHomeWeather(visible.key);
 }
@@ -12171,6 +12277,17 @@ function renderSettingsHealthPage(){
   return header+renderSettingsDataHealth()+'<h3 class="settings-subheading">照片附件</h3>'+renderSettingsStorageBody();
 }
 var APP_RELEASE_NOTES=[
+  {version:'v258',date:'2026-12-23',title:'修正過往旅程無法登入 Google',items:[
+    '過往旅程的「重新登入並重試」在 iPhone 上按了沒反應，已修正；登入視窗會在按下時立即打開。'
+  ]},
+  {version:'v257',date:'2026-12-23',title:'過往旅程離線也能看',items:[
+    '打開過的過往旅程（含回顧筆記）會存在這支手機，之後離線或沒登入 Google 也能看；要改筆記仍需連線登入。',
+    '總覽最下面可以「從這支手機移除」，不影響 Google 雲端硬碟裡的封存；改用另一個 Google 帳號登入時，前一個帳號存在手機的旅程會清掉。'
+  ]},
+  {version:'v256',date:'2026-12-22',title:'天氣自動判斷地區',items:[
+    '旅途中天氣卡改用 GPS 顯示「目前位置」的天氣，第一次會問是否允許定位；不允許也沒關係。',
+    '沒有定位時（出發前、模擬時間或不允許定位）照舊用試算表的「天氣地區」分頁；沒有分頁時用行程名稱找城市，卡片標「（推測）」。'
+  ]},
   {version:'v255',date:'2026-12-22',title:'行程搜尋：注音與標籤',items:[
     '行程頁搜尋框用注音（或其他中文輸入法）打字時，不會再變成「ㄍㄍㄨ」這種注音符號；選好字才開始搜尋。',
     '搜尋也找得到卡片上的標籤：打「拉麵」找出標成拉麵的店，打「美食」「景點」「購物」「住宿」「移動」一次找出同一類；每筆結果顯示標籤，上方顯示找到幾站。'
@@ -12179,19 +12296,7 @@ var APP_RELEASE_NOTES=[
     '新增採買項目改成和新增消費同一種視窗：用右上角 × 關閉，「儲存」整排在下面。',
     '結清確認的「取消」改成灰字，不會和「不用付了」看起來一樣；資料備份只留「下載備份」和「還原…」，按「還原…」再選要用備份檔或貼上文字。',
     '選成員、診斷面板的按鈕圓角和其他按鈕一致；採買「幫誰買」的「新增」改成實線框。'
-  ]},
-  {version:'v253',date:'2026-12-20',title:'時間模擬與夜航跳過鈕',items:[
-    '時間模擬套用後，行程頁直接切到模擬的那一天；結束模擬時切回今天。點「測試工具」展開或收合，不再出現藍色大框。',
-    '夜航主題：圖卡模式的「跳過」改成和其他按鈕一樣的深色，不再是一顆米白色按鈕。'
-  ]},
-  {version:'v252',date:'2026-12-20',title:'夜航修正與淺色主題對比',items:[
-    '夜航主題：行程頁上方日期列補回底色，往下捲時內容不再透出、「現在」時間線不會被擋；行程卡片左側的類別色條補回；記帳類別等自訂項目的清單不再多一塊方形底，刪除鍵維持紅色。',
-    '診斷面板的時間模擬：時間欄位預先填好目前時間，點進去改就好；夜航下「套用」「重置」按鈕看得清楚。',
-    '淺色主題：購物頁展開的樓層、今天清單「現在」那列的拖曳把手字色加深；焙茶暖主色加深一點點、輸入框提示字更清楚。'
-  ]},
-  {version:'v251',date:'2026-12-19',title:'主題配色整理（畫面不變）',items:[
-    '內部整理：夜航主題的配色集中管理，七個主題都加上自動對比檢查，之後改畫面時較不容易再出現看不清楚或選中狀態被蓋掉的問題。畫面與操作都沒有改變。'
-  ]},
+  ]}
 ];
 function renderAppReleaseNote(note){
   return '<article class="settings-release"><div class="settings-release-head"><strong>'+escapeHtml(note.version+' '+note.title)+'</strong><span>'+escapeHtml(note.date)+'</span></div><ul>'+note.items.map(function(item){return '<li>'+escapeHtml(item)+'</li>';}).join('')+'</ul></article>';
@@ -12364,6 +12469,7 @@ function pastTripErrorLabel(error){
   var message=String(error&&error.message||error||'');
   if(/authorization timed out/i.test(message))return 'Google 登入逾時，請重新登入並重試';
   if(/Drive.*timed out/i.test(message))return 'Google Drive 讀取逾時，請重試';
+  if(/popup_failed_to_open/i.test(message))return 'Google 登入視窗沒有打開，請再按一次';
   if(/popup_closed|授權已取消|authorization was cancelled/i.test(message))return 'Google 登入已取消，可以重新登入';
   if(/401|authorization expired/i.test(message))return 'Google 授權已過期，請重新登入並重試';
   if(/checksum/i.test(message))return '封存完整性校驗失敗，內容可能已損壞';
@@ -12920,18 +13026,18 @@ var PAST_TRIP_EDIT_ICON='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="
 function startPastTripNoteEdit(root){var view=pastTripView(),note=pastTripLatestNotes(pastTripsUi.notes).filter(function(n){return n.root===root;})[0];view.editing=root;view.editDraft=note?note.text:'';rerenderOpenSettingsPage();var el=document.getElementById('pastTripNoteEditText');if(el)el.focus();}
 function cancelPastTripNoteEdit(){var view=pastTripView();view.editing='';view.editDraft='';rerenderOpenSettingsPage();}
 function renderPastTripNotesPanel(archive){
-  var state=pastTripsUi,view=pastTripView(),busy=state.noteSaving||state.notesLoading;
+  var state=pastTripsUi,view=pastTripView(),busy=state.noteSaving||state.notesLoading,readOnly=pastTripReadOnlyText(state.phoneReason);
   var notes=pastTripLatestNotes(state.notes);
   var list=state.notesLoading?'<p class="settings-help" role="status">正在讀取回顧筆記…</p>':notes.length?notes.map(function(note){
     var meta=pastTripDateText(note.createdAt)+(note.editedAt?' · 已修改 '+pastTripDateText(note.editedAt):'');
-    if(view.editing===note.root)return '<article class="past-trip-note"><textarea id="pastTripNoteEditText" class="state-box" maxlength="2000" aria-label="修改回顧筆記"'+(busy?' disabled':'')+' oninput="pastTripView().editDraft=this.value">'+escapeHtml(view.editDraft)+'</textarea><div class="past-trip-note-actions"><button type="button" class="btn" onclick="savePastTripNoteEdit()"'+(busy?' disabled':'')+'>儲存修改</button><button type="button" class="btn ghost" onclick="cancelPastTripNoteEdit()"'+(busy?' disabled':'')+'>取消</button></div></article>';
-    return '<article class="past-trip-note"><div class="past-trip-note-head"><p>'+escapeHtml(note.text)+'</p><button type="button" class="past-trip-note-edit" aria-label="修改這則回顧筆記" onclick="startPastTripNoteEdit(\''+jsHtmlAttrString(note.root)+'\')"'+(busy?' disabled':'')+'>'+PAST_TRIP_EDIT_ICON+'</button></div><small>'+escapeHtml(meta)+'</small></article>';
-  }).join(''):'<p class="settings-help">還沒有回顧筆記。</p>';
+    if(view.editing===note.root&&!readOnly)return '<article class="past-trip-note"><textarea id="pastTripNoteEditText" class="state-box" maxlength="2000" aria-label="修改回顧筆記"'+(busy?' disabled':'')+' oninput="pastTripView().editDraft=this.value">'+escapeHtml(view.editDraft)+'</textarea><div class="past-trip-note-actions"><button type="button" class="btn" onclick="savePastTripNoteEdit()"'+(busy?' disabled':'')+'>儲存修改</button><button type="button" class="btn ghost" onclick="cancelPastTripNoteEdit()"'+(busy?' disabled':'')+'>取消</button></div></article>';
+    return '<article class="past-trip-note"><div class="past-trip-note-head"><p>'+escapeHtml(note.text)+'</p>'+(readOnly?'':'<button type="button" class="past-trip-note-edit" aria-label="修改這則回顧筆記" onclick="startPastTripNoteEdit(\''+jsHtmlAttrString(note.root)+'\')"'+(busy?' disabled':'')+'>'+PAST_TRIP_EDIT_ICON+'</button>')+'</div><small>'+escapeHtml(meta)+'</small></article>';
+  }).join(''):'<p class="settings-help">'+(state.notesUnsaved?'這趟的回顧筆記還沒有存到這支手機。':'還沒有回顧筆記。')+'</p>';
   var hasPendingDraft=!!(state.noteDraft&&state.noteDraft.archiveId===archive.archiveId&&!state.noteDraft.replaces);
   var draftText=hasPendingDraft?state.noteDraft.text:(view.newDraft||'');
   /* v214 A6: 已有筆記且沒有草稿時先收合輸入框，避免回看筆記時被大輸入框佔版面 */
   var showComposer=!notes.length||view.composerOpen||!!draftText||state.noteSaving||hasPendingDraft;
-  var composerHtml=showComposer?
+  var composerHtml=readOnly?'<p class="settings-help">'+escapeHtml(readOnly)+'</p>':showComposer?
     '<textarea id="pastTripNoteText" class="state-box" maxlength="2000" placeholder="寫下這趟旅行的回顧…"'+(busy?' disabled':'')+' oninput="pastTripView().newDraft=this.value">'+escapeHtml(draftText)+'</textarea>'+
     '<div class="past-trip-note-actions"><button type="button" class="btn" onclick="addPastTripNote()"'+(busy?' disabled':'')+'>新增回顧筆記</button>'+(notes.length?'<button type="button" class="btn ghost" onclick="cancelPastTripNoteComposer()"'+(busy?' disabled':'')+'>取消</button>':'')+'</div>'
     :'<button type="button" class="btn ghost past-trip-note-add-toggle" onclick="openPastTripNoteComposer()"'+(busy?' disabled':'')+'>＋ 新增回顧筆記</button>';
@@ -12991,7 +13097,7 @@ function renderPastTripsPage(){
   if(state.status==='preparing')body='<p class="settings-help" role="status">正在準備 Google 登入…</p>';
   else if(state.status==='authorizing')body='<p class="settings-help" role="status">等待 Google 登入與授權…</p><button type="button" class="btn ghost" onclick="cancelPastTripLogin()">取消登入</button>';
   else if(state.status==='loading')body='<p class="settings-help">正在從 Google Drive 讀取過往旅程…</p>';
-  else if(state.status==='error')body='<p class="trip-lifecycle-status error" role="alert">'+escapeHtml(state.error||'無法讀取過往旅程')+'</p><button type="button" class="btn" onclick="openPastTrips()">重新登入並重試</button>';
+  else if(state.status==='error')body='<p class="trip-lifecycle-status error" role="alert">'+escapeHtml(state.error||'無法讀取過往旅程')+'</p><button type="button" class="btn" onclick="connectPastTrips()">重新登入並重試</button>';
   else if(state.status==='ready'){
     var selectedItem=state.selected!==null?state.archives[state.selected]:null;
     if(selectedItem){
@@ -13013,18 +13119,22 @@ function renderPastTripsPage(){
         var navBlock=isOverview
           ?renderPastTripSummary(sel)+'<div class="past-trip-sticky">'+renderPastTripTabs()+'</div>'
           :'<div class="past-trip-sticky is-top">'+renderPastTripSummaryLine(sel)+renderPastTripTabs()+'</div>';
-        body=navBlock+'<div id="pastTripPanel" role="tabpanel">'+renderPastTripPanel(sel)+'</div>'+(isOverview?renderPastTripRaw(sel):'');
+        body=navBlock+'<div id="pastTripPanel" role="tabpanel">'+renderPastTripPanel(sel)+'</div>'+(isOverview?renderPastTripRaw(sel)+renderPastTripPhoneCopy(selectedItem):'');
         return renderPastTripHeader()+'<div class="settings-section">'+body+'</div>';
       }
     }
-    body='<p class="settings-help past-trip-intro">封存內容唯讀，回顧筆記可以新增和修改。</p>';
+    /* v257:沒登入時列出存在手機的旅程;Drive 讀不到而退回手機副本時,原因寫在最上面 */
+    body=(state.error?'<p class="trip-lifecycle-status error" role="alert">'+escapeHtml(state.error)+'</p>':'')+'<p class="settings-help past-trip-intro">'+(!state.local?'封存內容唯讀，回顧筆記可以新增和修改。':navigator.onLine?'以下是存在這支手機的旅程，不用登入就能看。':'目前離線，顯示存在這支手機的旅程。')+'</p>';
     if(!state.archives.length)body+='<p class="settings-help">尚無過往旅程。</p>';
     else body+='<div class="trip-lifecycle-actions">'+state.archives.map(function(item,index){
       if(item.error)return '<div class="trip-lifecycle-status error">封存 '+escapeHtml(item.name||item.fileId)+' 無法讀取：'+escapeHtml(item.error)+'</div>';
       var trip=pastTripItemTrip(item)||{name:item.name||item.fileId,startDate:'',endDate:''};
-      return '<button type="button" class="past-trip-card" onclick="selectPastTrip('+index+')" aria-label="'+escapeHtmlAttr(trip.name+'，'+pastTripRangeText(trip))+'">'+
-          '<span><b>'+escapeHtml(trip.name)+'</b><span class="past-trip-range">'+escapeHtml(pastTripRangeText(trip))+'</span></span><span class="past-trip-chevron" aria-hidden="true">›</span></button>';  /* v197:卡片縮成兩行,封存日期只在點開後的摘要卡 */
+      return '<button type="button" class="past-trip-card" onclick="selectPastTrip('+index+')" aria-label="'+escapeHtmlAttr(trip.name+'，'+pastTripRangeText(trip)+(item.saved?'，已存在這支手機':''))+'">'+
+          '<span><b>'+escapeHtml(trip.name)+'</b><span class="past-trip-range">'+escapeHtml(pastTripRangeText(trip))+'</span>'+(item.saved?'<span class="past-trip-saved">已存在這支手機</span>':'')+'</span><span class="past-trip-chevron" aria-hidden="true">›</span></button>';  /* v197:卡片縮成兩行,封存日期只在點開後的摘要卡 */
     }).join('')+'</div>';
+    if(state.local&&navigator.onLine)body+=state.sdkLoading
+      ?'<button type="button" class="btn ghost past-trip-connect" disabled>正在準備 Google 登入…</button>'
+      :'<button type="button" class="btn ghost past-trip-connect" onclick="connectPastTrips()">連接 Google Drive 看全部旅程</button>';
   }else body='<p class="settings-help">按下方按鈕連接自己的 Google 帳號。</p><button type="button" class="btn" onclick="loadPastTrips()">連接 Google Drive</button>';
   return renderSettingsHeader('過往旅程',false)+'<div class="settings-section">'+body+'</div>';
 }
@@ -13252,16 +13362,116 @@ function renderConnectTripPage(){
   }
   return renderSettingsHeader('連接新旅程',false)+'<div class="settings-section">'+body+'</div>';
 }
+/* ================= v257 過往旅程的手機副本(past-trip-store.js) =================
+   打開過的封存與筆記存在這支手機,離線或沒登入也能看;存不進去時照常線上看,不擋任何流程。 */
+var pastTripStoreInstance=null;
+function pastTripStore(){
+  if(!pastTripStoreInstance)pastTripStoreInstance=PastTripStore.createStore({driver:TripShoppingPhotos.createIndexedDbDriver(null,{dbName:PastTripStore.DB_NAME,storeName:PastTripStore.STORE_NAME})});
+  return pastTripStoreInstance;
+}
+function savedPastTripItems(){
+  return pastTripStore().list().then(function(items){
+    return items.map(function(item){item.archive=null;item.saved=true;return item;}).sort(function(a,b){return pastTripSortKey(b).localeCompare(pastTripSortKey(a));});
+  }).catch(function(error){AppLog.repo('讀取手機裡的過往旅程失敗：'+String(error&&error.message||error));return [];});
+}
+function showSavedPastTrips(items,error){
+  pastTripsUi={status:'ready',local:true,account:null,archives:items,selected:null,notes:[],noteDraft:null,noteSaving:false,archiveLoading:false,archiveError:'',error:error||''};
+  rerenderOpenSettingsPage();
+}
+/* 登入或讀取清單失敗:先照原本顯示錯誤,手機裡有副本就改列副本,原因留在最上面 */
+function failPastTrips(message){
+  var requestId=pastTripsRequestId;
+  pastTripsUi={status:'error',account:null,archives:[],selected:null,notes:[],noteDraft:null,noteSaving:false,archiveLoading:false,archiveError:'',error:message};
+  rerenderOpenSettingsPage();
+  return savedPastTripItems().then(function(items){
+    if(!items.length||requestId!==pastTripsRequestId||pastTripsUi.status!=='error'||settingsUiState.page!=='past')return;
+    showSavedPastTrips(items,navigator.onLine?message:'');
+  });
+}
+/* 只能看、不能改筆記的原因;空字串代表目前接著 Google Drive */
+function pastTripPhoneReason(item){
+  if(!item||!item.saved)return '';
+  if(!navigator.onLine)return 'offline';
+  if(pastTripsUi.local)return 'login';
+  return item.driveMissing?'missing':'';
+}
+function pastTripReadOnlyText(reason){
+  return {
+    offline:'目前離線，只能看。連線並登入 Google 後才能新增或修改筆記。',
+    login:'還沒登入 Google，只能看。返回清單連接 Google Drive 後才能新增或修改筆記。',
+    missing:'Google 雲端硬碟裡已經沒有這趟的封存，只能看。',
+    drive:'目前讀不到 Google Drive，先顯示存在這支手機的內容，只能看。'
+  }[reason]||'';
+}
+function readSavedPastTrip(item){
+  return pastTripStore().read(item.fileId).then(function(copy){return TripArchive.parseVerified(copy.text);});
+}
+function savePastTripCopy(item,archive){
+  var account=pastTripsUi.account,index=pastTripsUi.selected,trip=archive.trip||{};
+  if(!account||!item.fileId)return Promise.resolve(false);
+  return pastTripStore().save({fileId:item.fileId,name:item.name,archiveId:archive.archiveId,createdTime:item.createdTime,accountId:account.accountId,text:JSON.stringify(archive),
+    meta:{name:trip.name,startDate:trip.startDate,endDate:trip.endDate,archivedAt:archive.archivedAt}}).then(function(){item.saved=true;item.saveFailed=false;},function(error){
+    /* 已有舊副本時封存內容不會變,舊的仍可用 */
+    if(!item.saved)item.saveFailed=true;
+    AppLog.repo('把過往旅程存到手機失敗：'+String(error&&error.message||error));
+  }).then(function(){
+    if(settingsUiState.page==='past'&&pastTripsUi.selected===index&&pastTripsUi.archives[index]===item&&pastTripView().tab==='overview')rerenderOpenSettingsPage();
+  });
+}
+function renderPastTripPhoneCopy(item){
+  if(item.saved)return '<div class="past-trip-local"><p class="settings-help">這趟已存在這支手機，離線也能看。<br>'+(item.driveMissing?'Google 雲端硬碟裡已經沒有這趟的封存，移除後就看不到了。':'移除後，Google 雲端硬碟裡的封存不受影響。')+'</p><button type="button" class="settings-text-link backup-copy-link" onclick="removePastTripCopy()">從這支手機移除</button></div>';
+  return item.saveFailed?'<div class="past-trip-local"><p class="settings-help">這趟沒能存到這支手機，離線時看不到。</p></div>':'';
+}
+function removePastTripCopy(){
+  var item=pastTripsUi.archives[pastTripsUi.selected],ui=pastTripsUi;if(!item||!item.saved)return Promise.resolve(false);
+  var trip=pastTripItemTrip(item)||{name:item.name};
+  if(!confirm('從這支手機移除「'+trip.name+'」？\n'+(item.driveMissing?'Google 雲端硬碟裡已經沒有這趟的封存，移除後就看不到了。':'Google 雲端硬碟裡的封存不受影響，登入後可以再打開。')))return Promise.resolve(false);
+  return pastTripStore().remove(item.fileId).then(function(){
+    item.saved=false;
+    toast('已從這支手機移除');
+    if(ui!==pastTripsUi)return true;
+    /* 沒有 Drive 可讀的那一趟就回清單;清單空了重新走一般入口 */
+    if(ui.local||item.driveMissing){
+      ui.archives=ui.archives.filter(function(entry){return entry!==item;});
+      closePastTrip();
+      if(ui.local&&!ui.archives.length)openPastTrips();
+    }else rerenderOpenSettingsPage();
+    return true;
+  }).catch(function(error){AppLog.repo('移除手機裡的過往旅程失敗：'+String(error&&error.message||error));toast('沒有移除成功，請再試一次');return false;});
+}
+/* Google 登入元件要先載好,按鈕那一下才能直接開登入視窗 */
+function preparePastTripLogin(){
+  var ui=pastTripsUi;
+  if(!navigator.onLine||window.google&&google.accounts&&google.accounts.oauth2)return Promise.resolve();
+  ui.sdkLoading=true;
+  return loadTripGoogleIdentity().catch(function(error){if(ui===pastTripsUi&&ui.selected===null)ui.error=String(error&&error.message||error);}).then(function(){
+    ui.sdkLoading=false;
+    if(ui===pastTripsUi&&ui.selected===null&&settingsUiState.page==='past')rerenderOpenSettingsPage();
+  });
+}
+/* v258:iPhone 只允許在點擊當下同步開登入視窗,這裡到 requestAccessToken 之間不可以有任何等待(例如先查 IndexedDB) */
+function connectPastTrips(){
+  if(window.google&&google.accounts&&google.accounts.oauth2)return loadPastTrips();
+  if(!pastTripsUi.local)return openPastTrips();
+  pastTripsUi.error='';
+  var preparing=preparePastTripLogin();rerenderOpenSettingsPage();
+  return preparing;
+}
 function openPastTrips(){
   openSettings('past');
-  if(window.google&&google.accounts&&google.accounts.oauth2)return loadPastTrips();
+  if(tripDrive().hasSession()&&navigator.onLine)return loadPastTrips();
   var requestId=pastTripsRequestId;
   pastTripsUi.status='preparing';rerenderOpenSettingsPage();
   function stillCurrent(){return requestId===pastTripsRequestId&&settingsUiState.page==='past'&&document.getElementById('settingsOverlay');}
-  return loadTripGoogleIdentity().then(function(){
+  return savedPastTripItems().then(function(items){
     if(!stillCurrent())return;
-    /* SDK 載入後只呈現按鈕；下一次明確點擊才同步呼叫 token popup。 */
-    pastTripsUi.status='idle';rerenderOpenSettingsPage();
+    if(items.length){showSavedPastTrips(items);var preparing=preparePastTripLogin();rerenderOpenSettingsPage();return preparing;}
+    if(!navigator.onLine)return loadPastTrips();
+    return loadTripGoogleIdentity().then(function(){
+      if(!stillCurrent())return;
+      /* SDK 載入後只呈現按鈕；下一次明確點擊才同步呼叫 token popup。 */
+      pastTripsUi.status='idle';rerenderOpenSettingsPage();
+    });
   }).catch(function(error){
     if(!stillCurrent())return;
     pastTripsUi.status='error';pastTripsUi.error=String(error&&error.message||error);rerenderOpenSettingsPage();
@@ -13278,16 +13488,27 @@ function loadPastTrips(){
   var requestId=++pastTripsRequestId;
   pastTripsUi={status:tripDrive().hasSession()?'loading':'authorizing',account:null,archives:[],selected:null,notes:[],noteDraft:null,noteSaving:false,archiveLoading:false,archiveError:'',error:''};
   rerenderOpenSettingsPage();
-  if(!navigator.onLine){pastTripsUi.status='error';pastTripsUi.error='目前離線，無法讀取過往旅程；連線後請重試。';rerenderOpenSettingsPage();return Promise.resolve();}
+  if(!navigator.onLine)return failPastTrips('目前離線，無法讀取過往旅程；連線後請重試。');
+  var savedItems=[];
   return tripDrive().resume().then(function(account){
     if(requestId!==pastTripsRequestId)throw new Error('stale-past-trip-request');
     pastTripsUi.account=account;
     pastTripsUi.status='loading';rerenderOpenSettingsPage();
+    /* 換了 Google 帳號:先清掉前一個帳號的副本,再列目前帳號的 */
+    return pastTripStore().keepAccount(account.accountId).then(function(removed){
+      if(removed)toast('已清掉另一個 Google 帳號存在這支手機的過往旅程');
+      return savedPastTripItems();
+    },function(error){AppLog.repo('整理手機裡的過往旅程失敗：'+String(error&&error.message||error));return [];});
+  }).then(function(items){
+    if(requestId!==pastTripsRequestId)throw new Error('stale-past-trip-request');
+    savedItems=items;
     return tripDrive().listComplete();
   }).then(function(files){
     if(requestId!==pastTripsRequestId)throw new Error('stale-past-trip-request');
     return Promise.all(files.map(function(file){
       var props=file&&file.appProperties||{};
+      var savedItem=savedItems.filter(function(item){return item.fileId===file.id;})[0];
+      if(savedItem)return Promise.resolve(savedItem);
       if(props.trippilot_trip_name&&props.trippilot_start_date){
         return Promise.resolve({
           fileId:file.id,name:file.name,archiveId:String(props.trippilot_archive_id||''),
@@ -13303,6 +13524,8 @@ function loadPastTrips(){
     }));
   }).then(function(archives){
     if(requestId!==pastTripsRequestId)return;
+    /* 手機有、Drive 清單裡沒有的,照樣列出來看 */
+    savedItems.forEach(function(item){if(archives.indexOf(item)<0){item.driveMissing=true;archives.push(item);}});
     archives.sort(function(a,b){
       if(!!a.error!==!!b.error)return a.error?1:-1;
       return pastTripSortKey(b).localeCompare(pastTripSortKey(a));
@@ -13310,15 +13533,13 @@ function loadPastTrips(){
     pastTripsUi.archives=archives;pastTripsUi.status='ready';rerenderOpenSettingsPage();
   }).catch(function(error){
     if(requestId!==pastTripsRequestId)return;
-    pastTripsUi={status:'error',account:null,archives:[],selected:null,notes:[],noteDraft:null,noteSaving:false,archiveLoading:false,archiveError:'',error:pastTripErrorLabel(error)};
-    rerenderOpenSettingsPage();
+    return failPastTrips(pastTripErrorLabel(error));
   });
 }
 function cancelPastTripLogin(){
   pastTripsRequestId++;
   tripDrive().cancelConnect();
-  pastTripsUi={status:'error',account:null,archives:[],selected:null,notes:[],noteDraft:null,noteSaving:false,archiveLoading:false,archiveError:'',error:'Google 登入已取消，可以重新登入'};
-  rerenderOpenSettingsPage();
+  failPastTrips('Google 登入已取消，可以重新登入');
 }
 function selectPastTrip(index,rethrowError,forceRetry){
   var item=pastTripsUi.archives[index];if(!item||item.error)return;
@@ -13328,30 +13549,51 @@ function selectPastTrip(index,rethrowError,forceRetry){
   var selectionId=pastTripsSelectionId;
   pastTripsUi.selected=index;
   function stillCurrent(){return requestId===pastTripsRequestId&&selectionId===pastTripsSelectionId&&pastTripsUi.selected===index;}
+  /* 剛寫入的筆記要向 Drive 讀回核對,不能用手機副本 */
+  pastTripsUi.phoneReason=rethrowError?'':pastTripPhoneReason(item);pastTripsUi.notesUnsaved=false;
+  function showSavedNotes(){
+    return pastTripStore().read(item.fileId).then(function(copy){
+      if(!stillCurrent())return;
+      pastTripsUi.notes=copy.notes;pastTripsUi.notesUnsaved=!copy.notesAt;
+    },function(){if(stillCurrent())pastTripsUi.notesUnsaved=true;});
+  }
   function loadNotes(archive){
     pastTripsUi.notes=[];pastTripsUi.notesLoading=true;pastTripsUi.notesError=false;rerenderOpenSettingsPage();
     if(isNewSelection)resetPastTripPanelScroll();
+    if(pastTripsUi.phoneReason)return showSavedNotes().then(function(){if(!stillCurrent())return;pastTripsUi.notesLoading=false;rerenderOpenSettingsPage();});
     return tripDrive().listNotes(archive.archiveId).then(function(files){
       if(!stillCurrent())return;
       pastTripsUi.notes=files.map(function(file){var note=JSON.parse(file.content);return {id:String(note.id||''),text:String(note.text||''),createdAt:String(note.createdAt||file.createdTime||''),replaces:String(note.replaces||'')};})
         .sort(function(a,b){return a.createdAt.localeCompare(b.createdAt);});
       pastTripsUi.notesLoading=false;
+      pastTripStore().saveNotes(item.fileId,pastTripsUi.notes).catch(function(error){AppLog.repo('把回顧筆記存到手機失敗：'+String(error&&error.message||error));});
       rerenderOpenSettingsPage();
     }).catch(function(error){
       if(requestId!==pastTripsRequestId||selectionId!==pastTripsSelectionId)return;
-      pastTripsUi.notesLoading=false;pastTripsUi.notesError=true;rerenderOpenSettingsPage();
-      var target=document.getElementById('pastTripNoteStatus');if(target)target.textContent='回顧筆記讀取失敗：'+String(error&&error.message||error);
-      if(rethrowError)throw error;
+      function showFailure(){
+        pastTripsUi.notesLoading=false;pastTripsUi.notesError=true;rerenderOpenSettingsPage();
+        var target=document.getElementById('pastTripNoteStatus');if(target)target.textContent='回顧筆記讀取失敗：'+String(error&&error.message||error);
+      }
+      if(rethrowError||!item.saved){showFailure();if(rethrowError)throw error;return;}
+      pastTripsUi.phoneReason='drive';
+      return showSavedNotes().then(function(){if(stillCurrent())showFailure();});
     });
   }
   if(!item.archive){
     pastTripsUi.archiveLoading=true;pastTripsUi.archiveError='';pastTripsUi.notes=[];pastTripsUi.notesLoading=false;pastTripsUi.notesError=false;
     rerenderOpenSettingsPage();
     if(isNewSelection)resetPastTripPanelScroll();
-    return tripDrive().readArchive(item.fileId).then(function(text){return TripArchive.parseVerified(text);}).then(function(archive){
+    var fromDrive=!pastTripsUi.phoneReason;
+    return (fromDrive?tripDrive().readArchive(item.fileId).then(function(text){return TripArchive.parseVerified(text);}):readSavedPastTrip(item)).then(function(archive){
       if(item.archiveId&&archive.archiveId!==item.archiveId)throw new Error('封存身分與 Drive 標記不一致');
+      return archive;
+    }).catch(function(error){
+      if(!fromDrive||!item.saved||!stillCurrent())throw error;
+      return readSavedPastTrip(item).then(function(archive){if(stillCurrent())pastTripsUi.phoneReason='drive';fromDrive=false;return archive;},function(){throw error;});
+    }).then(function(archive){
       if(!stillCurrent())return;
       item.archive=archive;pastTripsUi.archiveLoading=false;
+      if(fromDrive)savePastTripCopy(item,archive);
       return loadNotes(archive);
     }).catch(function(error){
       if(requestId!==pastTripsRequestId||selectionId!==pastTripsSelectionId)return;
@@ -13361,6 +13603,7 @@ function selectPastTrip(index,rethrowError,forceRetry){
     });
   }
   pastTripsUi.archiveLoading=false;pastTripsUi.archiveError='';
+  if(isNewSelection&&!item.saved)savePastTripCopy(item,item.archive);
   return loadNotes(item.archive);
 }
 function addPastTripNote(edit){
@@ -16989,7 +17232,7 @@ function renderInactiveHome(message){
     (pending?'<button type="button" class="btn" onclick="retryTripCleanup()">重試本機清理</button>':'')+
     '<div class="trip-inactive-actions">'+
       (pending?'':action('openConnectTrip()','連接新旅程','貼上新旅程試算表的「發布到網路」連結',true))+
-      action('openPastTrips()','過往旅程','查看封存在 Google 雲端硬碟的旅程，需要登入 Google',false)+
+      action('openPastTrips()','過往旅程','查看封存在 Google 雲端硬碟的旅程；存在這支手機的不用登入',false)+
     '</div></div>';
   var tabs=document.getElementById('tripTabs');if(tabs)tabs.innerHTML='';
   var daybar=document.getElementById('daybar');if(daybar)daybar.innerHTML='';

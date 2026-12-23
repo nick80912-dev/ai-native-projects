@@ -1,5 +1,21 @@
 # 07 版本紀錄
 
+## 2026-12-23 — v258 修正過往旅程無法登入 Google
+
+- **來源**：Bar 2026-12-23 傳 iPhone 截圖：過往旅程顯示「Google 登入已取消，可以重新登入」，按「重新登入並重試」沒有反應。
+- **原因**（v257 造成）：`openPastTrips` 改成先查手機副本（IndexedDB）再開登入視窗。iPhone 只允許在點擊當下同步開視窗，晚了就擋掉（`popup_failed_to_open`），而且被歸類成「已取消」。只在 Google 登入元件已載入時發生；重新開啟 App 後第一次進過往旅程會先顯示按鈕，不受影響。Chromium 在點擊後幾秒內都允許開視窗，所以 v257 的測試沒抓到。
+- **修正**：
+  - 「重新登入並重試」改走 `connectPastTrips`，在點擊當下直接開登入視窗，中間不查任何資料。
+  - 進過往旅程時不再自動跳登入，一律先顯示「連接 Google Drive」按鈕（手機有副本時直接列副本，和 v257 相同；仍在登入中則直接讀清單）。
+  - 視窗被擋時改寫「Google 登入視窗沒有打開，請再按一次」。
+- **測試**：新增 `past-trips-login-v258`（3 項），假造的登入元件照 iPhone 規則，不在點擊當下呼叫就回 `popup_failed_to_open`；v257 的頁面 3 項全部失敗。`past-trips`、`past-trips-v196`、`past-trips-offline-v257` 的進入步驟加上按「連接 Google Drive」。
+- **整理**：刪除 `shell/v255`，保留 `shell/v256–v258`；發布說明保留 v254–v258。
+
+## 2026-12-23 — v257 發布紀錄
+
+- PR [#317](https://github.com/nick80912-dev/ai-native-projects/pull/317) 併入 `dev`（`9d16b33`），發布 PR [#318](https://github.com/nick80912-dev/ai-native-projects/pull/318) 併入 `main`（`8757404`）；線上 SW v257、`shell/v257/index.html`／`past-trip-store.js`／`privacy.html` 與 main 一致、v254 已 404、更新說明「過往旅程離線也能看」；`production-v257` → `8757404`。
+- 本機完整測試 564/564；兩個 PR 的 CI 全部通過。
+
 ## 2026-12-23 — v257 過往旅程離線也能看
 
 - **來源**：Bar 2026-12-22 提出 S2「過往旅程搜尋與離線快取」並問我的看法。我建議離線快取先做、跨旅程搜尋等仙台封存後再做；Bar 看過改前／改後對照圖後核准「Build v257」。以前離線時過往旅程完全看不到，有網路也要先登入 Google 並重新下載。
