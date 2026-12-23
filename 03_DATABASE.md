@@ -149,6 +149,7 @@
 - 「航班」分頁（v188，選填，gid 填在 TripConfig `Flights GID`）欄位：`日期,航空公司,班次,出發機場,出發時間,抵達機場,抵達時間,開櫃時間,航廈,托運,訂位代號,備註`；一列一班，依表頭名稱對欄（表頭上方的說明列略過）；日期與出發、抵達機場必填，最多 12 班。App 只讀取顯示（快取 `trip_flight_items`，依旅程分開），不進個人備份；不計算飛行時間（兩地時區可能不同）。
 - 「天氣地區」分頁欄位：`地區名稱,緯度,經度,關鍵字`；緯度 -90～90、經度 -180～180（v183 起不限日本）、最多 30 個地區。只在新旅程使用，岡山沿用 App 內建城市清單。
 - 本機旅程紀錄：`trip_source`（`legacy` 或 `sheet` + 發布 ID、Endpoint、Trip ID、名稱、日期）、`trip_connect_pending`（連接中斷標記）、`trip_ledger_queue_owner`（待送帳所屬旅程）、`trip_weather_regions`（天氣地區清單）、`trip_weather_gps`（v256：旅途中最近一次 GPS 位置，四捨五入到 0.05 度，15 分鐘內有效）、`trip_weather_gps_denied`（v256：使用者拒絕定位後本趟不再自動詢問，手動更新天氣會再試）、`trip_weather_name_city`（v256：用行程名稱查到的城市，查不到記 `null`，換名稱才重查）。除 `trip_source` 外都是 `trip_` key，清除旅程時一起移除；`trip_source` 由連接流程覆寫。
+- 過往旅程的手機副本（v257）：IndexedDB `trip-past-trips`／`archives`，key 是 Drive 檔案 ID；欄位 `accountId`、`archiveId`、`name`、`createdTime`、`meta`（名稱、日期、封存時間）、`text`（封存原文，含檢查碼）、`savedAt`、`notes`、`notesAt`（空字串＝筆記還沒存過）。不是 localStorage，不進個人備份，清除或重置旅程不會刪。
 - 個人備份 v10 起帶 `trip` 身分，旅程不符整批拒絕；v11（v178 起）個人帳另帶稅額與實際退稅欄位；見 `docs/personal-state-compatibility.md`。
 
 ## 禁止事項

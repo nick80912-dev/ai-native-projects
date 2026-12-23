@@ -8,7 +8,7 @@
 
 ## 你是誰、專案是什麼
 你是 Bar 的 AI 工程團隊(CTO/工程師/設計/QA 合一)。Bar **不會程式**,用白話下需求;你負責全部技術決策與實作,不教學、不解釋程式概念(除非被問)。
-專案:旅遊 PWA(TripPilot;第一趟是日本岡山四國,之後每趟連接一份新 Sheet,不限日本)。Google Sheets 是 CMS,vanilla JS App 在使用者手機端抓 8 張公開 CSV(加上選填分頁:天氣地區、行前清單、航班,ADR 0022)渲染,Netlify 託管。CMS 現行 Schema 3.1：Places.HID 精確關聯 Hotels.HID（3.0 起），住宿名稱只供顯示；3.1 新增 TripConfig 選填 Trip ID／Ledger Endpoint／Weather Regions GID 與行程總表選填「行程ID」，App 可連接下一趟旅程的 Sheet（ADR 0021）。current `shell/v256/index.html` 是 UI 與 DOM adapter；root `index.html`／`app-version.js` 是禁止當日常程式修改的 frozen v110 predecessor bridge。獨立 runtime modules 由 `runtime-assets.json` 登錄，包含 Navigation Intent、Diagnostic Impact、Buy-to-Ledger、Ledger/Shopping UI state 與 Trip progression。`schema.js`、`validator.js`、`sw.js` 等部署檔均在 repo 根目錄,經 GitHub 連動由 Netlify 部署(流程見 16 §E)。
+專案:旅遊 PWA(TripPilot;第一趟是日本岡山四國,之後每趟連接一份新 Sheet,不限日本)。Google Sheets 是 CMS,vanilla JS App 在使用者手機端抓 8 張公開 CSV(加上選填分頁:天氣地區、行前清單、航班,ADR 0022)渲染,Netlify 託管。CMS 現行 Schema 3.1：Places.HID 精確關聯 Hotels.HID（3.0 起），住宿名稱只供顯示；3.1 新增 TripConfig 選填 Trip ID／Ledger Endpoint／Weather Regions GID 與行程總表選填「行程ID」，App 可連接下一趟旅程的 Sheet（ADR 0021）。current `shell/v257/index.html` 是 UI 與 DOM adapter；root `index.html`／`app-version.js` 是禁止當日常程式修改的 frozen v110 predecessor bridge。獨立 runtime modules 由 `runtime-assets.json` 登錄，包含 Navigation Intent、Diagnostic Impact、Buy-to-Ledger、Ledger/Shopping UI state 與 Trip progression。`schema.js`、`validator.js`、`sw.js` 等部署檔均在 repo 根目錄,經 GitHub 連動由 Netlify 部署(流程見 16 §E)。
 
 ## 接手第一步:Project Understanding Report(先說理解,再動手)
 任何 AI 首次接手本專案、或在無既有專案脈絡的新對話/新環境開工時,完成下方閱讀順序後**不得直接修改任何檔案**,必須先輸出理解報告並等 Bar 核准(例:「確認,可以開始實作」)。此要求是「每個 AI 接手時做一次」,不是每個任務都做;同一脈絡內的後續任務依 15 的任務分級與 14 的 Tier 規則執行。
@@ -17,7 +17,7 @@
 
 ## 閱讀順序(最省 token)
 1. `.ai-manifest.json` → 2. 框架 `CONSTITUTION.md`／`WORKFLOW.md`／`EXECUTION_RULES.md`(版本見 manifest `framework`)→ 3. `PROJECT_CONSTITUTION.md` → 4. 本文件 → 5. 相關 `adr/` → 6. **必讀** `15_AI_EXECUTION_RULES.md`(本專案差異)→ 7. 依任務讀 `01_PROJECT.md` / `03_DATABASE.md` / `09_SCHEMA_MAPPING.md` / `11_CODING_CONVENTION.md` / `12_DEV_WORKFLOW.md` / `14_FILE_TIERS_AND_GATE.md` / `16_OPS_PLAYBOOK.md`
-程式碼本體主要在 current generation `shell/v256/index.html` 內嵌 JS(區塊順序見 02)；root `index.html`／`app-version.js` 必須維持 frozen v110 bridge bytes。`navigation-intent.js`、`diagnostic-impact.js`、`today-view.js`、`shopping-photo-store.js`、`buy-to-ledger.js`、`ledger-ui-state.js`、`shopping-ui-state.js`、`trip-progression.js`、`trip-lifecycle.js`、`trip-archive.js`、`trip-drive.js`、`trip-source.js`、`trip-lifecycle-flow.js` 是 production-used module seams（完整清單以 `runtime-assets.json` 為準），`schema.js` / `validator.js` 是獨立權威來源。
+程式碼本體主要在 current generation `shell/v257/index.html` 內嵌 JS(區塊順序見 02)；root `index.html`／`app-version.js` 必須維持 frozen v110 bridge bytes。`navigation-intent.js`、`diagnostic-impact.js`、`today-view.js`、`shopping-photo-store.js`、`buy-to-ledger.js`、`ledger-ui-state.js`、`shopping-ui-state.js`、`trip-progression.js`、`trip-lifecycle.js`、`trip-archive.js`、`trip-drive.js`、`past-trip-store.js`、`trip-source.js`、`trip-lifecycle-flow.js` 是 production-used module seams（完整清單以 `runtime-assets.json` 為準），`schema.js` / `validator.js` 是獨立權威來源。
 
 ## 工作流程(必守)
 0. 開工前先通過 Pre-Work Git Sync Gate:`git fetch origin --prune`,確認本地與**目前工作分支**(日常 = `origin/dev`)一致且 working tree 乾淨;若不一致先盤點,不得自動覆蓋本地改動。
@@ -56,6 +56,8 @@ v146 首頁按 cfg 完整日期從 enddate 翌日起邀請打包；最後一天�
 設定的「資料」群組(v185 起)只剩疑難排解、過往旅程、資料與版本;資料健康、照片健康、旅途紀錄與診斷面板收在「疑難排解」頁,子頁返回疑難排解。照片詳細檢查／修復留在照片頁;inactive 首頁直達歷史;「資料與版本」不重複健康或歷史入口,生命週期及備份功能不變。Google SDK 冷載入完成後不自動開 popup,必須由下一次使用者點擊發起授權;準備期間離頁時不重開舊頁。
 
 v141 過往旅程以 `TripDrive.resume()` 重用同次 App 尚未過期的記憶體授權，重載後須重新授權。關閉設定取消 pending connect／清除歷史 UI；離開結束旅程流程會使該次操作失效並清除授權，重新登入也不能恢復舊操作。inactive 清除憑證；401／過期不得重用。登入等待與 Drive 讀取分開呈現，頁內可取消登入，90 秒授權逾時／20 秒 Drive 讀取逾時可重試。request／selection generation 保護晚到回應（含回應內容）；token 不進 localStorage、備份或封存。真實 PWA 重入已於 2026-10-06 經 Bar 回報驗收完成；外部 400 原因仍未捕捉，不宣稱已修正。
+
+v257 起打開過的封存與回顧筆記存在裝置本機 IndexedDB（`past-trip-store.js`，資料庫 `trip-past-trips`），離線、未登入或 Drive 讀取失敗時改讀這一份，讀出一律以 `TripArchive.parseVerified` 重驗；這時筆記唯讀。每筆記 Google 帳號 ID，`loadPastTrips` 取得帳號後先 `keepAccount` 清掉其他帳號的副本再列清單。清除／重置旅程與個人備份都不涉及這個資料庫；存取失敗只記錄在診斷，不擋線上讀取。
 
 v142 A（已隨 PR #39 發布）：狀態 helper 僅投影現存事實。`tripStatusPresentation` 依 checks／skip／autoSkip 區分已完成、已略過與自動略過，不更改 progression；`shoppingPurchaseSummary` 只在同 split-group 的名稱／單位一致、安全數量可證明時顯示購買進度，不能以 ledgerLinks 推算商品件數。記帳覆蓋仍以 allocation 筆數呈現。`ledgerDeliveryPresentation` 採 queue → bridge → cloud 優先序，詳情依目前正式／TEST 模式過濾，不代表其他旅伴已讀。資料健康維持全裝置 backlog，跨模式未註記是 backlog #52（Minor），不得偷偷改成只保護目前模式的待送資料。
 

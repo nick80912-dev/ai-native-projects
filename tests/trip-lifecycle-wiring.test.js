@@ -14,10 +14,10 @@ const hash = (file) => crypto.createHash('sha256').update(read(file).replace(/\r
 const immutable = {
   'index.html': '7e22172860865d343df8061317aa0d231f0323eb296564b10cf871d273e1682f',
   'app-version.js': '085e37a275b03dbc20630a5a500f5e5192db7c5a75f13e4725f788e0d49714cb',
-  'shell/v254/index.html': '8f015cbb06711114998d85c64a675ac3e5bc49d4acc499431ffaa922b4530c4a',
-  'shell/v254/app-version.js': '47eab70ec861d12329fe33817deaf3973b463be6807a9758a9e9d60ed8128464',
   'shell/v255/index.html': '7ab8d7455a8992cbf6d78fdbde2d04f290776db56466a6111a1fc795edb80248',
   'shell/v255/app-version.js': 'b3bd4cb8eb65c0826487fb8ad8f3a75844a2b16a192d028050e03074fea45ff9',
+  'shell/v256/index.html': '6d3260b1be2eef236a7f83f2aa19392e929295e2182344d1d63ccbdeefd30ea8',
+  'shell/v256/app-version.js': '2be7028aaad9bc1d3557801bc541e7291604aaa3b6a4e0531d6f2266154184f3',
 };
 Object.keys(immutable).forEach((file) => assert.strictEqual(hash(file), immutable[file], file + ' remains immutable'));
 
@@ -39,7 +39,7 @@ assert.ok(html.includes('<script src="'+shellPath('app-version.js')+'"></script>
 assert.ok(html.includes("{version:'"+version+"'"));
 assert.ok(assets.includes(shellPath('app-version.js')));
 
-const modules = ['trip-lifecycle.js', 'trip-archive.js', 'trip-drive.js', 'trip-lifecycle-flow.js'];
+const modules = ['trip-lifecycle.js', 'trip-archive.js', 'trip-drive.js', 'past-trip-store.js', 'trip-lifecycle-flow.js'];
 let previous = html.indexOf('<script src="trip-progression.js"></script>');
 modules.forEach((file) => {
   const position = html.indexOf('<script src="' + file + '"></script>');
