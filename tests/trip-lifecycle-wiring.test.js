@@ -14,10 +14,10 @@ const hash = (file) => crypto.createHash('sha256').update(read(file).replace(/\r
 const immutable = {
   'index.html': '7e22172860865d343df8061317aa0d231f0323eb296564b10cf871d273e1682f',
   'app-version.js': '085e37a275b03dbc20630a5a500f5e5192db7c5a75f13e4725f788e0d49714cb',
-  'shell/v255/index.html': '7ab8d7455a8992cbf6d78fdbde2d04f290776db56466a6111a1fc795edb80248',
-  'shell/v255/app-version.js': 'b3bd4cb8eb65c0826487fb8ad8f3a75844a2b16a192d028050e03074fea45ff9',
   'shell/v256/index.html': '6d3260b1be2eef236a7f83f2aa19392e929295e2182344d1d63ccbdeefd30ea8',
   'shell/v256/app-version.js': '2be7028aaad9bc1d3557801bc541e7291604aaa3b6a4e0531d6f2266154184f3',
+  'shell/v257/index.html': '090ad3614028796369c82bba3f92a6960a70de9ae4d9b7a09db4cfa4dee1a392',
+  'shell/v257/app-version.js': '7a574a37b14d437c80d3464393446b8a893f3c7cf27565ef21c529529525a7fe',
 };
 Object.keys(immutable).forEach((file) => assert.strictEqual(hash(file), immutable[file], file + ' remains immutable'));
 

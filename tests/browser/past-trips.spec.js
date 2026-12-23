@@ -111,6 +111,7 @@ async function setupRichPastTrips(page,{theme='ocean',failLazyOnce=false}={}){
     openSettings('root');
   },{theme,failLazyOnce});
   await page.getByRole('button',{name:/^過往旅程/}).click();
+  await page.getByRole('button',{name:'連接 Google Drive',exact:true}).click();
 }
 
 test('v212 P6: lazy loads archives with appProperties, sorts newest first, and retries on failure',async({page})=>{
@@ -261,6 +262,7 @@ async function setupV214PastTrip(page,{theme='ocean'}={}){
     openSettings('root');
   },theme);
   await page.getByRole('button',{name:/^過往旅程/}).click();
+  await page.getByRole('button',{name:'連接 Google Drive',exact:true}).click();
   await page.locator('.past-trip-card').first().click();
   await expect(page.locator('.past-trip-summary')).toBeVisible();
 }
@@ -432,6 +434,7 @@ test('v215: archived Past Trips stays open across minute ticks and pageshow',asy
     renderInactiveHome();
   });
   await page.getByRole('button',{name:'過往旅程',exact:true}).click();
+  await page.getByRole('button',{name:'連接 Google Drive',exact:true}).click();
   await page.locator('.past-trip-card').first().click();
   await expect(page.locator('.past-trip-summary')).toContainText('岡山回憶錄');
 
