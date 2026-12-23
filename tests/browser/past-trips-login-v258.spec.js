@@ -9,8 +9,9 @@ async function boot(page,sdkLoaded){
   await page.evaluate(sdkLoaded=>{
     Object.defineProperty(navigator,'onLine',{configurable:true,get:()=>true});
     const qa=window.__qa={inTap:false,opened:0,blocked:0,outcome:'ok'};
-    /* 點擊事件派送完(含微任務)就不再算點擊當下 */
-    window.addEventListener('click',()=>{qa.inTap=true;const channel=new MessageChannel();channel.port1.onmessage=()=>{qa.inTap=false;};channel.port2.postMessage(0);},true);
+    /* 點擊事件派送期間才算點擊當下;同步結束,不受機器快慢影響 */
+    window.addEventListener('click',()=>{qa.inTap=true;},true);
+    window.addEventListener('click',()=>{qa.inTap=false;});
     const google={accounts:{oauth2:{initTokenClient:config=>({requestAccessToken(){
       if(!qa.inTap){qa.blocked++;config.error_callback({type:'popup_failed_to_open'});return;}
       qa.opened++;
@@ -45,6 +46,7 @@ for(const sdkLoaded of [false,true])test(`the login window opens inside the tap,
 
 test('a blocked login window says so instead of claiming the login was cancelled',async({page})=>{
   await boot(page,true);
+  await expect(page.getByRole('button',{name:'連接 Google Drive',exact:true})).toBeVisible();
   await page.evaluate(()=>loadPastTrips());
   await expect(page.getByRole('alert')).toHaveText('Google 登入視窗沒有打開，請再按一次');
 });
