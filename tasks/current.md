@@ -5,7 +5,8 @@
 
 ## 📌 現況
 
-- **正式站是 v257**（本 PR 合併後；在那之前線上是 v256，2026-12-22 發布，PR #316，`main` `a4f6636`）。最新正式 tag 是 `production-v256`（v157–v256 每一版都有 tag；v230–v241 於 2026-12-18、v243–v245 於 2026-12-19 補建）。
+- **正式站是 v258**（本 PR 合併後；在那之前線上是 v257，2026-12-23 發布，PR #318，`main` `8757404`）。最新正式 tag 是 `production-v257`（v157–v257 每一版都有 tag；v230–v241 於 2026-12-18、v243–v245 於 2026-12-19 補建）。
+- **v258 修正過往旅程無法登入 Google**（Bar 2026-12-23 iPhone 回報「重新登入並重試」按了沒反應）：v257 先查手機副本才開登入視窗，iPhone 只允許點擊當下開，視窗被擋。改成點擊當下直接開；進過往旅程一律先顯示「連接 Google Drive」按鈕。**開登入視窗前不可以有任何等待。**
 - **v257 過往旅程離線也能看**（Bar 2026-12-23 看過對照圖後核准「Build v257」）：登入後打開過的封存與回顧筆記存在這支手機（`past-trip-store.js`，IndexedDB），離線或沒登入 Google 也能看，筆記此時唯讀；總覽最下面可「從這支手機移除」；換 Google 帳號登入會清掉前一個帳號的副本；清除目前旅程不影響。
 - **v256 天氣自動判斷地區**（Bar 2026-12-22 問「天氣卡可以透過行程名稱判斷嗎？或 GPS」，看過對照圖後核准「Build v256」）：依序 ① 旅途中 GPS（「📍 目前位置」；模擬時間時不用；拒絕定位後本趟不再自動問，手動更新會再試）② 「天氣地區」分頁 ③ 用行程名稱查城市（Open-Meteo 地名查詢，日文與中文、漢字再加「市」各查一次，只收真的城市；標「（推測）」）。座標四捨五入到 0.05 度。
 - **v255 行程搜尋：注音與標籤**（標籤搜尋：Bar 2026-12-22 看過對照圖後加進 v255，搜尋也比對卡片上的標籤，打「美食」「景點」等可一次找出同一類，結果顯示標籤與筆數。注音：Bar 2026-12-21 傳 iPhone 截圖：仙台行行程頁搜尋框打注音變成「ㄍㄍㄨ」；2026-12-22 Bar 在 iPhone 確認注音與標籤搜尋都正常）：以前每打一個注音就重建整個行程頁連同搜尋框，輸入法選字被打斷。現在選字中不搜尋、選好字才搜；搜尋框正在使用時只換掉下面的結果（`applyTripViewHtml`）。composition 事件沒有 HTML 屬性可用，改用 document 上的 `addEventListener`。
@@ -21,12 +22,12 @@
 
 | 項目 | 值 |
 |---|---|
-| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v256**（v257 待發布） |
-| **`origin/main`** | `a4f6636`（PR [#316](https://github.com/nick80912-dev/ai-native-projects/pull/316)，merge commit） |
-| **`dev`** | 與 `main` 同為 v256（PR [#315](https://github.com/nick80912-dev/ai-native-projects/pull/315) 合併為 `299fd14`）；v257 在工作分支 |
+| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v257**（v258 待發布） |
+| **`origin/main`** | `8757404`（PR [#318](https://github.com/nick80912-dev/ai-native-projects/pull/318)，merge commit） |
+| **`dev`** | 與 `main` 同為 v257（PR [#317](https://github.com/nick80912-dev/ai-native-projects/pull/317) 合併為 `9d16b33`）；v258 在工作分支 |
 | 個人備份格式 | **v12**（v217 起；`PERSONAL_STATE_VERSION=12`；相容策略見 `docs/personal-state-compatibility.md`） |
-| 最新正式 tag | **`production-v256`** → `a4f6636`（v157–v256 都有 tag；上一個 `production-v255` → `1c84116`） |
-| shell 世代 | repo 只保留最近三代（目前 v255 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
+| 最新正式 tag | **`production-v257`** → `8757404`（v157–v257 都有 tag；上一個 `production-v256` → `a4f6636`） |
+| shell 世代 | repo 只保留最近三代（目前 v256 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
 | CI | `sanity`／`browser-qa`（3-shard 並行）跑 `ubuntu-latest`、Node 22、Playwright 1.65.1；觸發：PR 與 main push（2026-11-21 起不再跑 dev push）；每 shard 時限 20 分鐘 |
 
 ## ⏳ 還掛著的事（只有 Bar 能做）
@@ -39,7 +40,7 @@
 
 ## 🔜 接下來
 
-1. v257 發布、線上驗證與建立 `production-v257`，再請 Bar 在 iPhone 登入打開岡山一次、開飛航模式確認看得到；旅途中再請 Bar 確認天氣卡顯示「📍 目前位置」（出發前在台灣看不到 GPS 天氣）。
+1. v258 發布、線上驗證與建立 `production-v258`，再請 Bar 在 iPhone 登入打開岡山一次、開飛航模式確認看得到；旅途中再請 Bar 確認天氣卡顯示「📍 目前位置」（出發前在台灣看不到 GPS 天氣）。
 2. 請 Bar 在 iPhone 上確認點「測試工具」不再出現藍色焦點框（v253），並試一次「還原…」→「選擇備份檔」能打開檔案視窗（v254）。
 3. 依 `tasks/backlog.md`：只剩 #3 驗收後微調；S2 的離線快取已在 v257 完成，跨旅程搜尋等仙台封存後再做；#58 Logo 維持現狀。
 

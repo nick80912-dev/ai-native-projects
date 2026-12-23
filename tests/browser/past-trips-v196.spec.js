@@ -46,6 +46,7 @@ async function setup(page,theme){
     openSettings('root');
   },theme);
   await page.getByRole('button',{name:/^過往旅程/}).click();
+  await page.getByRole('button',{name:'連接 Google Drive',exact:true}).click();
   await page.getByRole('button',{name:/岡山四國/}).click();
   await page.waitForTimeout(600);
 }
