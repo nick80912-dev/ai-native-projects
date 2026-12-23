@@ -1,6 +1,6 @@
 {
   "assets": [
-    "shell/v256/app-version.js",
+    "shell/v257/app-version.js",
     "navigation-intent.js",
     "diagnostic-impact.js",
     "today-view.js",
@@ -14,6 +14,7 @@
     "trip-lifecycle.js",
     "trip-archive.js",
     "trip-drive.js",
+    "past-trip-store.js",
     "trip-source.js",
     "trip-lifecycle-flow.js",
     "schema.js",
