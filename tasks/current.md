@@ -1,11 +1,12 @@
 # CURRENT(現在正在做的)
 
-> 現況更新於 2026-12-22。本檔只回答三件事：**現在線上是什麼、還掛著什麼、接下來做什麼**。
+> 現況更新於 2026-12-23。本檔只回答三件事：**現在線上是什麼、還掛著什麼、接下來做什麼**。
 > 逐版交付紀錄看 `07_CHANGELOG.md`（2026-11-14 以前的已封存到 `docs/archive/`），正式待辦看 `tasks/backlog.md`，回滾步驟看 `16_OPS_PLAYBOOK.md`。2026-10-16 以前累積在本檔的歷史段落已原文移到 `tasks/done.md` 檔尾「封存」一節。
 
 ## 📌 現況
 
-- **正式站是 v256**（本 PR 合併後；在那之前線上是 v255，2026-12-22 發布，PR #314，`main` `1c84116`）。最新正式 tag 是 `production-v255`（v157–v255 每一版都有 tag；v230–v241 於 2026-12-18、v243–v245 於 2026-12-19 補建）。
+- **正式站是 v257**（本 PR 合併後；在那之前線上是 v256，2026-12-22 發布，PR #316，`main` `a4f6636`）。最新正式 tag 是 `production-v256`（v157–v256 每一版都有 tag；v230–v241 於 2026-12-18、v243–v245 於 2026-12-19 補建）。
+- **v257 過往旅程離線也能看**（Bar 2026-12-23 看過對照圖後核准「Build v257」）：登入後打開過的封存與回顧筆記存在這支手機（`past-trip-store.js`，IndexedDB），離線或沒登入 Google 也能看，筆記此時唯讀；總覽最下面可「從這支手機移除」；換 Google 帳號登入會清掉前一個帳號的副本；清除目前旅程不影響。
 - **v256 天氣自動判斷地區**（Bar 2026-12-22 問「天氣卡可以透過行程名稱判斷嗎？或 GPS」，看過對照圖後核准「Build v256」）：依序 ① 旅途中 GPS（「📍 目前位置」；模擬時間時不用；拒絕定位後本趟不再自動問，手動更新會再試）② 「天氣地區」分頁 ③ 用行程名稱查城市（Open-Meteo 地名查詢，日文與中文、漢字再加「市」各查一次，只收真的城市；標「（推測）」）。座標四捨五入到 0.05 度。
 - **v255 行程搜尋：注音與標籤**（標籤搜尋：Bar 2026-12-22 看過對照圖後加進 v255，搜尋也比對卡片上的標籤，打「美食」「景點」等可一次找出同一類，結果顯示標籤與筆數。注音：Bar 2026-12-21 傳 iPhone 截圖：仙台行行程頁搜尋框打注音變成「ㄍㄍㄨ」；2026-12-22 Bar 在 iPhone 確認注音與標籤搜尋都正常）：以前每打一個注音就重建整個行程頁連同搜尋框，輸入法選字被打斷。現在選字中不搜尋、選好字才搜；搜尋框正在使用時只換掉下面的結果（`applyTripViewHtml`）。composition 事件沒有 HTML 屬性可用，改用 document 上的 `addEventListener`。
 - **v254 按鈕與視窗統一**（Bar 2026-12-21 看過對照圖後核准「Confirm」）：新增採買項目改成和新增消費同一種視窗（最高到標題列、沒有中間那層卡片、拿掉「取消」用 × 關閉、「儲存」整排）；結清確認的「取消」改成沒有外框的灰字；資料與版本的備份／還原只留「下載備份」「還原…」，按「還原…」再選「選擇備份檔」或「貼上備份文字」，「複製備份 JSON」改成小連結；選成員與診斷面板按鈕圓角 10→14；「幫誰買」的「新增」虛線改實線。
@@ -20,12 +21,12 @@
 
 | 項目 | 值 |
 |---|---|
-| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v255**（v256 待發布） |
-| **`origin/main`** | `1c84116`（PR [#314](https://github.com/nick80912-dev/ai-native-projects/pull/314)，merge commit） |
-| **`dev`** | 與 `main` 同為 v255（PR [#313](https://github.com/nick80912-dev/ai-native-projects/pull/313) 合併為 `7123c0d`）；v256 在工作分支 |
+| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v256**（v257 待發布） |
+| **`origin/main`** | `a4f6636`（PR [#316](https://github.com/nick80912-dev/ai-native-projects/pull/316)，merge commit） |
+| **`dev`** | 與 `main` 同為 v256（PR [#315](https://github.com/nick80912-dev/ai-native-projects/pull/315) 合併為 `299fd14`）；v257 在工作分支 |
 | 個人備份格式 | **v12**（v217 起；`PERSONAL_STATE_VERSION=12`；相容策略見 `docs/personal-state-compatibility.md`） |
-| 最新正式 tag | **`production-v255`** → `1c84116`（v157–v255 都有 tag；上一個 `production-v254` → `ac7ca47`） |
-| shell 世代 | repo 只保留最近三代（目前 v254 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
+| 最新正式 tag | **`production-v256`** → `a4f6636`（v157–v256 都有 tag；上一個 `production-v255` → `1c84116`） |
+| shell 世代 | repo 只保留最近三代（目前 v255 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
 | CI | `sanity`／`browser-qa`（3-shard 並行）跑 `ubuntu-latest`、Node 22、Playwright 1.65.1；觸發：PR 與 main push（2026-11-21 起不再跑 dev push）；每 shard 時限 20 分鐘 |
 
 ## ⏳ 還掛著的事（只有 Bar 能做）
@@ -38,8 +39,8 @@
 
 ## 🔜 接下來
 
-1. v256 發布、線上驗證與建立 `production-v256`；旅途中再請 Bar 確認天氣卡顯示「📍 目前位置」（出發前在台灣看不到 GPS 天氣）。
+1. v257 發布、線上驗證與建立 `production-v257`，再請 Bar 在 iPhone 登入打開岡山一次、開飛航模式確認看得到；旅途中再請 Bar 確認天氣卡顯示「📍 目前位置」（出發前在台灣看不到 GPS 天氣）。
 2. 請 Bar 在 iPhone 上確認點「測試工具」不再出現藍色焦點框（v253），並試一次「還原…」→「選擇備份檔」能打開檔案視窗（v254）。
-3. 依 `tasks/backlog.md`：只剩 #3 驗收後微調；S2 過往旅程搜尋與離線快取暫緩；#58 Logo 維持現狀。
+3. 依 `tasks/backlog.md`：只剩 #3 驗收後微調；S2 的離線快取已在 v257 完成，跨旅程搜尋等仙台封存後再做；#58 Logo 維持現狀。
 
 > 正式發布仍遵守 §E：PR 與 Actions 通過後才 merge；Netlify 線上驗證通過後才建立 production tag。tag 用 GitHub Actions 的 **production-tags**（`16_OPS_PLAYBOOK.md` §A5）。
