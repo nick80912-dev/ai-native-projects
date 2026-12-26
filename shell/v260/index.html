@@ -185,7 +185,7 @@ html[data-theme="ehon"] :is(.ledger-calculator-close,.diag-close){border:var(--e
 .trip-search-hit strong{display:block;font-size:14px}.trip-search-hit small{display:block;font-size:12px;color:var(--ink-soft)}.trip-search-day{flex:0 0 auto;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--mint);color:var(--sea-deep)}
 html[data-theme="ehon"] .ledger-settle-reject-quick .btn.is-selected{background:var(--ehon-yellow);border-color:var(--ehon-ink);color:var(--ehon-ink)}
 html[data-theme="ehon"] .ledger-delete-reason{border:2px solid var(--ehon-ink);background:#fffdf9;border-radius:10px}
-html[data-theme="ehon"] :is(.ledger-recent-badge,.trip-buy-badge,.today-pretrip-hotel,.ledger-settle-chip){border-width:1.5px;box-shadow:none}
+html[data-theme="ehon"] :is(.ledger-recent-badge,.trip-buy-badge,.ledger-settle-chip){border-width:1.5px;box-shadow:none}
 html[data-theme="ehon"] body,html[data-theme="ehon"] :is(.card,.today-list-card,.ledger-summary-card,.settings-group-card,.pretrip-checklist-card,.ledger-cat-card){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E")}
 .today-hero{position:relative}
 .ehon-art-stamp{display:none}
@@ -641,8 +641,8 @@ body.view-split .totop{bottom:calc(138px + env(safe-area-inset-bottom))}
 .drive-chip.mode-ferry{background:var(--mode-ferry-bg);color:var(--mode-ink)}.drive-chip.mode-flight{background:var(--mode-flight-bg);color:var(--mode-ink)}
 .drive-chip.mode-transit{background:var(--mode-transit-bg);color:var(--mode-ink)}
 .pretrip-first-stop{position:relative;font-size:14px;opacity:.96;margin-top:4px;line-height:1.5}
-.today-pretrip-day-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
-.today-pretrip-hotel{display:inline-flex;align-items:center;gap:3px;max-width:58%;padding:2px 8px;border-radius:999px;background:var(--line-soft);color:var(--ink-soft);font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* v259:飯店名稱自己一行、完整顯示(原本是右上角限寬 58% 的標籤,長名稱被切掉) */
+.today-pretrip-hotel{display:block;margin-top:6px;font-size:12px;font-weight:600;line-height:1.5;color:var(--ink-soft);overflow-wrap:anywhere}
 .trip-buy-badge{position:relative;z-index:2;display:inline-flex;align-items:center;gap:3px;border:1px solid var(--line);border-radius:999px;background:var(--status-pending-bg);color:var(--status-pending-ink);padding:2px 8px;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
 .today-hero-actions{position:relative;display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-3)}.ended-recap{position:relative;margin-top:var(--space-3);border-top:1px solid rgba(255,255,255,.18)}.ended-recap-row{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 0;border:0;border-bottom:1px solid rgba(255,255,255,.18);background:none;color:var(--on-accent);font:inherit;text-align:left;cursor:pointer}.ended-recap-row>span:first-child{flex:0 0 auto;font-size:13px;opacity:.85}.ended-recap-row>b{flex:1 1 auto;min-width:0;text-align:right;font-size:16px;font-weight:700}.ended-recap-row>b small{font-size:12px;font-weight:600;opacity:.8}.ended-recap-row>span[aria-hidden]{flex:0 0 auto;opacity:.7}.ended-pack{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:var(--space-4);padding-top:var(--space-3);border-top:1px dashed rgba(255,255,255,.22);font-size:12px;opacity:.9}.ended-pack-button{min-height:44px;padding:0 4px;border:0;background:none;color:var(--on-accent);font:inherit;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.ended-settle-notice{margin:10px 0 0;padding:8px 10px;border-radius:10px;border:1px solid var(--warning-border);background:var(--warning-bg);color:var(--warning-ink);font-size:13px;line-height:1.45}.today-hero-actions .today-hero-action{margin-top:0}
 /* v149 Huninn:載好才由 loadHuninnFont() 加上 html.font-huninn,整頁一次換字;失敗則維持上面的系統字 */
@@ -1174,6 +1174,7 @@ html[data-theme="ehon"] .diag-copy{background:var(--ehon-yellow);color:var(--eho
 .settings-identity-current{min-width:0;flex:1}.settings-identity-current small{display:block;color:var(--ink-faint);font-size:11px}.settings-identity-current b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}.settings-identity-actions{display:flex;gap:5px;flex:0 0 auto}.settings-identity-actions .btn{min-height:38px;padding:0 9px}.settings-identity-actions .settings-member-add{width:38px;padding:0;font-size:17px;line-height:1;border-radius:50%}
 .settings-menu-chevron{color:var(--ink-faint);font-size:20px}
 /* v74 設定根頁群組列表:一個群組一張卡,列與列之間只用分隔線,不再每項各包一張卡。 */
+.settings-issue{display:flex;align-items:center;gap:12px;padding:13px 14px}.settings-issue>span{flex:1;min-width:0}.settings-issue b{display:block;font-size:15px;color:var(--ink)}.settings-issue small{display:block;margin-top:3px;font-size:12px;line-height:1.5;color:var(--ink-soft);overflow-wrap:anywhere}.settings-issue .btn{flex:none;min-height:44px}.settings-unsaved-list{margin:4px 0 12px;padding:0;list-style:none;font-size:15px;line-height:1.7;color:var(--ink)}.settings-unsaved-list b{font-weight:700}
 .settings-group{margin-bottom:14px}.settings-group-title{font-size:12px;font-weight:700;color:var(--sea-deep);margin:0 0 6px 3px}.settings-group-card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}.settings-row-toggle{cursor:pointer}.settings-row-help{margin:-4px 13px 8px;font-size:12px}label.settings-row-main{cursor:pointer}.settings-row{width:100%;min-height:52px;border:0;background:transparent;color:var(--ink);padding:8px 13px;text-align:left;font:inherit;display:flex;align-items:center;gap:10px}.settings-row-icon{flex:0 0 auto;display:flex;color:var(--sea-deep)}.settings-row-icon .app-icon{width:19px;height:19px}.settings-row-main{min-width:0;flex:1}.settings-row-main b{display:block;font-size:14px;font-weight:700;color:var(--ink)}.settings-row-main small{display:block;margin-top:2px;font-size:12px;font-weight:400;line-height:1.35;color:var(--ink-soft)}body.settings-overlay-open{overflow:hidden}.settings-row-summary{flex:0 1 auto;min-width:0;font-size:12px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.settings-row-summary.is-alert{flex:0 0 auto;padding:2px 8px;border-radius:999px;background:var(--status-pending-bg);color:var(--status-pending-ink);font-size:11px;font-weight:700}.trip-lifecycle-precheck{margin:6px 0 8px;padding:7px 10px;border-radius:10px;background:var(--status-pending-bg);color:var(--status-pending-ink);font-size:11px;font-weight:700;line-height:1.4}.settings-row input[type="checkbox"]{flex:0 0 auto;width:22px;height:22px}.settings-testmode-row .settings-row-main b{color:var(--ink)}
 /* 分隔線必須排在 .settings-row 之後:兩者特異性相同,先寫的 border-top 會被 .settings-row 的 border:0 蓋掉。 */
 .settings-group-card>*+*{border-top:1px solid var(--line-soft)}
@@ -1321,6 +1322,8 @@ html[data-theme="night"] .want-head:not(.want-head-empty){color:#f5d8a8}
 html[data-theme="night"] .travel-note-card{background:var(--card);color:var(--ink);border-color:var(--line)}
 html[data-theme="night"] .travel-note-card-head strong{color:var(--ink)}
 html[data-theme="night"] .note-marker{color:var(--coral-ink)}
+/* v260:夜航深色的紅框按鈕原本是深紅字配深底(1.76),改用同主題既有的淺紅字 */
+html[data-theme="night"] .btn.danger-outline{color:var(--action-destructive-ink-on-surface);border-color:var(--action-destructive-ink-on-surface)}
 html[data-theme="night"] .ledger-bill-preview.error{background:#351d20;color:var(--action-destructive-ink-on-surface)}
 html[data-theme="night"] :is(.past-trip-card b,.past-trip-donut-center b,.past-trip-shop-sum .amt b){color:var(--ink)}
 html[data-theme="night"] :is(.past-trip-time,.past-trip-note-edit,.past-trip-back,.past-trip-map,.past-trip-dayspend-more,.diag-findings summary,.diag-text-btn,.diag-more,.diag-tools-toggle){color:var(--sea-ink)}
@@ -1677,7 +1680,7 @@ html[data-theme="night"] .settings-text-link.backup-copy-link{color:var(--sea-in
 .trip-search-hit .tag{margin-top:4px}
 #personalStateRestoreChooser>.state-dialog-panel:focus{outline:none}
 </style>
-<script src="shell/v257/app-version.js"></script>
+<script src="shell/v260/app-version.js"></script>
 <script src="navigation-intent.js"></script>
 <script src="diagnostic-impact.js"></script>
 <script src="today-view.js"></script>
@@ -5157,7 +5160,7 @@ function renderEndedTripHome(){
 }
 function openEndedTripPacking(){
   if(!tripHasEnded()||TripLifecycle.readState(localStorage).mode!=='active') return;
-  openSettings('data');
+  openSettings('trip');
   return beginTripEnd();
 }
 function preTripDestinationHighlights(day,limit){
@@ -5476,7 +5479,7 @@ function renderToday(){
       days.map(function(d,i){
         var hl=preTripDestinationHighlights(d,3).items.map(function(item){return item.title;}).join('、');
         var hotelName=preTripDayHotelName(d,i,days.length);
-        return '<button type="button" class="hotel today-pretrip-day" style="border-left-color:var(--sea)" onclick="gotoDay('+i+')"><div class="today-pretrip-day-head"><div class="h-lbl" style="color:var(--sea)">第 '+(i+1)+' 天 · '+d.date+'</div>'+(hotelName?'<span class="today-pretrip-hotel">🏨 '+escapeHtml(hotelName)+'</span>':'')+'</div><div class="h-name" style="font-size:14px">'+escapeHtml(hl)+'</div></button>';
+        return '<button type="button" class="hotel today-pretrip-day" style="border-left-color:var(--sea)" onclick="gotoDay('+i+')"><div class="h-lbl" style="color:var(--sea)">第 '+(i+1)+' 天 · '+d.date+'</div><div class="h-name" style="font-size:14px">'+escapeHtml(hl)+'</div>'+(hotelName?'<span class="today-pretrip-hotel">🏨 '+escapeHtml(hotelName)+'</span>':'')+'</button>';
       }).join('');
     return;
   }
@@ -10780,7 +10783,7 @@ function saveLedgerSettings(source){
     if(!DB.cfg)DB.cfg={};
     DB.cfg.exchangeRate=settings.exchangeRate;
     DB.cfg.ledgerDefaultCurrency=ledgerCurrencyCodeOf(settings.defaultCurrency);
-    if(typeof openSettings==='function')openSettings();
+    if(typeof openSettingsAfterLedgerSave==='function')openSettingsAfterLedgerSave();
     if(typeof renderSplit==='function')renderSplit();
     return result;
   }).catch(function(error){
@@ -11600,7 +11603,7 @@ function exportTripPersonalLedger(){
   }catch(error){if(link&&link.parentNode)link.remove();if(url)URL.revokeObjectURL(url);show('無法匯出個人帳，請確認資料可讀取且已結束時間模擬後重試');return false;}
 }
 var settingsInfoSession=null;
-function settingsInfoButton(key,label){return '<button type="button" class="settings-info-button" aria-label="'+escapeHtml(label)+'" aria-haspopup="dialog" onclick="openSettingsInfo(\''+key+'\',this)"><span aria-hidden="true">ⓘ</span></button>';}
+function settingsInfoButton(key,label){return '<button type="button" class="settings-info-button ledger-help-button" aria-label="'+escapeHtml(label)+'" aria-haspopup="dialog" onclick="openSettingsInfo(\''+key+'\',this)"><span aria-hidden="true">!</span></button>';}
 function closeSettingsInfo(restoreFocus){
   var session=settingsInfoSession;settingsInfoSession=null;
   if(!session)return;
@@ -11866,6 +11869,75 @@ function selectLedgerDefaultCurrency(value){
     button.classList.toggle('on',on); button.setAttribute('aria-pressed',on?'true':'false');
   });
 }
+/* v260(Bar 2026-12-26):帳務頁改了沒儲存就離開,原本直接不見;現在先列出改了什麼再問。
+   比對的是「畫面打開時的值」(defaultValue／data-saved),別台手機剛好同步進來的新值不會被當成你改的。 */
+var LEDGER_SETTINGS_INPUTS=[{id:'ledgerExchangeRate',label:'匯率'},{id:'ledgerBudgetPersonalInput',label:'個人預算上限',budget:true},{id:'ledgerBudgetSharedInput',label:'公費預算上限',budget:true}];
+function ledgerBudgetInputValue(value){return Math.max(0,Math.round(Number(value||0)||0));}
+function ledgerSettingsUnsavedChanges(){
+  var changes=[];
+  LEDGER_SETTINGS_INPUTS.forEach(function(field){
+    var input=document.getElementById(field.id);if(!input)return;
+    var from=input.defaultValue,to=input.value;
+    if(field.budget){
+      from=ledgerBudgetInputValue(from);to=ledgerBudgetInputValue(to);
+      if(from!==to)changes.push({id:field.id,label:field.label,from:from?from.toLocaleString('en-US'):'未設定',to:to?to.toLocaleString('en-US'):'關閉',value:input.value});
+    }else if(from!==to&&!(from&&to&&Number(from)===Number(to))||input.validity&&input.validity.badInput)changes.push({id:field.id,label:field.label,shared:true,from:from||'未設定',to:to||'空白',value:input.value});
+  });
+  var grid=document.getElementById('ledgerSettingsCurrencyGrid'),saved=grid&&grid.getAttribute('data-saved');
+  if(saved&&ledgerSettingsDraftCurrency&&saved!==ledgerSettingsDraftCurrency)changes.splice(changes.length&&changes[0].id==='ledgerExchangeRate'?1:0,0,{id:'currency',label:'結算幣別',shared:true,from:saved,to:ledgerSettingsDraftCurrency,value:ledgerSettingsDraftCurrency});
+  return changes;
+}
+function restoreLedgerSettingsDraft(changes){
+  changes.forEach(function(change){
+    if(change.id==='currency'){if(change.value!==document.getElementById('ledgerSettingsCurrencyGrid').getAttribute('data-saved'))selectLedgerDefaultCurrency(change.value);return;}
+    var input=document.getElementById(change.id);if(input)input.value=change.value;
+  });
+}
+function closeLedgerSettingsUnsaved(){
+  var dialog=document.getElementById('ledgerSettingsUnsavedDialog'),settings=document.getElementById('settingsOverlay');
+  if(dialog)dialog.remove();
+  if(settings)settings.removeAttribute('inert');
+}
+function finishLedgerSettingsLeave(target){closeLedgerSettingsUnsaved();if(target==='close')closeSettings();else openSettingsPage('root');}
+function leaveLedgerSettings(target){
+  var changes=ledgerSettingsUnsavedChanges();
+  if(!changes.length)return finishLedgerSettingsLeave(target);
+  closeLedgerSettingsUnsaved();
+  var shared=changes.some(function(change){return change.shared;}),local=changes.some(function(change){return !change.shared;});
+  var note=shared&&local?'匯率與結算幣別儲存後全團共用；預算只存這支手機。':shared?'儲存後全團共用。':'只存這支手機。';
+  var overlay=document.createElement('div');overlay.id='ledgerSettingsUnsavedDialog';overlay.className='settings-overlay state-dialog-overlay over-settings';
+  overlay.innerHTML='<section class="settings-panel state-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="ledgerSettingsUnsavedTitle"><div class="settings-head"><h2 id="ledgerSettingsUnsavedTitle">帳務設定還沒儲存</h2></div>'+
+    '<ul class="settings-unsaved-list">'+changes.map(function(change){return '<li>'+escapeHtml(change.label)+' '+escapeHtml(change.from)+' → <b>'+escapeHtml(change.to)+'</b></li>';}).join('')+'</ul><p class="settings-help">'+note+'</p>'+
+    '<div class="settings-actions"><button type="button" class="btn ghost" onclick="finishLedgerSettingsLeave(\''+target+'\')">不儲存</button><button type="button" class="btn" onclick="saveLedgerSettingsAndLeave(this,\''+target+'\')">'+(target==='close'?'儲存並關閉':'儲存並返回')+'</button></div></section>';
+  var stay=function(){if(!overlay.querySelector('[aria-busy="true"]'))closeLedgerSettingsUnsaved();};
+  overlay.onclick=function(event){if(event.target===overlay)stay();};
+  overlay.addEventListener('keydown',function(event){if(event.key==='Escape'){event.preventDefault();event.stopPropagation();stay();}});
+  document.getElementById('settingsOverlay').setAttribute('inert','');
+  document.body.appendChild(overlay);
+  overlay.querySelector('.btn:not(.ghost)').focus();
+}
+function saveLedgerSettingsAndLeave(button,target){
+  var changes=ledgerSettingsUnsavedChanges(),input=document.getElementById('ledgerExchangeRate');
+  var personal=document.getElementById('ledgerBudgetPersonalInput').value,sharedCap=document.getElementById('ledgerBudgetSharedInput').value;
+  var finish=function(){
+    if(changes.some(function(change){return !change.shared;})){storeLedgerBudgets(personal,sharedCap);renderSplit();}
+    finishLedgerSettingsLeave(target);toast('已儲存帳務設定');
+  };
+  if(!changes.some(function(change){return change.shared;})){finish();return Promise.resolve(true);}
+  var source={exchangeRate:input.value,defaultCurrency:ledgerSettingsDraftCurrency};
+  /* 存不成就留在原頁,改的內容都還在 */
+  var fail=function(message){closeLedgerSettingsUnsaved();toast(message);return false;};
+  if(typeof navigator!=='undefined'&&navigator.onLine===false)return Promise.resolve(fail('請連網後再儲存共用設定'));
+  try{normalizeLedgerSettings(source);}catch(error){return Promise.resolve(fail(error.message));}
+  button.previousElementSibling.disabled=true;setButtonBusy(button,true,'儲存中');
+  return saveLedgerSettings(source).then(function(){finish();return true;},function(error){return fail(error.message||'分帳設定儲存失敗');});
+}
+/* 存共用設定後原本回到設定主頁;預算還有沒存的輸入時留在帳務頁,把輸入放回去 */
+function openSettingsAfterLedgerSave(){
+  var budgets=ledgerSettingsUnsavedChanges().filter(function(change){return !change.shared;});
+  if(!budgets.length)return openSettings();
+  openSettings('ledger');restoreLedgerSettingsDraft(budgets);
+}
 function saveLedgerSettingsFromForm(button){
   if(typeof navigator!=='undefined'&&navigator.onLine===false){toast('請連網後再儲存共用設定');return;}
   var input=document.getElementById('ledgerExchangeRate');
@@ -11955,10 +12027,10 @@ function openSettings(targetId){
     },0);
   }
   if(settingsUiState.page==='storage'||settingsUiState.page==='health')setTimeout(enterShoppingPhotoSettings,0);
-  if(settingsUiState.page==='data')loadTripGoogleIdentity().catch(function(){});
+  if(settingsUiState.page==='trip')loadTripGoogleIdentity().catch(function(){});
 }
 var settingsUiState={page:'root',scrollTopByPage:{},anchorId:''};
-var SETTINGS_PAGE_IDS=['root','theme','proxy','ledger','options','options-category','options-pay-method','options-shopping-unit','storage','health','data','past','test-mode','connect','travel-notes','troubleshoot','invite'];
+var SETTINGS_PAGE_IDS=['root','theme','proxy','ledger','options','options-category','options-pay-method','options-shopping-unit','storage','health','data','trip','past','test-mode','connect','travel-notes','troubleshoot','invite'];
 function settingsOptionPageForKind(kind){
   if(kind==='category')return 'options-category';
   if(kind==='payMethod')return 'options-pay-method';
@@ -11992,11 +12064,11 @@ function captureSettingsScroll(){
 }
 /* v153：「診斷面板」列關掉設定再開面板（面板疊層低於設定頁）。 */
 function openSettingsPage(pageId){if(pageId==='past')return openPastTrips();if(pageId==='connect')return openConnectTrip();if(pageId==='diagnostics'){closeSettings();return openDiagnostics();}openSettings(pageId);}
-function renderSettingsHeader(title,isRoot,backPage,backLabel){
+function renderSettingsHeader(title,isRoot,backPage,backLabel,guarded){
   var target=backPage||'root';
   var label=backLabel||'設定';
-  var back=isRoot?'':'<button class="settings-back" aria-label="返回'+escapeHtml(label)+'" onclick="openSettingsPage(\''+jsString(target)+'\')">‹ 返回</button>';
-  return '<div class="settings-head"><div class="settings-title-wrap">'+back+'<h2 id="settingsTitle">'+escapeHtml(title)+'</h2></div><button class="settings-close" aria-label="關閉" onclick="closeSettings()">×</button></div>';
+  var back=isRoot?'':'<button class="settings-back" aria-label="返回'+escapeHtml(label)+'" onclick="'+(guarded?'leaveLedgerSettings(\'back\')':'openSettingsPage(\''+jsString(target)+'\')')+'">‹ 返回</button>';
+  return '<div class="settings-head"><div class="settings-title-wrap">'+back+'<h2 id="settingsTitle">'+escapeHtml(title)+'</h2></div><button class="settings-close" aria-label="關閉" onclick="'+(guarded?'leaveLedgerSettings(\'close\')':'closeSettings()')+'">×</button></div>';
 }
 /* v74 設定根頁列圖示。一律沿用既有 .app-icon inline SVG(stroke:currentColor),
    不加 Emoji、不引入圖示套件、不載入外部資源。 */
@@ -12009,6 +12081,7 @@ var SETTINGS_ROW_ICONS={
   options:'<svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg>',
   storage:'<svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 12.5 5.7-5.7a3 3 0 0 1 4.2 4.2l-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5"></path></svg>',
   health:'<svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h4l3-7 4 14 3-7h4"></path></svg>',
+  trip:'<svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"></path><path d="M9 4v14M15 6v14"></path></svg>',
   data:'<svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11"></path><path d="m8 10 4 4 4-4"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>',
   invite:'<svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"></circle><path d="M3 19v-.5A5.5 5.5 0 0 1 8.5 13h1A5.5 5.5 0 0 1 15 18.5V19"></path><path d="M18.5 8v6M15.5 11h6"></path></svg>',
   history:'<svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11a9 9 0 1 1 2.6 7.4"></path><path d="M3 5v6h6M12 7v5l3 2"></path></svg>',
@@ -12021,7 +12094,7 @@ function settingsGroup(title,rows){
 function settingsNavRow(page,iconKey,title,summary,isAlert){
   return '<button class="settings-row" onclick="openSettingsPage(\''+page+'\')"><span class="settings-row-icon">'+(SETTINGS_ROW_ICONS[iconKey]||'')+'</span><span class="settings-row-main"><b>'+escapeHtml(title)+'</b></span><span class="settings-row-summary'+(isAlert?' is-alert':'')+'">'+escapeHtml(summary)+'</span><span class="settings-menu-chevron">›</span></button>';
 }
-/* 設定根頁 = 三個常駐群組(個人／記帳／資料)。子頁內容與資料語意完全不變,只重排根頁。 */
+/* 設定根頁 = 四個常駐群組(個人／記帳／旅程／資料;旅程是 v260 從資料分出來的)。子頁內容與資料語意完全不變,只重排根頁。 */
 function renderSettingsRoot(ledgerSettings){
   var lifecycleMode=TripLifecycle.readState(localStorage).mode;
   /* v192:旅程清除後也能換主題 */
@@ -12062,11 +12135,13 @@ function renderSettingsRoot(ledgerSettings){
       simpleRow+
       settingsNavRow('options','options','自訂項目',optionSummary)+
       testModeRow)+
+    settingsGroup('旅程',
+      settingsNavRow('trip','trip','目前旅程',tripName()||'更新、重置、清除')+
+      (typeof currentPubId==='function'&&currentPubId()?settingsNavRow('invite','invite','邀請旅伴','傳連結，點開就能加入這趟'):'')+
+      settingsNavRow('past','history','過往旅程','查看已封存的旅程'))+
     settingsGroup('資料',
       (function(){var s=settingsTroubleshootSummary(dataHealth,travelNotePending);return settingsNavRow('troubleshoot','diagnostics','疑難排解',s,s!=='資料狀態正常');})()+
-      (typeof currentPubId==='function'&&currentPubId()?settingsNavRow('invite','invite','邀請旅伴','傳連結，點開就能加入這趟'):'')+
-      settingsNavRow('past','history','過往旅程','查看已封存的旅程')+
-      settingsNavRow('data','data','資料與版本','備份、還原、清除旅程 · '+appVersionLabel()));
+      settingsNavRow('data','data','資料與版本','備份、匯出 · '+appVersionLabel()));
 }
 /* v185(Bar 2026-11-10 選 UI/UX 第 5 項):資料健康、照片健康、旅途紀錄、診斷面板四個偏技術的入口收進「疑難排解」一頁;
    根頁「資料」只剩疑難排解、過往旅程、資料與版本。有狀況時摘要直接寫出來,不會被藏住。 */
@@ -12076,10 +12151,22 @@ function settingsTroubleshootSummary(dataHealth,travelNotePending){
   if(travelNotePending)return travelNotePending+' 筆旅途紀錄待評估';
   return '資料狀態正常';
 }
+/* v260(Bar 2026-12-26):主頁黃色標籤點進來直接寫出是什麼問題,旁邊就能處理,不用再點一層 */
+var SETTINGS_ISSUE_ACTIONS={trip:'重新同步',shared:'重新送出',photos:'查看',progress:'查看'};
+function settingsIssueRow(issue){
+  return '<div class="settings-issue data-issue-'+escapeHtml(issue.key)+'"><span><b>'+escapeHtml(issue.title)+'</b><small>'+escapeHtml(issue.detail)+'</small></span><button type="button" class="btn" onclick="resolveSettingsIssue(\''+jsString(issue.key)+'\',this)">'+SETTINGS_ISSUE_ACTIONS[issue.key]+'</button></div>';
+}
+function resolveSettingsIssue(key,button){
+  if(key!=='trip'&&key!=='shared'){openSettingsPage('health');return Promise.resolve();}
+  setButtonBusy(button,true,key==='trip'?'同步中':'送出中');
+  var done=function(){if(settingsUiState.page==='troubleshoot')rerenderOpenSettingsPage();};
+  return (key==='trip'?syncAll(true):retryLedgerQueueSync()).then(done,done);
+}
 function renderSettingsTroubleshootPage(){
   var dataHealth=settingsDataHealthModel(),travelNotePending=travelNotePendingCount();
-  return renderSettingsHeader('疑難排解',false)+settingsGroup('狀態檢查',
-      settingsNavRow('health','health','資料與照片狀態',dataHealth.summary+' · '+shoppingPhotoStorageSummary()))+
+  var issues=dataHealth.issues||[];
+  return renderSettingsHeader('疑難排解',false)+(issues.length?settingsGroup('需要處理',issues.map(settingsIssueRow).join('')):'')+settingsGroup('狀態檢查',
+      settingsNavRow('health','health','資料與照片狀態',(issues.length?'':dataHealth.summary+' · ')+shoppingPhotoStorageSummary()))+
     settingsGroup('回報與診斷',
       settingsNavRow('travel-notes','notes','旅途紀錄',travelNotePending?travelNotePending+' 筆待評估':'記下異常或建議')+
       settingsNavRow('diagnostics','diagnostics','診斷面板','版本、同步與紀錄'));
@@ -12133,7 +12220,7 @@ function renderLedgerBudgetSettingsSection(){
 }
 function renderSettingsLedgerPage(ledgerSettings,settingsError){
   var currencyLocked=ledgerSettlementCurrencyLocked();
-  return renderSettingsHeader('帳務',false)+'<div class="settings-section"><h3>匯率與結算幣別</h3><div class="settings-current">目前匯率：<b>'+(ledgerSettings.exchangeRate?'1 '+escapeHtml(tripLocalCurrencyCode())+' ≈ NT$'+escapeHtml(ledgerSettings.exchangeRate):'未設定（請在下面填寫，存下後全團共用）')+'</b></div>'+ledgerSettingsBridgeNotice()+'<div class="settings-rate-row"><label class="settings-help" for="ledgerExchangeRate"><b>匯率</b><br>1 '+escapeHtml(ledgerCurrencyInfo('JPY').name)+'可換算多少台幣</label><input id="ledgerExchangeRate" type="number" inputmode="decimal" min="0.000001" step="any" value="'+escapeHtml(ledgerSettings.exchangeRate)+'"></div><div class="settings-help"><b>結算幣別</b><br>全團共用：團體帳以這個幣別結算，也是新增記帳時預先選好的幣別。</div><div class="ledger-currency-grid" style="margin-top:8px"><button class="ledger-choice settings-currency-option '+(ledgerSettings.defaultCurrency==='JPY'?'on':'')+'" data-currency="JPY"'+(currencyLocked&&ledgerSettings.defaultCurrency!=='JPY'?' disabled':'')+' aria-pressed="'+(ledgerSettings.defaultCurrency==='JPY'?'true':'false')+'" onclick="selectLedgerDefaultCurrency(\'JPY\')">'+escapeHtml(tripLocalCurrencyCode()+' '+ledgerCurrencyInfo('JPY').name)+'</button><button class="ledger-choice settings-currency-option '+(ledgerSettings.defaultCurrency==='TWD'?'on':'')+'" data-currency="TWD"'+(currencyLocked&&ledgerSettings.defaultCurrency!=='TWD'?' disabled':'')+' aria-pressed="'+(ledgerSettings.defaultCurrency==='TWD'?'true':'false')+'" onclick="selectLedgerDefaultCurrency(\'TWD\')">TWD 台幣</button></div>'+(currencyLocked?'<div class="settings-help settings-currency-locked">已有還款紀錄。為了不讓已還的款在另一種幣別下不算數，結算幣別已鎖定。</div>':'')+(settingsError?'<div class="settings-help" style="color:var(--coral-ink)">'+escapeHtml(settingsError)+'</div>':'')+'<div class="settings-help">儲存後全團共用；其他手機約幾分鐘內會看到。</div><button class="btn block" style="margin-top:10px" onclick="saveLedgerSettingsFromForm(this)">儲存共用設定</button></div>'+renderLedgerBudgetSettingsSection()+renderReceiptRecognitionSetting();
+  return renderSettingsHeader('帳務',false,'','',true)+'<div class="settings-section"><h3>匯率與結算幣別</h3><div class="settings-current">目前匯率：<b>'+(ledgerSettings.exchangeRate?'1 '+escapeHtml(tripLocalCurrencyCode())+' ≈ NT$'+escapeHtml(ledgerSettings.exchangeRate):'未設定（請在下面填寫，存下後全團共用）')+'</b></div>'+ledgerSettingsBridgeNotice()+'<div class="settings-rate-row"><label class="settings-help" for="ledgerExchangeRate"><b>匯率</b><br>1 '+escapeHtml(ledgerCurrencyInfo('JPY').name)+'可換算多少台幣</label><input id="ledgerExchangeRate" type="number" inputmode="decimal" min="0.000001" step="any" value="'+escapeHtml(ledgerSettings.exchangeRate)+'"></div><div class="settings-help"><b>結算幣別</b><br>全團共用：團體帳以這個幣別結算，也是新增記帳時預先選好的幣別。</div><div class="ledger-currency-grid" id="ledgerSettingsCurrencyGrid" data-saved="'+escapeHtml(ledgerSettings.defaultCurrency)+'" style="margin-top:8px"><button class="ledger-choice settings-currency-option '+(ledgerSettings.defaultCurrency==='JPY'?'on':'')+'" data-currency="JPY"'+(currencyLocked&&ledgerSettings.defaultCurrency!=='JPY'?' disabled':'')+' aria-pressed="'+(ledgerSettings.defaultCurrency==='JPY'?'true':'false')+'" onclick="selectLedgerDefaultCurrency(\'JPY\')">'+escapeHtml(tripLocalCurrencyCode()+' '+ledgerCurrencyInfo('JPY').name)+'</button><button class="ledger-choice settings-currency-option '+(ledgerSettings.defaultCurrency==='TWD'?'on':'')+'" data-currency="TWD"'+(currencyLocked&&ledgerSettings.defaultCurrency!=='TWD'?' disabled':'')+' aria-pressed="'+(ledgerSettings.defaultCurrency==='TWD'?'true':'false')+'" onclick="selectLedgerDefaultCurrency(\'TWD\')">TWD 台幣</button></div>'+(currencyLocked?'<div class="settings-help settings-currency-locked">已有還款紀錄。為了不讓已還的款在另一種幣別下不算數，結算幣別已鎖定。</div>':'')+(settingsError?'<div class="settings-help" style="color:var(--coral-ink)">'+escapeHtml(settingsError)+'</div>':'')+'<div class="settings-help">儲存後全團共用；其他手機約幾分鐘內會看到。</div><button class="btn block" style="margin-top:10px" onclick="saveLedgerSettingsFromForm(this)">儲存共用設定</button></div>'+renderLedgerBudgetSettingsSection()+renderReceiptRecognitionSetting();
 }
 function renderSettingsOptionsPage(){
   var rows=settingsNavRow('options-category','options','記帳類別',ledgerCategoryStore.all().length+' 項')+
@@ -12195,7 +12282,9 @@ function rerenderOpenSettingsPage(){
   var panel=document.querySelector('#settingsOverlay .settings-panel');
   if(!panel)return;
   var scrollTop=Math.max(0,Number(panel.scrollTop)||0),context=settingsRenderContext();
+  var draft=settingsUiState.page==='ledger'?ledgerSettingsUnsavedChanges():[];
   panel.innerHTML=renderSettingsPage(settingsUiState.page,context.ledgerSettings,context.settingsError);
+  if(settingsUiState.page==='ledger'){ledgerSettingsDraftCurrency=context.ledgerSettings.defaultCurrency;restoreLedgerSettingsDraft(draft);}
   panel.scrollTop=scrollTop;
 }
 function enterShoppingPhotoSettings(){
@@ -12258,8 +12347,13 @@ function settingsDataHealthModel(input){
   var progressError=supplied?String(source.progressError||''):(typeof tripProgressErrorMessage==='string'?tripProgressErrorMessage:'');
   var tripAttention=sync.state==='partial'||sync.state==='failed',attention=(tripAttention?1:0)+(pending?1:0)+(photoAttention?1:0)+(progressError?1:0);
   var relative=sync.relative&&sync.relative!=='時間未知'?' · '+sync.relative:'';
+  var issues=[];
+  if(tripAttention)issues.push({key:'trip',title:sync.state==='partial'?'部分行程資料沒有更新':'行程資料沒有更新',detail:(failedLabels.length?'未更新：'+failedLabels.join('、')+'。':'')+'先沿用手機裡的資料'});
+  if(pending)issues.push({key:'shared',title:pending+' 筆團體帳還沒送出'+modeNote,detail:'已存在這支手機，送出後旅伴才看得到'});
+  if(photoAttention)issues.push({key:'photos',title:'有照片附件需要檢查',detail:photoSummary});
+  if(progressError)issues.push({key:'progress',title:'行程紀錄需注意',detail:progressError});
   return {
-    summary:attention?attention+' 項需注意':'資料狀態正常',attentionCount:attention,
+    summary:attention?attention+' 項需注意':'資料狀態正常',attentionCount:attention,issues:issues,
     rows:[
       {key:'trip',label:'行程資料',value:String(sync.label||'資料狀態未知')+relative,detail:failedLabels.length?'未更新：'+failedLabels.join('、'):''},
       {key:'shared',label:'團體帳'+modeNote,value:pending?pending+' 筆待送出':bridgeCount?bridgeCount+' 筆等待讀回':'本機無待送紀錄',detail:(pending||bridgeCount?'送出後要等雲端確認才算完成':'記帳都已送到雲端')+(testMode?'；只算測試模式的紀錄':'')},
@@ -12277,6 +12371,19 @@ function renderSettingsHealthPage(){
   return header+renderSettingsDataHealth()+'<h3 class="settings-subheading">照片附件</h3>'+renderSettingsStorageBody();
 }
 var APP_RELEASE_NOTES=[
+  {version:'v260',date:'2026-12-26',title:'設定頁整理：旅程集中、沒儲存會提醒',items:[
+    '帳務：改了匯率、結算幣別或預算還沒儲存就離開，會先列出改了什麼，問你要不要儲存。',
+    '帳務：分開儲存匯率和預算時，另一邊還沒儲存的輸入不會再不見。',
+    '設定主頁多了「旅程」：目前旅程（更新試算表設定、重置紀錄、清除並打包）、邀請旅伴、過往旅程都在這裡。',
+    '疑難排解最上面直接寫出是什麼問題，旁邊就能重新同步或重新送出。',
+    '夜航深色主題的紅色按鈕調亮，看得清楚了。'
+  ]},
+  {version:'v259',date:'2026-12-23',title:'行程重點顯示完整飯店名稱',items:[
+    '出發前首頁的「行程重點」，飯店名稱移到站名下面自己一行，完整顯示，不會再被切掉。'
+  ]},
+  {version:'v258',date:'2026-12-23',title:'修正過往旅程無法登入 Google',items:[
+    '過往旅程的「重新登入並重試」在 iPhone 上按了沒反應，已修正；登入視窗會在按下時立即打開。'
+  ]},
   {version:'v257',date:'2026-12-23',title:'過往旅程離線也能看',items:[
     '打開過的過往旅程（含回顧筆記）會存在這支手機，之後離線或沒登入 Google 也能看；要改筆記仍需連線登入。',
     '總覽最下面可以「從這支手機移除」，不影響 Google 雲端硬碟裡的封存；改用另一個 Google 帳號登入時，前一個帳號存在手機的旅程會清掉。'
@@ -12284,19 +12391,6 @@ var APP_RELEASE_NOTES=[
   {version:'v256',date:'2026-12-22',title:'天氣自動判斷地區',items:[
     '旅途中天氣卡改用 GPS 顯示「目前位置」的天氣，第一次會問是否允許定位；不允許也沒關係。',
     '沒有定位時（出發前、模擬時間或不允許定位）照舊用試算表的「天氣地區」分頁；沒有分頁時用行程名稱找城市，卡片標「（推測）」。'
-  ]},
-  {version:'v255',date:'2026-12-22',title:'行程搜尋：注音與標籤',items:[
-    '行程頁搜尋框用注音（或其他中文輸入法）打字時，不會再變成「ㄍㄍㄨ」這種注音符號；選好字才開始搜尋。',
-    '搜尋也找得到卡片上的標籤：打「拉麵」找出標成拉麵的店，打「美食」「景點」「購物」「住宿」「移動」一次找出同一類；每筆結果顯示標籤，上方顯示找到幾站。'
-  ]},
-  {version:'v254',date:'2026-12-21',title:'按鈕與視窗統一',items:[
-    '新增採買項目改成和新增消費同一種視窗：用右上角 × 關閉，「儲存」整排在下面。',
-    '結清確認的「取消」改成灰字，不會和「不用付了」看起來一樣；資料備份只留「下載備份」和「還原…」，按「還原…」再選要用備份檔或貼上文字。',
-    '選成員、診斷面板的按鈕圓角和其他按鈕一致；採買「幫誰買」的「新增」改成實線框。'
-  ]},
-  {version:'v253',date:'2026-12-20',title:'時間模擬與夜航跳過鈕',items:[
-    '時間模擬套用後，行程頁直接切到模擬的那一天；結束模擬時切回今天。點「測試工具」展開或收合，不再出現藍色大框。',
-    '夜航主題：圖卡模式的「跳過」改成和其他按鈕一樣的深色，不再是一顆米白色按鈕。'
   ]}
 ];
 function renderAppReleaseNote(note){
@@ -12407,7 +12501,7 @@ function resetTripRecords(){
   if(!confirm('重置本裝置的打卡、下一站、想逛、採買、個人帳與旅途紀錄？團體帳及待同步資料會保留。'))return;
   if(!confirm('再次確認：這些個人紀錄無法復原。'))return;
   tripEndStatus('正在重置紀錄…');
-  return tripFlow().reset().then(function(){renderAll();openSettings('data');tripEndStatus('個人紀錄已重置。');},function(error){tripEndStatus('重置失敗：'+String(error&&error.message||error),true);});
+  return tripFlow().reset().then(function(){renderAll();openSettings('trip');tripEndStatus('個人紀錄已重置。');},function(error){tripEndStatus('重置失敗：'+String(error&&error.message||error),true);});
 }
 /* v160(稽核 T5):預檢原本把英文代碼原樣顯示,還重複「無法清除：無法清除：」。改成白話原因與下一步。 */
 var TRIP_END_REASON_TEXT={
@@ -12470,6 +12564,7 @@ function pastTripErrorLabel(error){
   var message=String(error&&error.message||error||'');
   if(/authorization timed out/i.test(message))return 'Google 登入逾時，請重新登入並重試';
   if(/Drive.*timed out/i.test(message))return 'Google Drive 讀取逾時，請重試';
+  if(/popup_failed_to_open/i.test(message))return 'Google 登入視窗沒有打開，請再按一次';
   if(/popup_closed|授權已取消|authorization was cancelled/i.test(message))return 'Google 登入已取消，可以重新登入';
   if(/401|authorization expired/i.test(message))return 'Google 授權已過期，請重新登入並重試';
   if(/checksum/i.test(message))return '封存完整性校驗失敗，內容可能已損壞';
@@ -13097,7 +13192,7 @@ function renderPastTripsPage(){
   if(state.status==='preparing')body='<p class="settings-help" role="status">正在準備 Google 登入…</p>';
   else if(state.status==='authorizing')body='<p class="settings-help" role="status">等待 Google 登入與授權…</p><button type="button" class="btn ghost" onclick="cancelPastTripLogin()">取消登入</button>';
   else if(state.status==='loading')body='<p class="settings-help">正在從 Google Drive 讀取過往旅程…</p>';
-  else if(state.status==='error')body='<p class="trip-lifecycle-status error" role="alert">'+escapeHtml(state.error||'無法讀取過往旅程')+'</p><button type="button" class="btn" onclick="openPastTrips()">重新登入並重試</button>';
+  else if(state.status==='error')body='<p class="trip-lifecycle-status error" role="alert">'+escapeHtml(state.error||'無法讀取過往旅程')+'</p><button type="button" class="btn" onclick="connectPastTrips()">重新登入並重試</button>';
   else if(state.status==='ready'){
     var selectedItem=state.selected!==null?state.archives[state.selected]:null;
     if(selectedItem){
@@ -13135,7 +13230,7 @@ function renderPastTripsPage(){
     if(state.local&&navigator.onLine)body+=state.sdkLoading
       ?'<button type="button" class="btn ghost past-trip-connect" disabled>正在準備 Google 登入…</button>'
       :'<button type="button" class="btn ghost past-trip-connect" onclick="connectPastTrips()">連接 Google Drive 看全部旅程</button>';
-  }else body='<p class="settings-help">按下方按鈕連接自己的 Google 帳號。</p><button type="button" class="btn" onclick="loadPastTrips()">連接 Google Drive</button>';
+  }else body='<p class="settings-help">按下方按鈕連接自己的 Google 帳號。</p><button type="button" class="btn past-trip-connect" onclick="loadPastTrips()">連接 Google Drive</button>';
   return renderSettingsHeader('過往旅程',false)+'<div class="settings-section">'+body+'</div>';
 }
 /* ================= v150 連接新旅程（ADR 0021） =================
@@ -13244,7 +13339,7 @@ function openConnectTrip(){
   /* v205:從邀請連結來、而且手機已經清除上一趟 → 直接檢查,不用再按 */
   if(joined&&TripLifecycle.readState(localStorage).mode!=='active'&&TripLifecycle.readState(localStorage).mode!=='cleanup-pending')inspectConnectTrip();
 }
-function goClearTripForConnect(){openSettingsPage('data');setTimeout(function(){var target=document.querySelector('#settingsOverlay .danger-outline');if(target&&target.scrollIntoView)target.scrollIntoView({block:'center'});},60);}
+function goClearTripForConnect(){openSettingsPage('trip');setTimeout(function(){var target=document.querySelector('#settingsOverlay .danger-outline');if(target&&target.scrollIntoView)target.scrollIntoView({block:'center'});},60);}
 function resetConnectTrip(){
   writePendingJoin('');
   connectTripUi={status:'idle',link:connectTripUi.link,error:'',problems:[],warnings:[],candidate:null,requestId:connectTripUi.requestId+1};
@@ -13434,11 +13529,7 @@ function removePastTripCopy(){
     if(ui.local||item.driveMissing){
       ui.archives=ui.archives.filter(function(entry){return entry!==item;});
       closePastTrip();
-      if(ui.local&&!ui.archives.length){
-        /* 登入元件已載好時只顯示連接按鈕,不自動跳登入視窗 */
-        if(navigator.onLine&&window.google&&google.accounts&&google.accounts.oauth2){ui.local=false;ui.status='idle';rerenderOpenSettingsPage();}
-        else openPastTrips();
-      }
+      if(ui.local&&!ui.archives.length)openPastTrips();
     }else rerenderOpenSettingsPage();
     return true;
   }).catch(function(error){AppLog.repo('移除手機裡的過往旅程失敗：'+String(error&&error.message||error));toast('沒有移除成功，請再試一次');return false;});
@@ -13453,8 +13544,10 @@ function preparePastTripLogin(){
     if(ui===pastTripsUi&&ui.selected===null&&settingsUiState.page==='past')rerenderOpenSettingsPage();
   });
 }
+/* v258:iPhone 只允許在點擊當下同步開登入視窗,這裡到 requestAccessToken 之間不可以有任何等待(例如先查 IndexedDB) */
 function connectPastTrips(){
   if(window.google&&google.accounts&&google.accounts.oauth2)return loadPastTrips();
+  if(!pastTripsUi.local)return openPastTrips();
   pastTripsUi.error='';
   var preparing=preparePastTripLogin();rerenderOpenSettingsPage();
   return preparing;
@@ -13468,7 +13561,7 @@ function openPastTrips(){
   return savedPastTripItems().then(function(items){
     if(!stillCurrent())return;
     if(items.length){showSavedPastTrips(items);var preparing=preparePastTripLogin();rerenderOpenSettingsPage();return preparing;}
-    if(!navigator.onLine||window.google&&google.accounts&&google.accounts.oauth2)return loadPastTrips();
+    if(!navigator.onLine)return loadPastTrips();
     return loadTripGoogleIdentity().then(function(){
       if(!stillCurrent())return;
       /* SDK 載入後只呈現按鈕；下一次明確點擊才同步呼叫 token popup。 */
@@ -13706,18 +13799,22 @@ function refreshTripSourceConfig(button){
     return ok;
   });
 }
-function renderSettingsDataPage(){
-  var active=TripLifecycle.readState(localStorage).mode==='active';
-  var version='<div class="settings-section"><div class="settings-version-row"><b>版本</b><span>目前版本 '+escapeHtml(appVersionLabel())+'</span></div>';
-  var blocker=(active&&typeof tripEndLocalBlockerSummary==='function')?tripEndLocalBlockerSummary():'';
+function renderSettingsTripPage(){
+  var header=renderSettingsHeader('目前旅程',false);
+  if(TripLifecycle.readState(localStorage).mode!=='active')return header+'<div class="settings-section"><p class="settings-help">目前沒有進行中的旅程</p></div>';
+  var blocker=(typeof tripEndLocalBlockerSummary==='function')?tripEndLocalBlockerSummary():'';
   var blockerHtml=blocker?'<div class="trip-lifecycle-precheck" role="status">⚠ '+escapeHtml(blocker)+'，需先處理才能打包清除</div>':'';
   var isSheetSource=!!(typeof CURRENT_TRIP_SOURCE!=='undefined'&&CURRENT_TRIP_SOURCE&&CURRENT_TRIP_SOURCE.kind==='sheet'&&CURRENT_TRIP_SOURCE.pubId);
   var refreshSourceBtn=isSheetSource?'<button type="button" class="btn" id="refreshTripSourceBtn" onclick="refreshTripSourceConfig(this)">更新試算表設定</button>':'';
-  var lifecycle=active?'<div class="settings-section"><div class="settings-section-heading"><h3>目前旅程</h3>'+settingsInfoButton('trip','目前旅程說明')+'</div>'+blockerHtml+'<div class="trip-lifecycle-actions">'+refreshSourceBtn+'<button type="button" class="btn danger-outline" onclick="resetTripRecords()">重置紀錄</button><button type="button" class="btn danger-outline" onclick="beginTripEnd()">清除並打包旅程</button></div><div id="tripEndStatus" class="trip-lifecycle-status" role="status" aria-live="polite"></div><div id="tripEndChoices" class="trip-lifecycle-actions"></div></div>':'';
+  return header+'<div class="settings-section"><div class="settings-section-heading"><h3>'+escapeHtml(tripName()||'目前旅程')+'</h3>'+settingsInfoButton('trip','目前旅程說明')+'</div>'+blockerHtml+'<div class="trip-lifecycle-actions">'+refreshSourceBtn+'<button type="button" class="btn danger-outline" onclick="resetTripRecords()">重置紀錄</button><button type="button" class="btn danger-outline" onclick="beginTripEnd()">清除並打包旅程</button></div><div id="tripEndStatus" class="trip-lifecycle-status" role="status" aria-live="polite"></div><div id="tripEndChoices" class="trip-lifecycle-actions"></div></div>';
+}
+function renderSettingsDataPage(){
+  var active=TripLifecycle.readState(localStorage).mode==='active';
+  var version='<div class="settings-section"><div class="settings-version-row"><b>版本</b><span>目前版本 '+escapeHtml(appVersionLabel())+'</span></div>';
   if(!active)return renderSettingsHeader('資料與版本',false)+version+'<h3>最近更新</h3>'+renderAppReleaseNotes(true)+'</div>';
   var personal='<div class="settings-section"><div class="settings-section-heading"><h3>個人帳匯出</h3>'+settingsInfoButton('personal','個人帳匯出說明')+'</div><div class="trip-lifecycle-actions"><button type="button" class="btn ghost" onclick="exportTripPersonalLedger()">匯出本趟個人帳</button></div><div id="personalLedgerExportStatus" class="trip-lifecycle-status" role="status" aria-live="polite"></div></div>';
-  /* v198(Bar 2026-11-17):備份與匯出在上、版本只顯示最新一版、危險的「重置／清除旅程」移到最底並改成紅框按鈕 */
-  return renderSettingsHeader('資料與版本',false)+personal+'<div class="settings-section"><div class="settings-section-heading"><h3>本機資料備份／還原</h3>'+settingsInfoButton('backup','備份／還原說明')+'</div><p class="settings-help">還原會覆蓋目前資料及待同步記帳。照片不包含於備份。</p><input type="file" id="personalStateFileInput" accept=".json,application/json" hidden onchange="importPersonalStateFile(this)"><div class="trip-lifecycle-actions"><button type="button" class="btn" onclick="downloadPersonalStateFile()">下載備份 (.json)</button><button type="button" class="btn ghost" aria-haspopup="dialog" onclick="openPersonalStateRestoreChooser()">還原…</button></div><button type="button" class="settings-text-link backup-copy-link" onclick="exportPersonalState()">其他方式：複製備份 JSON ›</button></div>'+version+'<h3>最近更新</h3>'+renderAppReleaseNotes(true)+'</div>'+lifecycle;
+  /* v198(Bar 2026-11-17):備份與匯出在上、版本只顯示最新一版。v260:更新／重置／清除旅程搬到「目前旅程」頁 */
+  return renderSettingsHeader('資料與版本',false)+personal+'<div class="settings-section"><div class="settings-section-heading"><h3>本機資料備份／還原</h3>'+settingsInfoButton('backup','備份／還原說明')+'</div><p class="settings-help">還原會覆蓋目前資料及待同步記帳。照片不包含於備份。</p><input type="file" id="personalStateFileInput" accept=".json,application/json" hidden onchange="importPersonalStateFile(this)"><div class="trip-lifecycle-actions"><button type="button" class="btn" onclick="downloadPersonalStateFile()">下載備份 (.json)</button><button type="button" class="btn ghost" aria-haspopup="dialog" onclick="openPersonalStateRestoreChooser()">還原…</button></div><button type="button" class="settings-text-link backup-copy-link" onclick="exportPersonalState()">其他方式：複製備份 JSON ›</button></div>'+version+'<h3>最近更新</h3>'+renderAppReleaseNotes(true)+'</div>';
 }
 function renderSettingsPage(page,ledgerSettings,settingsError){
   if(page==='theme')return renderSettingsThemePage();
@@ -13728,6 +13825,7 @@ function renderSettingsPage(page,ledgerSettings,settingsError){
   if(page==='storage')return renderSettingsStoragePage();
   if(page==='health')return renderSettingsHealthPage();
   if(page==='data')return renderSettingsDataPage();
+  if(page==='trip')return renderSettingsTripPage();
   if(page==='past')return renderPastTripsPage();
   if(page==='connect')return renderConnectTripPage();
   if(page==='invite')return renderSettingsInvitePage();
@@ -17031,13 +17129,14 @@ function ledgerBudgetCap(shared){
   var val=Number(lsGet(shared?LEDGER_BUDGET_SHARED_KEY:LEDGER_BUDGET_PERSONAL_KEY,0)||0);
   return val>0?Math.round(val):0;
 }
+function storeLedgerBudgets(personal,shared){
+  lsSet(LEDGER_BUDGET_PERSONAL_KEY,ledgerBudgetInputValue(personal));
+  lsSet(LEDGER_BUDGET_SHARED_KEY,ledgerBudgetInputValue(shared));
+}
 function saveLedgerBudgetSettingsFromForm(){
   var pInp=document.getElementById('ledgerBudgetPersonalInput');
   var sInp=document.getElementById('ledgerBudgetSharedInput');
-  var pVal=Math.max(0,Math.round(Number(pInp&&pInp.value||0)||0));
-  var sVal=Math.max(0,Math.round(Number(sInp&&sInp.value||0)||0));
-  lsSet(LEDGER_BUDGET_PERSONAL_KEY,pVal);
-  lsSet(LEDGER_BUDGET_SHARED_KEY,sVal);
+  storeLedgerBudgets(pInp&&pInp.value,sInp&&sInp.value);
   renderSplit();
   rerenderOpenSettingsPage();
   toast('已更新預算設定');
@@ -17374,7 +17473,7 @@ function guardTripLifecycleInteraction(event){
   if(active){
     try{var lock=JSON.parse(localStorage.getItem('trip_lifecycle_lock')||'null');locked=!!(lock&&lock.expiresAt>Date.now());}catch(error){}
     if(!locked)return;
-    if(event.target&&event.target.closest&&event.target.closest('[onclick="closeSettings()"]'))return;
+    if(event.target&&event.target.closest&&event.target.closest('[onclick="closeSettings()"],[onclick^="leaveLedgerSettings"]'))return;
   /* v192(Bar 2026-11-15「設定頁面無法點選」):旅程清除後,右上角設定鈕也被這道防護擋掉,只剩卡片上的兩顆按鈕能用。
      設定鈕要放行(設定根頁在這個狀態本來就只有連接新旅程、過往旅程、診斷面板)。 */
   }else if(event.target&&event.target.closest&&event.target.closest('.trip-inactive-card,.settings-btn,#settingsOverlay,#diagnosticOverlay'))return;

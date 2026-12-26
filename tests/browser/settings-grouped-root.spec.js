@@ -25,7 +25,7 @@ async function setTestMode(page,on){
   },on);
 }
 
-test('三群組根頁在 320／375／390px 下沒有水平溢位,列高與觸控面積達標',async({page})=>{
+test('四群組根頁在 320／375／390px 下沒有水平溢位,列高與觸控面積達標',async({page})=>{
   const pageErrors=collectPageErrors(page);
   await installOfflineAppNetwork(page);
   await openApp(page);
@@ -60,7 +60,7 @@ test('三群組根頁在 320／375／390px 下沒有水平溢位,列高與觸控
         identityClearOfActions:identityName.getBoundingClientRect().right<=identityActions.getBoundingClientRect().left
       };
     });
-    expect(state.groups,`群組順序 @${size.w}px`).toEqual(['個人','記帳','資料']);
+    expect(state.groups,`群組順序 @${size.w}px`).toEqual(['個人','記帳','旅程','資料']);
     expect(state.docOverflow,`document 水平溢位 @${size.w}px`).toBe(false);
     expect(state.panelOverflow,`panel 水平溢位 @${size.w}px`).toBe(false);
     expect(state.rowOverflow,`列水平溢位 @${size.w}px`).toBe(0);

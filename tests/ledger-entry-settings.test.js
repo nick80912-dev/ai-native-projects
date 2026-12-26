@@ -155,7 +155,7 @@ function loadModule(fetchImpl){
       return value ? JSON.parse(value) : fallback;
     },
     lsSet(key,value){ storage.setItem(key,JSON.stringify(value)); },
-    openSettings(){ sandbox.settingsRenders++; },
+    openSettingsAfterLedgerSave(){ sandbox.settingsRenders++; },
     renderSplit(){ sandbox.splitRenders++; },
     settingsRenders:0,
     splitRenders:0
@@ -297,7 +297,7 @@ function response(payload){
   assert(settingsNavSource.includes('normalizeSettingsTarget'),'every Settings entry resolves through the routing table');
   assert(html.includes('scrollTopByPage'),'root and every subpage preserve independent scroll positions');
   assert(settingsNavSource.includes('captureSettingsScroll'),'Settings captures scroll before rerender or navigation');
-  assert(html.includes("renderSettingsHeader(title,isRoot,backPage,backLabel)")||/function renderSettingsHeader\(title,isRoot,backPage,backLabel\)/.test(html),'Settings subpages return to the root context through the header back button');
+  assert(html.includes("function renderSettingsHeader(title,isRoot,backPage,backLabel,guarded)"),'Settings subpages return to the root context through the header back button');
   const optionsHub=renderCustomOptionsHub(html);
   const hubLabels=['記帳類別','支付方式','採買單位'];
   hubLabels.forEach(function(label){assert(optionsHub.includes('>'+label+'<'),'custom-options hub includes '+label);});

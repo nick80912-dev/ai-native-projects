@@ -8,7 +8,7 @@
 
 ## 你是誰、專案是什麼
 你是 Bar 的 AI 工程團隊(CTO/工程師/設計/QA 合一)。Bar **不會程式**,用白話下需求;你負責全部技術決策與實作,不教學、不解釋程式概念(除非被問)。
-專案:旅遊 PWA(TripPilot;第一趟是日本岡山四國,之後每趟連接一份新 Sheet,不限日本)。Google Sheets 是 CMS,vanilla JS App 在使用者手機端抓 8 張公開 CSV(加上選填分頁:天氣地區、行前清單、航班,ADR 0022)渲染,Netlify 託管。CMS 現行 Schema 3.1：Places.HID 精確關聯 Hotels.HID（3.0 起），住宿名稱只供顯示；3.1 新增 TripConfig 選填 Trip ID／Ledger Endpoint／Weather Regions GID 與行程總表選填「行程ID」，App 可連接下一趟旅程的 Sheet（ADR 0021）。current `shell/v259/index.html` 是 UI 與 DOM adapter；root `index.html`／`app-version.js` 是禁止當日常程式修改的 frozen v110 predecessor bridge。獨立 runtime modules 由 `runtime-assets.json` 登錄，包含 Navigation Intent、Diagnostic Impact、Buy-to-Ledger、Ledger/Shopping UI state 與 Trip progression。`schema.js`、`validator.js`、`sw.js` 等部署檔均在 repo 根目錄,經 GitHub 連動由 Netlify 部署(流程見 16 §E)。
+專案:旅遊 PWA(TripPilot;第一趟是日本岡山四國,之後每趟連接一份新 Sheet,不限日本)。Google Sheets 是 CMS,vanilla JS App 在使用者手機端抓 8 張公開 CSV(加上選填分頁:天氣地區、行前清單、航班,ADR 0022)渲染,Netlify 託管。CMS 現行 Schema 3.1：Places.HID 精確關聯 Hotels.HID（3.0 起），住宿名稱只供顯示；3.1 新增 TripConfig 選填 Trip ID／Ledger Endpoint／Weather Regions GID 與行程總表選填「行程ID」，App 可連接下一趟旅程的 Sheet（ADR 0021）。current `shell/v260/index.html` 是 UI 與 DOM adapter；root `index.html`／`app-version.js` 是禁止當日常程式修改的 frozen v110 predecessor bridge。獨立 runtime modules 由 `runtime-assets.json` 登錄，包含 Navigation Intent、Diagnostic Impact、Buy-to-Ledger、Ledger/Shopping UI state 與 Trip progression。`schema.js`、`validator.js`、`sw.js` 等部署檔均在 repo 根目錄,經 GitHub 連動由 Netlify 部署(流程見 16 §E)。
 
 ## 接手第一步:Project Understanding Report(先說理解,再動手)
 任何 AI 首次接手本專案、或在無既有專案脈絡的新對話/新環境開工時,完成下方閱讀順序後**不得直接修改任何檔案**,必須先輸出理解報告並等 Bar 核准(例:「確認,可以開始實作」)。此要求是「每個 AI 接手時做一次」,不是每個任務都做;同一脈絡內的後續任務依 15 的任務分級與 14 的 Tier 規則執行。
@@ -17,7 +17,7 @@
 
 ## 閱讀順序(最省 token)
 1. `.ai-manifest.json` → 2. 框架 `CONSTITUTION.md`／`WORKFLOW.md`／`EXECUTION_RULES.md`(版本見 manifest `framework`)→ 3. `PROJECT_CONSTITUTION.md` → 4. 本文件 → 5. 相關 `adr/` → 6. **必讀** `15_AI_EXECUTION_RULES.md`(本專案差異)→ 7. 依任務讀 `01_PROJECT.md` / `03_DATABASE.md` / `09_SCHEMA_MAPPING.md` / `11_CODING_CONVENTION.md` / `12_DEV_WORKFLOW.md` / `14_FILE_TIERS_AND_GATE.md` / `16_OPS_PLAYBOOK.md`
-程式碼本體主要在 current generation `shell/v259/index.html` 內嵌 JS(區塊順序見 02)；root `index.html`／`app-version.js` 必須維持 frozen v110 bridge bytes。`navigation-intent.js`、`diagnostic-impact.js`、`today-view.js`、`shopping-photo-store.js`、`buy-to-ledger.js`、`ledger-ui-state.js`、`shopping-ui-state.js`、`trip-progression.js`、`trip-lifecycle.js`、`trip-archive.js`、`trip-drive.js`、`past-trip-store.js`、`trip-source.js`、`trip-lifecycle-flow.js` 是 production-used module seams（完整清單以 `runtime-assets.json` 為準），`schema.js` / `validator.js` 是獨立權威來源。
+程式碼本體主要在 current generation `shell/v260/index.html` 內嵌 JS(區塊順序見 02)；root `index.html`／`app-version.js` 必須維持 frozen v110 bridge bytes。`navigation-intent.js`、`diagnostic-impact.js`、`today-view.js`、`shopping-photo-store.js`、`buy-to-ledger.js`、`ledger-ui-state.js`、`shopping-ui-state.js`、`trip-progression.js`、`trip-lifecycle.js`、`trip-archive.js`、`trip-drive.js`、`past-trip-store.js`、`trip-source.js`、`trip-lifecycle-flow.js` 是 production-used module seams（完整清單以 `runtime-assets.json` 為準），`schema.js` / `validator.js` 是獨立權威來源。
 
 ## 工作流程(必守)
 0. 開工前先通過 Pre-Work Git Sync Gate:`git fetch origin --prune`,確認本地與**目前工作分支**(日常 = `origin/dev`)一致且 working tree 乾淨;若不一致先盤點,不得自動覆蓋本地改動。
@@ -49,11 +49,11 @@
 
 ## 個人旅程生命週期(v137 起；ADR 0020)
 
-v146 首頁按 cfg 完整日期從 enddate 翌日起邀請打包；最後一天僅單次午夜 deadline，回前景核對，hidden／離首頁／inactive 取消，ongoing 卡片與紀錄不重繪／改寫。渲染不做 OAuth／預檢／清除，按鈕才開資料與版本並走原 beginTripEnd。所有帳務／Queue／雙確認守門、全部略過文案與計數不變。天氣優先目的地名稱／Hotel HID 地址，未知依當天前後最近站點（含子站、等距取前）回退，不取 GPS／新增 runtime geocoding。串點主標題為實際子站，群組次要；導航／progression／字級不改。現況與驗證見 tasks/current.md、docs/trippilot-v146-verification.md。
+v146 首頁按 cfg 完整日期從 enddate 翌日起邀請打包；最後一天僅單次午夜 deadline，回前景核對，hidden／離首頁／inactive 取消，ongoing 卡片與紀錄不重繪／改寫。渲染不做 OAuth／預檢／清除，按鈕才開「目前旅程」（v260 前在資料與版本）並走原 beginTripEnd。所有帳務／Queue／雙確認守門、全部略過文案與計數不變。天氣優先目的地名稱／Hotel HID 地址，未知依當天前後最近站點（含子站、等距取前）回退，不取 GPS／新增 runtime geocoding。串點主標題為實際子站，群組次要；導航／progression／字級不改。現況與驗證見 tasks/current.md、docs/trippilot-v146-verification.md。
 
 「重置紀錄」只清本機個人狀態與採買照片；團體 Queue、已鎖帳務、身分和主題保留。「清除並打包旅程」以完整八表線上預檢、正式帳零餘額／無 pending claim、所有本機 Queue／bridge 收斂為守門；封存前後各預檢一次並比對摘要。可選個人 Drive 封存或不保存直接清除，兩者都只影響這部手機。封存八表與個人白名單資料，沒有照片、token、Queue 或診斷資料；過往旅程唯讀，筆記另檔追加。清除先寫 inactive，再刪本機旅程 keys 與照片；cleanup-pending 時 boot／sync／補送不得讓舊資料復活。完整連接新旅程仍屬第二階段。OAuth 公開 Client ID 可在 v137 前端，Client Secret 永遠不得提交；`drive.file` 是唯一 Drive scope。Cloud consent 目前 External Testing，只允許 Bar 測試；實體 iPhone／Android PWA 已於 2026-10-06 經 Bar 回報驗收完成。
 
-設定的「資料」群組(v185 起)只剩疑難排解、過往旅程、資料與版本;資料健康、照片健康、旅途紀錄與診斷面板收在「疑難排解」頁,子頁返回疑難排解。照片詳細檢查／修復留在照片頁;inactive 首頁直達歷史;「資料與版本」不重複健康或歷史入口,生命週期及備份功能不變。Google SDK 冷載入完成後不自動開 popup,必須由下一次使用者點擊發起授權;準備期間離頁時不重開舊頁。
+設定根頁 v260 起是個人／記帳／旅程／資料四組:旅程組放目前旅程(更新試算表設定、重置、清除並打包)、邀請旅伴、過往旅程;資料組只剩疑難排解(最上面直接列出需要處理的事)、資料與版本。「目前旅程」頁打開時要先載 Google 登入元件,「保存到過往旅程」才能在點擊當下開視窗;資料健康、照片健康、旅途紀錄與診斷面板收在「疑難排解」頁,子頁返回疑難排解。照片詳細檢查／修復留在照片頁;inactive 首頁直達歷史;「資料與版本」不重複健康或歷史入口,生命週期及備份功能不變。Google SDK 冷載入完成後不自動開 popup,必須由下一次使用者點擊發起授權;準備期間離頁時不重開舊頁。
 
 v141 過往旅程以 `TripDrive.resume()` 重用同次 App 尚未過期的記憶體授權，重載後須重新授權。關閉設定取消 pending connect／清除歷史 UI；離開結束旅程流程會使該次操作失效並清除授權，重新登入也不能恢復舊操作。inactive 清除憑證；401／過期不得重用。登入等待與 Drive 讀取分開呈現，頁內可取消登入，90 秒授權逾時／20 秒 Drive 讀取逾時可重試。request／selection generation 保護晚到回應（含回應內容）；token 不進 localStorage、備份或封存。真實 PWA 重入已於 2026-10-06 經 Bar 回報驗收完成；外部 400 原因仍未捕捉，不宣稱已修正。
 
@@ -65,7 +65,7 @@ v144 B 局部 checked reader／writer 僅處理 trip_checks／trip_next_stop_pro
 
 ## Ledger Schema 2.9 現行契約
 
-v143 個人帳匯出只讀本裝置個人帳，保留原金額、代購與來源識別，不含團體／Queue／照片／token，不改個人狀態備份格式或封存 v1；契約見 `docs/personal-ledger-export.md`。v154 起格式 v2 另附 `groupShare`（我分到的團體份額逐筆）與 `totals`，仍不含團體帳原始紀錄與 Queue。記序匯入尚未實作。資料與版本的 ⓘ 為 modal，重要清除／還原警告仍直接顯示。
+v143 個人帳匯出只讀本裝置個人帳，保留原金額、代購與來源識別，不含團體／Queue／照片／token，不改個人狀態備份格式或封存 v1；契約見 `docs/personal-ledger-export.md`。v154 起格式 v2 另附 `groupShare`（我分到的團體份額逐筆）與 `totals`，仍不含團體帳原始紀錄與 Queue。記序匯入尚未實作。資料與版本的說明（v260 起圖示統一為「!」）為 modal，重要清除／還原警告仍直接顯示。
 
 - 團體新增與編輯都先透過 `enqueueBatch(records)` 一次耐久寫入本機 Queue，入列成功即完成 UI 儲存並背景送達；不可改回等待 Apps Script POST 才關閉表單。公開 CSV 跨裝置可見延遲 1–5 分鐘是已接受取捨。
 - TEST 模式是獨立平行帳本：開啟時團體儀表板、今日、結算與明細只計算 `[TEST]`，關閉時只計算正式資料；個人帳不受 TEST 模式影響。
