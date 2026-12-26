@@ -9,7 +9,7 @@ test('設定可重置個人紀錄，離線時保留團體待送資料與身分',
   await page.evaluate(()=>{
     localStorage.setItem('trip_checks',JSON.stringify({stop:true}));
     localStorage.setItem('trip_ledger_queue',JSON.stringify([{id:'pending-1'}]));
-    openSettings('data');
+    openSettings('trip');
   });
   page.on('dialog',dialog=>dialog.accept());
   await page.getByRole('button',{name:'重置紀錄'}).click();
@@ -73,7 +73,7 @@ test('本機團體佇列未送達時，不顯示保存或直接清除選項',asy
   await waitForSyncToSettle(page);
   await page.evaluate(()=>{
     localStorage.setItem('trip_ledger_queue',JSON.stringify([{id:'not-delivered'}]));
-    openSettings('data');
+    openSettings('trip');
   });
   /* 10/24 起真實日期已過旅程結束日,首頁也有同名按鈕;限定設定頁 */
   await page.locator('#settingsOverlay').getByRole('button',{name:'清除並打包旅程'}).click();
@@ -95,7 +95,7 @@ test('不保存直接清除後，線上與離線重啟都不恢復舊成員和�
   },QA_SHEETS);
   await openApp(page);
   await waitForSyncToSettle(page);
-  await page.evaluate(()=>openSettings('data'));
+  await page.evaluate(()=>openSettings('trip'));
   /* 10/24 起真實日期已過旅程結束日,首頁也有同名按鈕;限定設定頁 */
   await page.locator('#settingsOverlay').getByRole('button',{name:'清除並打包旅程'}).click();
   await expect(page.getByRole('button',{name:'不保存，直接清除'})).toBeVisible();
@@ -141,7 +141,7 @@ test('保存分支以授權帳號上傳讀回後才清除本機旅程',async({pa
       if(url.pathname.endsWith('/files/archive-file-1'))return json({id:'archive-file-1',appProperties:{trippilot_kind:'archive',trippilot_archive_id:JSON.parse(window.__qaDrive.uploaded).archiveId,trippilot_status:window.__qaDrive.status}});
       return Promise.reject(new TypeError('Unexpected fake Drive request: '+url.pathname));
     };
-    openSettings('data');
+    openSettings('trip');
   });
   /* 10/24 起真實日期已過旅程結束日,首頁也有同名按鈕;限定設定頁 */
   await page.locator('#settingsOverlay').getByRole('button',{name:'清除並打包旅程'}).click();
@@ -168,7 +168,7 @@ test('本機照片清理失敗後保持空白並可重試，不聲稱原旅程�
   await installOnlineSheetMock(page);
   await openApp(page);
   await waitForSyncToSettle(page);
-  await page.evaluate(()=>openSettings('data'));
+  await page.evaluate(()=>openSettings('trip'));
   /* 10/24 起真實日期已過旅程結束日,首頁也有同名按鈕;限定設定頁 */
   await page.locator('#settingsOverlay').getByRole('button',{name:'清除並打包旅程'}).click();
   await expect(page.getByRole('button',{name:'不保存，直接清除'})).toBeVisible();
@@ -210,7 +210,7 @@ test('另一分頁清除旅程時，已開啟分頁立即移除舊行程與操�
   await installOfflineAppNetwork(page);
   await openApp(page);
   await waitForSyncToSettle(page);
-  await page.evaluate(()=>openSettings('data'));
+  await page.evaluate(()=>openSettings('trip'));
   expect(await page.evaluate(()=>!!DB.trip)).toBe(true);
   const other=await page.context().newPage();
   const otherErrors=trackPageErrors(other);

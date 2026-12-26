@@ -25,7 +25,7 @@ async function setTestMode(page,on){
   },on);
 }
 
-test('三群組根頁在 320／375／390px 下沒有水平溢位,列高與觸控面積達標',async({page})=>{
+test('四群組根頁在 320／375／390px 下沒有水平溢位,列高與觸控面積達標',async({page})=>{
   const pageErrors=collectPageErrors(page);
   await installOfflineAppNetwork(page);
   await openApp(page);
@@ -60,7 +60,7 @@ test('三群組根頁在 320／375／390px 下沒有水平溢位,列高與觸控
         identityClearOfActions:identityName.getBoundingClientRect().right<=identityActions.getBoundingClientRect().left
       };
     });
-    expect(state.groups,`群組順序 @${size.w}px`).toEqual(['個人','記帳','資料']);
+    expect(state.groups,`群組順序 @${size.w}px`).toEqual(['個人','記帳','旅程','資料']);
     expect(state.docOverflow,`document 水平溢位 @${size.w}px`).toBe(false);
     expect(state.panelOverflow,`panel 水平溢位 @${size.w}px`).toBe(false);
     expect(state.rowOverflow,`列水平溢位 @${size.w}px`).toBe(0);
@@ -359,13 +359,14 @@ test('照片健康狀態維持在資料群組並通過子頁路由與三種手�
   await openSettingsRoot(page);
 
   const storageRow=page.getByRole('button',{name:/資料與照片狀態/});  // v198:資料健康與照片健康合成一頁
-  const ordering=await page.evaluate(()=>{
-    const dataGroup=Array.from(document.querySelectorAll('#settingsOverlay .settings-group')).find(group=>group.querySelector('.settings-group-title').textContent==='資料');
-    return Array.from(dataGroup.querySelectorAll('.settings-row-main b'),node=>node.textContent);
-  });
+  const ordering=await page.evaluate(()=>['旅程','資料'].map(title=>{
+    const group=Array.from(document.querySelectorAll('#settingsOverlay .settings-group')).find(group=>group.querySelector('.settings-group-title').textContent===title);
+    return Array.from(group.querySelectorAll('.settings-row-main b'),node=>node.textContent);
+  }));
   /* v153：旅途紀錄與診斷面板加在照片健康狀態與過往旅程之間 */
-  /* v185(Bar 2026-11-10):四個偏技術的入口收進「疑難排解」,根頁資料群組只剩三列 */
-  expect(ordering).toEqual(['疑難排解','邀請旅伴','過往旅程','資料與版本']);   // v205:進行中的旅程多一列邀請旅伴
+  /* v185(Bar 2026-11-10):四個偏技術的入口收進「疑難排解」,不直接放在根頁 */
+  /* v260:旅程的三列分到「旅程」群組(邀請旅伴只在進行中的旅程出現) */
+  expect(ordering).toEqual([['目前旅程','邀請旅伴','過往旅程'],['疑難排解','資料與版本']]);
   await page.getByRole('button',{name:/^疑難排解/}).click();
   await expect(page.locator('#settingsTitle')).toHaveText('疑難排解');
   expect(await page.evaluate(()=>Array.from(document.querySelectorAll('#settingsOverlay .settings-row-main b'),node=>node.textContent))).toEqual(['資料與照片狀態','旅途紀錄','診斷面板']);
@@ -420,7 +421,9 @@ test('資料健康入口保留警告，明細更新與三種手機寬度正常',
   await expect(page.getByRole('button',{name:/^疑難排解/})).toContainText('1 項需注意');
   await page.getByRole('button',{name:/^疑難排解/}).click();
   const entry=page.getByRole('button',{name:/^資料與照片狀態/});  // v198:合成一頁
-  await expect(entry).toContainText('1 項需注意');
+  /* v260:問題直接列在疑難排解最上面 */
+  await expect(page.locator('.settings-issue')).toHaveCount(1);
+  await expect(page.locator('.data-issue-shared')).toContainText('2 筆團體帳還沒送出');
   await entry.focus();await page.keyboard.press('Space');
   const health=page.locator('.settings-data-health');
   await expect(health.locator('.settings-health-list')).toBeVisible();

@@ -127,7 +127,7 @@ test('v213 S1 & S3: archive completion stays on inactive home without pending jo
   await page.evaluate(()=>{
     localStorage.removeItem('tp_join_pending');
     tripFlow=()=>({end:async()=>{TripLifecycle.writeState(localStorage,{mode:'complete',archiveId:'qa-arch-1'});return {ok:true};}});
-    openSettings('data');
+    openSettings('trip');
   });
   await page.evaluate(()=>finishTripEnd(true));
   await expect(page.locator('.trip-inactive-card')).toBeVisible();

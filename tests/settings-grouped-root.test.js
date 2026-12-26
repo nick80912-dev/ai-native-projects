@@ -42,6 +42,7 @@ function renderRoot(overrides,ledgerSettings){
     shoppingPhotoStorageSummary:function(){ return '0 張 · 0 B'; },
     settingsDataHealthModel:function(){ return {summary:'資料狀態正常'}; },
     travelNotePendingCount:function(){ return 2; },
+    tripName:function(){ return '仙台五日'; },
     lsGet:function(key,fallback){ return key==='trip_ledger_test_mode' ? false : fallback; }
   },overrides||{});
   vm.createContext(sandbox);
@@ -66,22 +67,24 @@ function renderRoot(overrides,ledgerSettings){
 const out = renderRoot();
 const at = function(needle){ return out.indexOf(needle); };
 
-/* ---- §8 新 E1:三個常駐群組,順序固定 個人 → 記帳 → 資料 ---- */
+/* ---- §8 新 E1:常駐群組,順序固定 個人 → 記帳 → 旅程 → 資料(v260 把旅程從資料分出來) ---- */
 assert(at('>個人<')>=0,'root renders the 個人 group');
 assert(at('>記帳<')>at('>個人<'),'記帳 follows 個人');
-assert(at('>資料<')>at('>記帳<'),'資料 follows 記帳');
-assert.strictEqual((out.match(/class="settings-group"/g)||[]).length,3,'root renders exactly three groups');
+assert(at('>旅程<')>at('>記帳<'),'旅程 follows 記帳');
+assert(at('>資料<')>at('>旅程<'),'資料 follows 旅程');
+assert.strictEqual((out.match(/class="settings-group"/g)||[]).length,4,'root renders exactly four groups');
 assert(!out.includes('>進階<'),'root has no permanent 進階 group');
 
 /* ---- §2 群組歸屬 ---- */
 assert(at('目前身分')>at('>個人<')&&at('目前身分')<at('>記帳<'),'identity row sits in 個人');
 assert(at('>主題<')>at('>個人<')&&at('>主題<')<at('>記帳<'),'theme row sits in 個人');
 ['>代購對象<','>帳務<','>簡易結算模式<','>自訂項目<'].forEach(function(label){
-  assert(at(label)>at('>記帳<')&&at(label)<at('>資料<'),label+' sits in 記帳');
+  assert(at(label)>at('>記帳<')&&at(label)<at('>旅程<'),label+' sits in 記帳');
 });
 assert(at('>資料與版本<')>at('>資料<'),'data row sits in 資料');
 /* v185(Bar 2026-11-10):資料健康、照片健康、旅途紀錄、診斷面板收進「疑難排解」一頁;根頁資料群組只剩三列。 */
-assert(at('>疑難排解<')>at('>資料<')&&at('>疑難排解<')<at('>過往旅程<')&&at('>過往旅程<')<at('>資料與版本<'),'data group is 疑難排解 → 過往旅程 → 資料與版本');
+assert(at('>目前旅程<')>at('>旅程<')&&at('>過往旅程<')>at('>目前旅程<')&&at('>過往旅程<')<at('>資料<'),'trip group is 目前旅程 → 過往旅程');
+assert(at('>疑難排解<')>at('>資料<')&&at('>疑難排解<')<at('>資料與版本<'),'data group is 疑難排解 → 資料與版本');
 assert(out.includes("openSettingsPage('troubleshoot')"),'the troubleshooting row opens its page');
 ['>資料健康狀態<','>照片健康狀態<','>旅途紀錄<','>診斷面板<'].forEach(function(label){assert(at(label)<0,label+' no longer sits on the root page');});
 assert(out.includes('2 筆旅途紀錄待評估'),'the troubleshooting summary surfaces pending travel notes when data is healthy');
@@ -94,6 +97,7 @@ assert(!inactiveRoot.includes("openSettingsPage('travel-notes')"),'inactive sett
 assert(!inactiveRoot.includes("openSettingsPage('data')"),'inactive settings does not detour through data/version');
 
 /* ---- §8 新 E2:摘要格式 ---- */
+assert(out.includes('仙台五日'),'the current-trip row shows the trip name');
 assert(out.includes('2 位常用對象'),'proxy summary counts the stored targets');
 assert(out.includes('3 類別 · 2 支付方式'),'custom-option summary lists categories and payment methods');
 assert(!/\d+\s*單位/.test(out),'shopping units are no longer summarized on the root page');
