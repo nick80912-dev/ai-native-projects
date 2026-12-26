@@ -281,6 +281,8 @@ test('v222 S1-S4, S6 & 10px helper text: settings scroll lock, alert pill, theme
   await expect(page.getByRole('button', { name: '下載備份 (.json)' })).toBeVisible();
   await expect(page.getByRole('button', { name: '還原…' })).toBeVisible();
   await expect(page.locator('#personalStateFileInput')).toHaveCount(1);
+  // v260: the current-trip actions and their precheck moved to their own page
+  await page.evaluate(() => openSettingsPage('trip'));
   await expect(page.locator('.trip-lifecycle-precheck')).toBeVisible();
 
   // Check 10px helper text size inside settings info dialog
@@ -736,7 +738,7 @@ test('v239 refreshTripSourceConfig updates Ledger Endpoint from TripConfig witho
     };
     ledgerFastPullReadback = [{ id: 'old-1', title: '神座拉麵', amount: 1225 }];
     syncAll = () => Promise.resolve({ ok: true });
-    openSettings('data');
+    openSettings('trip');
   }, { pubId, oldEndpoint, nextEndpoint: newEndpoint });
 
   await expect(page.locator('#refreshTripSourceBtn')).toBeVisible();

@@ -36,7 +36,7 @@ test('info buttons open a modal rather than inline disclosure and restore keyboa
  await expect(page.locator('#settingsOverlay')).toContainText('還原會覆蓋目前資料');await expect(page.locator('#settingsOverlay')).toContainText('照片不包含於備份');
 });
 test('inactive trip hides export and active info dialogs close with their parent settings',async({page})=>{
- await page.getByRole('button',{name:'目前旅程說明',exact:true}).click();await page.evaluate(()=>closeSettings());await expect(page.locator('#settingsInfoDialog')).toHaveCount(0);
+ await page.evaluate(()=>openSettings('trip'));await page.getByRole('button',{name:'目前旅程說明',exact:true}).click();await page.evaluate(()=>closeSettings());await expect(page.locator('#settingsInfoDialog')).toHaveCount(0);
  await page.evaluate(()=>{localStorage.setItem('trip_lifecycle_state',JSON.stringify({version:1,mode:'inactive',operationId:'ended',updatedAt:'2026-10-24T00:00:00Z'}));openSettings('data');});
  await expect(page.getByRole('button',{name:'匯出本趟個人帳',exact:true})).toHaveCount(0);
 });

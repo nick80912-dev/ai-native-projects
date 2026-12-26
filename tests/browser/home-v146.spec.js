@@ -105,7 +105,7 @@ test('the packing entry uses the existing preflight and waits for a user choice'
   await boot(page,'2026-10-24T12:00:00+09:00',true);
   const button=page.locator('#view-today').getByRole('button',{name:'清除並打包旅程',exact:true});
   await button.focus();await page.keyboard.press('Enter');
-  await expect(page.locator('#settingsTitle')).toHaveText('資料與版本');
+  await expect(page.locator('#settingsTitle')).toHaveText('目前旅程');   // v260:清除與打包搬到「目前旅程」頁
   await expect(page.locator('#tripEndStatus')).toContainText('預檢通過');
   await expect(page.getByRole('button',{name:'保存到過往旅程',exact:true})).toBeVisible();
   expect(await page.evaluate(()=>({mode:TripLifecycle.readState(localStorage).mode,member:localStorage.getItem('trip_member'),drive:!!tripDriveClient})))

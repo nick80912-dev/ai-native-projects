@@ -97,7 +97,8 @@ test('還在上一趟時點邀請連結:先看到清除按鈕,連結記著等清
   await expect(page.locator('.connect-trip-joined')).toContainText('已收到旅伴的邀請連結');
   await shot(page,'2-active-join');
   await page.getByRole('button',{name:'前往清除並打包'}).click();
-  await expect(page.locator('#settingsTitle')).toHaveText('資料與版本');
+  await expect(page.locator('#settingsTitle')).toHaveText('目前旅程');   // v260:清除按鈕搬到「目前旅程」頁
+  await expect(page.locator('#settingsOverlay').getByRole('button',{name:'清除並打包旅程',exact:true})).toBeInViewport();
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('tp_join_pending')).pubId)).toBe(NEW_PUB);
   /* 清除旅程只清 trip_ 開頭的資料;邀請連結與上一趟的名字留著 */
   expect(await page.evaluate(()=>TripLifecycle.clearKeys(['tp_join_pending','tp_last_member','trip_member']))).toEqual(['trip_member']);

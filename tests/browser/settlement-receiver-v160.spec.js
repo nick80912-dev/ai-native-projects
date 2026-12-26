@@ -130,7 +130,7 @@ test('T5 a blocked clear explains the reasons in plain words',async({page})=>{
   const messages=await page.evaluate(()=>tripEndReasonMessages(['pending-queue','unsettled-balance','pending-claim','unknown-queue','unknown-bridge']));
   expect(messages).toEqual(['還有團體帳尚未上傳，請連上網路等它送出','團體帳還沒結清，請先到分帳完成結算','還有結清在等對方確認','無法讀取本機帳務狀態，請重新整理後再試']);
   /* 實際走一次:離線時預檢擋下,顯示的文字沒有英文代碼也沒有重複前綴 */
-  await page.evaluate(()=>{openSettings('data');return beginTripEnd();});
+  await page.evaluate(()=>{openSettings('trip');return beginTripEnd();});
   const status=page.locator('#tripEndStatus');
   await expect(status).toHaveText(/^無法清除：/);
   const text=await status.textContent();
