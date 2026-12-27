@@ -4,7 +4,8 @@
    - 往下捲時上方小卡凍結(與上排留空隙);拖到小卡下方或分頁列上方停住時,清單會自己捲(Bar 問「往上調整會不會被小卡擋住」)。
    - 卡片模式是設定開關,保留原設計;行程頁沒有打卡,那一天過完後照實際順序與完成紀錄顯示。
    v208(Bar 2026-11-22):清單模式拿掉「完成」鈕(完成／跳過只留在卡片模式),改看時鐘:「現在」線、「下一站」標籤、
-   前面的站變淡、上方卡片顯示下一站;行程頁的今天也照拖拉後的順序。 */
+   前面的站變淡、上方卡片顯示下一站;行程頁的今天也照拖拉後的順序。
+   v261:已過的站預設收成一列;這裡測整份清單與拖拉,boot 會先展開(收合本身在 today-split-shop-v261)。 */
 const {test,expect}=require('./support/test');
 const {installFixedDate,installOfflineAppNetwork,openApp,waitForSyncToSettle}=require('./support/qa-fixture');
 test.use({timezoneId:'Asia/Tokyo'});
@@ -16,6 +17,8 @@ async function boot(page,date){
   await openApp(page);
   await waitForSyncToSettle(page);
   await page.evaluate(()=>{closeMemberSelector();switchView('today');renderToday();});
+  const past=page.locator('#view-today .today-past-toggle[aria-expanded="false"]');
+  if(await past.count())await past.click();
 }
 const names=page=>page.evaluate(()=>[...document.querySelectorAll('#view-today .today-list-row .today-list-main b')].map(b=>b.childNodes[0].textContent));
 const row=(page,i)=>page.locator('#view-today .today-list-row').nth(i);
@@ -39,7 +42,7 @@ test('the list shows every stop of the day, never auto-skips, and follows the cl
   await expect(page.locator('#view-today .clock-now-line')).toHaveText('現在 13:00');
   await expect(row(page,11)).toHaveClass(/clock-next/);
   await expect(row(page,11).locator('.clock-next-tag')).toHaveText('下一站');
-  await expect(row(page,11).locator('.today-next-go')).toContainText('開車40分鐘');
+  await expect(row(page,11).locator('.today-list-main small')).toHaveText('鞆之浦半日遊 · 開車40分鐘');
   await expect(row(page,11).locator('.today-next-map')).toHaveAttribute('href',/google\.com\/maps\/search/);
   await expect(row(page,10)).not.toHaveClass(/clock-past/);
   await expect(row(page,10)).toHaveClass(/clock-current/);
@@ -197,7 +200,7 @@ test('a reordered day picks the next stop by position: the first stop whose time
   await expect(row(page,9)).not.toHaveClass(/clock-past/);
   await expect(page.locator('.today-hero-compact .loc')).toHaveText('下一站 11:50 艮神社');
   /* 拖拉過順序時,試算表的交通時間可能是別段路,下一站只留地圖 */
-  await expect(row(page,8).locator('.today-next-go')).not.toContainText('步行');
+  await expect(row(page,8)).not.toContainText('步行');
   await expect(row(page,8).locator('.today-next-map')).toHaveCount(1);
 });
 
