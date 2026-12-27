@@ -38,6 +38,7 @@ test('the trip page is a timeline: next-stop time, transport legs, collapsed car
 test('a stop opened from the Today list is expanded on the timeline',async({page})=>{
   await boot(page);
   await page.evaluate(()=>{switchView('today');renderToday();});
+  await page.locator('#view-today .today-past-toggle').click();   // v261:已過的站先展開
   const row=page.locator('#view-today .today-list-row').nth(9);
   const id=await row.getAttribute('data-stop-id');
   await row.locator('.today-list-go').click();

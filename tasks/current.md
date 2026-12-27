@@ -1,11 +1,12 @@
 # CURRENT(現在正在做的)
 
-> 現況更新於 2026-12-23。本檔只回答三件事：**現在線上是什麼、還掛著什麼、接下來做什麼**。
+> 現況更新於 2026-12-26。本檔只回答三件事：**現在線上是什麼、還掛著什麼、接下來做什麼**。
 > 逐版交付紀錄看 `07_CHANGELOG.md`（2026-11-14 以前的已封存到 `docs/archive/`），正式待辦看 `tasks/backlog.md`，回滾步驟看 `16_OPS_PLAYBOOK.md`。2026-10-16 以前累積在本檔的歷史段落已原文移到 `tasks/done.md` 檔尾「封存」一節。
 
 ## 📌 現況
 
-- **正式站是 v260**（本 PR 合併後；在那之前線上是 v259，2026-12-23 發布，PR #322，`main` `ce7d3ad`）。最新正式 tag 是 `production-v259`（v157–v259 每一版都有 tag；v230–v241 於 2026-12-18、v243–v245 於 2026-12-19 補建）。
+- **正式站是 v261**（本 PR 合併後；在那之前線上是 v260，2026-12-26 發布，PR #324，`main` `58787e6`）。最新正式 tag 是 `production-v260`（v157–v260 每一版都有 tag；v230–v241 於 2026-12-18、v243–v245 於 2026-12-19 補建）。
+- **v261 今天頁更好找下一站**（Bar 2026-12-26 看過兩輪對照圖後核准）：今天頁已過的站收成一列、「下一站」和其他站一樣高、站名太長不擠壓日期；分帳在旅程結束後大卡顯示整趟累計、下方改「花費分布」；商場備註收合時露出完整三行；分帳說明圖示改「!」。
 - **v260 設定頁整理**（Bar 2026-12-26 看過對照圖後核准）：帳務沒儲存就離開會先問；主頁新增「旅程」群組與「目前旅程」頁；疑難排解直接列出問題與處理按鈕；夜航深色的紅框按鈕調亮。
 - **v259 行程重點顯示完整飯店名稱**（Bar 2026-12-23 傳截圖回報字被剪掉，看過對照圖後選 B）：出發前首頁的飯店名稱移到站名下面自己一行，太長會換行。
 - **v258 修正過往旅程無法登入 Google**（Bar 2026-12-23 iPhone 回報「重新登入並重試」按了沒反應）：v257 先查手機副本才開登入視窗，iPhone 只允許點擊當下開，視窗被擋。改成點擊當下直接開；進過往旅程一律先顯示「連接 Google Drive」按鈕。**開登入視窗前不可以有任何等待。**
@@ -24,12 +25,12 @@
 
 | 項目 | 值 |
 |---|---|
-| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v259**（v260 待發布） |
-| **`origin/main`** | `ce7d3ad`（PR [#322](https://github.com/nick80912-dev/ai-native-projects/pull/322)，merge commit） |
-| **`dev`** | 與 `main` 同為 v259（PR [#321](https://github.com/nick80912-dev/ai-native-projects/pull/321) 合併為 `fb77bd1`）；v260 在工作分支 |
+| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v260**（v261 待發布） |
+| **`origin/main`** | `58787e6`（PR [#324](https://github.com/nick80912-dev/ai-native-projects/pull/324)，merge commit） |
+| **`dev`** | 與 `main` 同為 v260（PR [#323](https://github.com/nick80912-dev/ai-native-projects/pull/323) 合併為 `7375529`）；v261 在工作分支 |
 | 個人備份格式 | **v12**（v217 起；`PERSONAL_STATE_VERSION=12`；相容策略見 `docs/personal-state-compatibility.md`） |
-| 最新正式 tag | **`production-v259`** → `ce7d3ad`（v157–v259 都有 tag；上一個 `production-v258` → `f36e385`） |
-| shell 世代 | repo 只保留最近三代（目前 v258 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
+| 最新正式 tag | **`production-v260`** → `58787e6`（v157–v260 都有 tag；上一個 `production-v259` → `ce7d3ad`） |
+| shell 世代 | repo 只保留最近三代（目前 v259 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
 | CI | `sanity`／`browser-qa`（3-shard 並行）跑 `ubuntu-latest`、Node 22、Playwright 1.65.1；觸發：PR 與 main push（2026-11-21 起不再跑 dev push）；每 shard 時限 20 分鐘 |
 
 ## ⏳ 還掛著的事（只有 Bar 能做）
@@ -42,7 +43,7 @@
 
 ## 🔜 接下來
 
-1. v260 發布、線上驗證與建立 `production-v260`；請 Bar 在 iPhone 登入打開岡山一次、開飛航模式確認看得到；旅途中再請 Bar 確認天氣卡顯示「📍 目前位置」（出發前在台灣看不到 GPS 天氣）。
+1. v261 發布、線上驗證與建立 `production-v261`；請 Bar 在 iPhone 登入打開岡山一次、開飛航模式確認看得到；旅途中再請 Bar 確認天氣卡顯示「📍 目前位置」（出發前在台灣看不到 GPS 天氣）。
 2. 請 Bar 在 iPhone 上確認點「測試工具」不再出現藍色焦點框（v253），並試一次「還原…」→「選擇備份檔」能打開檔案視窗（v254）。
 3. 依 `tasks/backlog.md`：只剩 #3 驗收後微調；S2 的離線快取已在 v257 完成，跨旅程搜尋等仙台封存後再做；#58 Logo 維持現狀。
 

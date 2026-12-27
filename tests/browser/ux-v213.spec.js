@@ -11,9 +11,10 @@ test('v213 T1: clicking time or row body in Today list opens the stop in Trip vi
   await openApp(page);
   await waitForSyncToSettle(page);
   await page.evaluate(()=>{localStorage.setItem('trip_today_mode','"list"');switchView('today');renderToday();});
-  await expect(page.locator('#view-today .today-list-row').first()).toBeVisible();
+  /* v261:已過的站收成一列,改點看得到的列 */
+  await expect(page.locator('#view-today .today-list-row:visible').first()).toBeVisible();
   /* 點時間欄也直接進該站行程頁 */
-  await page.locator('#view-today .today-list-row').nth(1).locator('.today-list-time').click();
+  await page.locator('#view-today .today-list-row:visible').nth(1).locator('.today-list-time').click();
   await expect(page.locator('#view-trip')).toHaveClass(/active/);
   expect(errors).toEqual([]);
 });
