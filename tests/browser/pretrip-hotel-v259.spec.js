@@ -11,7 +11,7 @@ async function boot(page,width){
 
 for(const width of [320,393])test(`the full hotel name shows on its own line under the stops at ${width}px`,async({page})=>{
   await boot(page,width);
-  await expect(page.locator('.today-pretrip-hotel').first()).toHaveText('🏨 Guest House Life Field 生命領域公寓');
+  await expect(page.locator('.today-pretrip-hotel').first()).toHaveText('Guest House Life Field 生命領域公寓');
   await page.evaluate(name=>{const real=preTripDayHotelName;preTripDayHotelName=(day,index,total)=>index===1?name:real(day,index,total);renderToday();},LONG);
   const days=await page.evaluate(()=>[...document.querySelectorAll('.today-pretrip-day')].map(card=>{
     const hotel=card.querySelector('.today-pretrip-hotel');if(!hotel)return null;
@@ -20,7 +20,7 @@ for(const width of [320,393])test(`the full hotel name shows on its own line und
     return {text:hotel.textContent,cut:hotel.scrollWidth>hotel.clientWidth,inside:text.left>=box.left&&text.right<=box.right&&text.bottom<=box.bottom,below:text.top>=stops.bottom};
   }));
   expect(days).toHaveLength(6);
-  expect(days[1].text).toBe('🏨 '+LONG);
+  expect(days[1].text).toBe(LONG);
   for(const day of days.slice(0,5))expect(day).toMatchObject({cut:false,inside:true,below:true});
   expect(days[5]).toBeNull();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
