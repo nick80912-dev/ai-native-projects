@@ -22,26 +22,32 @@ async function setup(page,theme,when='2026-10-20T12:30:00+09:00'){
 }
 /* 捲到底,回傳最後一筆的按鈕被哪些浮動元件蓋到 */
 const coveredAtEnd=page=>page.evaluate(async()=>{
-  window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});
-  await new Promise(r=>setTimeout(r,150));
+  /* 換頁時 App 會平滑捲回頂端,和這裡的捲動重疊會停在離底幾 px 的地方;捲到連續三次都停在最底才量 */
+  for(let i=0,still=0;i<40&&still<3;i++){
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    if(Math.abs(window.scrollY-max)<=1)still++;
+    else{still=0;window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});}
+    await new Promise(r=>setTimeout(r,80));
+  }
+  const atEnd=Math.abs(window.scrollY-(document.documentElement.scrollHeight-window.innerHeight))<=1;
   const target=[...document.querySelectorAll('#view-split .ledger-record-menu-button,#view-split .ledger-recent-row')].pop().closest('.ledger-recent-row').getBoundingClientRect();
   const totop=document.getElementById('totop');
-  return {totopShown:totop.classList.contains('show'),hits:[totop,document.querySelector('.ledger-fab'),document.querySelector('.ledger-selection-toolbar')].filter(e=>e&&getComputedStyle(e).display!=='none').filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.left<target.right&&r.right>target.left&&r.top<target.bottom&&r.bottom>target.top;}).map(e=>e.className)};
+  return {atEnd,totopShown:totop.classList.contains('show'),hits:[totop,document.querySelector('.ledger-fab'),document.querySelector('.ledger-selection-toolbar')].filter(e=>e&&getComputedStyle(e).display!=='none').filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.left<target.right&&r.right>target.left&&r.top<target.bottom&&r.bottom>target.top;}).map(e=>e.className)};
 });
 
 for(const theme of ['ivory','ehon']){
   test(`${theme}：分帳捲到底,浮動按鈕不蓋住最後一筆`,async({page})=>{
     await setup(page,theme);
     await page.evaluate(()=>{switchView('split');setLedgerTrack('shared');});
-    expect(await coveredAtEnd(page)).toEqual({totopShown:true,hits:[]});
+    expect(await coveredAtEnd(page)).toEqual({atEnd:true,totopShown:true,hits:[]});
     await page.evaluate(()=>enterLedgerSelectionMode());
-    expect((await coveredAtEnd(page)).hits).toEqual([]);
+    expect(await coveredAtEnd(page)).toMatchObject({atEnd:true,hits:[]});
     const gap=await page.evaluate(()=>document.querySelector('.ledger-selection-toolbar').getBoundingClientRect().top-document.getElementById('totop').getBoundingClientRect().bottom);
     expect(gap).toBeGreaterThanOrEqual(0);
     await page.evaluate(()=>{cancelLedgerSelectionMode();showLedgerFullList();});
-    expect(await coveredAtEnd(page)).toEqual({totopShown:true,hits:[]});
+    expect(await coveredAtEnd(page)).toEqual({atEnd:true,totopShown:true,hits:[]});
     await page.evaluate(()=>enterLedgerSelectionMode());
-    expect((await coveredAtEnd(page)).hits).toEqual([]);
+    expect(await coveredAtEnd(page)).toMatchObject({atEnd:true,hits:[]});
   });
 }
 
