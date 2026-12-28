@@ -5,7 +5,8 @@
 
 ## 📌 現況
 
-- **正式站是 v262**（本 PR 合併後；在那之前線上是 v261，2026-12-27 發布，PR #326，`main` `9eb3c6a`）。最新正式 tag 是 `production-v261`（v157–v261 每一版都有 tag；v230–v241 於 2026-12-18、v243–v245 於 2026-12-19 補建）。
+- **正式站是 v263**（本 PR 合併後；在那之前線上是 v262，2026-12-28 發布，PR #328，`main` `01f08dc`）。最新正式 tag 是 `production-v262`（v157–v262 每一版都有 tag；v230–v241 於 2026-12-18、v243–v245 於 2026-12-19 補建）。
+- **v263 採買表單不再跳回頂端**（Bar 2026-12-28 傳 iPhone 截圖回報）：新增／編輯採買項目點對象、分類、站點或加照片後停在原來的捲動位置；「儲存」按鈕列貼齊底部，下面不再露出表單內容。
 - **v262 按鈕不再遮住內容、夜航更清楚**（Bar 2026-12-28 看過兩批對照圖後核准「Build v262」）：分帳捲到底「＋」「↑」不蓋住「⋯」；夜航關閉的開關、亮色底的字、可退稅視窗都看得清楚；購物搜尋、採買照片、餐廳評分、行程重點飯店改線條圖示。
 - **v261 今天頁更好找下一站**（Bar 2026-12-26 看過兩輪對照圖後核准）：今天頁已過的站收成一列、「下一站」和其他站一樣高、站名太長不擠壓日期；分帳在旅程結束後大卡顯示整趟累計、下方改「花費分布」；商場備註收合時露出完整三行；分帳說明圖示改「!」。
 - **v260 設定頁整理**（Bar 2026-12-26 看過對照圖後核准）：帳務沒儲存就離開會先問；主頁新增「旅程」群組與「目前旅程」頁；疑難排解直接列出問題與處理按鈕；夜航深色的紅框按鈕調亮。
@@ -26,12 +27,12 @@
 
 | 項目 | 值 |
 |---|---|
-| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v261**（v262 待發布） |
-| **`origin/main`** | `9eb3c6a`（PR [#326](https://github.com/nick80912-dev/ai-native-projects/pull/326)，merge commit） |
-| **`dev`** | 與 `main` 同為 v261（PR [#325](https://github.com/nick80912-dev/ai-native-projects/pull/325) 合併為 `b47dbb9`）；v262 在工作分支 |
+| **正式站** | `https://trippilot-jp.netlify.app/` — **SW v262**（v263 待發布） |
+| **`origin/main`** | `01f08dc`（PR [#328](https://github.com/nick80912-dev/ai-native-projects/pull/328)，merge commit） |
+| **`dev`** | 與 `main` 同為 v262（PR [#327](https://github.com/nick80912-dev/ai-native-projects/pull/327) 合併為 `be21494`）；v263 在工作分支 |
 | 個人備份格式 | **v12**（v217 起；`PERSONAL_STATE_VERSION=12`；相容策略見 `docs/personal-state-compatibility.md`） |
-| 最新正式 tag | **`production-v261`** → `9eb3c6a`（v157–v261 都有 tag；上一個 `production-v260` → `58787e6`） |
-| shell 世代 | repo 只保留最近三代（目前 v260 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
+| 最新正式 tag | **`production-v262`** → `01f08dc`（v157–v262 都有 tag；上一個 `production-v261` → `9eb3c6a`） |
+| shell 世代 | repo 只保留最近三代（目前 v261 起；ADR 0019 增補段）；升版用 `node tools/bump-version.js`（2026-11-21 起） |
 | CI | `sanity`／`browser-qa`（3-shard 並行）跑 `ubuntu-latest`、Node 22、Playwright 1.65.1；觸發：PR 與 main push（2026-11-21 起不再跑 dev push）；每 shard 時限 20 分鐘 |
 
 ## ⏳ 還掛著的事（只有 Bar 能做）
@@ -44,7 +45,7 @@
 
 ## 🔜 接下來
 
-1. v262 發布、線上驗證與建立 `production-v262`；請 Bar 在 iPhone 登入打開岡山一次、開飛航模式確認看得到；旅途中再請 Bar 確認天氣卡顯示「📍 目前位置」（出發前在台灣看不到 GPS 天氣）。
+1. v263 發布、線上驗證與建立 `production-v263`；請 Bar 在 iPhone 登入打開岡山一次、開飛航模式確認看得到；旅途中再請 Bar 確認天氣卡顯示「📍 目前位置」（出發前在台灣看不到 GPS 天氣）。
 2. 請 Bar 在 iPhone 上確認點「測試工具」不再出現藍色焦點框（v253），並試一次「還原…」→「選擇備份檔」能打開檔案視窗（v254）。
 3. 依 `tasks/backlog.md`：只剩 #3 驗收後微調；S2 的離線快取已在 v257 完成，跨旅程搜尋等仙台封存後再做；#58 Logo 維持現狀。
 

@@ -42,7 +42,9 @@ test('新增採買項目和新增消費同一種視窗，沒有「取消」，�
   });
   /* 和新增消費一樣最高只到標題列(上方留 56px，標題列不被蓋住)；原本是整個畫面 */
   expect(shape.max).toBe(ledgerMax);
-  expect(shape.top).toBe(844-parseFloat(shape.max));
+  /* v263 拿掉按鈕列下面的空白後,沒有安全區的畫面放得下整張表單,上緣可以比最高位置低一點 */
+  expect(shape.top).toBeGreaterThanOrEqual(844-parseFloat(shape.max));
+  expect(shape.top).toBeLessThanOrEqual(844-parseFloat(shape.max)+20);
   expect(shape.top).toBeGreaterThanOrEqual(56);
   expect(shape.radius).toBe('20px');
   expect(shape.formBg).toBe('rgba(0, 0, 0, 0)');
