@@ -316,7 +316,7 @@ test('v223 H2 & P3: pretrip hotel pill and itinerary stop pending buy badge', as
     };
   });
   expect(pretrip.firstOpacity).toBeGreaterThanOrEqual(0.95);
-  expect(pretrip.hotelText).toContain('🏨');
+  expect(pretrip.hotelText).toContain('Guest House');  /* v262:🏨 改線條圖示 */
 
   // P3: Itinerary stop with bound unbought shopping item shows 🛍 待買 N badge and opens shopping list
   await page.evaluate(() => {
@@ -682,7 +682,7 @@ test('v233 UX polish: trip search clear & highlight, toast wrap, totop split cle
   await page.evaluate(() => { switchView('split'); });
   const splitMetrics = await page.evaluate(() => {
     const toastStyle = getComputedStyle(document.getElementById('toast'));
-    const totopBottom = parseFloat(getComputedStyle(document.getElementById('totop')).bottom);
+    const totopRight = parseFloat(getComputedStyle(document.getElementById('totop')).right);
     openShoppingList();
     openShoppingForm('add');
     const shopActionsPos = getComputedStyle(document.querySelector('.shopping-form-actions')).position;
@@ -690,13 +690,14 @@ test('v233 UX polish: trip search clear & highlight, toast wrap, totop split cle
     return {
       hasViewSplit: document.body.classList.contains('view-split'),
       toastWhiteSpace: toastStyle.whiteSpace,
-      totopBottom,
+      totopRight,
       shopActionsPos,
     };
   });
   expect(splitMetrics.hasViewSplit).toBe(true);
   expect(splitMetrics.toastWhiteSpace).toBe('normal');
-  expect(splitMetrics.totopBottom).toBeGreaterThanOrEqual(138);
+  /* v262:「↑」改排在「＋」(右 16px、寬 52px)左邊,原本在正上方 138px;實際不重疊由 icons-night-v262 檢查 */
+  expect(splitMetrics.totopRight).toBeGreaterThanOrEqual(68);
   expect(splitMetrics.shopActionsPos).toBe('sticky');
 });
 
