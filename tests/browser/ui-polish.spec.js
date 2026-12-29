@@ -439,7 +439,7 @@ test('v226 Ehon 1-4, E1, F1 & F2: ehon danger btn, empty-state art, pretrip chec
   await expect(page.locator('.today-hero .prep-launcher')).toHaveCount(0);
   await expect(page.locator('.pretrip-checklist-card')).toBeVisible();
   await expect(page.locator('.pretrip-checklist-pill')).toContainText('已完成 0 / 5');
-  await page.locator('.pretrip-checklist-row input[type="checkbox"]').first().check();
+  await page.locator('.pretrip-checklist-row input[type="checkbox"]').first().click();   // v264:勾選後收進「已完成」
   await expect(page.locator('.pretrip-checklist-pill')).toContainText('已完成 1 / 5');
   await page.locator('#pretripCardAddInput').fill('常備藥');
   await page.locator('.pretrip-checklist-add .btn').click();

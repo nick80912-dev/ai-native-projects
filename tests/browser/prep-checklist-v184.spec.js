@@ -48,18 +48,18 @@ test('the pre-trip home shows a progress row that opens the checklist; ticks and
   await expect(page.locator('.today-hero .prep-progress-row')).toHaveCount(0);
   const card=page.locator('#view-today .pretrip-checklist-card');
   await expect(card).toContainText('行前準備');
-  await expect(card.locator('.pretrip-checklist-pill')).toContainText('已完成 0 / 3');
-  await expect(card.locator('.pretrip-checklist-row')).toHaveCount(3);
-  await expect(card.locator('.pretrip-checklist-row').first()).toContainText('10/1 前');
+  await expect(card.locator('.pretrip-checklist-pill')).toContainText('已完成 0 / 8');
+  await expect(card.locator('.pretrip-checklist-row')).toHaveCount(8);   // v264:試算表 3 項＋內建出國提醒 5 項
+  await expect(card.locator('.pretrip-checklist-row').first()).toContainText('已過期 10/1');
   await expect(card).toContainText('退稅要帶護照：出境時海關確認');
-  await card.locator('.pretrip-checklist-row').first().locator('input').check();
+  await card.locator('.pretrip-checklist-row').first().locator('input').click();   // v264:勾選後收進「已完成」
   await card.locator('#pretripCardAddInput').fill('充電線');
   await card.locator('#pretripCardAddInput').press('Enter');
-  await expect(card.locator('.pretrip-checklist-pill')).toContainText('已完成 1 / 4');
-  /* 自己新增的可以刪；共用的沒有刪除鈕 */
-  await expect(card.locator('.pretrip-checklist-del')).toHaveCount(1);
-  await card.locator('.pretrip-checklist-del').click();
-  await expect(card.locator('.pretrip-checklist-pill')).toContainText('已完成 1 / 3');
+  await expect(card.locator('.pretrip-checklist-pill')).toContainText('已完成 1 / 9');
+  /* 自己新增的與內建提醒可以移除；試算表的共用項目沒有 × */
+  await expect(card.locator('.pretrip-checklist-del')).toHaveCount(6);
+  await card.locator('.pretrip-checklist-row',{hasText:'充電線'}).locator('.pretrip-checklist-del').click();
+  await expect(card.locator('.pretrip-checklist-pill')).toContainText('已完成 1 / 8');
   const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('trip_prep_state')));
   expect(stored.sourceKey).toBe(await page.evaluate(()=>currentTripSourceKey()));
   expect(Object.keys(stored.checks).length).toBe(1);
