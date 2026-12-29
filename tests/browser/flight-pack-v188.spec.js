@@ -80,5 +80,5 @@ test('packing items from the sheet and from the phone sit in their own section',
   await sheet.locator('#prepAddInput').fill('換日幣');
   await sheet.locator('.prep-add .btn').click();
   expect(await page.evaluate(()=>prepChecklistModel().custom.map(c=>c.title))).toEqual(['換日幣']);
-  expect(await page.evaluate(()=>prepChecklistModel().total)).toBe(5);
+  expect(await page.evaluate(()=>prepChecklistModel().total)).toBe(10);   // v264:加上內建出國提醒 5 項
 });
